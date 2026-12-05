@@ -1,0 +1,18 @@
+/*
+Theme Name:        Ismail Faruqi Online
+Theme URI:         https://ismailfaruqi.com/
+Description:       Child theme of Twenty Twenty-Five for Ismail Faruqi Online (ismailfaruqi.com). Navy, cream and gold design with a pennant header, portrait hero, works grid, video feature and archive search band. All front-page content and the colour scheme are managed from Appearance → IFO Options. Includes security hardening and clean-up of leftover Newspaper / WPBakery shortcodes.
+Author:            Mohd Elfie Nieshaem Juferi
+Author URI:        https://menj.me/
+Template:          twentytwentyfive
+Version:           1.1.0
+Requires at least: 6.7
+Tested up to:      7.1
+Requires PHP:      7.4
+License:           GNU General Public License v2 or later
+License URI:       https://www.gnu.org/licenses/gpl-2.0.html
+Text Domain:       ifo
+Tags:              full-site-editing, block-patterns, custom-colors, editor-style, rtl-language-support
+*/
+
+/* Front-end styles live in /css/ifo.css. This file only carries the theme header. */

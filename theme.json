@@ -1,0 +1,108 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/theme.json",
+	"version": 3,
+	"settings": {
+		"appearanceTools": true,
+		"color": {
+			"defaultPalette": false,
+			"defaultGradients": false,
+			"palette": [
+				{ "slug": "base", "name": "Cream", "color": "#fdf5e0" },
+				{ "slug": "contrast", "name": "Ink", "color": "#1c2142" },
+				{ "slug": "accent-1", "name": "Gold", "color": "#c5974b" },
+				{ "slug": "accent-2", "name": "Bronze", "color": "#9e6d2f" },
+				{ "slug": "accent-3", "name": "Midnight", "color": "#0c112e" },
+				{ "slug": "accent-4", "name": "Royal Navy", "color": "#252f61" },
+				{ "slug": "accent-5", "name": "Navy", "color": "#151d46" },
+				{ "slug": "accent-6", "name": "Pattern Line", "color": "#e4e2e8" },
+				{ "slug": "ifo-gold-light", "name": "Pale Gold", "color": "#e3c48a" },
+				{ "slug": "ifo-glow", "name": "Glow Blue", "color": "#2c588b" },
+				{ "slug": "ifo-lights", "name": "Header Lights", "color": "#45b4ff" }
+			],
+			"gradients": [
+				{
+					"slug": "ifo-gold",
+					"name": "Gold leaf",
+					"gradient": "linear-gradient(100deg, var(--wp--preset--color--ifo-gold-light) 0%, var(--wp--preset--color--accent-1) 45%, var(--wp--preset--color--accent-2) 100%)"
+				}
+			]
+		},
+		"layout": {
+			"contentSize": "760px",
+			"wideSize": "1280px"
+		},
+		"typography": {
+			"fontFamilies": [
+				{
+					"slug": "montserrat",
+					"name": "Montserrat",
+					"fontFamily": "Montserrat, \"Helvetica Neue\", Arial, sans-serif",
+					"fontFace": [
+						{ "fontFamily": "Montserrat", "fontStyle": "normal", "fontWeight": "100 900", "fontDisplay": "swap", "src": [ "file:./assets/fonts/montserrat-latin-wght-normal.woff2" ] },
+						{ "fontFamily": "Montserrat", "fontStyle": "normal", "fontWeight": "100 900", "fontDisplay": "swap", "src": [ "file:./assets/fonts/montserrat-latin-ext-wght-normal.woff2" ], "unicodeRange": "U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF" },
+						{ "fontFamily": "Montserrat", "fontStyle": "italic", "fontWeight": "100 900", "fontDisplay": "swap", "src": [ "file:./assets/fonts/montserrat-latin-wght-italic.woff2" ] }
+					]
+				},
+				{
+					"slug": "marcellus",
+					"name": "Marcellus",
+					"fontFamily": "Marcellus, \"Times New Roman\", serif",
+					"fontFace": [
+						{ "fontFamily": "Marcellus", "fontStyle": "normal", "fontWeight": "400", "fontDisplay": "swap", "src": [ "file:./assets/fonts/marcellus-latin-400-normal.woff2" ] },
+						{ "fontFamily": "Marcellus", "fontStyle": "normal", "fontWeight": "400", "fontDisplay": "swap", "src": [ "file:./assets/fonts/marcellus-latin-ext-400-normal.woff2" ], "unicodeRange": "U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF" }
+					]
+				},
+				{
+					"slug": "reem-kufi",
+					"name": "Reem Kufi (Arabic display)",
+					"fontFamily": "\"Reem Kufi\", \"Amiri\", serif",
+					"fontFace": [
+						{ "fontFamily": "Reem Kufi", "fontStyle": "normal", "fontWeight": "400 700", "fontDisplay": "swap", "src": [ "file:./assets/fonts/reem-kufi-arabic-wght-normal.woff2" ] }
+					]
+				},
+				{
+					"slug": "amiri",
+					"name": "Amiri (Arabic text)",
+					"fontFamily": "Amiri, \"Traditional Arabic\", serif",
+					"fontFace": [
+						{ "fontFamily": "Amiri", "fontStyle": "normal", "fontWeight": "400", "fontDisplay": "swap", "src": [ "file:./assets/fonts/amiri-arabic-400-normal.woff2" ] },
+						{ "fontFamily": "Amiri", "fontStyle": "normal", "fontWeight": "700", "fontDisplay": "swap", "src": [ "file:./assets/fonts/amiri-arabic-700-normal.woff2" ] }
+					]
+				}
+			]
+		}
+	},
+	"styles": {
+		"color": {
+			"background": "var:preset|color|base",
+			"text": "var:preset|color|contrast"
+		},
+		"typography": {
+			"fontFamily": "var:preset|font-family|montserrat",
+			"lineHeight": "1.65"
+		},
+		"elements": {
+			"heading": {
+				"color": { "text": "var:preset|color|accent-5" },
+				"typography": { "fontFamily": "var:preset|font-family|montserrat", "fontWeight": "600", "letterSpacing": "0" }
+			},
+			"h1": { "typography": { "fontFamily": "var:preset|font-family|marcellus", "fontWeight": "400" } },
+			"link": {
+				"color": { "text": "var:preset|color|accent-4" },
+				":hover": { "color": { "text": "var:preset|color|accent-2" } }
+			},
+			"button": {
+				"color": { "background": "var:preset|color|accent-4", "text": "#ffffff" },
+				"border": { "radius": "6px" },
+				"typography": { "fontFamily": "var:preset|font-family|montserrat", "fontWeight": "600" },
+				":hover": { "color": { "background": "var:preset|color|accent-5", "text": "#ffffff" } }
+			},
+			"caption": { "typography": { "fontFamily": "var:preset|font-family|montserrat" } }
+		},
+		"blocks": {
+			"core/post-title": { "typography": { "fontFamily": "var:preset|font-family|marcellus", "fontWeight": "400" } },
+			"core/quote": { "border": { "left": { "color": "var:preset|color|accent-1", "width": "3px", "style": "solid" } } },
+			"core/separator": { "color": { "text": "var:preset|color|accent-1" } }
+		}
+	}
+}

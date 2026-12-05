@@ -1,0 +1,524 @@
+<?php
+/**
+ * Content seed: populates the site from content/seed.json.
+ *
+ * Runs automatically when the theme is activated (switchable under
+ * IFO Options → Content) and on demand from the Content tab. Items are
+ * matched by post type and slug, so running it again never duplicates
+ * anything; existing items are left alone unless "overwrite" is chosen.
+ *
+ * @package IFO
+ */
+
+defined( 'ABSPATH' ) || exit;
+
+/**
+ * Path to the seed file.
+ *
+ * @return string
+ */
+function ifo_seed_path() {
+	/**
+	 * Filter the content seed file path.
+	 *
+	 * @param string $path Absolute path.
+	 */
+	return apply_filters( 'ifo_seed_file', IFO_DIR . '/content/seed.json' );
+}
+
+/**
+ * Decoded seed, or a WP_Error.
+ *
+ * @return array|WP_Error
+ */
+function ifo_seed_data() {
+	static $data = null;
+	if ( null !== $data ) {
+		return $data;
+	}
+	$path = ifo_seed_path();
+	if ( ! is_readable( $path ) ) {
+		$data = new WP_Error( 'ifo_seed_missing', __( 'The content seed file is missing.', 'ifo' ) );
+		return $data;
+	}
+	$json = json_decode( (string) file_get_contents( $path ), true ); // phpcs:ignore WordPress.WP.AlternativeFunctions
+	if ( ! is_array( $json ) ) {
+		$data = new WP_Error( 'ifo_seed_invalid', __( 'The content seed file is not valid JSON.', 'ifo' ) );
+		return $data;
+	}
+	$data = wp_parse_args(
+		$json,
+		array(
+			'source'     => '',
+			'generated'  => '',
+			'categories' => array(),
+			'pages'      => array(),
+			'posts'      => array(),
+		)
+	);
+	return $data;
+}
+
+/**
+ * Find an existing item by type and slug, in any status but trash.
+ *
+ * @param string $type Post type.
+ * @param string $slug Slug.
+ * @return int Post ID or 0.
+ */
+function ifo_seed_find( $type, $slug ) {
+	$ids = get_posts(
+		array(
+			'name'             => $slug,
+			'post_type'        => $type,
+			'post_status'      => array( 'publish', 'draft', 'pending', 'private', 'future' ),
+			'numberposts'      => 1,
+			'fields'           => 'ids',
+			'suppress_filters' => true,
+			'no_found_rows'    => true,
+		)
+	);
+	return $ids ? (int) $ids[0] : 0;
+}
+
+/**
+ * Seed status: how much of the seed is already on the site.
+ *
+ * @return array{total:int,present:int,pages:int,posts:int,categories:int}|WP_Error
+ */
+function ifo_seed_status() {
+	$seed = ifo_seed_data();
+	if ( is_wp_error( $seed ) ) {
+		return $seed;
+	}
+	$present = 0;
+	foreach ( array( 'page' => $seed['pages'], 'post' => $seed['posts'] ) as $type => $items ) {
+		foreach ( $items as $item ) {
+			if ( ! empty( $item['slug'] ) && ifo_seed_find( $type, $item['slug'] ) ) {
+				++$present;
+			}
+		}
+	}
+	return array(
+		'total'      => count( $seed['pages'] ) + count( $seed['posts'] ),
+		'present'    => $present,
+		'pages'      => count( $seed['pages'] ),
+		'posts'      => count( $seed['posts'] ),
+		'categories' => count( $seed['categories'] ),
+	);
+}
+
+/**
+ * Author for seeded items: the current user, else the first administrator.
+ *
+ * @return int
+ */
+function ifo_seed_author() {
+	$id = get_current_user_id();
+	if ( $id ) {
+		return $id;
+	}
+	$admins = get_users(
+		array(
+			'role'    => 'administrator',
+			'number'  => 1,
+			'orderby' => 'ID',
+			'fields'  => 'ID',
+		)
+	);
+	return $admins ? (int) $admins[0] : 0;
+}
+
+/**
+ * Find a seeded attachment by its file name in the uploads folder.
+ *
+ * @param string $file File name relative to the uploads folder.
+ * @return int
+ */
+function ifo_seed_find_attachment( $file ) {
+	$ids = get_posts(
+		array(
+			'post_type'        => 'attachment',
+			'post_status'      => 'inherit',
+			'meta_key'         => '_wp_attached_file', // phpcs:ignore WordPress.DB.SlowDBQuery
+			'meta_value'       => $file, // phpcs:ignore WordPress.DB.SlowDBQuery
+			'numberposts'      => 1,
+			'fields'           => 'ids',
+			'suppress_filters' => true,
+		)
+	);
+	return $ids ? (int) $ids[0] : 0;
+}
+
+/**
+ * Put the bundled images in the uploads folder (top level, under their own
+ * names) and register them in the Media Library.
+ *
+ * @param array $media  Seed media entries.
+ * @param array $report Import report, updated in place.
+ * @return array<string,array{id:int,url:string}> Keyed by file name and every alias.
+ */
+function ifo_seed_media( $media, &$report ) {
+	$map = array();
+	if ( ! $media ) {
+		return $map;
+	}
+	require_once ABSPATH . 'wp-admin/includes/image.php';
+
+	$uploads = wp_upload_dir( null, false );
+	if ( ! empty( $uploads['error'] ) ) {
+		$report['errors'][] = $uploads['error'];
+		return $map;
+	}
+
+	foreach ( (array) $media as $item ) {
+		if ( empty( $item['file'] ) ) {
+			continue;
+		}
+		$file = sanitize_file_name( $item['file'] );
+		$id   = ifo_seed_find_attachment( $file );
+
+		if ( ! $id ) {
+			$target = trailingslashit( $uploads['basedir'] ) . $file;
+			if ( ! file_exists( $target ) ) {
+				$source = IFO_DIR . '/content/media/' . $file;
+				if ( ! is_readable( $source ) || ! @copy( $source, $target ) ) { // phpcs:ignore WordPress.PHP.NoSilencedErrors
+					/* translators: %s: file name */
+					$report['errors'][] = sprintf( __( 'Image %s could not be copied to the uploads folder.', 'ifo' ), $file );
+					continue;
+				}
+			}
+			$type = wp_check_filetype( $file );
+			$id   = wp_insert_attachment(
+				array(
+					'post_title'     => isset( $item['title'] ) ? sanitize_text_field( $item['title'] ) : $file,
+					'post_mime_type' => $type['type'],
+					'post_status'    => 'inherit',
+					'guid'           => trailingslashit( $uploads['baseurl'] ) . $file,
+				),
+				$target,
+				0,
+				true
+			);
+			if ( is_wp_error( $id ) ) {
+				$report['errors'][] = $id->get_error_message();
+				continue;
+			}
+			wp_update_attachment_metadata( $id, wp_generate_attachment_metadata( $id, $target ) );
+			if ( ! empty( $item['alt'] ) ) {
+				update_post_meta( $id, '_wp_attachment_image_alt', sanitize_text_field( $item['alt'] ) );
+			}
+			update_post_meta( $id, '_ifo_seed', 1 );
+			++$report['media'];
+		}
+
+		$entry        = array( 'id' => (int) $id, 'url' => wp_get_attachment_url( $id ) );
+		$map[ $file ] = $entry;
+		foreach ( isset( $item['aliases'] ) ? (array) $item['aliases'] : array() as $alias ) {
+			$map[ basename( $alias ) ] = $entry;
+		}
+	}
+	return $map;
+}
+
+/**
+ * Point image links in imported content at the restored files.
+ *
+ * Any /wp-content/uploads/... address whose file name is known (directly or
+ * as an alias of a bundled image) is rewritten; others are left as they are.
+ *
+ * @param string $html Content.
+ * @param array  $map  Result of ifo_seed_media().
+ * @return string
+ */
+function ifo_seed_rewrite_media( $html, $map ) {
+	if ( ! $map || false === strpos( $html, '/wp-content/uploads/' ) ) {
+		return $html;
+	}
+	// <img> tags that used a resized copy keep that display size.
+	$html = preg_replace_callback(
+		'~<img\b[^>]*>~i',
+		static function ( $tag ) {
+			$tag = $tag[0];
+			if ( preg_match( '/\\swidth=/i', $tag ) || ! preg_match( '~/wp-content/uploads/[^"\'\s]*-([0-9]+)x([0-9]+)\\.[a-z0-9]+["\']~i', $tag, $m ) ) {
+				return $tag;
+			}
+			return preg_replace( '~^<img\b~i', '<img width="' . (int) $m[1] . '" height="' . (int) $m[2] . '"', $tag );
+		},
+		$html
+	);
+	return preg_replace_callback(
+		'~(?:https?:)?(?://[^"\'\s<>()]*)?/wp-content/uploads/(?:[0-9]{4}/[0-9]{2}/)?([^"\'\s<>()?#]+)~',
+		static function ( $m ) use ( $map ) {
+			$name = basename( $m[1] );
+			if ( ! isset( $map[ $name ] ) ) {
+				return $m[0];
+			}
+			// A resized copy (name-450x560.ext) maps to the nearest generated size.
+			if ( preg_match( '/-([0-9]+)x([0-9]+)\\.[a-z0-9]+$/i', $name, $size ) ) {
+				$img = image_downsize( $map[ $name ]['id'], array( (int) $size[1], (int) $size[2] ) );
+				if ( $img && ! empty( $img[0] ) ) {
+					return $img[0];
+				}
+			}
+			return $map[ $name ]['url'];
+		},
+		$html
+	);
+}
+
+/**
+ * Import the seed.
+ *
+ * @param array $args { @type bool $overwrite Replace items that already exist. }
+ * @return array{created:int,updated:int,skipped:int,categories:int,errors:string[],time:string}
+ */
+function ifo_seed_import( $args = array() ) {
+	global $wpdb;
+
+	$args   = wp_parse_args( $args, array( 'overwrite' => false ) );
+	$report = array(
+		'created'    => 0,
+		'updated'    => 0,
+		'skipped'    => 0,
+		'categories' => 0,
+		'media'      => 0,
+		'errors'     => array(),
+		'time'       => current_time( 'mysql' ),
+	);
+
+	$seed = ifo_seed_data();
+	if ( is_wp_error( $seed ) ) {
+		$report['errors'][] = $seed->get_error_message();
+		return $report;
+	}
+
+	if ( function_exists( 'set_time_limit' ) ) {
+		@set_time_limit( 300 ); // phpcs:ignore WordPress.PHP.NoSilencedErrors
+	}
+
+	// Keep the archive's markup exactly as stored, and stay quiet while importing:
+	// no pings, no enclosure checks, no social sharing of decades-old posts.
+	kses_remove_filters();
+	remove_action( 'publish_post', '_publish_post_hook', 5 );
+	wp_defer_term_counting( true );
+
+	// Categories.
+	$cat_ids = array();
+	foreach ( (array) $seed['categories'] as $cat ) {
+		if ( empty( $cat['slug'] ) ) {
+			continue;
+		}
+		$slug = sanitize_title( $cat['slug'] );
+		$term = get_term_by( 'slug', $slug, 'category' );
+		if ( ! $term ) {
+			$made = wp_insert_term(
+				isset( $cat['name'] ) ? $cat['name'] : $slug,
+				'category',
+				array(
+					'slug'        => $slug,
+					'description' => isset( $cat['description'] ) ? $cat['description'] : '',
+				)
+			);
+			if ( is_wp_error( $made ) ) {
+				$report['errors'][] = $made->get_error_message();
+				continue;
+			}
+			$cat_ids[ $slug ] = (int) $made['term_id'];
+			++$report['categories'];
+		} else {
+			$cat_ids[ $slug ] = (int) $term->term_id;
+		}
+	}
+
+	$media  = ifo_seed_media( isset( $seed['media'] ) ? $seed['media'] : array(), $report );
+	$author = ifo_seed_author();
+	$stamp  = $seed['generated'] ? $seed['generated'] : '1';
+
+	foreach ( array( 'page' => $seed['pages'], 'post' => $seed['posts'] ) as $type => $items ) {
+		foreach ( (array) $items as $item ) {
+			if ( empty( $item['slug'] ) || ! isset( $item['title'], $item['content'] ) ) {
+				$report['errors'][] = __( 'An item without a slug, title or content was skipped.', 'ifo' );
+				continue;
+			}
+			$slug     = sanitize_title( $item['slug'] );
+			$existing = ifo_seed_find( $type, $slug );
+			// A draft with the same slug (such as WordPress's own Privacy Policy
+			// starter page) is replaced rather than counted as present.
+			$replace = $existing && 'draft' === get_post_status( $existing );
+			if ( $existing && ! $replace && ! $args['overwrite'] ) {
+				++$report['skipped'];
+				continue;
+			}
+
+			$meta = array(
+				'_ifo_seed'      => $stamp,
+				'_wpas_done_all' => 1, // Jetpack: treat as already shared.
+			);
+			if ( ! empty( $item['meta'] ) && is_array( $item['meta'] ) ) {
+				foreach ( $item['meta'] as $key => $value ) {
+					// Keep the key's case: plugins such as Custom Guest Authors use BS_* keys.
+					$key = preg_replace( '/[^A-Za-z0-9_\-]/', '', (string) $key );
+					if ( '' !== $key ) {
+						$meta[ $key ] = is_scalar( $value ) ? (string) $value : $value;
+					}
+				}
+			}
+
+			$post = array(
+				'post_type'      => $type,
+				'post_status'    => 'publish',
+				'post_name'      => $slug,
+				'post_title'     => (string) $item['title'],
+				'post_content'   => ifo_seed_rewrite_media( (string) $item['content'], $media ),
+				'post_excerpt'   => isset( $item['excerpt'] ) ? (string) $item['excerpt'] : '',
+				'post_author'    => $author,
+				'comment_status' => isset( $item['comment_status'] ) && 'open' === $item['comment_status'] ? 'open' : 'closed',
+				'ping_status'    => 'closed',
+				'menu_order'     => isset( $item['menu_order'] ) ? (int) $item['menu_order'] : 0,
+				'meta_input'     => $meta,
+			);
+			if ( ! empty( $item['date'] ) ) {
+				$post['post_date']     = $item['date'];
+				$post['post_date_gmt'] = ! empty( $item['date_gmt'] ) && '0000-00-00 00:00:00' !== $item['date_gmt'] ? $item['date_gmt'] : get_gmt_from_date( $item['date'] );
+			}
+			if ( $existing ) {
+				$post['ID'] = $existing;
+				unset( $post['post_author'] );
+			}
+
+			$id = wp_insert_post( wp_slash( $post ), true );
+			if ( is_wp_error( $id ) ) {
+				/* translators: 1: item title, 2: error message */
+				$report['errors'][] = sprintf( __( '“%1$s” could not be imported: %2$s', 'ifo' ), $item['title'], $id->get_error_message() );
+				continue;
+			}
+
+			// wp_insert_post() stamps "now" as the modified date; restore the original.
+			if ( ! empty( $item['modified'] ) ) {
+				$wpdb->update( // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+					$wpdb->posts,
+					array(
+						'post_modified'     => $item['modified'],
+						'post_modified_gmt' => get_gmt_from_date( $item['modified'] ),
+					),
+					array( 'ID' => $id )
+				);
+				clean_post_cache( $id );
+			}
+
+			if ( ! empty( $item['featured'] ) && isset( $media[ $item['featured'] ] ) ) {
+				set_post_thumbnail( $id, $media[ $item['featured'] ]['id'] );
+			}
+
+			if ( 'post' === $type ) {
+				$cats = array();
+				foreach ( isset( $item['categories'] ) ? (array) $item['categories'] : array() as $slug_cat ) {
+					$slug_cat = sanitize_title( $slug_cat );
+					if ( isset( $cat_ids[ $slug_cat ] ) ) {
+						$cats[] = $cat_ids[ $slug_cat ];
+					}
+				}
+				if ( $cats ) {
+					wp_set_post_categories( $id, $cats );
+				}
+				if ( ! empty( $item['tags'] ) ) {
+					wp_set_post_tags( $id, array_map( 'sanitize_text_field', (array) $item['tags'] ) );
+				}
+			}
+
+			if ( $existing ) {
+				++$report['updated'];
+			} else {
+				++$report['created'];
+			}
+		}
+	}
+
+	wp_defer_term_counting( false );
+	add_action( 'publish_post', '_publish_post_hook', 5, 1 );
+	kses_init_filters();
+
+	update_option( 'ifo_seed_report', $report, false );
+	return $report;
+}
+
+/**
+ * Trash WordPress's "Hello world!" post and "Sample Page" when they are still
+ * exactly as the installer left them (never edited since).
+ */
+function ifo_seed_remove_starter_content() {
+	foreach ( array( 'post' => 'hello-world', 'page' => 'sample-page' ) as $type => $slug ) {
+		$id = ifo_seed_find( $type, $slug );
+		if ( ! $id ) {
+			continue;
+		}
+		$post = get_post( $id );
+		if ( $post && $post->post_modified === $post->post_date && ! get_post_meta( $id, '_ifo_seed', true ) ) {
+			wp_trash_post( $id );
+		}
+	}
+}
+
+/**
+ * On theme activation: pretty permalinks (the archive's links use them) and
+ * the content seed.
+ */
+add_action(
+	'after_switch_theme',
+	static function () {
+		if ( '' === (string) get_option( 'permalink_structure' ) ) {
+			update_option( 'permalink_structure', '/%postname%/' );
+		}
+		if ( ifo_flag( 'seed_on_activate' ) && current_user_can( 'edit_theme_options' ) ) {
+			ifo_seed_remove_starter_content();
+			$report = ifo_seed_import();
+			set_transient( 'ifo_seed_notice', $report, 10 * MINUTE_IN_SECONDS );
+		}
+		flush_rewrite_rules( false );
+	}
+);
+
+// One-time notice after the activation import.
+add_action(
+	'admin_notices',
+	static function () {
+		$report = get_transient( 'ifo_seed_notice' );
+		if ( ! $report || ! current_user_can( 'edit_theme_options' ) ) {
+			return;
+		}
+		delete_transient( 'ifo_seed_notice' );
+		$class = $report['errors'] ? 'notice-warning' : 'notice-success';
+		printf(
+			'<div class="notice %1$s is-dismissible"><p><strong>%2$s</strong> %3$s <a href="%4$s">%5$s</a></p></div>',
+			esc_attr( $class ),
+			esc_html__( 'Ismail Faruqi Online:', 'ifo' ),
+			esc_html(
+				sprintf(
+					/* translators: 1: created, 2: skipped, 3: categories, 4: images */
+					__( 'site content imported: %1$d items added, %2$d already present, %3$d categories and %4$d images created.', 'ifo' ),
+					$report['created'],
+					$report['skipped'],
+					$report['categories'],
+					$report['media']
+				)
+			),
+			esc_url( admin_url( 'themes.php?page=ifo-options#content' ) ),
+			esc_html__( 'Details', 'ifo' )
+		);
+	}
+);
+
+// Manual import from IFO Options → Content.
+add_action(
+	'admin_post_ifo_seed_import',
+	static function () {
+		if ( ! current_user_can( 'edit_theme_options' ) || ! current_user_can( 'edit_others_posts' ) ) {
+			wp_die( esc_html__( 'You are not allowed to import content.', 'ifo' ), 403 );
+		}
+		check_admin_referer( 'ifo_seed_import' );
+		ifo_seed_import( array( 'overwrite' => ! empty( $_POST['ifo_seed_overwrite'] ) ) );
+		wp_safe_redirect( admin_url( 'themes.php?page=ifo-options&ifo-seeded=1#content' ) );
+		exit;
+	}
+);

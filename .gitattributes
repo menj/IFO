@@ -1,0 +1,11 @@
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.webp binary
+*.woff2 binary
+
+# Kept out of `git archive` packages (the theme zip)
+/tools export-ignore
+/.gitignore export-ignore
+/.gitattributes export-ignore
+/README.md export-ignore

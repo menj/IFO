@@ -1,0 +1,27 @@
+# Ismail Faruqi Online
+
+Child theme of Twenty Twenty-Five for [ismailfaruqi.com](https://ismailfaruqi.com/), rebuilt from the 2024 design file after the earlier Newspaper 7 site was lost.
+
+- Front page sections (hero, works grid, video, search band) are server-rendered blocks; their text, images and colours are edited under **Appearance → IFO Options**.
+- Activating the theme imports the site content from `content/seed.json` and the images in `content/media/`. Existing items are skipped, so it is safe to run again.
+- Security hardening switches (application passwords, XML-RPC, file editors, username discovery) are on by default.
+
+See `readme.txt` for installation and options, and `CHANGELOG.md` for versions.
+
+## Packaging
+
+The repository root is the theme folder. Build the installable zip with:
+
+```sh
+git archive --format=zip --prefix=ifo/ -o ifo-$(grep -m1 '^Version:' style.css | awk '{print $2}').zip HEAD
+```
+
+## Rebuilding the content seed
+
+`tools/make_seed.py` turns a WordPress SQL dump into `content/seed.json`:
+
+```sh
+python3 tools/make_seed.py dump.sql content/seed.json tools/media.json [table_prefix]
+```
+
+`tools/media.json` lists the bundled images, their alt text, old file names and which post each one features.

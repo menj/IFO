@@ -1,0 +1,37 @@
+/**
+ * Block editor chrome for the IFO server-rendered blocks.
+ */
+
+.ifo-editor-preview {
+	position: relative;
+}
+
+/* Keep clicks on the preview from following links inside it. */
+.ifo-editor-preview a,
+.ifo-editor-preview button,
+.ifo-editor-preview input {
+	pointer-events: none;
+}
+
+.ifo-editor-preview .components-placeholder {
+	min-height: 120px;
+}
+
+/* The pennant is absolutely positioned on the front end; in the editor the
+   block wrapper has to carry that position instead. */
+.editor-styles-wrapper .ifo-header__shell > .wp-block-ifo-brand {
+	left: clamp(0.75rem, 6.8vw, 7rem);
+	position: absolute;
+	top: 0;
+	width: clamp(96px, 16.5vw, 236px);
+	z-index: 5;
+}
+
+.editor-styles-wrapper .wp-block-ifo-brand .ifo-brand {
+	position: static;
+	width: 100%;
+}
+
+.editor-styles-wrapper .wp-block-ifo-brand .ifo-brand:not(.has-pennant) {
+	width: clamp(64px, 8vw, 112px);
+}
