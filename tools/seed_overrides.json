@@ -1,18 +1,67 @@
 {
- "_note": "Applied by make_seed.py on top of the SQL dump. Categories follow the 2024 site (News renamed Journal). Assignments marked confirmed come from the 2024 homepage; the rest are by title and should be checked.",
+ "_note": "Applied by make_seed.py on top of the SQL dump. Categories follow the 2024 site (News renamed Journal). Assignments marked confirmed come from the 2024 homepage; the rest are by title and should be checked. Chapters with a \"file\" take their text from tools/content/ (block markup), e.g. text restored from the 2024 site.",
  "categories": [
-  {"slug": "articles", "name": "Articles"},
-  {"slug": "journal", "name": "Journal"},
-  {"slug": "obituary", "name": "Obituary"},
-  {"slug": "reviews", "name": "Reviews"}
+  {
+   "slug": "articles",
+   "name": "Articles"
+  },
+  {
+   "slug": "journal",
+   "name": "Journal"
+  },
+  {
+   "slug": "obituary",
+   "name": "Obituary"
+  },
+  {
+   "slug": "reviews",
+   "name": "Reviews"
+  }
  ],
  "assign": {
-  "journal": ["prof-john-voll-delivers-annual-ismail-faruqi-lecture", "welcome-to-ismail-faruqi-online", "new-features-added", "back-online", "ismail-faruqi-award-ceremony", "the-ismail-faruqi-award-presentation-ceremony"],
-  "obituary": ["news-item-on-faruqis-murder", "paying-tribute-to-the-faruqis", "the-scholars-pen-is-mightier-than-the-assasins-blade", "the-communicator-the-dialogue-at-its-best"],
-  "reviews": ["review-of-islam-in-the-modern-national-state-by-erwin-i-j-rosenthal", "review-of-islam-and-the-problem-of-israel", "review-of-islam-and-other-faiths-by-ismail-raji-al-faruqi", "review-of-islam-a-challenge-to-religion-by-ghulam-ahmad-parwez"],
-  "articles": ["essence-islamic-civilization", "role-of-the-family-in-the-spread-of-islam", "dawah-in-the-west-promise-and-trial", "defining-islamic-traditionalism-first-principles-in-the-islamization-of-thought", "islam-and-christianity-diatribe-or-dialogue", "dr-ismail-al-faruqis-approach-to-islamization-of-knowledge", "synopsis-of-al-tawhid-its-implications-for-thought-and-life", "why-islam", "islam-and-human-rights", "towards-an-islamic-theory-of-meta-religion", "the-nation-state-and-social-order-in-the-perspective-of-islam", "islam-and-the-tehran-hostages", "islam-on-its-own-terms-the-contribution-of-ismail-al-faruqi", "appendix-dialogue-on-the-nature-of-islamic-dawah", "on-the-nature-of-islamic-dawah"]
+  "journal": [
+   "prof-john-voll-delivers-annual-ismail-faruqi-lecture",
+   "welcome-to-ismail-faruqi-online",
+   "new-features-added",
+   "back-online",
+   "ismail-faruqi-award-ceremony",
+   "the-ismail-faruqi-award-presentation-ceremony"
+  ],
+  "obituary": [
+   "news-item-on-faruqis-murder",
+   "paying-tribute-to-the-faruqis",
+   "the-scholars-pen-is-mightier-than-the-assasins-blade",
+   "the-communicator-the-dialogue-at-its-best"
+  ],
+  "reviews": [
+   "review-of-islam-in-the-modern-national-state-by-erwin-i-j-rosenthal",
+   "review-of-islam-and-the-problem-of-israel",
+   "review-of-islam-and-other-faiths-by-ismail-raji-al-faruqi",
+   "review-of-islam-a-challenge-to-religion-by-ghulam-ahmad-parwez"
+  ],
+  "articles": [
+   "essence-islamic-civilization",
+   "role-of-the-family-in-the-spread-of-islam",
+   "dawah-in-the-west-promise-and-trial",
+   "defining-islamic-traditionalism-first-principles-in-the-islamization-of-thought",
+   "islam-and-christianity-diatribe-or-dialogue",
+   "dr-ismail-al-faruqis-approach-to-islamization-of-knowledge",
+   "synopsis-of-al-tawhid-its-implications-for-thought-and-life",
+   "why-islam",
+   "islam-and-human-rights",
+   "towards-an-islamic-theory-of-meta-religion",
+   "the-nation-state-and-social-order-in-the-perspective-of-islam",
+   "islam-and-the-tehran-hostages",
+   "islam-on-its-own-terms-the-contribution-of-ismail-al-faruqi",
+   "appendix-dialogue-on-the-nature-of-islamic-dawah",
+   "on-the-nature-of-islamic-dawah"
+  ]
  },
- "confirmed": ["prof-john-voll-delivers-annual-ismail-faruqi-lecture", "essence-islamic-civilization", "islam-problem-israel-zionism-religion"],
+ "confirmed": [
+  "prof-john-voll-delivers-annual-ismail-faruqi-lecture",
+  "essence-islamic-civilization",
+  "islam-problem-israel-zionism-religion"
+ ],
  "rename": {
   "essence-islamic-civilization": "essence-of-islamic-civilization"
  },
@@ -24,14 +73,106 @@
    "publisher": "Islamic Council of Europe, London",
    "excerpt": "Isma'il al-Faruqi's study of Zionism and the Palestine question, from Jewish history in the Christian West to Zionism as religion and as politics.",
    "chapters": [
-    {"from": "islam-and-the-problem-of-israel-the-three-cornered-nature-of-the-problem", "label": "Chapter I"},
-    {"from": "islam-and-the-problem-of-israel-apercu-of-jewish-history-in-the-christian-west-prior-to-the-emancipation", "label": "Chapter II"},
-    {"from": "islam-and-the-problem-of-israel-the-emancipation-and-its-aftermath", "label": "Chapter III"},
-    {"from": "islam-and-the-problem-of-israel-the-romantic-relapse-of-europe", "label": "Chapter IV"},
-    {"from": "islam-and-the-problem-of-israel-zionism-the-european-jews-counsel-of-despair", "label": "Chapter V"},
-    {"from": "islam-problem-israel-jewish-universalism-ethnocentrism", "label": "Chapter VI"},
-    {"from": "islam-problem-israel-zionism-religion", "label": "Chapter VII", "slug": "zionism-as-religion"}
+    {
+     "from": "islam-and-the-problem-of-israel-the-three-cornered-nature-of-the-problem",
+     "label": "Chapter I"
+    },
+    {
+     "from": "islam-and-the-problem-of-israel-apercu-of-jewish-history-in-the-christian-west-prior-to-the-emancipation",
+     "label": "Chapter II"
+    },
+    {
+     "from": "islam-and-the-problem-of-israel-the-emancipation-and-its-aftermath",
+     "label": "Chapter III"
+    },
+    {
+     "from": "islam-and-the-problem-of-israel-the-romantic-relapse-of-europe",
+     "label": "Chapter IV"
+    },
+    {
+     "from": "islam-and-the-problem-of-israel-zionism-the-european-jews-counsel-of-despair",
+     "label": "Chapter V"
+    },
+    {
+     "from": "islam-problem-israel-jewish-universalism-ethnocentrism",
+     "label": "Chapter VI"
+    },
+    {
+     "from": "islam-problem-israel-zionism-religion",
+     "label": "Chapter VII",
+     "slug": "zionism-as-religion",
+     "file": "content/islam-and-the-problem-of-israel/07-zionism-as-religion.html",
+     "tags": [
+      "Antisemitism",
+      "Ben Gurion",
+      "Europe",
+      "Jewish history",
+      "Martin Buber",
+      "Messianism",
+      "Nationalism",
+      "Politics",
+      "Religion",
+      "Zionism"
+     ]
+    },
+    {
+     "file": "content/islam-and-the-problem-of-israel/08-zionism-as-politics.html",
+     "slug": "zionism-as-politics",
+     "title": "Zionism as Politics",
+     "label": "Chapter VIII",
+     "date": "2024-05-28 12:00:00",
+     "featured": "zionism-as-politics.webp"
+    }
+   ]
+  },
+  {
+   "slug": "toward-islamic-english",
+   "title": "Toward Islamic English",
+   "year": "1986",
+   "publisher": "International Institute of Islamic Thought",
+   "excerpt": "Isma'il al-Faruqi's case for an Islamic English: carrying the names and meanings of Islam into English without the distortions of careless transliteration and translation.",
+   "chapters": [
+    {
+     "file": "content/toward-islamic-english/01-what-is-islamic-english.html",
+     "slug": "what-is-islamic-english",
+     "title": "What Is Islamic English?",
+     "label": "Chapter I",
+     "date": "2024-05-29 12:00:00",
+     "featured": "islamic-english.webp",
+     "tags": [
+      "islamic english"
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "christian-ethics",
+   "title": "Christian Ethics",
+   "subtitle": "A Historical and Systematic Analysis of Its Dominant Ideas",
+   "year": "1967",
+   "publisher": "McGill University Press, Montreal; Djambatan, Amsterdam",
+   "pdf": "/wp-content/pdf/books/christian-ethics-historical-and-systematic-analysis-of-its-dominant-ideas.pdf",
+   "featured": "christian-ethics-cover.webp",
+   "file": "content/christian-ethics/contents.html",
+   "excerpt": "Isma'il al-Faruqi's 1967 study of the dominant ideas of Christian ethics, available in full as a scanned PDF.",
+   "chapters": []
+  }
+ ],
+ "posts_add": [
+  {
+   "file": "content/articles/islamic-and-christian-approaches-to-hebrew-scripture.html",
+   "slug": "islamic-and-christian-approaches-to-hebrew-scripture",
+   "title": "A Comparison of the Islamic and Christian Approaches to Hebrew Scripture",
+   "date": "2024-05-28 12:00:00",
+   "categories": [
+    "articles"
    ]
   }
- ]
+ ],
+ "pages_replace": {
+  "contact-ismail-faruqi-online": {
+   "file": "content/pages/contact-ismail-faruqi-online.html",
+   "title": "Contact Ismail Faruqi Online"
+  }
+ }
 }

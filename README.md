@@ -26,3 +26,13 @@ python3 tools/make_seed.py dump.sql content/seed.json tools/media.json [table_pr
 ```
 
 `tools/seed_overrides.json` holds the category assignments, slug renames and books (with chapter order and labels) applied on top of the dump. `tools/media.json` lists the bundled images, their alt text, old file names and which post each one features.
+
+## Restoring texts from the 2024 site
+
+Plain text copied from archived pages goes in `tools/sources/` unchanged. `tools/sources/fixes.json` lists the repairs for each file (characters lost in copying, scrambled lines), and `tools/text_to_blocks.py` turns the repaired text into block markup in `tools/content/`: headings, lists, footnotes, and links for Qur'an and Bible references.
+
+```sh
+python3 tools/text_to_blocks.py tools/sources/FILE.txt tools/content/BOOK/NN-chapter.html --skip N
+```
+
+Then point an entry in `tools/seed_overrides.json` at the file (`books[].chapters[].file`, `posts_add[]` or `pages_replace`) and rebuild the seed.

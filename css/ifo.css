@@ -1455,6 +1455,213 @@ a.ifo-features__card:hover .ifo-features__icon img {
 }
 
 /* ==========================================================================
+   Contact form, notes, FAQ, PDF contents
+   ========================================================================== */
+
+.ifo-form {
+	background: color-mix(in srgb, var(--ifo-gold-light) 12%, var(--ifo-cream));
+	border: 1px solid color-mix(in srgb, var(--ifo-gold) 35%, transparent);
+	border-radius: var(--ifo-radius);
+	margin-block: clamp(1.5rem, 3vw, 2.5rem) !important;
+	padding: clamp(1.25rem, 3vw, 2rem);
+	scroll-margin-top: 2rem;
+}
+
+.ifo-form form {
+	display: grid;
+	gap: 1rem;
+	margin: 0;
+}
+
+.ifo-form__row {
+	display: grid;
+	gap: 1rem;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.ifo-form__field {
+	display: grid;
+	gap: 0.35rem;
+	margin: 0;
+}
+
+.ifo-form__field label {
+	color: var(--ifo-navy);
+	font-size: 0.85rem;
+	font-weight: 600;
+}
+
+.ifo-form__optional {
+	color: color-mix(in srgb, var(--ifo-ink) 55%, var(--ifo-cream));
+	font-weight: 400;
+}
+
+.ifo-form input[type="text"],
+.ifo-form input[type="email"],
+.ifo-form textarea {
+	background: #fff;
+	border: 1.5px solid color-mix(in srgb, var(--ifo-royal) 45%, transparent);
+	border-radius: 8px;
+	box-sizing: border-box;
+	color: var(--ifo-ink);
+	font: inherit;
+	padding: 0.7em 0.85em;
+	width: 100%;
+}
+
+.ifo-form input:focus-visible,
+.ifo-form textarea:focus-visible {
+	border-color: var(--ifo-royal);
+	outline: 2px solid var(--ifo-gold);
+	outline-offset: 1px;
+}
+
+.ifo-form__submit {
+	margin: 0;
+}
+
+.ifo-form__submit .ifo-button {
+	border: 0;
+	cursor: pointer;
+}
+
+.ifo-form__trap {
+	height: 1px;
+	left: -9999px;
+	overflow: hidden;
+	position: absolute;
+	width: 1px;
+}
+
+.ifo-form__notice {
+	border-radius: 8px;
+	font-weight: 500;
+	margin: 0 0 1rem;
+	padding: 0.8rem 1rem;
+}
+
+.ifo-form__notice.is-success {
+	background: #e7f4ec;
+	color: #1a5e37;
+}
+
+.ifo-form__notice.is-error {
+	background: #fbeaea;
+	color: #8a1f22;
+}
+
+.ifo-button.is-secondary {
+	background: transparent;
+	box-shadow: inset 0 0 0 1.5px var(--ifo-royal);
+	color: var(--ifo-royal);
+}
+
+.ifo-button.is-secondary:hover {
+	background: var(--ifo-royal);
+	color: #fff;
+}
+
+.ifo-book-head__cta {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.75rem;
+}
+
+.ifo-source-note {
+	color: color-mix(in srgb, var(--ifo-ink) 70%, var(--ifo-cream));
+	font-size: 0.9rem;
+}
+
+.ifo-fnref {
+	font-size: 0.7em;
+	line-height: 0;
+}
+
+.ifo-fnref a {
+	text-decoration: none;
+}
+
+.ifo-footnotes-title {
+	border-top: 1px solid color-mix(in srgb, var(--ifo-gold) 40%, transparent);
+	font-size: 0.8rem !important;
+	letter-spacing: 0.14em;
+	padding-top: 1.5rem;
+	text-transform: uppercase;
+}
+
+.ifo-footnotes {
+	font-size: 0.88rem;
+}
+
+.ifo-footnotes li:target {
+	background: color-mix(in srgb, var(--ifo-gold-light) 35%, transparent);
+}
+
+.ifo-faq {
+	border-bottom: 1px solid color-mix(in srgb, var(--ifo-gold) 30%, transparent);
+	padding-block: 0.75rem;
+}
+
+.ifo-faq summary {
+	color: var(--ifo-navy);
+	cursor: pointer;
+	font-weight: 600;
+}
+
+.ifo-faq[open] summary {
+	margin-bottom: 0.5rem;
+}
+
+.ifo-pdf-toc {
+	list-style: none;
+	padding: 0;
+}
+
+.ifo-pdf-toc li {
+	border-bottom: 1px solid color-mix(in srgb, var(--ifo-gold) 25%, transparent);
+	padding: 0.55rem 0;
+}
+
+.ifo-pdf-toc a {
+	color: var(--ifo-navy);
+	text-decoration: none;
+}
+
+.ifo-pdf-toc a:hover {
+	color: var(--ifo-royal);
+	text-decoration: underline;
+	text-decoration-color: var(--ifo-gold);
+}
+
+.ifo-pdf-toc .ifo-pdf-toc__part {
+	border-bottom: 0;
+	color: var(--ifo-bronze);
+	font-size: 0.8rem;
+	font-weight: 700;
+	letter-spacing: 0.1em;
+	padding-top: 1.25rem;
+	text-transform: uppercase;
+}
+
+.ifo-pdf-toc .ifo-pdf-toc__part a {
+	color: inherit;
+}
+
+.ifo-pdf-toc__label {
+	color: var(--ifo-bronze);
+	display: inline-block;
+	font-size: 0.8rem;
+	font-weight: 600;
+	min-width: 6.5rem;
+}
+
+@media (max-width: 600px) {
+	.ifo-form__row {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}
+
+/* ==========================================================================
    Responsive
    ========================================================================== */
 

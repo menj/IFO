@@ -1,0 +1,17 @@
+{
+ "_note": "Repairs applied to the raw 2024 texts before conversion: characters lost in copying (shown as ?) and one scrambled passage. Each pair is [from, to].",
+ "2024-what-is-islamic-english.txt": [],
+ "2024-zionism-as-politics.txt": [
+  ["Jin?n and N?blus sub-districts under H?shim? control", "Jinīn and Nāblus sub-districts under Hāshimī control"],
+  ["position at F?l?jah was a colonel by the name of Jam?l ‘Abd al N?sir", "position at Fālūjah was a colonel by the name of Jamāl ‘Abd al Nāsir"],
+  ["the resistance ended with a beating with sticks and the farmers to be evicted was considerably larger, the resistance stones and a temporary arrest in jail. Where the number of I was always bloody.", "the resistance ended with a beating with sticks and stones and a temporary arrest in jail. Where the number of the farmers to be evicted was considerably larger, the resistance was always bloody."]
+ ],
+ "2024-islamic-and-christian-approaches-to-hebrew-scripture.txt": [
+  ["the Christian exclaims, Voild God’s acts in history!", "the Christian exclaims, Voilà God’s acts in history!"],
+  ["of Zion,” etc.’ This deity", "of Zion,” etc. This deity"]
+ ],
+ "2024-zionism-as-religion.txt": [
+  ["(sub??nahu wa ta??l? ?amm? yushrik?n!)", "(subḥānahu wa taʿālā ʿammā yushrikūn!)"],
+  [" ??\n", "\n"]
+ ]
+}

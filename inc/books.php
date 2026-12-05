@@ -24,6 +24,7 @@ function ifo_book_fields() {
 		'ifo_book_publisher' => array( 'label' => __( 'Publisher', 'ifo' ), 'help' => __( 'With place, e.g. “Islamic Council of Europe, London”.', 'ifo' ), 'scope' => 'book' ),
 		'ifo_book_isbn'      => array( 'label' => __( 'ISBN', 'ifo' ), 'help' => '', 'scope' => 'book' ),
 		'ifo_book_source'    => array( 'label' => __( 'Source note', 'ifo' ), 'help' => __( 'Edition used and permission, shown under the book details.', 'ifo' ), 'scope' => 'book' ),
+		'ifo_book_pdf'       => array( 'label' => __( 'PDF of the book', 'ifo' ), 'help' => __( 'Full URL or a path on this site, e.g. /wp-content/pdf/books/title.pdf. Adds a “Read the book (PDF)” button.', 'ifo' ), 'scope' => 'book' ),
 	);
 }
 
@@ -55,6 +56,7 @@ add_action(
 				'has_archive'     => 'books',
 				'rewrite'         => array( 'slug' => 'books', 'with_front' => false ),
 				'supports'        => array( 'title', 'editor', 'excerpt', 'thumbnail', 'page-attributes', 'revisions', 'custom-fields' ),
+				'taxonomies'      => array( 'post_tag' ),
 				'capability_type' => 'page',
 				'map_meta_cap'    => true,
 			)
@@ -331,8 +333,27 @@ function ifo_render_book_header( $attributes, $content, $block ) {
 		. ( $subtitle ? '<p class="ifo-book-head__subtitle">' . esc_html( $subtitle ) . '</p>' : '' )
 		. '<dl class="ifo-book-head__meta">' . $dl . '</dl>'
 		. ( $source ? '<p class="ifo-book-head__source">' . esc_html( $source ) . '</p>' : '' )
-		. ( $chapters ? '<p class="ifo-book-head__cta"><a class="ifo-button" href="' . esc_url( get_permalink( $chapters[0] ) ) . '">' . esc_html__( 'Begin reading', 'ifo' ) . '</a></p>' : '' )
+		. ifo_book_actions( $post->ID, $chapters )
 		. '</div></div></header>';
+}
+
+/**
+ * "Begin reading" (first chapter) and "Read the book (PDF)" buttons.
+ *
+ * @param int       $book_id  Book ID.
+ * @param WP_Post[] $chapters Chapters.
+ * @return string
+ */
+function ifo_book_actions( $book_id, $chapters ) {
+	$pdf     = trim( (string) get_post_meta( $book_id, 'ifo_book_pdf', true ) );
+	$buttons = '';
+	if ( $chapters ) {
+		$buttons .= '<a class="ifo-button" href="' . esc_url( get_permalink( $chapters[0] ) ) . '">' . esc_html__( 'Begin reading', 'ifo' ) . '</a>';
+	}
+	if ( '' !== $pdf ) {
+		$buttons .= '<a class="ifo-button' . ( $chapters ? ' is-secondary' : '' ) . '" href="' . esc_url( ifo_link( $pdf ) ) . '" target="_blank" rel="noopener">' . esc_html__( 'Read the book (PDF)', 'ifo' ) . '</a>';
+	}
+	return $buttons ? '<p class="ifo-book-head__cta">' . $buttons . '</p>' : '';
 }
 
 /**
@@ -420,11 +441,12 @@ function ifo_render_book_shelf() {
 		$cover = get_the_post_thumbnail( $b, 'medium', array( 'loading' => 'lazy' ) );
 		$year  = (string) get_post_meta( $b->ID, 'ifo_book_year', true );
 		$count = count( ifo_book_chapters( $b->ID ) );
+		$pdf   = trim( (string) get_post_meta( $b->ID, 'ifo_book_pdf', true ) );
 		$out  .= '<li class="ifo-shelf__item"><a href="' . esc_url( get_permalink( $b ) ) . '">'
 			. '<span class="ifo-shelf__cover">' . ( $cover ? $cover : '<span class="ifo-shelf__blank" aria-hidden="true">' . esc_html( get_the_title( $b ) ) . '</span>' ) . '</span>'
 			. '<span class="ifo-shelf__title">' . esc_html( get_the_title( $b ) ) . '</span>'
 			/* translators: %d: number of chapters */
-			. '<span class="ifo-shelf__meta">' . esc_html( trim( $year . ( $count ? ( $year ? ' · ' : '' ) . sprintf( _n( '%d chapter', '%d chapters', $count, 'ifo' ), $count ) : '' ) ) ) . '</span>'
+			. '<span class="ifo-shelf__meta">' . esc_html( trim( $year . ( $count ? ( $year ? ' · ' : '' ) . sprintf( _n( '%d chapter', '%d chapters', $count, 'ifo' ), $count ) : '' ) . ( '' !== $pdf ? ( $year || $count ? ' · ' : '' ) . __( 'PDF', 'ifo' ) : '' ) ) ) . '</span>'
 			. '</a></li>';
 	}
 	return '<ul ' . ifo_wrap( 'ifo-shelf' ) . '>' . $out . '</ul>';

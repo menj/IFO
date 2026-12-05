@@ -117,6 +117,8 @@ function ifo_option_defaults() {
 		'footer_email'       => '',
 		'footer_phone'       => '',
 		'footer_contact'     => '',
+		'contact_email'      => '',
+		'contact_success'    => __( 'Thank you. Your message has been sent, and we aim to reply within 2–3 business days.', 'ifo' ),
 		'footer_copyright'   => '© {year} Ismail Faruqi Online · <a href="/legal-notice/">Legal Notice</a> · <a href="/privacy-policy/">Privacy Policy</a>',
 		// Colours.
 		'colour_preset'      => 'classic',
@@ -246,7 +248,7 @@ function ifo_sanitize_options( $input ) {
 		$out[ $k ] = isset( $in[ $k ] ) ? sanitize_text_field( $in[ $k ] ) : $d[ $k ];
 	}
 
-	$area = array( 'header_quote', 'hero_text', 'search_text', 'footer_about' );
+	$area = array( 'header_quote', 'hero_text', 'search_text', 'footer_about', 'contact_success' );
 	foreach ( $area as $k ) {
 		$out[ $k ] = isset( $in[ $k ] ) ? sanitize_textarea_field( $in[ $k ] ) : $d[ $k ];
 	}
@@ -262,6 +264,7 @@ function ifo_sanitize_options( $input ) {
 	$out['hero_button_url'] = isset( $in['hero_button_url'] ) ? ifo_sanitize_link( $in['hero_button_url'] ) : $d['hero_button_url'];
 	$out['video_url']       = isset( $in['video_url'] ) ? esc_url_raw( trim( $in['video_url'] ), array( 'http', 'https' ) ) : '';
 	$out['footer_email']    = isset( $in['footer_email'] ) ? sanitize_email( $in['footer_email'] ) : '';
+	$out['contact_email']   = isset( $in['contact_email'] ) ? sanitize_email( $in['contact_email'] ) : '';
 
 	foreach ( array( 'logo_id', 'portrait_id' ) as $k ) {
 		$out[ $k ] = isset( $in[ $k ] ) ? absint( $in[ $k ] ) : 0;

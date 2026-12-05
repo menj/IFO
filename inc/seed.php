@@ -397,9 +397,10 @@ function ifo_seed_item( $type, $item, $ctx, &$report ) {
 		if ( $cats ) {
 			wp_set_post_categories( $id, $cats );
 		}
-		if ( ! empty( $item['tags'] ) ) {
-			wp_set_post_tags( $id, array_map( 'sanitize_text_field', (array) $item['tags'] ) );
-		}
+	}
+
+	if ( ! empty( $item['tags'] ) && is_object_in_taxonomy( $type, 'post_tag' ) ) {
+		wp_set_post_tags( $id, array_map( 'sanitize_text_field', (array) $item['tags'] ) );
 	}
 
 	if ( $existing ) {
@@ -496,7 +497,7 @@ function ifo_seed_import( $args = array() ) {
 	// Books: the book first, then its chapters as children in order.
 	foreach ( (array) $seed['books'] as $book ) {
 		$fields = array();
-		foreach ( array( 'subtitle', 'authors', 'year', 'publisher', 'isbn', 'source' ) as $f ) {
+		foreach ( array( 'subtitle', 'authors', 'year', 'publisher', 'isbn', 'source', 'pdf' ) as $f ) {
 			if ( ! empty( $book[ $f ] ) ) {
 				$fields[ 'ifo_book_' . $f ] = (string) $book[ $f ];
 			}

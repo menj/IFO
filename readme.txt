@@ -3,7 +3,7 @@ Contributors: menj
 Requires at least: 6.7
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.2.0
+Stable tag: 1.3.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -12,7 +12,7 @@ Child theme of Twenty Twenty-Five for ismailfaruqi.com, built from the 2024 desi
 == Installation ==
 
 1. Make sure Twenty Twenty-Five is installed (it does not need to be active).
-2. Upload ifo-1.2.0.zip under Appearance → Themes → Add New → Upload Theme, then activate it.
+2. Upload ifo-1.3.0.zip under Appearance → Themes → Add New → Upload Theme, then activate it.
 3. Activation imports the site content from content/seed.json (see below) and, if permalinks are plain, sets the 2024 structure /%category%/%postname%/.
 4. Go to Appearance → IFO Options to set the front-page text, images and colours, and add the YouTube link for the video section.
 
@@ -24,6 +24,7 @@ Redirects (301): /category/<x>/ → /<x>/; /news/… → /journal/…; any other
 == Books ==
 
 Books is its own section in wp-admin. A top-level item is a book (cover = featured image; author, year, publisher, ISBN and a source note in the "Book and chapter details" box). An item with a book chosen as Parent is a chapter; set its order under Page Attributes and its label (e.g. "Chapter VII") in the details box.
+A book can also carry a PDF ("PDF of the book" field), which adds a "Read the book (PDF)" button.
 Book pages show the cover, details, a "Begin reading" button and the contents; chapter pages show the book link, label, previous/next chapter and a link back to the contents. Book and Chapter structured data is added to both. /books/ lists all books.
 
 == Content seed ==
@@ -55,6 +56,10 @@ Seed format: { "source", "generated", "categories": [{ "slug", "name" }], "media
 == Templates ==
 
 front-page, single, archive, search, index, home, single-ifo_book (books and chapters) and archive-ifo_book (/books/) are provided. Pages and the 404 page use the Twenty Twenty-Five templates with this theme's header and footer.
+
+== Contact form ==
+
+The IFO Contact Form block (used on the Contact page) emails messages to the address set under IFO Options → Footer → Contact form, or the admin email. Nothing is stored. Spam is held back by a hidden trap field, a signed time token and a limit of 5 messages an hour per visitor. Make sure the server can send mail (an SMTP plugin is advisable).
 
 == Redirects ==
 

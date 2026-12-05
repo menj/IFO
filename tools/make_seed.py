@@ -40,7 +40,30 @@ used=set()
 for b in ov.get('books',[]):
     book={k:v for k,v in b.items() if k!='chapters'}
     book.setdefault('content',''); book['chapters']=[]
+    if 'file' in b:
+        book['content']=open(os.path.join(os.path.dirname(os.path.abspath(__file__)),b['file']),encoding='utf-8').read()
+        book.pop('file',None)
     for ch in b['chapters']:
+        if 'file' in ch and 'from' in ch:
+            src=by_slug.get(ch['from'])
+            if not src: print('WARN book: no post', ch['from']); continue
+            used.add(ch['from'])
+            title=re.sub(r'^Islam and the Problem of Israel:\s*','',html.unescape(src['title'])).strip()
+            slug=ch.get('slug') or re.sub(r'[^a-z0-9]+','-',title.lower()).strip('-')
+            c={'slug':slug,'title':ch.get('title',title),'label':ch.get('label',''),'content':open(os.path.join(os.path.dirname(os.path.abspath(__file__)),ch['file']),encoding='utf-8').read(),
+               'excerpt':src['excerpt'],'date':src['date'],'date_gmt':src['date_gmt'],'modified':src['modified'],'comment_status':src['comment_status'],'old_slugs':[src['slug']] if src['slug']!=slug else []}
+            for k in ('featured','meta'):
+                if k in src: c[k]=src[k]
+            for k in ('featured','tags'):
+                if k in ch: c[k]=ch[k]
+            book['chapters'].append(c); continue
+        if 'file' in ch:
+            here=os.path.dirname(os.path.abspath(__file__))
+            c={'slug':ch['slug'],'title':ch['title'],'label':ch.get('label',''),'content':open(os.path.join(here,ch['file']),encoding='utf-8').read(),
+               'excerpt':ch.get('excerpt',''),'date':ch.get('date',''),'comment_status':'closed','old_slugs':ch.get('old_slugs',[])}
+            for k in ('featured','tags','meta'):
+                if k in ch: c[k]=ch[k]
+            book['chapters'].append(c); continue
         src=by_slug.get(ch['from'])
         if not src: print('WARN book: no post', ch['from']); continue
         used.add(ch['from'])
@@ -55,6 +78,17 @@ items['post']=[e for e in items['post'] if e['slug'] not in used]
 for e in items['post']:
     new=ov.get('rename',{}).get(e['slug'])
     if new: e['old_slugs']=[e['slug']]; e['slug']=new
+here=os.path.dirname(os.path.abspath(__file__))
+for a in ov.get('posts_add',[]):
+    e={'slug':a['slug'],'title':a['title'],'date':a.get('date',''),'excerpt':a.get('excerpt',''),'comment_status':'closed',
+       'content':open(os.path.join(here,a['file']),encoding='utf-8').read(),'categories':a.get('categories',[]),'tags':a.get('tags',[])}
+    if 'featured' in a: e['featured']=a['featured']
+    items['post'].append(e)
+for slug,r in ov.get('pages_replace',{}).items():
+    pg=[e for e in items['page'] if e['slug']==slug]
+    if not pg: print('WARN pages_replace: no page', slug); continue
+    pg[0]['content']=open(os.path.join(here,r['file']),encoding='utf-8').read()
+    if 'title' in r: pg[0]['title']=r['title']
 missing=[e['slug'] for e in items['post'] if not e.get('categories')]
 if missing: print('WARN uncategorised:', missing)
 seed={'$schema':'ifo-seed/1','source':'ismailfa_site SQL dump (latest post %s)'%max(x['date'] for x in items['post'])[:10],

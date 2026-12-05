@@ -1,5 +1,18 @@
 # Changelog
 
+## 1.3.0 — 2026-12-05
+
+### Added
+- Restored 2024 texts: *Toward Islamic English*, Chapter I "What Is Islamic English?"; *Islam and the Problem of Israel*, Chapter VIII "Zionism as Politics" and the 2024 Chapter VII (with footnotes and tags); article "A Comparison of the Islamic and Christian Approaches to Hebrew Scripture"; the 2024 Contact page with FAQ.
+- *Christian Ethics* (1967) as a book with cover, details, and contents linked to the pages of the scanned PDF at `/wp-content/pdf/books/`.
+- Book field "PDF of the book" with a "Read the book (PDF)" button; the shelf marks books available as PDF.
+- IFO Contact Form block: name, email, subject, optional message; emailed (Reply-To the sender), never stored; trap field, signed time token (cache-safe) and 5-per-hour limit. Recipient and thank-you text under IFO Options → Footer.
+- Tags on books and chapters.
+- Styles for footnotes, source notes, FAQ (details) and PDF contents.
+
+### Notes
+- Characters lost when the 2024 texts were copied (Arabic honorifics, transliteration marks) are restored; every repair is listed in `tools/sources/fixes.json`. Qur'an references link to corpus.quran.com; Bible references link to thebible.exposed.
+
 ## 1.2.0 — 2026-12-05
 
 ### Added

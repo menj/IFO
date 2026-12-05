@@ -328,6 +328,11 @@ function ifo_render_options_page() {
 				ifo_text( 'footer_phone', __( 'Phone', 'ifo' ) );
 				ifo_text( 'footer_contact', __( 'Contact person', 'ifo' ) );
 				?>
+				<h2 class="ifo-panel__title"><?php esc_html_e( 'Contact form', 'ifo' ); ?></h2>
+				<?php
+				ifo_text( 'contact_email', __( 'Send messages to', 'ifo' ), sprintf( /* translators: %s: admin email */ __( 'Leave empty to use the site’s admin email (%s). Used by the IFO Contact Form block on the Contact page.', 'ifo' ), esc_html( get_option( 'admin_email' ) ) ), 'email' );
+				ifo_textarea( 'contact_success', __( 'Thank-you message', 'ifo' ), __( 'Shown after a message is sent.', 'ifo' ), 2 );
+				?>
 				<h2 class="ifo-panel__title"><?php esc_html_e( 'Bottom line', 'ifo' ); ?></h2>
 				<?php ifo_text( 'footer_copyright', __( 'Copyright', 'ifo' ), __( '<code>{year}</code> becomes the current year. Links allowed.', 'ifo' ) ); ?>
 			</section>
