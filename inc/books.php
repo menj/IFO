@@ -369,6 +369,25 @@ function ifo_render_book_toc( $attributes, $content, $block ) {
 	if ( ! $post || 'ifo_book' !== $post->post_type || $post->post_parent ) {
 		return '';
 	}
+	// Books with a book.json follow its order, parts and PDF fallbacks.
+	$manifest = function_exists( 'ifo_book_manifest_toc' ) ? ifo_book_manifest_toc( $post ) : null;
+	if ( $manifest ) {
+		$items = '';
+		$part  = '';
+		foreach ( $manifest as $e ) {
+			if ( $e['part'] && $e['part'] !== $part ) {
+				$part   = $e['part'];
+				$items .= '<li class="ifo-toc__part">' . esc_html( $part ) . '</li>';
+			}
+			$inner = ( $e['label'] ? '<span class="ifo-toc__label">' . esc_html( $e['label'] ) . '</span>' : '<span class="ifo-toc__label"></span>' )
+				. '<span class="ifo-toc__title">' . esc_html( $e['title'] )
+				/* translators: %d: PDF page */
+				. ( $e['pdf'] ? ' <span class="ifo-toc__pdf">' . esc_html( sprintf( __( 'PDF, p. %d', 'ifo' ), $e['pdf'] ) ) . '</span>' : '' ) . '</span>';
+			$items .= '<li' . ( $e['pdf'] ? ' class="is-pdf"' : '' ) . '>' . ( $e['url'] ? '<a href="' . esc_url( $e['url'] ) . '"' . ( $e['pdf'] ? ' target="_blank" rel="noopener"' : '' ) . '>' . $inner . '</a>' : '<span class="ifo-toc__nolink">' . $inner . '</span>' ) . '</li>';
+		}
+		return '<nav ' . ifo_wrap( 'ifo-toc' ) . ' aria-labelledby="ifo-toc-title"><h2 id="ifo-toc-title" class="ifo-toc__heading">' . esc_html__( 'Contents', 'ifo' ) . '</h2><ol class="ifo-toc__list">' . $items . '</ol></nav>';
+	}
+
 	$chapters = ifo_book_chapters( $post->ID );
 	if ( ! $chapters ) {
 		return '';

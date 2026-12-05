@@ -1285,6 +1285,49 @@ a.ifo-features__card:hover .ifo-features__icon img {
 	text-decoration: none;
 }
 
+.ifo-toc__list .ifo-toc__part {
+	border-top: 0;
+	color: var(--ifo-bronze);
+	font-size: 0.75rem;
+	font-weight: 700;
+	letter-spacing: 0.12em;
+	padding: 1.1rem 0 0.25rem;
+	text-transform: uppercase;
+}
+
+.ifo-toc__list .ifo-toc__part + li {
+	border-top: 0;
+}
+
+.ifo-toc__pdf {
+	color: color-mix(in srgb, var(--ifo-ink) 55%, var(--ifo-cream));
+	font-family: var(--wp--preset--font-family--montserrat);
+	font-size: 0.72rem;
+	letter-spacing: 0.04em;
+	margin-left: 0.35rem;
+	white-space: nowrap;
+}
+
+.ifo-toc__list .is-pdf .ifo-toc__title {
+	opacity: 0.85;
+}
+
+.ifo-toc__nolink {
+	display: grid;
+	gap: 1rem;
+	grid-template-columns: 7.5rem minmax(0, 1fr);
+	padding: 0.7rem 0;
+}
+
+.ifo-book-head__scan {
+	font-size: 0.85rem;
+	margin-top: 0.85rem !important;
+}
+
+.ifo-book-head__scan a {
+	color: var(--ifo-bronze);
+}
+
 .ifo-toc__label {
 	color: var(--ifo-bronze);
 	font-size: 0.8rem;

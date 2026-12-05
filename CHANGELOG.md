@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.4.0 — 2026-12-05
+
+### Added
+- Book files importer: chapters from Markdown, plain-text or HTML files in `wp-content/uploads/ifo-books/<book>/` or the theme's `content/books/<book>/`, ordered by a `book.json` with parts, labels and PDF start pages. Footnotes with `[^n]`; headings, quotations, emphasis, links and lists; wording left untouched.
+- Duplicate prevention: chapters matched by book and slug; file hash stored; unchanged files skipped; chapters edited on the site kept unless forced; converter version re-renders when the converter changes.
+- Runs on theme activation and from IFO Options → Content, which shows each chapter's state.
+- Contents of books with a `book.json` follow its parts and order; chapters without text yet link to their page in the PDF.
+- Chapter pages link to their page in the original scan.
+- Meta description for books and chapters when no SEO plugin is active.
+- *Christian Ethics*: `book.json` with all eleven sections of the 1967 table of contents and their PDF pages, ready for the text files.
+
 ## 1.3.0 — 2026-12-05
 
 ### Added

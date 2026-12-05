@@ -1,0 +1,21 @@
+{
+ "book": "christian-ethics",
+ "title": "Christian Ethics: A Historical and Systematic Analysis of Its Dominant Ideas",
+ "_note": "Order, parts and titles follow the book's table of contents (1967). pdf_page is the page of the scanned PDF where each section starts. A chapter appears on the site once its file (e.g. 03-introduction.md) is in this folder or in wp-content/uploads/ifo-books/christian-ethics/.",
+ "chapters": [
+  {"slug": "preface", "title": "Preface", "pdf_page": 6},
+  {"slug": "acknowledgements", "title": "Acknowledgements", "pdf_page": 10},
+  {"slug": "introduction", "title": "Introduction", "pdf_page": 14},
+  {"part": "Part One: What is the Ethic of Jesus?"},
+  {"slug": "the-jewish-background-jewish-ethic", "title": "The Jewish Background: Jewish Ethic", "label": "Chapter I", "pdf_page": 63},
+  {"slug": "the-ethical-breakthrough-of-jesus", "title": "The Ethical Breakthrough of Jesus", "label": "Chapter II", "pdf_page": 87},
+  {"slug": "dialectic-of-the-new-ethic", "title": "Dialectic of the New Ethic", "label": "Chapter III", "pdf_page": 104},
+  {"slug": "the-sufi-parallel", "title": "The Sufi Parallel", "label": "Chapter IV", "pdf_page": 149},
+  {"part": "Part Two: The Christianist Transvaluation"},
+  {"slug": "what-is-man-the-imago-dei", "title": "What Is Man? The Imago Dei", "label": "Chapter V", "pdf_page": 170},
+  {"slug": "what-ought-man-to-be-sin-and-salvation", "title": "What Ought Man to Be? Sin and Salvation", "label": "Chapter VI", "pdf_page": 206},
+  {"slug": "what-ought-man-to-be-church-and-society", "title": "What Ought Man to Be? Church and Society", "label": "Chapter VII", "pdf_page": 261},
+  {"part": ""},
+  {"slug": "epilogue", "title": "Epilogue", "pdf_page": 323}
+ ]
+}

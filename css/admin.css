@@ -367,6 +367,33 @@ textarea.ifo-input {
 	margin: 8px 0 0 18px;
 }
 
+/* Book files */
+.ifo-bookfiles {
+	border-radius: 8px;
+	margin: 12px 0 16px;
+}
+
+.ifo-bookfiles__label {
+	color: var(--ifo-a-gold);
+	font-weight: 600;
+	white-space: nowrap;
+	width: 7rem;
+}
+
+.ifo-state {
+	border-radius: 999px;
+	font-size: 12px;
+	padding: 2px 10px;
+	white-space: nowrap;
+}
+
+.ifo-state.is-missing { background: #f0f0f1; color: #646970; }
+.ifo-state.is-new { background: #fcf0dc; color: #8a5a00; }
+.ifo-state.is-current { background: #e5f4ea; color: #1a7f4b; }
+.ifo-state.is-changed { background: #e8eefc; color: #2a4fb0; }
+.ifo-state.is-edited { background: #fbeaea; color: #8a1f22; }
+.ifo-state.is-site-only { background: #f0f0f1; color: #1d2327; }
+
 /* Save */
 .ifo-admin__actions {
 	background: linear-gradient(180deg, rgb(240 240 241 / 0), #f0f0f1 30%);

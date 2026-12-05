@@ -7,7 +7,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'IFO_VERSION', '1.3.0' );
+define( 'IFO_VERSION', '1.4.0' );
 define( 'IFO_DIR', get_stylesheet_directory() );
 define( 'IFO_URI', get_stylesheet_directory_uri() );
 
@@ -20,6 +20,7 @@ require_once IFO_DIR . '/inc/books.php';
 require_once IFO_DIR . '/inc/contact.php';
 require_once IFO_DIR . '/inc/permalinks.php';
 require_once IFO_DIR . '/inc/seed.php';
+require_once IFO_DIR . '/inc/book-files.php';
 if ( is_admin() ) {
 	require_once IFO_DIR . '/inc/admin.php';
 }

@@ -3,7 +3,7 @@ Contributors: menj
 Requires at least: 6.7
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.3.0
+Stable tag: 1.4.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -12,7 +12,7 @@ Child theme of Twenty Twenty-Five for ismailfaruqi.com, built from the 2024 desi
 == Installation ==
 
 1. Make sure Twenty Twenty-Five is installed (it does not need to be active).
-2. Upload ifo-1.3.0.zip under Appearance → Themes → Add New → Upload Theme, then activate it.
+2. Upload ifo-1.4.0.zip under Appearance → Themes → Add New → Upload Theme, then activate it.
 3. Activation imports the site content from content/seed.json (see below) and, if permalinks are plain, sets the 2024 structure /%category%/%postname%/.
 4. Go to Appearance → IFO Options to set the front-page text, images and colours, and add the YouTube link for the video section.
 
@@ -56,6 +56,36 @@ Seed format: { "source", "generated", "categories": [{ "slug", "name" }], "media
 == Templates ==
 
 front-page, single, archive, search, index, home, single-ifo_book (books and chapters) and archive-ifo_book (/books/) are provided. Pages and the 404 page use the Twenty Twenty-Five templates with this theme's header and footer.
+
+== Book files (chapter text) ==
+
+Chapter text can be published from files instead of being typed into the editor.
+
+Where the files go (first match wins):
+* wp-content/uploads/ifo-books/<book-slug>/ (recommended: survives theme updates)
+* wp-content/themes/ifo/content/books/<book-slug>/ (shipped with the theme)
+
+Each book folder needs a book.json listing its parts and chapters in order:
+{ "book": "christian-ethics", "chapters": [
+  { "slug": "introduction", "title": "Introduction", "pdf_page": 14 },
+  { "part": "Part One: What is the Ethic of Jesus?" },
+  { "slug": "the-jewish-background-jewish-ethic", "title": "The Jewish Background: Jewish Ethic", "label": "Chapter I", "pdf_page": 63 },
+  …
+] }
+"part" entries start a part heading in the contents ("" ends it). "pdf_page" is the page of the book's PDF where the chapter starts. "file" is optional.
+
+File names: NN-<slug>.md, .txt or .html, where NN is the chapter's position in book.json counting chapters only (01, 02, 03 …), e.g. 03-introduction.md, 04-the-jewish-background-jewish-ethic.md. A "file" entry in book.json overrides the name.
+
+Formats (UTF-8):
+* Markdown (.md): blank line between paragraphs (line breaks inside a paragraph are joined); # or ## section heading, ### subsection, #### minor heading; "> " quotations; *italic*, **bold**, [link](url); "-" or "1." lists.
+* Plain text (.txt): the same paragraph, heading and quotation rules, but no other formatting: asterisks, underscores and HTML are shown as typed.
+* HTML (.html): kept as it is. Block markup (<!-- wp:… -->) stays editable as blocks; other HTML becomes a Classic block.
+* Footnotes (.md and .txt): mark the place with [^1] (any label) and give the note on its own line as "[^1]: text". Notes are numbered in order of first use and listed under "Notes" at the end of the chapter, with links both ways.
+The importer does not change the wording: no spelling, hyphen or punctuation correction is applied.
+
+Importing: on theme activation, and with IFO Options → Content → Import book files. A chapter is created when its file appears, updated when the file changes, and skipped when unchanged (a hash of the file is stored). A chapter edited on the site is not overwritten unless "Also replace chapters edited on the site" is ticked. Chapters are never deleted. The Content tab shows each chapter's state.
+
+Until its file is present, a chapter is listed in the book's contents with a link to its page in the PDF ("PDF, p. 63"). Each imported chapter of a book with a PDF links to its page in the original scan. Books and chapters carry Book/Chapter structured data, and a meta description from the opening paragraphs when no SEO plugin is active.
 
 == Contact form ==
 

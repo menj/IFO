@@ -4,6 +4,7 @@ Child theme of Twenty Twenty-Five for [ismailfaruqi.com](https://ismailfaruqi.co
 
 - Front page sections (hero, works grid, video, search band) are server-rendered blocks; their text, images and colours are edited under **Appearance → IFO Options**.
 - Books are their own section: books with chapters at `/books/<book>/<chapter>/`, with contents, chapter navigation and structured data.
+- Book text can be published from Markdown, plain-text or HTML files (`wp-content/uploads/ifo-books/<book>/`), ordered by each book's `book.json`; see "Book files" in `readme.txt` for the format.
 - Activating the theme imports the site content from `content/seed.json` and the images in `content/media/`. Existing items are skipped, so it is safe to run again.
 - Security hardening switches (application passwords, XML-RPC, file editors, username discovery) are on by default.
 

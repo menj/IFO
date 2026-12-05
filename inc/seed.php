@@ -556,6 +556,9 @@ add_action(
 		if ( ifo_flag( 'seed_on_activate' ) && current_user_can( 'edit_theme_options' ) ) {
 			ifo_seed_remove_starter_content();
 			$report = ifo_seed_import();
+			// Chapter text from book files (see inc/book-files.php).
+			$files               = ifo_book_files_import();
+			$report['chapters']  = $files['created'];
 			set_transient( 'ifo_seed_notice', $report, 10 * MINUTE_IN_SECONDS );
 		}
 		flush_rewrite_rules( false );
@@ -601,6 +604,7 @@ add_action(
 		}
 		check_admin_referer( 'ifo_seed_import' );
 		ifo_seed_import( array( 'overwrite' => ! empty( $_POST['ifo_seed_overwrite'] ) ) );
+		ifo_book_files_import();
 		wp_safe_redirect( admin_url( 'themes.php?page=ifo-options&ifo-seeded=1#content' ) );
 		exit;
 	}

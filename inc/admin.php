@@ -401,6 +401,7 @@ function ifo_render_options_page() {
 			<?php /* ---------------- Content seed ---------------- */ ?>
 			<section class="ifo-panel" role="tabpanel" id="ifo-panel-content" aria-labelledby="ifo-tab-content" hidden>
 				<?php ifo_render_seed_panel(); ?>
+				<?php ifo_render_book_files_panel(); ?>
 			</section>
 
 			<div class="ifo-admin__actions">
@@ -411,6 +412,11 @@ function ifo_render_options_page() {
 		<form id="ifo-seed-form" method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
 			<input type="hidden" name="action" value="ifo_seed_import" />
 			<?php wp_nonce_field( 'ifo_seed_import' ); ?>
+		</form>
+
+		<form id="ifo-book-files-form" method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
+			<input type="hidden" name="action" value="ifo_book_files_import" />
+			<?php wp_nonce_field( 'ifo_book_files_import' ); ?>
 		</form>
 	</div>
 	<?php
@@ -477,6 +483,92 @@ function ifo_render_seed_panel() {
 					$report['skipped'],
 					$report['categories'],
 					isset( $report['media'] ) ? $report['media'] : 0
+				)
+			);
+			if ( ! empty( $report['errors'] ) ) {
+				echo '<ul class="ifo-errors">';
+				foreach ( $report['errors'] as $error ) {
+					echo '<li>' . esc_html( $error ) . '</li>';
+				}
+				echo '</ul>';
+			}
+			?>
+		</div>
+		<?php
+	endif;
+}
+
+/**
+ * Content tab: book files status and import.
+ */
+function ifo_render_book_files_panel() {
+	$status = ifo_book_files_status();
+	$labels = array(
+		'missing'   => __( 'Waiting for file', 'ifo' ),
+		'new'       => __( 'Ready to import', 'ifo' ),
+		'current'   => __( 'Imported', 'ifo' ),
+		'changed'   => __( 'File changed', 'ifo' ),
+		'edited'    => __( 'Edited on the site', 'ifo' ),
+		'site-only' => __( 'On the site, no file', 'ifo' ),
+	);
+	$uploads = wp_upload_dir( null, false );
+	?>
+	<h2 class="ifo-panel__title"><?php esc_html_e( 'Book files', 'ifo' ); ?></h2>
+	<p class="ifo-field__help">
+		<?php
+		echo wp_kses(
+			sprintf(
+				/* translators: 1: uploads folder, 2: theme folder */
+				__( 'Chapter text is read from <code>%1$s/&lt;book&gt;/</code> (kept across theme updates) or the theme’s <code>%2$s/&lt;book&gt;/</code>, as Markdown (.md), plain text (.txt) or HTML (.html), named as in the book’s <code>book.json</code>. See the theme’s readme for the format.', 'ifo' ),
+				esc_html( str_replace( ABSPATH, '', trailingslashit( $uploads['basedir'] ) . 'ifo-books' ) ),
+				'content/books'
+			),
+			array( 'code' => array() )
+		);
+		?>
+	</p>
+	<?php if ( ! $status ) : ?>
+		<p class="ifo-note"><?php esc_html_e( 'No book has a book.json yet.', 'ifo' ); ?></p>
+		<?php
+		return;
+	endif;
+	foreach ( $status as $book => $info ) :
+		?>
+		<table class="widefat striped ifo-bookfiles">
+			<thead><tr><th colspan="3"><?php echo esc_html( $info['title'] ); ?> <code><?php echo esc_html( $book ); ?></code></th></tr></thead>
+			<tbody>
+				<?php foreach ( $info['chapters'] as $ch ) : ?>
+					<tr>
+						<td class="ifo-bookfiles__label"><?php echo esc_html( $ch['label'] ); ?></td>
+						<td><?php echo $ch['id'] ? '<a href="' . esc_url( get_edit_post_link( $ch['id'] ) ) . '">' . esc_html( $ch['title'] ) . '</a>' : esc_html( $ch['title'] ); ?><br /><code><?php echo esc_html( $ch['file'] ? basename( $ch['file'] ) : sprintf( '%02d-%s.md|.txt|.html', $ch['order'], $ch['slug'] ) ); ?></code></td>
+						<td><span class="ifo-state is-<?php echo esc_attr( $ch['state'] ); ?>"><?php echo esc_html( $labels[ $ch['state'] ] ); ?></span></td>
+					</tr>
+				<?php endforeach; ?>
+			</tbody>
+		</table>
+		<?php
+	endforeach;
+	ifo_row_open( __( 'Import book files', 'ifo' ), '', __( 'Creates chapters whose file is new and updates those whose file changed. Unchanged files are skipped. Chapters edited on the site are left alone unless you tick the box.', 'ifo' ) );
+	?>
+	<label class="ifo-check"><input type="checkbox" name="ifo_book_files_force" value="1" form="ifo-book-files-form" /> <?php esc_html_e( 'Also replace chapters edited on the site', 'ifo' ); ?></label>
+	<p><button type="submit" class="button button-secondary" form="ifo-book-files-form"><?php esc_html_e( 'Import book files', 'ifo' ); ?></button></p>
+	<?php
+	ifo_row_close();
+	$report = get_option( 'ifo_book_files_report' );
+	if ( is_array( $report ) ) :
+		?>
+		<div class="ifo-note">
+			<?php
+			echo esc_html(
+				sprintf(
+					/* translators: 1: time, 2: created, 3: updated, 4: unchanged, 5: kept, 6: waiting */
+					__( 'Last book import %1$s: %2$d created, %3$d updated, %4$d unchanged, %5$d edited on the site and kept, %6$d waiting for a file.', 'ifo' ),
+					$report['time'],
+					$report['created'],
+					$report['updated'],
+					$report['unchanged'],
+					$report['kept'],
+					$report['waiting']
 				)
 			);
 			if ( ! empty( $report['errors'] ) ) {
