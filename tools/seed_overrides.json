@@ -1,0 +1,37 @@
+{
+ "_note": "Applied by make_seed.py on top of the SQL dump. Categories follow the 2024 site (News renamed Journal). Assignments marked confirmed come from the 2024 homepage; the rest are by title and should be checked.",
+ "categories": [
+  {"slug": "articles", "name": "Articles"},
+  {"slug": "journal", "name": "Journal"},
+  {"slug": "obituary", "name": "Obituary"},
+  {"slug": "reviews", "name": "Reviews"}
+ ],
+ "assign": {
+  "journal": ["prof-john-voll-delivers-annual-ismail-faruqi-lecture", "welcome-to-ismail-faruqi-online", "new-features-added", "back-online", "ismail-faruqi-award-ceremony", "the-ismail-faruqi-award-presentation-ceremony"],
+  "obituary": ["news-item-on-faruqis-murder", "paying-tribute-to-the-faruqis", "the-scholars-pen-is-mightier-than-the-assasins-blade", "the-communicator-the-dialogue-at-its-best"],
+  "reviews": ["review-of-islam-in-the-modern-national-state-by-erwin-i-j-rosenthal", "review-of-islam-and-the-problem-of-israel", "review-of-islam-and-other-faiths-by-ismail-raji-al-faruqi", "review-of-islam-a-challenge-to-religion-by-ghulam-ahmad-parwez"],
+  "articles": ["essence-islamic-civilization", "role-of-the-family-in-the-spread-of-islam", "dawah-in-the-west-promise-and-trial", "defining-islamic-traditionalism-first-principles-in-the-islamization-of-thought", "islam-and-christianity-diatribe-or-dialogue", "dr-ismail-al-faruqis-approach-to-islamization-of-knowledge", "synopsis-of-al-tawhid-its-implications-for-thought-and-life", "why-islam", "islam-and-human-rights", "towards-an-islamic-theory-of-meta-religion", "the-nation-state-and-social-order-in-the-perspective-of-islam", "islam-and-the-tehran-hostages", "islam-on-its-own-terms-the-contribution-of-ismail-al-faruqi", "appendix-dialogue-on-the-nature-of-islamic-dawah", "on-the-nature-of-islamic-dawah"]
+ },
+ "confirmed": ["prof-john-voll-delivers-annual-ismail-faruqi-lecture", "essence-islamic-civilization", "islam-problem-israel-zionism-religion"],
+ "rename": {
+  "essence-islamic-civilization": "essence-of-islamic-civilization"
+ },
+ "books": [
+  {
+   "slug": "islam-and-the-problem-of-israel",
+   "title": "Islam and the Problem of Israel",
+   "year": "1980",
+   "publisher": "Islamic Council of Europe, London",
+   "excerpt": "Isma'il al-Faruqi's study of Zionism and the Palestine question, from Jewish history in the Christian West to Zionism as religion and as politics.",
+   "chapters": [
+    {"from": "islam-and-the-problem-of-israel-the-three-cornered-nature-of-the-problem", "label": "Chapter I"},
+    {"from": "islam-and-the-problem-of-israel-apercu-of-jewish-history-in-the-christian-west-prior-to-the-emancipation", "label": "Chapter II"},
+    {"from": "islam-and-the-problem-of-israel-the-emancipation-and-its-aftermath", "label": "Chapter III"},
+    {"from": "islam-and-the-problem-of-israel-the-romantic-relapse-of-europe", "label": "Chapter IV"},
+    {"from": "islam-and-the-problem-of-israel-zionism-the-european-jews-counsel-of-despair", "label": "Chapter V"},
+    {"from": "islam-problem-israel-jewish-universalism-ethnocentrism", "label": "Chapter VI"},
+    {"from": "islam-problem-israel-zionism-religion", "label": "Chapter VII", "slug": "zionism-as-religion"}
+   ]
+  }
+ ]
+}

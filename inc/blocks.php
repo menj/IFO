@@ -141,6 +141,35 @@ function ifo_youtube_id( $url ) {
 }
 
 /**
+ * Whether a site-relative link points at something that exists. Full URLs,
+ * anchors and empty values are trusted as they are.
+ *
+ * @param string $url Stored link.
+ * @return bool
+ */
+function ifo_link_exists( $url ) {
+	$url = (string) $url;
+	if ( '' === $url || '/' !== $url[0] || ( isset( $url[1] ) && '/' === $url[1] ) ) {
+		return '' !== $url;
+	}
+	$path = trim( (string) wp_parse_url( $url, PHP_URL_PATH ), '/' );
+	if ( '' === $path ) {
+		return true;
+	}
+	if ( url_to_postid( home_url( '/' . $path . '/' ) ) ) {
+		return true;
+	}
+	if ( get_page_by_path( $path, OBJECT, array( 'page', 'ifo_book' ) ) ) {
+		return true;
+	}
+	if ( get_category_by_path( $path, true ) ) {
+		return true;
+	}
+	$archive = get_post_type_archive_link( 'ifo_book' );
+	return $archive && trim( (string) wp_parse_url( $archive, PHP_URL_PATH ), '/' ) === $path;
+}
+
+/**
  * Wrapper attributes with the theme's own classes added.
  *
  * @param string $class Extra classes.
@@ -252,8 +281,9 @@ function ifo_render_features() {
 			<ol class="ifo-features__grid">
 				<?php
 				foreach ( $items as $i => $row ) :
-					$tag  = $row['url'] ? 'a' : 'div';
-					$href = $row['url'] ? ' href="' . esc_url( ifo_link( $row['url'] ) ) . '"' : '';
+					$live = $row['url'] && ifo_link_exists( $row['url'] );
+					$tag  = $live ? 'a' : 'div';
+					$href = $live ? ' href="' . esc_url( ifo_link( $row['url'] ) ) . '"' : '';
 					?>
 					<li class="ifo-features__item">
 						<<?php echo $tag . $href; // phpcs:ignore WordPress.Security.EscapeOutput ?> class="ifo-features__card">
@@ -292,7 +322,7 @@ function ifo_render_video() {
 			<?php if ( $o['video_heading'] ) : ?>
 				<h2 class="ifo-video__title"><span class="ifo-video__badge"><?php echo ifo_icon( 'play' ); // phpcs:ignore WordPress.Security.EscapeOutput ?></span><?php echo esc_html( $o['video_heading'] ); ?></h2>
 			<?php endif; ?>
-			<div class="ifo-video__grid<?php echo $text ? '' : ' is-video-only'; ?>">
+			<div class="ifo-video__grid<?php echo $text ? ( $id || $editor ? '' : ' is-text-only' ) : ' is-video-only'; ?>">
 				<?php if ( $id ) : ?>
 					<div class="ifo-player" data-ifo-youtube="<?php echo esc_attr( $id ); ?>">
 						<a class="ifo-player__link" href="<?php echo esc_url( 'https://www.youtube.com/watch?v=' . $id ); ?>" target="_blank" rel="noopener">

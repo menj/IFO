@@ -54,6 +54,7 @@ function ifo_seed_data() {
 			'categories' => array(),
 			'pages'      => array(),
 			'posts'      => array(),
+			'books'      => array(),
 		)
 	);
 	return $data;
@@ -62,22 +63,25 @@ function ifo_seed_data() {
 /**
  * Find an existing item by type and slug, in any status but trash.
  *
- * @param string $type Post type.
- * @param string $slug Slug.
+ * @param string   $type   Post type.
+ * @param string   $slug   Slug.
+ * @param int|null $parent Parent ID to match (hierarchical types), or null for any.
  * @return int Post ID or 0.
  */
-function ifo_seed_find( $type, $slug ) {
-	$ids = get_posts(
-		array(
-			'name'             => $slug,
-			'post_type'        => $type,
-			'post_status'      => array( 'publish', 'draft', 'pending', 'private', 'future' ),
-			'numberposts'      => 1,
-			'fields'           => 'ids',
-			'suppress_filters' => true,
-			'no_found_rows'    => true,
-		)
+function ifo_seed_find( $type, $slug, $parent = null ) {
+	$query = array(
+		'name'             => $slug,
+		'post_type'        => $type,
+		'post_status'      => array( 'publish', 'draft', 'pending', 'private', 'future' ),
+		'numberposts'      => 1,
+		'fields'           => 'ids',
+		'suppress_filters' => true,
+		'no_found_rows'    => true,
 	);
+	if ( null !== $parent ) {
+		$query['post_parent'] = (int) $parent;
+	}
+	$ids = get_posts( $query );
 	return $ids ? (int) $ids[0] : 0;
 }
 
@@ -92,18 +96,37 @@ function ifo_seed_status() {
 		return $seed;
 	}
 	$present = 0;
+	$total   = 0;
 	foreach ( array( 'page' => $seed['pages'], 'post' => $seed['posts'] ) as $type => $items ) {
 		foreach ( $items as $item ) {
+			++$total;
 			if ( ! empty( $item['slug'] ) && ifo_seed_find( $type, $item['slug'] ) ) {
 				++$present;
 			}
 		}
 	}
+	$chapters = 0;
+	foreach ( (array) $seed['books'] as $book ) {
+		++$total;
+		$book_id = ! empty( $book['slug'] ) ? ifo_seed_find( 'ifo_book', $book['slug'], 0 ) : 0;
+		if ( $book_id ) {
+			++$present;
+		}
+		foreach ( isset( $book['chapters'] ) ? (array) $book['chapters'] : array() as $chapter ) {
+			++$total;
+			++$chapters;
+			if ( $book_id && ! empty( $chapter['slug'] ) && ifo_seed_find( 'ifo_book', $chapter['slug'], $book_id ) ) {
+				++$present;
+			}
+		}
+	}
 	return array(
-		'total'      => count( $seed['pages'] ) + count( $seed['posts'] ),
+		'total'      => $total,
 		'present'    => $present,
 		'pages'      => count( $seed['pages'] ),
 		'posts'      => count( $seed['posts'] ),
+		'books'      => count( (array) $seed['books'] ),
+		'chapters'   => $chapters,
 		'categories' => count( $seed['categories'] ),
 	);
 }
@@ -268,6 +291,126 @@ function ifo_seed_rewrite_media( $html, $map ) {
 }
 
 /**
+ * Create (or, with overwrite, update) one seed item.
+ *
+ * @param string $type   Post type.
+ * @param array  $item   Seed entry.
+ * @param array  $ctx    cat_ids, media, author, stamp, overwrite, and parent for books.
+ * @param array  $report Import report, updated in place.
+ * @return int Post ID of the new, updated or existing item; 0 on error.
+ */
+function ifo_seed_item( $type, $item, $ctx, &$report ) {
+	global $wpdb;
+
+	if ( empty( $item['slug'] ) || ! isset( $item['title'], $item['content'] ) ) {
+		$report['errors'][] = __( 'An item without a slug, title or content was skipped.', 'ifo' );
+		return 0;
+	}
+	$parent   = isset( $ctx['parent'] ) ? (int) $ctx['parent'] : null;
+	$slug     = sanitize_title( $item['slug'] );
+	$existing = ifo_seed_find( $type, $slug, $parent );
+	// A draft with the same slug (such as WordPress's own Privacy Policy
+	// starter page) is replaced rather than counted as present.
+	$replace = $existing && 'draft' === get_post_status( $existing );
+	if ( $existing && ! $replace && empty( $ctx['overwrite'] ) ) {
+		++$report['skipped'];
+		return $existing;
+	}
+
+	$meta = array(
+		'_ifo_seed'      => $ctx['stamp'],
+		'_wpas_done_all' => 1, // Jetpack: treat as already shared.
+	);
+	if ( ! empty( $item['meta'] ) && is_array( $item['meta'] ) ) {
+		foreach ( $item['meta'] as $key => $value ) {
+			// Keep the key's case: plugins such as Custom Guest Authors use BS_* keys.
+			$key = preg_replace( '/[^A-Za-z0-9_\-]/', '', (string) $key );
+			if ( '' !== $key ) {
+				$meta[ $key ] = is_scalar( $value ) ? (string) $value : $value;
+			}
+		}
+	}
+
+	$post = array(
+		'post_type'      => $type,
+		'post_status'    => 'publish',
+		'post_name'      => $slug,
+		'post_title'     => (string) $item['title'],
+		'post_content'   => ifo_seed_rewrite_media( (string) $item['content'], $ctx['media'] ),
+		'post_excerpt'   => isset( $item['excerpt'] ) ? (string) $item['excerpt'] : '',
+		'post_author'    => $ctx['author'],
+		'post_parent'    => $parent ? $parent : 0,
+		'comment_status' => isset( $item['comment_status'] ) && 'open' === $item['comment_status'] ? 'open' : 'closed',
+		'ping_status'    => 'closed',
+		'menu_order'     => isset( $item['menu_order'] ) ? (int) $item['menu_order'] : 0,
+		'meta_input'     => $meta,
+	);
+	if ( ! empty( $item['date'] ) ) {
+		$post['post_date']     = $item['date'];
+		$post['post_date_gmt'] = ! empty( $item['date_gmt'] ) && '0000-00-00 00:00:00' !== $item['date_gmt'] ? $item['date_gmt'] : get_gmt_from_date( $item['date'] );
+	}
+	if ( $existing ) {
+		$post['ID'] = $existing;
+		unset( $post['post_author'] );
+	}
+
+	$id = wp_insert_post( wp_slash( $post ), true );
+	if ( is_wp_error( $id ) ) {
+		/* translators: 1: item title, 2: error message */
+		$report['errors'][] = sprintf( __( '“%1$s” could not be imported: %2$s', 'ifo' ), $item['title'], $id->get_error_message() );
+		return 0;
+	}
+
+	// wp_insert_post() stamps "now" as the modified date; restore the original.
+	if ( ! empty( $item['modified'] ) ) {
+		$wpdb->update( // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+			$wpdb->posts,
+			array(
+				'post_modified'     => $item['modified'],
+				'post_modified_gmt' => get_gmt_from_date( $item['modified'] ),
+			),
+			array( 'ID' => $id )
+		);
+		clean_post_cache( $id );
+	}
+
+	// Former slugs: WordPress and the theme's 404 fallback redirect them here.
+	foreach ( isset( $item['old_slugs'] ) ? (array) $item['old_slugs'] : array() as $old ) {
+		$old = sanitize_title( $old );
+		if ( '' !== $old && $old !== $slug && ! in_array( $old, (array) get_post_meta( $id, '_wp_old_slug' ), true ) ) {
+			add_post_meta( $id, '_wp_old_slug', $old );
+		}
+	}
+
+	if ( ! empty( $item['featured'] ) && isset( $ctx['media'][ $item['featured'] ] ) ) {
+		set_post_thumbnail( $id, $ctx['media'][ $item['featured'] ]['id'] );
+	}
+
+	if ( 'post' === $type ) {
+		$cats = array();
+		foreach ( isset( $item['categories'] ) ? (array) $item['categories'] : array() as $slug_cat ) {
+			$slug_cat = sanitize_title( $slug_cat );
+			if ( isset( $ctx['cat_ids'][ $slug_cat ] ) ) {
+				$cats[] = $ctx['cat_ids'][ $slug_cat ];
+			}
+		}
+		if ( $cats ) {
+			wp_set_post_categories( $id, $cats );
+		}
+		if ( ! empty( $item['tags'] ) ) {
+			wp_set_post_tags( $id, array_map( 'sanitize_text_field', (array) $item['tags'] ) );
+		}
+	}
+
+	if ( $existing ) {
+		++$report['updated'];
+	} else {
+		++$report['created'];
+	}
+	return (int) $id;
+}
+
+/**
  * Import the seed.
  *
  * @param array $args { @type bool $overwrite Replace items that already exist. }
@@ -318,6 +461,7 @@ function ifo_seed_import( $args = array() ) {
 				array(
 					'slug'        => $slug,
 					'description' => isset( $cat['description'] ) ? $cat['description'] : '',
+					'parent'      => ! empty( $cat['parent'] ) && isset( $cat_ids[ sanitize_title( $cat['parent'] ) ] ) ? $cat_ids[ sanitize_title( $cat['parent'] ) ] : 0,
 				)
 			);
 			if ( is_wp_error( $made ) ) {
@@ -335,103 +479,40 @@ function ifo_seed_import( $args = array() ) {
 	$author = ifo_seed_author();
 	$stamp  = $seed['generated'] ? $seed['generated'] : '1';
 
+	$ctx = array(
+		'cat_ids'   => $cat_ids,
+		'media'     => $media,
+		'author'    => $author,
+		'stamp'     => $stamp,
+		'overwrite' => ! empty( $args['overwrite'] ),
+	);
+
 	foreach ( array( 'page' => $seed['pages'], 'post' => $seed['posts'] ) as $type => $items ) {
 		foreach ( (array) $items as $item ) {
-			if ( empty( $item['slug'] ) || ! isset( $item['title'], $item['content'] ) ) {
-				$report['errors'][] = __( 'An item without a slug, title or content was skipped.', 'ifo' );
-				continue;
-			}
-			$slug     = sanitize_title( $item['slug'] );
-			$existing = ifo_seed_find( $type, $slug );
-			// A draft with the same slug (such as WordPress's own Privacy Policy
-			// starter page) is replaced rather than counted as present.
-			$replace = $existing && 'draft' === get_post_status( $existing );
-			if ( $existing && ! $replace && ! $args['overwrite'] ) {
-				++$report['skipped'];
-				continue;
-			}
+			ifo_seed_item( $type, $item, $ctx, $report );
+		}
+	}
 
-			$meta = array(
-				'_ifo_seed'      => $stamp,
-				'_wpas_done_all' => 1, // Jetpack: treat as already shared.
-			);
-			if ( ! empty( $item['meta'] ) && is_array( $item['meta'] ) ) {
-				foreach ( $item['meta'] as $key => $value ) {
-					// Keep the key's case: plugins such as Custom Guest Authors use BS_* keys.
-					$key = preg_replace( '/[^A-Za-z0-9_\-]/', '', (string) $key );
-					if ( '' !== $key ) {
-						$meta[ $key ] = is_scalar( $value ) ? (string) $value : $value;
-					}
-				}
+	// Books: the book first, then its chapters as children in order.
+	foreach ( (array) $seed['books'] as $book ) {
+		$fields = array();
+		foreach ( array( 'subtitle', 'authors', 'year', 'publisher', 'isbn', 'source' ) as $f ) {
+			if ( ! empty( $book[ $f ] ) ) {
+				$fields[ 'ifo_book_' . $f ] = (string) $book[ $f ];
 			}
-
-			$post = array(
-				'post_type'      => $type,
-				'post_status'    => 'publish',
-				'post_name'      => $slug,
-				'post_title'     => (string) $item['title'],
-				'post_content'   => ifo_seed_rewrite_media( (string) $item['content'], $media ),
-				'post_excerpt'   => isset( $item['excerpt'] ) ? (string) $item['excerpt'] : '',
-				'post_author'    => $author,
-				'comment_status' => isset( $item['comment_status'] ) && 'open' === $item['comment_status'] ? 'open' : 'closed',
-				'ping_status'    => 'closed',
-				'menu_order'     => isset( $item['menu_order'] ) ? (int) $item['menu_order'] : 0,
-				'meta_input'     => $meta,
-			);
-			if ( ! empty( $item['date'] ) ) {
-				$post['post_date']     = $item['date'];
-				$post['post_date_gmt'] = ! empty( $item['date_gmt'] ) && '0000-00-00 00:00:00' !== $item['date_gmt'] ? $item['date_gmt'] : get_gmt_from_date( $item['date'] );
+		}
+		$book['meta']    = isset( $book['meta'] ) ? array_merge( (array) $book['meta'], $fields ) : $fields;
+		$book['content'] = isset( $book['content'] ) ? $book['content'] : '';
+		$book_id         = ifo_seed_item( 'ifo_book', $book, $ctx + array( 'parent' => 0 ), $report );
+		if ( ! $book_id ) {
+			continue;
+		}
+		foreach ( isset( $book['chapters'] ) ? array_values( (array) $book['chapters'] ) : array() as $i => $chapter ) {
+			$chapter['menu_order'] = $i + 1;
+			if ( ! empty( $chapter['label'] ) ) {
+				$chapter['meta'] = array_merge( isset( $chapter['meta'] ) ? (array) $chapter['meta'] : array(), array( 'ifo_chapter_label' => (string) $chapter['label'] ) );
 			}
-			if ( $existing ) {
-				$post['ID'] = $existing;
-				unset( $post['post_author'] );
-			}
-
-			$id = wp_insert_post( wp_slash( $post ), true );
-			if ( is_wp_error( $id ) ) {
-				/* translators: 1: item title, 2: error message */
-				$report['errors'][] = sprintf( __( '“%1$s” could not be imported: %2$s', 'ifo' ), $item['title'], $id->get_error_message() );
-				continue;
-			}
-
-			// wp_insert_post() stamps "now" as the modified date; restore the original.
-			if ( ! empty( $item['modified'] ) ) {
-				$wpdb->update( // phpcs:ignore WordPress.DB.DirectDatabaseQuery
-					$wpdb->posts,
-					array(
-						'post_modified'     => $item['modified'],
-						'post_modified_gmt' => get_gmt_from_date( $item['modified'] ),
-					),
-					array( 'ID' => $id )
-				);
-				clean_post_cache( $id );
-			}
-
-			if ( ! empty( $item['featured'] ) && isset( $media[ $item['featured'] ] ) ) {
-				set_post_thumbnail( $id, $media[ $item['featured'] ]['id'] );
-			}
-
-			if ( 'post' === $type ) {
-				$cats = array();
-				foreach ( isset( $item['categories'] ) ? (array) $item['categories'] : array() as $slug_cat ) {
-					$slug_cat = sanitize_title( $slug_cat );
-					if ( isset( $cat_ids[ $slug_cat ] ) ) {
-						$cats[] = $cat_ids[ $slug_cat ];
-					}
-				}
-				if ( $cats ) {
-					wp_set_post_categories( $id, $cats );
-				}
-				if ( ! empty( $item['tags'] ) ) {
-					wp_set_post_tags( $id, array_map( 'sanitize_text_field', (array) $item['tags'] ) );
-				}
-			}
-
-			if ( $existing ) {
-				++$report['updated'];
-			} else {
-				++$report['created'];
-			}
+			ifo_seed_item( 'ifo_book', $chapter, $ctx + array( 'parent' => $book_id ), $report );
 		}
 	}
 
@@ -461,14 +542,15 @@ function ifo_seed_remove_starter_content() {
 }
 
 /**
- * On theme activation: pretty permalinks (the archive's links use them) and
+ * On theme activation: the 2024 permalinks (/%category%/%postname%/) when
+ * permalinks are plain, and
  * the content seed.
  */
 add_action(
 	'after_switch_theme',
 	static function () {
 		if ( '' === (string) get_option( 'permalink_structure' ) ) {
-			update_option( 'permalink_structure', '/%postname%/' );
+			update_option( 'permalink_structure', '/%category%/%postname%/' );
 		}
 		if ( ifo_flag( 'seed_on_activate' ) && current_user_can( 'edit_theme_options' ) ) {
 			ifo_seed_remove_starter_content();

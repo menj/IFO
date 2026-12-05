@@ -4,6 +4,8 @@ import os
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from sqlposts_lib import tuples
 # Usage: python3 make_seed.py DUMP.sql OUT/seed.json MEDIA.json [TABLE_PREFIX]
+# seed_overrides.json (next to this script) supplies categories, assignments,
+# slug renames and books.
 src=sys.argv[1]; out=sys.argv[2]; media_json=sys.argv[3]; prefix=sys.argv[4] if len(sys.argv)>4 else '70MO0f179F_'
 d=open(src,encoding='utf-8',errors='replace').read()
 P=tuples(d,prefix+'posts'); M=tuples(d,prefix+'postmeta')
@@ -26,10 +28,39 @@ for m in media:
     for slug in m.pop('featured_for'): feat[slug]=m['file']
 for e in items['post']+items['page']:
     if e['slug'] in feat: e['featured']=feat[e['slug']]
+import re, html
+ov=json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'seed_overrides.json'),encoding='utf-8'))
+by_slug={e['slug']:e for e in items['post']}
+for cat,slugs in ov.get('assign',{}).items():
+    for sl in slugs:
+        if sl in by_slug: by_slug[sl]['categories']=[cat]
+        else: print('WARN assign: no post', sl)
+books=[]
+used=set()
+for b in ov.get('books',[]):
+    book={k:v for k,v in b.items() if k!='chapters'}
+    book.setdefault('content',''); book['chapters']=[]
+    for ch in b['chapters']:
+        src=by_slug.get(ch['from'])
+        if not src: print('WARN book: no post', ch['from']); continue
+        used.add(ch['from'])
+        title=re.sub(r'^Islam and the Problem of Israel:\s*','',html.unescape(src['title'])).strip()
+        slug=ch.get('slug') or re.sub(r'[^a-z0-9]+','-',title.lower().replace("'",'').replace('’','')).strip('-')
+        c={'slug':slug,'title':title,'label':ch.get('label',''),'content':src['content'],'excerpt':src['excerpt'],'date':src['date'],'date_gmt':src['date_gmt'],'modified':src['modified'],'comment_status':src['comment_status'],'old_slugs':[src['slug']] if src['slug']!=slug else []}
+        for k in ('featured','meta'):
+            if k in src: c[k]=src[k]
+        book['chapters'].append(c)
+    books.append(book)
+items['post']=[e for e in items['post'] if e['slug'] not in used]
+for e in items['post']:
+    new=ov.get('rename',{}).get(e['slug'])
+    if new: e['old_slugs']=[e['slug']]; e['slug']=new
+missing=[e['slug'] for e in items['post'] if not e.get('categories')]
+if missing: print('WARN uncategorised:', missing)
 seed={'$schema':'ifo-seed/1','source':'ismailfa_site SQL dump (latest post %s)'%max(x['date'] for x in items['post'])[:10],
       'generated':datetime.date.today().isoformat(),
-      'categories':[{'slug':'articles','name':'Articles'},{'slug':'books','name':'Books'},{'slug':'journal','name':'Journal'},{'slug':'obituary','name':'Obituary'},{'slug':'reviews','name':'Reviews'}],
-      'media':media,'pages':items['page'],'posts':items['post']}
+      'categories':ov['categories'],
+      'media':media,'pages':items['page'],'posts':items['post'],'books':books}
 json.dump(seed,open(out,'w',encoding='utf-8'),ensure_ascii=False,indent=1)
-print(len(items['page']),'pages',len(items['post']),'posts', sum(1 for x in items['post'] if 'meta' in x),'with guest author')
+print(len(items['page']),'pages',len(items['post']),'posts',len(books),'books',sum(len(b['chapters']) for b in books),'chapters', sum(1 for x in items['post'] if 'meta' in x),'with guest author')
 print(collections.Counter(x['meta'].get('BS_guest_author_name') for x in items['post'] if 'meta' in x))

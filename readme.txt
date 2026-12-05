@@ -3,7 +3,7 @@ Contributors: menj
 Requires at least: 6.7
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.1.0
+Stable tag: 1.2.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -12,24 +12,33 @@ Child theme of Twenty Twenty-Five for ismailfaruqi.com, built from the 2024 desi
 == Installation ==
 
 1. Make sure Twenty Twenty-Five is installed (it does not need to be active).
-2. Upload ifo-1.1.0.zip under Appearance → Themes → Add New → Upload Theme, then activate it.
-3. Activation imports the site content from content/seed.json (see below) and switches permalinks to /%postname%/ if they were plain.
-4. Go to Appearance → IFO Options to set the front-page text, images and colours.
-5. Assign posts to the categories the menus link to (articles, books, journal, obituary, reviews), or change the links in the Site Editor under Patterns → Template Parts → Header / Footer.
+2. Upload ifo-1.2.0.zip under Appearance → Themes → Add New → Upload Theme, then activate it.
+3. Activation imports the site content from content/seed.json (see below) and, if permalinks are plain, sets the 2024 structure /%category%/%postname%/.
+4. Go to Appearance → IFO Options to set the front-page text, images and colours, and add the YouTube link for the video section.
+
+== Addresses ==
+
+As on the 2024 site: posts at /articles/<post>/, /journal/<post>/ …; categories at /articles/, /journal/, /reviews/, /obituary/ (no /category/ base; skipped while Rank Math's "Strip Category Base" is on, which does the same); books at /books/<book>/<chapter>/.
+Redirects (301): /category/<x>/ → /<x>/; /news/… → /journal/…; any other missing address whose last part is a current or former slug → that item.
+
+== Books ==
+
+Books is its own section in wp-admin. A top-level item is a book (cover = featured image; author, year, publisher, ISBN and a source note in the "Book and chapter details" box). An item with a book chosen as Parent is a chapter; set its order under Page Attributes and its label (e.g. "Chapter VII") in the details box.
+Book pages show the cover, details, a "Begin reading" button and the contents; chapter pages show the book link, label, previous/next chapter and a link back to the contents. Book and Chapter structured data is added to both. /books/ lists all books.
 
 == Content seed ==
 
 content/seed.json holds the site's pages, posts, categories and image list. content/media/ holds the images.
 
 On activation (and from IFO Options → Content → Import seed content) the theme:
-* creates missing categories;
+* creates missing categories (articles, journal, obituary, reviews);
 * copies the images into the top of the uploads folder under their own names and adds them to the Media Library;
-* creates every page and post whose slug is not already on the site, keeping the original dates, excerpts and guest-author fields;
+* creates every page, post, book and chapter whose slug is not already on the site, keeping the original dates, excerpts and guest-author fields, assigning categories and recording former slugs for redirects;
 * rewrites /wp-content/uploads/ links in the content to the restored images, sets featured images, and leaves links to unknown files untouched.
 
 Items that already exist are skipped, so it is safe to run again. A draft with the same slug (such as WordPress's starter Privacy Policy page) is replaced. The untouched "Hello world!" post and "Sample Page" are moved to the trash. Turn the automatic import off under IFO Options → Content.
 
-Seed format: { "source", "generated", "categories": [{ "slug", "name" }], "media": [{ "file", "title", "alt", "aliases": [] }], "pages": [{ "slug", "title", "content", "excerpt", "date", "date_gmt", "modified", "menu_order", "comment_status", "featured", "meta": {} }], "posts": [{ …as pages, plus "categories": [slugs], "tags": [names] }] }
+Seed format: { "source", "generated", "categories": [{ "slug", "name" }], "media": [{ "file", "title", "alt", "aliases": [] }], "pages": [{ "slug", "title", "content", "excerpt", "date", "date_gmt", "modified", "menu_order", "comment_status", "featured", "meta": {} }], "posts": [{ …as pages, plus "categories": [slugs], "tags": [names], "old_slugs": [] }], "books": [{ "slug", "title", "excerpt", "content", "subtitle", "authors", "year", "publisher", "isbn", "source", "featured", "chapters": [{ "slug", "title", "label", "content", …, "old_slugs": [] }] }] }
 
 == Where things are edited ==
 
@@ -45,11 +54,11 @@ Seed format: { "source", "generated", "categories": [{ "slug", "name" }], "media
 
 == Templates ==
 
-front-page, single, archive, search, index and home are provided. Pages and the 404 page use the Twenty Twenty-Five templates with this theme's header and footer.
+front-page, single, archive, search, index, home, single-ifo_book (books and chapters) and archive-ifo_book (/books/) are provided. Pages and the 404 page use the Twenty Twenty-Five templates with this theme's header and footer.
 
 == Redirects ==
 
-The News section is now called Journal. Requests for /category/news/ (and its page and feed addresses) get a 301 redirect to /category/journal/. The redirect switches itself off if a category with the slug "news" exists while none with "journal" does.
+The News section is now called Journal. /news/… and /category/news/… addresses (posts, pages and feeds) get a 301 redirect to the same address under /journal/. The redirect switches itself off if a category with the slug "news" exists while none with "journal" does.
 
 == Credits ==
 

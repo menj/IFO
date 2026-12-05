@@ -102,30 +102,3 @@ if ( ifo_flag( 'legacy_video_meta' ) ) {
 		2
 	);
 }
-
-/**
- * The News section was renamed Journal. Send old /category/news/ addresses
- * (and their paged and feed variants) to /category/journal/ with a 301,
- * unless a category with the slug "news" still exists.
- */
-if ( ifo_flag( 'redirect_news' ) ) {
-	add_action(
-		'template_redirect',
-		static function () {
-			if ( ! is_404() && ! is_category( 'news' ) && ! is_feed() ) {
-				return;
-			}
-			$path = wp_parse_url( isset( $_SERVER['REQUEST_URI'] ) ? wp_unslash( $_SERVER['REQUEST_URI'] ) : '', PHP_URL_PATH ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput
-			if ( ! $path || ! preg_match( '~^/category/news(/.*)?$~', $path, $m ) ) {
-				return;
-			}
-			if ( term_exists( 'news', 'category' ) && ! term_exists( 'journal', 'category' ) ) {
-				return;
-			}
-			$rest = isset( $m[1] ) ? $m[1] : '/';
-			wp_safe_redirect( home_url( '/category/journal' . $rest ), 301, 'IFO' );
-			exit;
-		},
-		1
-	);
-}

@@ -3,6 +3,7 @@
 Child theme of Twenty Twenty-Five for [ismailfaruqi.com](https://ismailfaruqi.com/), rebuilt from the 2024 design file after the earlier Newspaper 7 site was lost.
 
 - Front page sections (hero, works grid, video, search band) are server-rendered blocks; their text, images and colours are edited under **Appearance → IFO Options**.
+- Books are their own section: books with chapters at `/books/<book>/<chapter>/`, with contents, chapter navigation and structured data.
 - Activating the theme imports the site content from `content/seed.json` and the images in `content/media/`. Existing items are skipped, so it is safe to run again.
 - Security hardening switches (application passwords, XML-RPC, file editors, username discovery) are on by default.
 
@@ -24,4 +25,4 @@ git archive --format=zip --prefix=ifo/ -o ifo-$(grep -m1 '^Version:' style.css |
 python3 tools/make_seed.py dump.sql content/seed.json tools/media.json [table_prefix]
 ```
 
-`tools/media.json` lists the bundled images, their alt text, old file names and which post each one features.
+`tools/seed_overrides.json` holds the category assignments, slug renames and books (with chapter order and labels) applied on top of the dump. `tools/media.json` lists the bundled images, their alt text, old file names and which post each one features.

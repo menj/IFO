@@ -385,7 +385,11 @@ function ifo_render_options_page() {
 				<?php
 				ifo_toggle( 'legacy_shortcodes', __( 'Clean page-builder shortcodes', 'ifo' ), __( 'Strips leftover <code>[vc_*]</code> and <code>[td_*]</code> shortcodes when posts are shown, keeping the text inside them. Images and videos from <code>[vc_single_image]</code> and <code>[vc_video]</code> are converted. The database is not touched.', 'ifo' ) );
 				ifo_toggle( 'legacy_video_meta', __( 'Show Newspaper featured videos', 'ifo' ), __( 'Posts that had a featured video in Newspaper show it in place of the featured image.', 'ifo' ) );
-				ifo_toggle( 'redirect_news', __( 'Redirect News to Journal', 'ifo' ), __( 'Sends old <code>/category/news/</code> links to <code>/category/journal/</code> with a permanent (301) redirect. Paged addresses and feeds follow too. Inactive while a category with the slug <code>news</code> exists and none with <code>journal</code>.', 'ifo' ) );
+				?>
+				<h2 class="ifo-panel__title"><?php esc_html_e( 'Addresses', 'ifo' ); ?></h2>
+				<?php
+				ifo_toggle( 'strip_category_base', __( 'Remove /category/ from category addresses', 'ifo' ), __( 'Categories live at <code>/articles/</code>, <code>/journal/</code> and so on, as on the 2024 site; old <code>/category/…</code> links redirect. Skipped automatically while Rank Math’s “Strip Category Base” is on.', 'ifo' ) );
+				ifo_toggle( 'redirect_news', __( 'Redirect News to Journal', 'ifo' ), __( 'Sends <code>/news/…</code> and <code>/category/news/…</code> to the same address under <code>/journal/</code> with a permanent (301) redirect. Inactive while a category with the slug <code>news</code> exists and none with <code>journal</code>.', 'ifo' ) );
 				?>
 			</section>
 
@@ -427,6 +431,7 @@ function ifo_render_seed_panel() {
 	<div class="ifo-stats">
 		<div><strong><?php echo (int) $status['pages']; ?></strong><span><?php esc_html_e( 'pages', 'ifo' ); ?></span></div>
 		<div><strong><?php echo (int) $status['posts']; ?></strong><span><?php esc_html_e( 'posts', 'ifo' ); ?></span></div>
+		<div><strong><?php echo (int) $status['books']; ?></strong><span><?php echo esc_html( sprintf( /* translators: %d: chapters */ _n( 'book, %d chapter', 'books, %d chapters', (int) $status['chapters'], 'ifo' ), (int) $status['chapters'] ) ); ?></span></div>
 		<div><strong><?php echo (int) count( (array) $seed['media'] ); ?></strong><span><?php esc_html_e( 'images', 'ifo' ); ?></span></div>
 		<div><strong><?php echo (int) $status['categories']; ?></strong><span><?php esc_html_e( 'categories', 'ifo' ); ?></span></div>
 		<div class="<?php echo $status['present'] === $status['total'] ? 'is-done' : 'is-pending'; ?>"><strong><?php echo (int) $status['present']; ?>/<?php echo (int) $status['total']; ?></strong><span><?php esc_html_e( 'already on this site', 'ifo' ); ?></span></div>
@@ -444,7 +449,7 @@ function ifo_render_seed_panel() {
 		?>
 	</p>
 	<?php
-	ifo_toggle( 'seed_on_activate', __( 'Import when the theme is activated', 'ifo' ), __( 'Adds any seed page, post, category or image that is not already on the site. Existing items, matched by slug, are never changed.', 'ifo' ) );
+	ifo_toggle( 'seed_on_activate', __( 'Import when the theme is activated', 'ifo' ), __( 'Adds any seed page, post, book, chapter, category or image that is not already on the site. Existing items, matched by slug, are never changed.', 'ifo' ) );
 
 	ifo_row_open( __( 'Import now', 'ifo' ), '', __( 'Runs the same import by hand. Images are copied into the uploads folder under their original names, so old image links in the content keep working.', 'ifo' ) );
 	?>

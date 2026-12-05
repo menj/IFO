@@ -1,5 +1,21 @@
 # Changelog
 
+## 1.2.0 — 2026-12-05
+
+### Added
+- Books section (`ifo_book`, hierarchical): books with cover, author, year, publisher, ISBN and source note; chapters as children with a label and order. Book page with details, "Begin reading" and contents; chapter page with breadcrumb, label, featured image and previous/contents/next links; `/books/` shelf. Book and Chapter structured data.
+- 2024 addresses: `/%category%/%postname%/` on activation (when permalinks are plain); categories without the `/category/` base (skipped while Rank Math strips it); `/category/x/` → `/x/` redirects; 404 fallback to a post, page or chapter with that current or former slug.
+- Seed: categories assigned (Articles 15, Journal 6, Obituary 4, Reviews 4); *Islam and the Problem of Israel* (1980) as a book with chapters I–VII; "The Essence of Islamic Civilization" at its 2024 slug; former slugs kept for redirects. `tools/seed_overrides.json` holds these choices.
+- Works grid links only items that exist; the rest show as text until restored.
+
+### Changed
+- Front-page, header and footer defaults now carry the 2024 site's wording: header quote, hero introduction, "Al-Faruqi's Works & Tribute" with the six 2024 items, "Every Muslim is a Scientist", search band and footer About text.
+- Menus follow the 2024 order: Home, Journal, Articles, Books, Reviews, Obituary; footer "Site Menu" and "Explore".
+- News → Journal redirect now covers `/news/…` as well as `/category/news/…`, including posts.
+- The Books category is gone; books live in the Books section.
+- Footer email no longer has a default.
+- Video text is shown full width when no video link is set.
+
 ## 1.1.0 — 2026-12-05
 
 ### Added
