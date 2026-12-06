@@ -156,6 +156,18 @@
    "file": "content/christian-ethics/contents.html",
    "excerpt": "Isma'il al-Faruqi's 1967 study of the dominant ideas of Christian ethics, available in full as a scanned PDF.",
    "chapters": []
+  },
+  {
+   "slug": "al-tawhid",
+   "title": "Al Tawhid",
+   "subtitle": "Its Implications for Thought and Life",
+   "year": "1982",
+   "publisher": "International Institute of Islamic Thought",
+   "pdf": "/wp-content/pdf/books/al-tawhid-its-implications-for-thought-and-life.pdf",
+   "featured": "al-tawhid-its-implications-for-thought-and-life.webp",
+   "file": "content/al-tawhid/contents.html",
+   "excerpt": "Isma'il al-Faruqi's account of tawhid as the principle of religious experience, knowledge, ethics, society, politics, economics, world order and art, in full.",
+   "chapters": []
   }
  ],
  "posts_add": [

@@ -41,3 +41,5 @@ Then point an entry in `tools/seed_overrides.json` at the file (`books[].chapter
 ## Book text from scanned PDFs
 
 `tools/christian_ethics/` converts the scanned *Christian Ethics* into the chapter files in `content/books/christian-ethics/`. `build.py` reads the Tesseract hOCR, finds the superscript note numbers on the page images and writes the unrepaired chapters to `tools/sources/christian-ethics/`; `post.py` applies the repairs and records each one in `tools/sources/fixes.json`. See `tools/christian_ethics/README.md` for the steps.
+
+`tools/al_tawhid/` does the same for *Al Tawhid* (`content/books/al-tawhid/`, raw output in `tools/sources/al-tawhid/`); it first whites out the Arabic lines of the scan so that only the English is read. See `tools/al_tawhid/README.md`.

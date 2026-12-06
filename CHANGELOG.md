@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.5.1 — 2026-12-06
+
+### Added
+- *Al Tawhid: Its Implications for Thought and Life*: the full text of the second edition (1992), all seventeen sections (Introduction to the Second Edition, Preface, Chapters I–XIII, References, Glossary of Terms of Foreign Origin), with their 393 notes, taken from the scanned PDF. The Arabic of the Quranic verses in the notes is left out; their English renderings and references are kept. OCR repairs are listed in `tools/sources/fixes.json`; the unrepaired OCR output is in `tools/sources/al-tawhid/`.
+- The book's entry in the content seed (`al-tawhid`, with its cover), so the importer creates its page.
+- `tools/al_tawhid/`: the OCR conversion and repair scripts, including the removal of the Arabic lines from the page images, with the manual corrections checked against the page images.
+
 ## 1.5.0 — 2026-12-06
 
 ### Added
