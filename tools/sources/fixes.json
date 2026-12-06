@@ -2,16 +2,1792 @@
  "_note": "Repairs applied to the raw 2024 texts before conversion: characters lost in copying (shown as ?) and one scrambled passage. Each pair is [from, to].",
  "2024-what-is-islamic-english.txt": [],
  "2024-zionism-as-politics.txt": [
-  ["Jin?n and N?blus sub-districts under H?shim? control", "Jinīn and Nāblus sub-districts under Hāshimī control"],
-  ["position at F?l?jah was a colonel by the name of Jam?l ‘Abd al N?sir", "position at Fālūjah was a colonel by the name of Jamāl ‘Abd al Nāsir"],
-  ["the resistance ended with a beating with sticks and the farmers to be evicted was considerably larger, the resistance stones and a temporary arrest in jail. Where the number of I was always bloody.", "the resistance ended with a beating with sticks and stones and a temporary arrest in jail. Where the number of the farmers to be evicted was considerably larger, the resistance was always bloody."]
+  [
+   "Jin?n and N?blus sub-districts under H?shim? control",
+   "Jinīn and Nāblus sub-districts under Hāshimī control"
+  ],
+  [
+   "position at F?l?jah was a colonel by the name of Jam?l ‘Abd al N?sir",
+   "position at Fālūjah was a colonel by the name of Jamāl ‘Abd al Nāsir"
+  ],
+  [
+   "the resistance ended with a beating with sticks and the farmers to be evicted was considerably larger, the resistance stones and a temporary arrest in jail. Where the number of I was always bloody.",
+   "the resistance ended with a beating with sticks and stones and a temporary arrest in jail. Where the number of the farmers to be evicted was considerably larger, the resistance was always bloody."
+  ]
  ],
  "2024-islamic-and-christian-approaches-to-hebrew-scripture.txt": [
-  ["the Christian exclaims, Voild God’s acts in history!", "the Christian exclaims, Voilà God’s acts in history!"],
-  ["of Zion,” etc.’ This deity", "of Zion,” etc. This deity"]
+  [
+   "the Christian exclaims, Voild God’s acts in history!",
+   "the Christian exclaims, Voilà God’s acts in history!"
+  ],
+  [
+   "of Zion,” etc.’ This deity",
+   "of Zion,” etc. This deity"
+  ]
  ],
  "2024-zionism-as-religion.txt": [
-  ["(sub??nahu wa ta??l? ?amm? yushrik?n!)", "(subḥānahu wa taʿālā ʿammā yushrikūn!)"],
-  [" ??\n", "\n"]
+  [
+   "(sub??nahu wa ta??l? ?amm? yushrik?n!)",
+   "(subḥānahu wa taʿālā ʿammā yushrikūn!)"
+  ],
+  [
+   " ??\n",
+   "\n"
+  ]
+ ],
+ "christian-ethics/01-preface.md": [
+  [
+   "paradoxes which lead to confusion. .",
+   "paradoxes which lead to confusion."
+  ],
+  [
+   "exercise self. criticism",
+   "exercise self-criticism"
+  ],
+  [
+   "appeal for dialogue. ' Written shortly before his death in 1965 by Hendrik Kraemer Emeritus Professor University of Leyden",
+   "appeal for dialogue.\n\nWritten shortly before his death in 1965 by Hendrik Kraemer\n\nEmeritus Professor\n\nUniversity of Leyden"
+  ],
+  [
+   "Farugqi",
+   "Faruqi"
+  ],
+  [
+   "Farugi",
+   "Faruqi"
+  ]
+ ],
+ "christian-ethics/02-acknowledgements.md": [
+  [
+   "/argeur",
+   "largeur"
+  ]
+ ],
+ "christian-ethics/03-introduction.md": [
+  [
+   "[^31]: Wbid:sp:-12;",
+   "[^31]: Ibid., p. 12."
+  ],
+  [
+   "“‘SUrubah",
+   "“‘Urubah"
+  ],
+  [
+   "case of Islam,°[^59]",
+   "case of Islam,[^59]"
+  ],
+  [
+   "in the methods. with which",
+   "in the methods with which"
+  ],
+  [
+   "century, [bn Hazm",
+   "century, Ibn Hazm"
+  ],
+  [
+   "“‘",
+   "“",
+   19
+  ],
+  [
+   "““",
+   "“",
+   7
+  ],
+  [
+   "‘““",
+   "“"
+  ],
+  [
+   "‘“‘",
+   "“",
+   5
+  ],
+  [
+   "”’",
+   "”",
+   9
+  ],
+  [
+   "””",
+   "”",
+   2
+  ],
+  [
+   "’’",
+   "”",
+   22
+  ],
+  [
+   "‘‘",
+   "“",
+   13
+  ],
+  [
+   "/bid",
+   "Ibid",
+   6
+  ],
+  [
+   "Jbid",
+   "Ibid",
+   4
+  ],
+  [
+   "Ihid",
+   "Ibid"
+  ],
+  [
+   "Ihbid",
+   "Ibid"
+  ],
+  [
+   "fbid",
+   "Ibid"
+  ],
+  [
+   "Lbid",
+   "Ibid"
+  ],
+  [
+   " |",
+   "",
+   3
+  ],
+  [
+   " .",
+   "",
+   2
+  ],
+  [
+   " ;",
+   ";",
+   2
+  ],
+  [
+   " ,",
+   ","
+  ],
+  [
+   "’[^",
+   "”[^",
+   5
+  ],
+  [
+   "Farugqi",
+   "Faruqi"
+  ],
+  [
+   "Ifhe",
+   "If he"
+  ],
+  [
+   "Inthe",
+   "In the"
+  ],
+  [
+   "V1",
+   "VI"
+  ],
+  [
+   "aninfinite",
+   "an infinite"
+  ],
+  [
+   "asa",
+   "as a"
+  ],
+  [
+   "caseacause",
+   "case a cause"
+  ],
+  [
+   "fiir",
+   "für"
+  ],
+  [
+   "fof",
+   "for"
+  ],
+  [
+   "forcomplacency",
+   "for complacency"
+  ],
+  [
+   "isin",
+   "is in"
+  ],
+  [
+   "isto",
+   "is to"
+  ],
+  [
+   "ofa",
+   "of a"
+  ],
+  [
+   "ofall",
+   "of all"
+  ],
+  [
+   "ofthe",
+   "of the"
+  ],
+  [
+   "oras",
+   "or as"
+  ],
+  [
+   "owr",
+   "our"
+  ],
+  [
+   "sams",
+   "sans"
+  ],
+  [
+   "thecommon",
+   "the common"
+  ],
+  [
+   "thenr",
+   "them"
+  ],
+  [
+   "/slam",
+   "Islam"
+  ],
+  [
+   "re/ative",
+   "relative"
+  ]
+ ],
+ "christian-ethics/04-the-jewish-background-jewish-ethic.md": [
+  [
+   "There Jie. before Ezra]",
+   "There [i.e. before Ezra]"
+  ],
+  [
+   "If, on TZ the other hand",
+   "If, on the other hand"
+  ],
+  [
+   "discriminated irrationally[^3]",
+   "discriminated irrationally,[^3]"
+  ],
+  [
+   "God’s “anointed[^33] and God’s “elect[^34]",
+   "God’s “anointed”[^33] and God’s “elect”[^34]"
+  ],
+  [
+   "whose cry és in",
+   "whose cry is in"
+  ],
+  [
+   "130 B.c. to A.p.!°,",
+   "130 B.c. to A.D. 10,"
+  ],
+  [
+   "445 B.c.[^50] °°, a",
+   "445 B.c.[^50], a"
+  ],
+  [
+   "“‘",
+   "“",
+   17
+  ],
+  [
+   "““",
+   "“",
+   3
+  ],
+  [
+   "”\"",
+   "”",
+   2
+  ],
+  [
+   "”’",
+   "”",
+   3
+  ],
+  [
+   "’’",
+   "”",
+   5
+  ],
+  [
+   "‘‘",
+   "“",
+   7
+  ],
+  [
+   "Jbid",
+   "Ibid"
+  ],
+  [
+   "/bid",
+   "Ibid"
+  ],
+  [
+   "bid",
+   "Ibid"
+  ],
+  [
+   " |",
+   ""
+  ],
+  [
+   " .",
+   ""
+  ],
+  [
+   " ;",
+   ";"
+  ],
+  [
+   " ,",
+   ",",
+   2
+  ],
+  [
+   " :",
+   ":"
+  ],
+  [
+   "’[^",
+   "”[^",
+   2
+  ],
+  [
+   "Biicher",
+   "Bücher"
+  ],
+  [
+   "ForyoursakeI",
+   "For your sake I"
+  ],
+  [
+   "Jt",
+   "It"
+  ],
+  [
+   "V6lkische",
+   "Völkische"
+  ],
+  [
+   "Vergegenwdartigung",
+   "Vergegenwärtigung"
+  ],
+  [
+   "V1",
+   "VI"
+  ],
+  [
+   "X1",
+   "XI"
+  ],
+  [
+   "asa",
+   "as a"
+  ],
+  [
+   "fiir",
+   "für"
+  ],
+  [
+   "forthee",
+   "for thee"
+  ],
+  [
+   "infavour",
+   "in favour"
+  ],
+  [
+   "ona",
+   "on a"
+  ],
+  [
+   "tacialistic",
+   "racialistic"
+  ],
+  [
+   "Heis/geschichte",
+   "Heilsgeschichte"
+  ],
+  [
+   "(J/Ibid.)",
+   "(Ibid.)"
+  ],
+  [
+   "B.c.",
+   "B.C.",
+   8
+  ],
+  [
+   "A.p.",
+   "A.D."
+  ]
+ ],
+ "christian-ethics/05-the-ethical-breakthrough-of-jesus.md": [
+  [
+   "““",
+   "“",
+   3
+  ],
+  [
+   "“‘",
+   "“",
+   5
+  ],
+  [
+   "”’",
+   "”",
+   6
+  ],
+  [
+   "’’",
+   "”",
+   3
+  ],
+  [
+   "‘‘",
+   "“"
+  ],
+  [
+   " |",
+   "",
+   7
+  ],
+  [
+   " .",
+   "",
+   5
+  ],
+  [
+   " ;",
+   ";",
+   3
+  ],
+  [
+   "’[^",
+   "”[^",
+   3
+  ],
+  [
+   "Tt",
+   "It"
+  ],
+  [
+   "hismoments",
+   "his moments"
+  ],
+  [
+   "ofan",
+   "of an"
+  ],
+  [
+   "ofits",
+   "of its"
+  ],
+  [
+   "seif",
+   "self"
+  ],
+  [
+   "therg",
+   "there"
+  ],
+  [
+   "tne",
+   "the"
+  ],
+  [
+   "willand",
+   "will and"
+  ],
+  [
+   "1 am",
+   "I am"
+  ]
+ ],
+ "christian-ethics/06-dialectic-of-the-new-ethic.md": [
+  [
+   "of I, 1I,and II John",
+   "of I, II, and III John"
+  ],
+  [
+   "“TJ am come",
+   "“I am come"
+  ],
+  [
+   "thine eye be swele,",
+   "thine eye be single,"
+  ],
+  [
+   "should he made \\ thotsone (for",
+   "should he made wholesome (for"
+  ],
+  [
+   "unethical Willkii[^192] 1°",
+   "unethical Willkür.[^192]"
+  ],
+  [
+   "to have un. derstood",
+   "to have understood"
+  ],
+  [
+   "““",
+   "“",
+   10
+  ],
+  [
+   "“‘",
+   "“",
+   67
+  ],
+  [
+   "‘““",
+   "“",
+   2
+  ],
+  [
+   "‘“‘",
+   "“",
+   10
+  ],
+  [
+   "”’",
+   "”",
+   27
+  ],
+  [
+   "””",
+   "”",
+   4
+  ],
+  [
+   "’’",
+   "”",
+   29
+  ],
+  [
+   "‘‘",
+   "“",
+   11
+  ],
+  [
+   "/bid",
+   "Ibid"
+  ],
+  [
+   "Jbid",
+   "Ibid",
+   3
+  ],
+  [
+   " |",
+   "",
+   6
+  ],
+  [
+   " .",
+   "",
+   10
+  ],
+  [
+   " ,",
+   ","
+  ],
+  [
+   " ;",
+   ";",
+   4
+  ],
+  [
+   "’[^",
+   "”[^",
+   19
+  ],
+  [
+   "ITI",
+   "III",
+   2
+  ],
+  [
+   "Iam",
+   "I am"
+  ],
+  [
+   "Jacoband",
+   "Jacob and"
+  ],
+  [
+   "Jnterpreter",
+   "Interpreter"
+  ],
+  [
+   "Journaljof",
+   "Journal of"
+  ],
+  [
+   "Méwinckel",
+   "Möwinckel"
+  ],
+  [
+   "Whoscever",
+   "Whosoever"
+  ],
+  [
+   "Willkiir",
+   "Willkür"
+  ],
+  [
+   "Ill",
+   "III"
+  ],
+  [
+   "ason",
+   "a son"
+  ],
+  [
+   "givenin",
+   "given in"
+  ],
+  [
+   "ifa",
+   "if a"
+  ],
+  [
+   "iiberhaupt",
+   "überhaupt"
+  ],
+  [
+   "nonJudahic",
+   "non-Judahic"
+  ],
+  [
+   "to_Limpress",
+   "to impress"
+  ],
+  [
+   "B.c.",
+   "B.C.",
+   3
+  ],
+  [
+   "If Corinthians",
+   "II Corinthians"
+  ]
+ ],
+ "christian-ethics/07-the-sufi-parallel.md": [
+  [
+   "I wis[^11]",
+   "I wis.[^11]"
+  ],
+  [
+   "yudillu °an al",
+   "yudillu ‘an al"
+  ],
+  [
+   "that perempto| 139 rily led",
+   "that peremptorily led"
+  ],
+  [
+   "[brahim replied",
+   "Ibrahim replied"
+  ],
+  [
+   "““",
+   "“",
+   5
+  ],
+  [
+   "“‘",
+   "“",
+   9
+  ],
+  [
+   "‘“‘",
+   "“",
+   2
+  ],
+  [
+   "‘““",
+   "“"
+  ],
+  [
+   "”’",
+   "”",
+   4
+  ],
+  [
+   "””",
+   "”",
+   2
+  ],
+  [
+   "’”’",
+   "”"
+  ],
+  [
+   "’’",
+   "”",
+   4
+  ],
+  [
+   "‘‘",
+   "“",
+   3
+  ],
+  [
+   "Jbid",
+   "Ibid",
+   3
+  ],
+  [
+   " |",
+   "",
+   2
+  ],
+  [
+   " .",
+   "",
+   3
+  ],
+  [
+   " ;",
+   ";"
+  ],
+  [
+   "’[^",
+   "”[^",
+   3
+  ],
+  [
+   "Iam",
+   "I am",
+   2
+  ],
+  [
+   "Mantig",
+   "Mantiq"
+  ],
+  [
+   "Tadhkirart",
+   "Tadhkirat"
+  ],
+  [
+   "Tslam",
+   "Islam"
+  ],
+  [
+   "Tt",
+   "It"
+  ],
+  [
+   "afhar",
+   "athar"
+  ],
+  [
+   "béte",
+   "bête"
+  ],
+  [
+   "ete",
+   "etc"
+  ],
+  [
+   "fugaha",
+   "fuqaha"
+  ],
+  [
+   "haqgigah",
+   "haqiqah",
+   2
+  ],
+  [
+   "maqdméat",
+   "maqāmāt"
+  ],
+  [
+   "muillats",
+   "millats"
+  ],
+  [
+   "mutnazzal",
+   "munazzal"
+  ],
+  [
+   "superfiuous",
+   "superfluous"
+  ],
+  [
+   "ta/abtu",
+   "talabtu"
+  ],
+  [
+   "i/m",
+   "ilm",
+   4
+  ],
+  [
+   "w/ama",
+   "ulama"
+  ],
+  [
+   "u/ama",
+   "ulama"
+  ],
+  [
+   "Aa/al",
+   "halal"
+  ],
+  [
+   "Aaram",
+   "haram"
+  ],
+  [
+   "(Aua)",
+   "(hua)"
+  ],
+  [
+   "(/a hua)",
+   "(la hua)"
+  ]
+ ],
+ "christian-ethics/08-what-is-man-the-imago-dei.md": [
+  [
+   "Unani159\n\n> a\n\nmously,",
+   "Unanimously,"
+  ],
+  [
+   "the evasion that\n\n> e\n\nas a sinner",
+   "the evasion that as a sinner"
+  ],
+  [
+   "[^3]: Il Corinthians 4:4.",
+   "[^3]: II Corinthians 4:4."
+  ],
+  [
+   "Bks. [X-XIV.",
+   "Bks. IX-XIV."
+  ],
+  [
+   "Calvin, Institutes, Il, 2, 18.",
+   "Calvin, Institutes, II, 2, 18."
+  ],
+  [
+   "[^57]: Ibid., U1, 2. 14.",
+   "[^57]: Ibid., III, 2. 14."
+  ],
+  [
+   "Church Dogmatics, U1, Part 2, tr.",
+   "Church Dogmatics, III, Part 2, tr."
+  ],
+  [
+   "Journal of Theology, U1, (1951)",
+   "Journal of Theology, II, (1951)"
+  ],
+  [
+   "Church Dogmatics, U1, 2, 130-31.",
+   "Church Dogmatics, III, 2, 130-31."
+  ],
+  [
+   "Church Dogmatics, U1, 2, 131.",
+   "Church Dogmatics, III, 2, 131."
+  ],
+  [
+   "[^95]: Ibid., Il, 2, 228.",
+   "[^95]: Ibid., III, 2, 228."
+  ],
+  [
+   "Church Dogmatics, U1, Part 1, 191 ff.",
+   "Church Dogmatics, III, Part 1, 191 ff."
+  ],
+  [
+   "(Church Dogmatics, U1, Part 2, 132)",
+   "(Church Dogmatics, III, Part 2, 132)"
+  ],
+  [
+   "Church Dogmatics, U1, Part 1, 184.",
+   "Church Dogmatics, III, Part 1, 184."
+  ],
+  [
+   "endowments....°’[^52]",
+   "endowments....”[^52]"
+  ],
+  [
+   "“Yes, 1 am Thine’",
+   "“Yes, I am Thine’"
+  ],
+  [
+   "and deeds. says that",
+   "and deeds, says that"
+  ],
+  [
+   "collision with Kar] Barth",
+   "collision with Karl Barth"
+  ],
+  [
+   "being and actuali- ty]...",
+   "being and actuality]..."
+  ],
+  [
+   "“‘",
+   "“",
+   40
+  ],
+  [
+   "““",
+   "“",
+   14
+  ],
+  [
+   "‘“‘",
+   "“",
+   6
+  ],
+  [
+   "‘““",
+   "“"
+  ],
+  [
+   "”’",
+   "”",
+   18
+  ],
+  [
+   "”\"",
+   "”"
+  ],
+  [
+   "””",
+   "”"
+  ],
+  [
+   "’”’",
+   "”",
+   2
+  ],
+  [
+   "’’",
+   "”",
+   35
+  ],
+  [
+   "‘‘",
+   "“",
+   8
+  ],
+  [
+   "Jbid",
+   "Ibid",
+   16
+  ],
+  [
+   "Lbid",
+   "Ibid"
+  ],
+  [
+   "Ihid",
+   "Ibid"
+  ],
+  [
+   "IJbid",
+   "Ibid"
+  ],
+  [
+   " |",
+   "",
+   9
+  ],
+  [
+   " .",
+   "",
+   4
+  ],
+  [
+   "  ",
+   " "
+  ],
+  [
+   " ;",
+   ";",
+   2
+  ],
+  [
+   " :",
+   ":",
+   4
+  ],
+  [
+   "’[^",
+   "”[^",
+   9
+  ],
+  [
+   "Ged",
+   "God"
+  ],
+  [
+   "IJ",
+   "II"
+  ],
+  [
+   "Ifl",
+   "III"
+  ],
+  [
+   "Jmago",
+   "Imago"
+  ],
+  [
+   "Maleand",
+   "Male and"
+  ],
+  [
+   "Mecessary",
+   "necessary"
+  ],
+  [
+   "Reyolt",
+   "Revolt"
+  ],
+  [
+   "Scoftish",
+   "Scottish"
+  ],
+  [
+   "VI-VIU",
+   "VI-VIII"
+  ],
+  [
+   "Wérterbuch",
+   "Wörterbuch",
+   2
+  ],
+  [
+   "XIU",
+   "XII"
+  ],
+  [
+   "XIil",
+   "XIII"
+  ],
+  [
+   "asa",
+   "as a"
+  ],
+  [
+   "cirea",
+   "circa"
+  ],
+  [
+   "couldan",
+   "could an"
+  ],
+  [
+   "hecan",
+   "he can"
+  ],
+  [
+   "iiber",
+   "über"
+  ],
+  [
+   "iiberhaupt",
+   "überhaupt"
+  ],
+  [
+   "jcined",
+   "joined"
+  ],
+  [
+   "manis",
+   "man’s"
+  ],
+  [
+   "ofa",
+   "of a"
+  ],
+  [
+   "ona",
+   "on a",
+   2
+  ],
+  [
+   "reveJation",
+   "revelation"
+  ],
+  [
+   "willis",
+   "will is"
+  ],
+  [
+   "/ypothesi",
+   "hypothesi"
+  ],
+  [
+   "te/os",
+   "telos"
+  ],
+  [
+   "ze/em",
+   "zelem",
+   2
+  ],
+  [
+   "/érd.",
+   "Ibid."
+  ],
+  [
+   "chef-d’@uvre",
+   "chef-d’œuvre"
+  ],
+  [
+   "tra dition",
+   "tradition"
+  ],
+  [
+   "B.c.",
+   "B.C."
+  ]
+ ],
+ "christian-ethics/09-what-ought-man-to-be-sin-and-salvation.md": [
+  [
+   "[^29]: Supra, pp. 78ff, 8Off, 91fF, 110fF, 1199f.",
+   "[^29]: Supra, pp. 78ff, 80ff, 91ff, 110ff, 119ff."
+  ],
+  [
+   "the “‘tree of life[^19]",
+   "the “tree of life”[^19]"
+  ],
+  [
+   "is at hand[^25] usually",
+   "is at hand[^25],” usually"
+  ],
+  [
+   "“OQ Muslims,”",
+   "“O Muslims,”"
+  ],
+  [
+   "Romans 14: 23—‘tWhatsoever",
+   "Romans 14: 23—“Whatsoever"
+  ],
+  [
+   "[^130]: hid.",
+   "[^130]: Ibid."
+  ],
+  [
+   "[^47]: Il Corinthians 12:7.",
+   "[^47]: II Corinthians 12:7."
+  ],
+  [
+   "world-denial, Il Clement",
+   "world-denial, II Clement"
+  ],
+  [
+   "(Il Clement, 10:4",
+   "(II Clement, 10:4"
+  ],
+  [
+   "De Principiis, Il, 9,",
+   "De Principiis, II, 9,"
+  ],
+  [
+   "n. 73, Il, 27)",
+   "n. 73, II, 27)"
+  ],
+  [
+   "V1:36, 1X:6, [X:10,",
+   "VI:36, IX:6, IX:10,"
+  ],
+  [
+   "1:8; 1:29; I1:20-21,",
+   "I:8; I:29; I:20-21,"
+  ],
+  [
+   "NPNF, V, 271-15; I1:25,",
+   "NPNF, V, 271-15; II:25,"
+  ],
+  [
+   "Augsburg, I1:38.",
+   "Augsburg, II:38."
+  ],
+  [
+   "Contra Julianum, U1, 199.",
+   "Contra Julianum, III, 199."
+  ],
+  [
+   "position of 1 Clement",
+   "position of I Clement"
+  ],
+  [
+   "as it 226 | were",
+   "as it were"
+  ],
+  [
+   "non-Christian. world",
+   "non-Christian world"
+  ],
+  [
+   "“‘",
+   "“",
+   32
+  ],
+  [
+   "““",
+   "“",
+   16
+  ],
+  [
+   "‘“‘",
+   "“",
+   7
+  ],
+  [
+   "”’",
+   "”",
+   20
+  ],
+  [
+   "’”’",
+   "”",
+   2
+  ],
+  [
+   "””",
+   "”",
+   3
+  ],
+  [
+   "’””",
+   "”"
+  ],
+  [
+   "’’",
+   "”",
+   22
+  ],
+  [
+   "‘‘",
+   "“",
+   9
+  ],
+  [
+   "Jbid",
+   "Ibid",
+   4
+  ],
+  [
+   "Tbid",
+   "Ibid"
+  ],
+  [
+   "Ihid",
+   "Ibid"
+  ],
+  [
+   " |",
+   "",
+   4
+  ],
+  [
+   " .",
+   "",
+   4
+  ],
+  [
+   " :",
+   ":"
+  ],
+  [
+   "’[^",
+   "”[^",
+   8
+  ],
+  [
+   "Atonenient",
+   "Atonement"
+  ],
+  [
+   "Butif",
+   "But if"
+  ],
+  [
+   "Gaspels",
+   "Gospels"
+  ],
+  [
+   "Jmitatio",
+   "Imitatio"
+  ],
+  [
+   "Jtqan",
+   "Itqan"
+  ],
+  [
+   "Miinchen",
+   "München"
+  ],
+  [
+   "Miinchhausenlich",
+   "Münchhausenlich"
+  ],
+  [
+   "Vergegewdartigung",
+   "Vergegewärtigung"
+  ],
+  [
+   "V1",
+   "VI"
+  ],
+  [
+   "Ill",
+   "III"
+  ],
+  [
+   "allexistence",
+   "all existence"
+  ],
+  [
+   "aman",
+   "a man"
+  ],
+  [
+   "anda",
+   "and a"
+  ],
+  [
+   "asentence",
+   "a sentence"
+  ],
+  [
+   "asin",
+   "as in"
+  ],
+  [
+   "eithermove",
+   "either move"
+  ],
+  [
+   "findsin",
+   "finds in"
+  ],
+  [
+   "hereaccepts",
+   "here accepts"
+  ],
+  [
+   "intultion",
+   "intuition"
+  ],
+  [
+   "itselfin",
+   "itself in"
+  ],
+  [
+   "longsection",
+   "long section"
+  ],
+  [
+   "lovyed",
+   "loved"
+  ],
+  [
+   "ofa",
+   "of a",
+   2
+  ],
+  [
+   "puflishment",
+   "punishment"
+  ],
+  [
+   "sinno",
+   "sin no"
+  ],
+  [
+   "achurch",
+   "a church"
+  ],
+  [
+   "theright",
+   "the right"
+  ],
+  [
+   "1eason",
+   "reason"
+  ],
+  [
+   "/iberum",
+   "liberum",
+   2
+  ],
+  [
+   "/ibertas",
+   "libertas"
+  ],
+  [
+   "/ubris",
+   "hubris"
+  ],
+  [
+   "/ocus",
+   "locus"
+  ],
+  [
+   "/iad",
+   "had"
+  ],
+  [
+   "I/m",
+   "Ilm"
+  ],
+  [
+   "A/ Rahman",
+   "Al Rahman"
+  ],
+  [
+   "A/ Rahim",
+   "Al Rahim"
+  ],
+  [
+   "B.c.",
+   "B.C."
+  ]
+ ],
+ "christian-ethics/10-what-ought-man-to-be-church-and-society.md": [
+  [
+   "from the faith[^41] According",
+   "from the faith.[^41] According"
+  ],
+  [
+   "Rémerbrief[^200] and",
+   "Römerbrief,[^200] and"
+  ],
+  [
+   "being itself ‘timpossible,”’",
+   "being itself “impossible,”"
+  ],
+  [
+   "freedom to do so,\n\nThis is a futile",
+   "freedom to do so.\n\nThis is a futile"
+  ],
+  [
+   "non sequitur argument,\n\nBarth lists",
+   "non sequitur argument.\n\nBarth lists"
+  ],
+  [
+   "ethic of Jesus.\n\nit would have been",
+   "ethic of Jesus.\n\nIt would have been"
+  ],
+  [
+   "OF GODIS THIS WORLD AND ONLY THIS WORLD*",
+   "OF GOD IS THIS WORLD AND ONLY THIS WORLD[^182]"
+  ],
+  [
+   "Supra, Ch. Ul, especially",
+   "Supra, Ch. III, especially"
+  ],
+  [
+   "Church Dogmatics, Vol. Ul, Part 2,",
+   "Church Dogmatics, Vol. II, Part 2,"
+  ],
+  [
+   "Church Dogmatics, U1, Part I, 569.",
+   "Church Dogmatics, II, Part II, 569."
+  ],
+  [
+   "Church Dogmatics, U1, Part I, 569-70.",
+   "Church Dogmatics, II, Part II, 569-70."
+  ],
+  [
+   "the Kingdom of 264 | God",
+   "the Kingdom of God"
+  ],
+  [
+   "Méwinckel[^203] 2°°—all",
+   "Möwinckel[^203]—all"
+  ],
+  [
+   "a measure. which only",
+   "a measure which only"
+  ],
+  [
+   "striving, to. which Jesus",
+   "striving, to which Jesus"
+  ],
+  [
+   "affirmation of aname!",
+   "affirmation of a name!"
+  ],
+  [
+   "“‘",
+   "“",
+   79
+  ],
+  [
+   "‘“‘",
+   "“",
+   16
+  ],
+  [
+   "““",
+   "“",
+   22
+  ],
+  [
+   "‘““",
+   "“",
+   3
+  ],
+  [
+   "”’",
+   "”",
+   41
+  ],
+  [
+   "””",
+   "”",
+   2
+  ],
+  [
+   "’”’",
+   "”",
+   3
+  ],
+  [
+   "’’",
+   "”",
+   70
+  ],
+  [
+   "‘‘",
+   "“",
+   19
+  ],
+  [
+   "Jbid",
+   "Ibid",
+   28
+  ],
+  [
+   "Ihid",
+   "Ibid",
+   3
+  ],
+  [
+   "Lbid",
+   "Ibid"
+  ],
+  [
+   "lbid",
+   "Ibid",
+   2
+  ],
+  [
+   "IJbid",
+   "Ibid"
+  ],
+  [
+   "/bid",
+   "Ibid",
+   2
+  ],
+  [
+   "fbid",
+   "Ibid"
+  ],
+  [
+   " |",
+   "",
+   2
+  ],
+  [
+   " .",
+   "",
+   6
+  ],
+  [
+   "  ",
+   " "
+  ],
+  [
+   " ;",
+   ";",
+   5
+  ],
+  [
+   " :",
+   ":",
+   3
+  ],
+  [
+   "’[^",
+   "”[^",
+   25
+  ],
+  [
+   "Holmstrém",
+   "Holmström"
+  ],
+  [
+   "Jt",
+   "It",
+   2
+  ],
+  [
+   "Karamazoy",
+   "Karamazov"
+  ],
+  [
+   "McLeiland",
+   "McLelland"
+  ],
+  [
+   "McLetland",
+   "McLelland"
+  ],
+  [
+   "Messianitdts",
+   "Messianitäts"
+  ],
+  [
+   "ageression",
+   "aggression"
+  ],
+  [
+   "arolling",
+   "a rolling"
+  ],
+  [
+   "béte",
+   "bête"
+  ],
+  [
+   "ctime",
+   "crime"
+  ],
+  [
+   "ete",
+   "etc"
+  ],
+  [
+   "hima",
+   "him a"
+  ],
+  [
+   "hreat",
+   "threat"
+  ],
+  [
+   "isinevitable",
+   "is inevitable"
+  ],
+  [
+   "itneither",
+   "it neither"
+  ],
+  [
+   "jevel",
+   "level"
+  ],
+  [
+   "lifeas",
+   "life as"
+  ],
+  [
+   "meanta",
+   "meant a"
+  ],
+  [
+   "ofsocietist",
+   "of societist"
+  ],
+  [
+   "pofestas",
+   "potestas"
+  ],
+  [
+   "ractalist",
+   "racialist"
+  ],
+  [
+   "subyert",
+   "subvert"
+  ],
+  [
+   "sucha",
+   "such a"
+  ],
+  [
+   "tothe",
+   "to the"
+  ],
+  [
+   "willalways",
+   "will always"
+  ],
+  [
+   "/ypothesi",
+   "hypothesi",
+   2
+  ],
+  [
+   "/jypothesi",
+   "hypothesi"
+  ],
+  [
+   "We/tanschauung",
+   "Weltanschauung"
+  ],
+  [
+   "o/d",
+   "old"
+  ],
+  [
+   "Jhid",
+   "Ibid"
+  ],
+  [
+   "Christianpeccatist",
+   "Christian-peccatist"
+  ],
+  [
+   "If Corinthians",
+   "II Corinthians"
+  ]
+ ],
+ "christian-ethics/11-epilogue.md": [
+  [
+   "all its interpreters, . 313 all",
+   "all its interpreters, all"
+  ],
+  [
+   "“‘",
+   "“"
+  ],
+  [
+   "’’",
+   "”"
+  ],
+  [
+   " |",
+   ""
+  ],
+  [
+   " :",
+   ":"
+  ],
+  [
+   "’[^",
+   "”[^"
+  ],
+  [
+   "asa",
+   "as a"
+  ]
  ]
 }
