@@ -136,6 +136,7 @@ function ifo_option_defaults() {
 		'strip_category_base'   => 1,
 		// Content seed.
 		'seed_on_activate'      => 1,
+		'book_files_auto'       => 1,
 	);
 
 	/**
@@ -181,6 +182,7 @@ function ifo_flag( $key ) {
 		'redirect_news'         => 1,
 		'strip_category_base'   => 1,
 		'seed_on_activate'      => 1,
+		'book_files_auto'       => 1,
 	);
 	$saved = get_option( 'ifo_options', array() );
 	if ( is_array( $saved ) && array_key_exists( $key, $saved ) ) {
@@ -270,7 +272,7 @@ function ifo_sanitize_options( $input ) {
 		$out[ $k ] = isset( $in[ $k ] ) ? absint( $in[ $k ] ) : 0;
 	}
 
-	$checks = array( 'show_pennant', 'features_numbered', 'disable_app_passwords', 'disable_xmlrpc', 'hide_generator', 'disable_file_edit', 'block_user_enum', 'legacy_shortcodes', 'legacy_video_meta', 'redirect_news', 'strip_category_base', 'seed_on_activate' );
+	$checks = array( 'show_pennant', 'features_numbered', 'disable_app_passwords', 'disable_xmlrpc', 'hide_generator', 'disable_file_edit', 'block_user_enum', 'legacy_shortcodes', 'legacy_video_meta', 'redirect_news', 'strip_category_base', 'seed_on_activate', 'book_files_auto' );
 	foreach ( $checks as $k ) {
 		$out[ $k ] = empty( $in[ $k ] ) ? 0 : 1;
 	}

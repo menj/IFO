@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.5.0 — 2026-12-06
+
+### Added
+- Book files import automatically: the book folders are checked every hour (WP-Cron) and on admin visits, so new or changed chapter files, including those shipped in a theme update, are imported in the background. A book whose page is missing is first created from the content seed, with its cover. Chapters edited on the site are never replaced. Switch: IFO Options → Content → Import automatically (on by default).
+- The Content tab says whether the last book import was manual or automatic.
+
 ## 1.4.1 — 2026-12-06
 
 ### Added

@@ -420,7 +420,13 @@ function ifo_seed_item( $type, $item, $ctx, &$report ) {
 function ifo_seed_import( $args = array() ) {
 	global $wpdb;
 
-	$args   = wp_parse_args( $args, array( 'overwrite' => false ) );
+	$args   = wp_parse_args(
+		$args,
+		array(
+			'overwrite' => false,
+			'books'     => null, // Slugs: add only these books, their chapters and covers.
+		)
+	);
 	$report = array(
 		'created'    => 0,
 		'updated'    => 0,
@@ -435,6 +441,30 @@ function ifo_seed_import( $args = array() ) {
 	if ( is_wp_error( $seed ) ) {
 		$report['errors'][] = $seed->get_error_message();
 		return $report;
+	}
+
+	if ( is_array( $args['books'] ) ) {
+		$only          = array_map( 'sanitize_title', $args['books'] );
+		$seed['books']  = array_values(
+			array_filter(
+				(array) $seed['books'],
+				static function ( $b ) use ( $only ) {
+					return isset( $b['slug'] ) && in_array( sanitize_title( $b['slug'] ), $only, true );
+				}
+			)
+		);
+		$covers        = wp_list_pluck( $seed['books'], 'featured' );
+		$seed['media'] = array_values(
+			array_filter(
+				isset( $seed['media'] ) ? (array) $seed['media'] : array(),
+				static function ( $m ) use ( $covers ) {
+					return isset( $m['file'] ) && in_array( $m['file'], $covers, true );
+				}
+			)
+		);
+		$seed['pages']      = array();
+		$seed['posts']      = array();
+		$seed['categories'] = array();
 	}
 
 	if ( function_exists( 'set_time_limit' ) ) {

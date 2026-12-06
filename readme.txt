@@ -3,7 +3,7 @@ Contributors: menj
 Requires at least: 6.7
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.4.1
+Stable tag: 1.5.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -12,7 +12,7 @@ Child theme of Twenty Twenty-Five for ismailfaruqi.com, built from the 2024 desi
 == Installation ==
 
 1. Make sure Twenty Twenty-Five is installed (it does not need to be active).
-2. Upload ifo-1.4.1.zip under Appearance → Themes → Add New → Upload Theme, then activate it.
+2. Upload ifo-1.5.0.zip under Appearance → Themes → Add New → Upload Theme, then activate it.
 3. Activation imports the site content from content/seed.json (see below) and, if permalinks are plain, sets the 2024 structure /%category%/%postname%/.
 4. Go to Appearance → IFO Options to set the front-page text, images and colours, and add the YouTube link for the video section.
 
@@ -83,7 +83,7 @@ Formats (UTF-8):
 * Footnotes (.md and .txt): mark the place with [^1] (any label) and give the note on its own line as "[^1]: text". Notes are numbered in the order they are given, as in a printed book, and listed under "Notes" at the end of the chapter, with links both ways. A note the text never refers to (some printed notes have no marker) is still listed, without a link back.
 The importer does not change the wording: no spelling, hyphen or punctuation correction is applied.
 
-Importing: on theme activation, and with IFO Options → Content → Import book files. A chapter is created when its file appears, updated when the file changes, and skipped when unchanged (a hash of the file is stored). A chapter edited on the site is not overwritten unless "Also replace chapters edited on the site" is ticked. Chapters are never deleted. The Content tab shows each chapter's state.
+Importing is automatic: the book folders are checked every hour and whenever an administrator opens the dashboard (so after a theme update too), and new or changed files are imported in the background. A book whose page is missing gets it from the site content seed first. Turn this off with IFO Options → Content → Import automatically. Files are also imported on theme activation and with the Import book files button. A chapter is created when its file appears, updated when the file changes, and skipped when unchanged (a hash of the file is stored). A chapter edited on the site is not overwritten unless "Also replace chapters edited on the site" is ticked. Chapters are never deleted. The Content tab shows each chapter's state.
 
 Until its file is present, a chapter is listed in the book's contents with a link to its page in the PDF ("PDF, p. 63"). Each imported chapter of a book with a PDF links to its page in the original scan. Books and chapters carry Book/Chapter structured data, and a meta description from the opening paragraphs when no SEO plugin is active.
 
