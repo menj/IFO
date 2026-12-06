@@ -26,6 +26,6 @@ Publishing in full means publishing the authors' **actual words**, taken from a 
 
 ## Code conventions
 
-- JavaScript goes in `/js/` and CSS in `/css/`, enqueued from PHP; no inline scripts or styles.
+- JavaScript goes in `/js/` and CSS in `/css/`, enqueued from PHP. Inline output is kept to generated data only (the colour-scheme custom properties, small config objects, JSON-LD).
 - Admin screens follow the existing minimalist design; colours come from the CSS custom properties of the selected colour scheme; settings are organised into the tabs of Appearance → IFO Options.
 - Record every release in `CHANGELOG.md`, `readme.txt` (Stable tag) and `style.css` (Version).
