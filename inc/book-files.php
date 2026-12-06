@@ -19,7 +19,7 @@
 defined( 'ABSPATH' ) || exit;
 
 /** Bump when the converters change, so existing chapters are re-rendered. */
-const IFO_BOOK_CONVERTER = '2';
+const IFO_BOOK_CONVERTER = '3';
 
 /**
  * Folders searched for book files, most important first.
@@ -259,33 +259,42 @@ function ifo_bf_convert_text( $text, $markdown, $key ) {
 /**
  * Turn [^n] markers into linked superscripts and append the notes.
  *
+ * Notes are numbered in the order they are defined, as in the printed book,
+ * and every note is listed: one the text never refers to (some printed notes
+ * have no marker) is kept, without a link back.
+ *
  * @param string $html  Blocks.
- * @param array  $notes Note text keyed by marker.
+ * @param array  $notes Note text keyed by marker, in definition order.
  * @param string $key   Anchor prefix.
  * @return string
  */
 function ifo_bf_footnotes( $html, $notes, $key ) {
-	$order = array();
-	$html  = preg_replace_callback(
+	if ( ! $notes ) {
+		return $html;
+	}
+	$num = array();
+	foreach ( array_keys( $notes ) as $i => $marker ) {
+		$num[ (string) $marker ] = $i + 1;
+	}
+	$seen = array();
+	$html = preg_replace_callback(
 		'/\[\^([^\]\s]+)\]/',
-		static function ( $m ) use ( &$order, $notes, $key ) {
-			if ( ! isset( $notes[ $m[1] ] ) ) {
+		static function ( $m ) use ( &$seen, $num, $key ) {
+			if ( ! isset( $num[ $m[1] ] ) ) {
 				return $m[0];
 			}
-			if ( ! isset( $order[ $m[1] ] ) ) {
-				$order[ $m[1] ] = count( $order ) + 1;
-			}
-			$n = $order[ $m[1] ];
-			return '<sup class="ifo-fnref"><a href="#fn-' . esc_attr( $key . '-' . $n ) . '" id="fnref-' . esc_attr( $key . '-' . $n ) . '">' . $n . '</a></sup>';
+			$n  = $num[ $m[1] ];
+			$id = isset( $seen[ $m[1] ] ) ? '' : ' id="fnref-' . esc_attr( $key . '-' . $n ) . '"';
+			$seen[ $m[1] ] = true;
+			return '<sup class="ifo-fnref"><a href="#fn-' . esc_attr( $key . '-' . $n ) . '"' . $id . '>' . $n . '</a></sup>';
 		},
 		$html
 	);
-	if ( ! $order ) {
-		return $html;
-	}
 	$items = '';
-	foreach ( $order as $marker => $n ) {
-		$items .= "<!-- wp:list-item -->\n<li id=\"fn-" . esc_attr( $key . '-' . $n ) . '">' . ifo_bf_inline( $notes[ $marker ], true ) . ' <a href="#fnref-' . esc_attr( $key . '-' . $n ) . '" aria-label="' . esc_attr__( 'Back to the text', 'ifo' ) . "\">↩</a></li>\n<!-- /wp:list-item -->\n";
+	foreach ( $notes as $marker => $text ) {
+		$n     = $num[ (string) $marker ];
+		$back  = isset( $seen[ (string) $marker ] ) ? ' <a href="#fnref-' . esc_attr( $key . '-' . $n ) . '" aria-label="' . esc_attr__( 'Back to the text', 'ifo' ) . '">↩</a>' : '';
+		$items .= "<!-- wp:list-item -->\n<li id=\"fn-" . esc_attr( $key . '-' . $n ) . '">' . ifo_bf_inline( $text, true ) . $back . "</li>\n<!-- /wp:list-item -->\n";
 	}
 	return $html . "\n\n" . '<!-- wp:heading {"className":"ifo-footnotes-title"} -->' . "\n" . '<h2 class="wp-block-heading ifo-footnotes-title">' . esc_html__( 'Notes', 'ifo' ) . "</h2>\n<!-- /wp:heading -->\n\n"
 		. '<!-- wp:list {"ordered":true,"className":"ifo-footnotes"} -->' . "\n<ol class=\"wp-block-list ifo-footnotes\">\n" . $items . "</ol>\n<!-- /wp:list -->";

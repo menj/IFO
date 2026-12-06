@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.4.1 — 2026-12-06
+
+### Added
+- *Christian Ethics* (1967): the full text of all eleven sections (Preface, Acknowledgements, Introduction, Chapters I–VII, Epilogue), with their notes, taken from the scanned PDF. OCR repairs are listed in `tools/sources/fixes.json`; the unrepaired OCR output is in `tools/sources/christian-ethics/`.
+- `tools/christian_ethics/`: the OCR conversion and repair scripts, with the manual corrections checked against the page images.
+
+### Changed
+- Book files: footnotes are numbered in the order they are given, as printed, and a note that the text never refers to is listed without a link back (it was dropped before). Existing chapters re-render on the next import.
+
 ## 1.4.0 — 2026-12-05
 
 ### Added

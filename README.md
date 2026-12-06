@@ -37,3 +37,7 @@ python3 tools/text_to_blocks.py tools/sources/FILE.txt tools/content/BOOK/NN-cha
 ```
 
 Then point an entry in `tools/seed_overrides.json` at the file (`books[].chapters[].file`, `posts_add[]` or `pages_replace`) and rebuild the seed.
+
+## Book text from scanned PDFs
+
+`tools/christian_ethics/` converts the scanned *Christian Ethics* into the chapter files in `content/books/christian-ethics/`. `build.py` reads the Tesseract hOCR, finds the superscript note numbers on the page images and writes the unrepaired chapters to `tools/sources/christian-ethics/`; `post.py` applies the repairs and records each one in `tools/sources/fixes.json`. See `tools/christian_ethics/README.md` for the steps.
