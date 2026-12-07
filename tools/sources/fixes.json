@@ -1,5 +1,5 @@
 {
- "_note": "Repairs applied to the raw 2024 texts before conversion: characters lost in copying (shown as ?) and one scrambled passage. Each pair is [from, to]. Keys ending in \"(printed misspellings)\" list misspellings in the printed book itself, corrected on the owner's instruction (spelling only; wording and grammar are kept as printed).",
+ "_note": "Repairs applied to the raw 2024 texts before conversion: characters lost in copying (shown as ?) and one scrambled passage. Each pair is [from, to]. Keys ending in \"(printed misspellings)\" list misspellings in the printed book itself, corrected on the owner's instruction (spelling, and one misnumbered heading; wording and grammar are kept as printed).",
  "2024-what-is-islamic-english.txt": [],
  "2024-zionism-as-politics.txt": [
   [
@@ -91,6 +91,10 @@
   [
    "on the Jevel that",
    "on the level that"
+  ],
+  [
+   "[^2]: Wid: 21.",
+   "[^2]: Ibid., 2:1."
   ],
   [
    "“‘",
@@ -3171,6 +3175,10 @@
   [
    "underpriviledged",
    "underprivileged"
+  ],
+  [
+   "## IV. ETHICS OF CONSUMPTION",
+   "## V. ETHICS OF CONSUMPTION"
   ]
  ],
  "al-tawhid/13-the-principle-of-the-economic-order.md": [

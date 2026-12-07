@@ -83,6 +83,12 @@ def main():
         # misspellings printed in the book itself, corrected on the owner's instruction; logged apart from the OCR repairs
         printed = []
         text = wordfix(text, printed, manual.get('printed', {}).get('*', []), used)
+        # printed misprints in one file (e.g. a section misnumbered), as exact text
+        for a, b in manual.get('printed', {}).get(f, []):
+            if a not in text:
+                raise SystemExit('printed fix not found: %r' % a)
+            text = text.replace(a, b)
+            printed.append([a, b])
         if printed:
             seen = {}
             for a, b in printed:

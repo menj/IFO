@@ -3,8 +3,9 @@
 ## 1.5.1 — 2026-12-06
 
 ### Changed
-- *Christian Ethics*: the misspellings printed in the book ("Chirstianity", "Isreal", "Rienhold" and about ninety more) are corrected, spelling only, and a further sixteen OCR slips are repaired ("te freedom", "brute foree", "New Y ork"…). Both are listed in `tools/sources/fixes.json`, the misspellings apart.
-- `AGENTS.md`: printed misspellings are corrected from now on; wording and grammar stay as published.
+- *Christian Ethics*: the misspellings printed in the book ("Chirstianity", "Isreal", "Rienhold" and about ninety more) are corrected, spelling only, and a further seventeen OCR slips are repaired ("te freedom", "brute foree", "New Y ork", and the Introduction's note 2, "Wid: 21.", which the page prints as "Ibid., 2:1."). Both are listed in `tools/sources/fixes.json`, the misspellings apart.
+- *Al Tawhid*, chapter XI: the misnumbered heading "IV. Ethics of Consumption" is corrected to V, as in the book's contents.
+- `AGENTS.md`: printed misspellings and misnumbered headings are corrected from now on; wording and grammar stay as published.
 
 ### Added
 - *Al Tawhid: Its Implications for Thought and Life*: the full text of the second edition (1992), all seventeen sections (Introduction to the Second Edition, Preface, Chapters I–XIII, References, Glossary of Terms of Foreign Origin), with their 393 notes, taken from the scanned PDF. The Arabic of the Quranic verses in the notes is left out; their English renderings and references are kept. OCR repairs are listed in `tools/sources/fixes.json`; the unrepaired OCR output is in `tools/sources/al-tawhid/`. Misspellings printed in the book itself are corrected too (spelling only), and listed apart.

@@ -242,7 +242,7 @@ The third and final principle of metareligion according to Schweitzer is the ext
 
 [^1]: The Acts 1:3.
 
-[^2]: Wid: 21.
+[^2]: Ibid., 2:1.
 
 [^3]: “This scripture must needs have been fulfilled.” (Ibid., 1:16).
 

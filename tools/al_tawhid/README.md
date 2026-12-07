@@ -30,7 +30,7 @@ Work in an empty folder with the PDF saved as `tw.pdf` and linked as `work/ce.pd
 
 ## Rules and limits
 
-The wording is the book's. OCR errors are corrected, and so are the misspellings printed in the book itself (e.g. "apolegetics" → apologetics, "Guatama" → Gautama, "Niebur" → Niebuhr), on the owner's instruction: they are the `"printed"` list in `manual_text.json`, logged in `fixes.json` under `al-tawhid/<file> (printed misspellings)`. Grammar and wording are not changed, nor is the heading "IV. ETHICS OF CONSUMPTION" (the contents list it as V).
+The wording is the book's. OCR errors are corrected, and so are the misspellings printed in the book itself (e.g. "apolegetics" → apologetics, "Guatama" → Gautama, "Niebur" → Niebuhr), on the owner's instruction: they are the `"printed"` list in `manual_text.json`, logged in `fixes.json` under `al-tawhid/<file> (printed misspellings)`. The misnumbered heading "IV. ETHICS OF CONSUMPTION" is corrected to V, as the contents list it (a per-file entry under `"printed"`). Grammar and wording are not changed.
 
 - The Arabic is left out; the English rendering and the verse reference of each quotation are kept.
 - Transliteration marks (ā, ī, ū, ḥ, ṣ, ṭ, ẓ) are lost in OCR at this scan's resolution and are not restored; ʿayn and hamza appear as ‘ and ’ where the OCR kept them. Italics are not marked.
