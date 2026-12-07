@@ -134,6 +134,8 @@ function ifo_option_defaults() {
 		'legacy_video_meta'     => 1,
 		'redirect_news'         => 1,
 		'strip_category_base'   => 1,
+		// Structured data.
+		'schema_markup'         => 1,
 		// Content seed.
 		'seed_on_activate'      => 1,
 		'book_files_auto'       => 1,
@@ -181,6 +183,8 @@ function ifo_flag( $key ) {
 		'legacy_video_meta'     => 1,
 		'redirect_news'         => 1,
 		'strip_category_base'   => 1,
+		// Structured data.
+		'schema_markup'         => 1,
 		'seed_on_activate'      => 1,
 		'book_files_auto'       => 1,
 	);
@@ -272,7 +276,7 @@ function ifo_sanitize_options( $input ) {
 		$out[ $k ] = isset( $in[ $k ] ) ? absint( $in[ $k ] ) : 0;
 	}
 
-	$checks = array( 'show_pennant', 'features_numbered', 'disable_app_passwords', 'disable_xmlrpc', 'hide_generator', 'disable_file_edit', 'block_user_enum', 'legacy_shortcodes', 'legacy_video_meta', 'redirect_news', 'strip_category_base', 'seed_on_activate', 'book_files_auto' );
+	$checks = array( 'show_pennant', 'features_numbered', 'disable_app_passwords', 'disable_xmlrpc', 'hide_generator', 'disable_file_edit', 'block_user_enum', 'legacy_shortcodes', 'legacy_video_meta', 'redirect_news', 'strip_category_base', 'seed_on_activate', 'book_files_auto', 'schema_markup' );
 	foreach ( $checks as $k ) {
 		$out[ $k ] = empty( $in[ $k ] ) ? 0 : 1;
 	}

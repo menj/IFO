@@ -1,5 +1,41 @@
 # Changelog
 
+## 1.8.0 — 2026-12-07
+
+### Added
+- Structured data (schema.org JSON-LD) on every page, in one connected `@graph`:
+  - Organization (name, logo, public email and phone from the footer) and WebSite (with a site-search SearchAction).
+  - The page itself:
+    - WebPage on the front page, posts and pages.
+    - CollectionPage on archives and /books/.
+    - SearchResultsPage on search results.
+    - ContactPage wherever the contact form appears.
+    - ItemPage on books and chapters.
+  - A BreadcrumbList for every page except the front page.
+  - Article for posts. It carries the guest author; posts from the old site without one are credited to the site. It also carries categories, tags, image and word count.
+  - Book and Chapter for books:
+    - Authors as separate Person entities. Isma'il and Lois Lamya' al-Faruqi each keep one identity across the site.
+    - Subtitle, year, publisher, ISBN, cover, summary.
+    - The PDF as a MediaObject.
+    - The chapters in order.
+  - An ItemList of what an archive, the blog or search results list.
+  - A VideoObject for the front-page video and for featured videos saved by the old Newspaper theme.
+  - A Person for the hero (name, Arabic name, portrait, introduction).
+- Rank Math: while its Schema module is on, Rank Math owns the site, page, article and breadcrumb entities. The theme only adds Book, Chapter, ItemList, VideoObject and the hero Person to Rank Math's own graph, through `rank_math/json_ld`. It links them to Rank Math's page entity, fills that page's `mainEntity` or `about` only where Rank Math left them empty, and never replaces anything Rank Math outputs. A Book or Chapter set up in Rank Math takes precedence over the theme's. With Yoast, AIOSEO or SEOPress the theme prints only those same theme-only entities.
+- IFO Options → Structured Data: an on/off switch, and a note saying which mode is in use.
+
+### Changed
+- Book and Chapter data moves from `inc/books.php` to `inc/schema.php`. It is now part of the page graph and has more fields. The `ifo_book_schema` filter still switches it off.
+- The opening-paragraph summary used for book meta descriptions is now `ifo_text_summary()`, shared with the structured data. The old theme's video lookup is now `ifo_legacy_video_url()`.
+
+## 1.7.1 — 2026-12-07
+
+### Security
+- Book structured data (JSON-LD): `<`, `>` and `&` in titles and book fields are now escaped, so a title cannot close the `<script>` element it is printed in.
+- Featured video from the old theme (`td_post_video`): stored data is decoded without creating PHP objects (no object injection through post meta).
+- Book files: the automatic import check on admin pages now runs only for users who can manage theme options. Before, logged-out requests to `admin-post.php` could also start it.
+- IFO Options: the tab named in the page address is checked before it is used as a selector.
+
 ## 1.7.0 — 2026-12-07
 
 ### Added
