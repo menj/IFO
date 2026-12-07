@@ -20,6 +20,8 @@ WORK = os.environ.get('JG_WORK', 'jg')
 _ABBYY = None
 DIGITLIKE = re.compile(r'^[0-9lIi|!?*^°\'’"‘“”`~,.:;)(\]\[}{-]{1,4}$')
 TESS_SWAPS = {('v', 'p'), ('a', 'q'), ('o', 'q'), ('n', 'p'), ('V', 'P')}
+# pages where the rule is typed into a line of text and is found by hand
+RULE_AT = {195: 2888, 259: 2965}
 SUPCH = set('0123456789lIi|!?*^°\'’"‘“”`~')
 
 
@@ -80,7 +82,7 @@ class Page:
             self.number = ls[0]['text'].strip()
             ls.pop(0)
         top = ls[0]['y0'] if ls else 0
-        self.rule = find_rule(img, self.left, top + 150)
+        self.rule = RULE_AT.get(p) or find_rule(img, self.left, top + 150)
         self.body = [l for l in ls if self.rule is None or l['y1'] < self.rule]
         self.notes = [l for l in ls if self.rule is not None and l['y0'] > self.rule]
         # ABBYY words in image coordinates
@@ -115,6 +117,8 @@ class Page:
         x0, y0, x1, y1 = w['bbox']
         base = l['base'](x0)
         xh = l['xh'] or 30
+        if self.rule is not None and 0 <= self.rule - base <= xh + 5:
+            return False  # the rule typed close under the last line of text (p. 259)
         band = self.ink[int(base + 2):int(base + 0.9 * xh), x0:x1]
         if band.size == 0 or x1 - x0 < 8:
             return False
@@ -173,12 +177,23 @@ def parse_notes(pg):
     for l in pg.notes:
         ind = l['x0'] - pg.left
         first = l['words'][0]['text']
-        starts = ind > 25 and (DIGITLIKE.match(first) or raised_tail(l, l['words'][0]))
+        # a note's first line is indented about two hundred pixels; its other lines start at the margin
+        starts = ind > 100
         if starts or not notes:
             notes.append([first if starts else None, [l]])
         else:
             notes[-1][1].append(l)
     return notes
+
+
+def ink_base(pg, l):
+    """The baseline of a line of type, from the image: the lowest row where the line's ink is still dense."""
+    y0, y1 = l['y0'], l['y1'] + 4
+    prof = pg.ink[y0:y1, l['x0']:l['x1']].mean(axis=1)
+    if prof.size == 0 or prof.max() == 0:
+        return l['base'](l['x0'])
+    dense = np.where(prof >= 0.3 * prof.max())[0]
+    return y0 + dense[-1]
 
 
 def raised_blobs(pg):
@@ -189,11 +204,12 @@ def raised_blobs(pg):
     from scipy import ndimage
     out = []
     body = [l for l in pg.body if len(l['text'].replace(' ', '')) > 4]
-    xh = statistics.median([l['xh'] for l in body if l['xh']] or [30])
+    xh = statistics.median([l['xh'] for l in body if l['xh']] or [27])
+    bases = [ink_base(pg, l) for l in body]
     for i, l in enumerate(body):
-        base = l['base'](l['x0'])
-        top = body[i - 1]['base'](l['x0']) + 0.7 * xh if i else base - 3.5 * xh
-        bot = base - 0.5 * xh  # letters reach down to here; a component touching this edge is text
+        base = bases[i]
+        top = bases[i - 1] + 0.7 * xh if i else base - 3.5 * xh
+        bot = base - 0.3 * xh  # letters reach down to here; a component touching this edge is text
         if bot - top < 1.6 * xh:
             continue  # single-spaced lines: no room for a raised number
         y0, y1 = int(top), int(bot)
