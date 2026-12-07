@@ -9,6 +9,9 @@
 	var $panels = $( '.ifo-panel' );
 
 	function activate( slug, focus ) {
+		if ( ! /^[a-z0-9_-]+$/.test( String( slug ) ) ) {
+			return;
+		}
 		var $tab = $tabs.filter( '[data-tab="' + slug + '"]' );
 		if ( ! $tab.length ) {
 			return;

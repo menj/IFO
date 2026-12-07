@@ -563,7 +563,9 @@ add_action(
 add_action(
 	'admin_init',
 	static function () {
-		if ( wp_doing_ajax() || ! ifo_flag( 'book_files_auto' ) || get_transient( 'ifo_book_files_running' ) ) {
+		// admin_init also fires for logged-out requests to admin-post.php, so only
+		// signed-in theme managers trigger the check.
+		if ( wp_doing_ajax() || ! current_user_can( 'edit_theme_options' ) || ! ifo_flag( 'book_files_auto' ) || get_transient( 'ifo_book_files_running' ) ) {
 			return;
 		}
 		if ( get_option( 'ifo_book_files_signature' ) === ifo_book_files_signature() ) {

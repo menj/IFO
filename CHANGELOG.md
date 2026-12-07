@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.7.1 — 2026-12-07
+
+### Security
+- Book structured data (JSON-LD): `<`, `>` and `&` in titles and book fields are now escaped, so a title cannot close the `<script>` element it is printed in.
+- Featured video from the old theme (`td_post_video`): stored data is decoded without creating PHP objects (no object injection through post meta).
+- Book files: the automatic import check on admin pages now runs only for users who can manage theme options. Before, logged-out requests to `admin-post.php` could also start it.
+- IFO Options: the tab named in the page address is checked before it is used as a selector.
+
 ## 1.7.0 — 2026-12-07
 
 ### Added

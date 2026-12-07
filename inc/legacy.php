@@ -87,7 +87,10 @@ if ( ifo_flag( 'legacy_video_meta' ) ) {
 				return $html;
 			}
 			$meta = get_post_meta( get_the_ID(), 'td_post_video', true );
-			$meta = maybe_unserialize( $meta );
+			// Stored data from the old theme: decode it without creating objects.
+			if ( is_string( $meta ) && is_serialized( $meta ) ) {
+				$meta = @unserialize( trim( $meta ), array( 'allowed_classes' => false ) ); // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions, WordPress.PHP.NoSilencedErrors
+			}
 			$url  = is_array( $meta ) && ! empty( $meta['td_video'] ) ? $meta['td_video'] : '';
 			if ( ! $url ) {
 				return $html;
