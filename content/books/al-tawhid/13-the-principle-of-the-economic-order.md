@@ -6,7 +6,7 @@ Muhammad Iqbal, the spiritual founder of Pakistan, is credited with the honor of
 
 Several centuries before the Prophet Muhammad (SAAS), Jesus conveyed a divine message in which the proposition, “Man does not live by bread alone,” was of prime importance.[^5] Matthew and Luke, the writers of the Gospels ascribed to them, have linked this proposition of Jesus to a question by Satan testing Jesus’ power, allegedly as “Son of God,” to turn the stones of the desert into bread in a moment of weakness since he was hungry after a fast of forty days in the wilderness. The attempt to link this statement with Jesus’ being the Son of God is so mal-a-propos that it does not need to divert our attention from the statement itself which is beautiful and valid without Satan’s challenge. To a man who has fasted forty days as Matthew claims with no little exaggeration, readymade bread would be the ultimate challenge, not the sonship of God. Let us note that Jesus’ answer as reported by Matthew and Luke was not a straight denial of the proposition that man does live by bread, but of the qualified assertion that man lives by bread alone.
 
-Had Jesus’ denial been outright denial, and hence, a condemnation of material life itself, this would not have been a pronouncement of a Semitic mind. Rather, it would have been the judgement of a Hellenic and wholly converted against itself, for having first identified divinity with nature, and having then been disappointed and frustrated with its own creation, the Homeric mind turned against itself in Gnosticism, the opposite extreme, and asserted a spirituality utterly opposed to and disparate from nature and matter.[^6] Other passages in the Gospels which express such total condemnation of the material world, notably Matthew 6:11 ff, were dictated by Gnostic attitudes. The statement in question, however, preserved a moral balanace typical of din al fitrah, for it sought to condemn not the material, but the violation of the moral. It simply denied that man lives by bread alone. Hence, it represents a singular Semitic, probably prophetic, attitude in a Hellenic world.
+Had Jesus’ denial been outright denial, and hence, a condemnation of material life itself, this would not have been a pronouncement of a Semitic mind. Rather, it would have been the judgement of a Hellenic and wholly converted against itself, for having first identified divinity with nature, and having then been disappointed and frustrated with its own creation, the Homeric mind turned against itself in Gnosticism, the opposite extreme, and asserted a spirituality utterly opposed to and disparate from nature and matter.[^6] Other passages in the Gospels which express such total condemnation of the material world, notably Matthew 6:11 ff, were dictated by Gnostic attitudes. The statement in question, however, preserved a moral balance typical of din al fitrah, for it sought to condemn not the material, but the violation of the moral. It simply denied that man lives by bread alone. Hence, it represents a singular Semitic, probably prophetic, attitude in a Hellenic world.
 
 In the hands of the Christians of history, however, this statement of Jesus became the cornerstone of an antimaterialist ideology. It grew to a total condemnation of matter, of the world, of history. It developed an isolationist ethic of asceticism, of political cynicism, of monasticism. It became the war cry of a new religiosity, which transformed the religion of Jesus into Christianism, the religion of Paul, Athanasius, Tertullian, Augustine, of the imperial Roman Church.[^7]
 
@@ -78,7 +78,7 @@ Life on this planet is made felicitous or miserable by the attitudes and deeds o
 
 ## II. UNIVERSALISM OF THE ISLAMIC ECONOMIC ORDER
 
-The foregoing stand of Islam on the goodness and necessity of the material, unique among the religions or ideologies the world has seen, is not for the benefit of any group to the exclusion of others. Nor is it meant by Islam to benefit any group more than any other. The exhortation to rise, to change one’s material conditions, to work hard and to seek the abundant life, to usufruct nature and enjoy the goodly things of creation, is addressed to all humanity. The universal pax Islamica would come to naught unless it brings about a happier life for all. Its claims would ning hollow unless it seeks to improve the material conditions of the people; — indeed, unless it does so. For there is little justification for changing one’s spiritual and/or political state if the miseries of life on this earth continue unchanged. If, according to Islam, the material and the spiritual are connected, it follows that they are so for everybody, and that changes for the better on the spiritual or political level should show visible effects on the material. Any discrepancy or shortcoming anywhere would vitiate the whole system, but first, the very transcendence of God. Divine transcendence does not permit any differentiation between human creatures as objects of divine care or ethical normativeness; or as recipients of God’s bounty independently of their personal efforts.[^35]
+The foregoing stand of Islam on the goodness and necessity of the material, unique among the religions or ideologies the world has seen, is not for the benefit of any group to the exclusion of others. Nor is it meant by Islam to benefit any group more than any other. The exhortation to rise, to change one’s material conditions, to work hard and to seek the abundant life, to usufruct nature and enjoy the goodly things of creation, is addressed to all humanity. The universal pax Islamica would come to naught unless it brings about a happier life for all. Its claims would ring hollow unless it seeks to improve the material conditions of the people; — indeed, unless it does so. For there is little justification for changing one’s spiritual and/or political state if the miseries of life on this earth continue unchanged. If, according to Islam, the material and the spiritual are connected, it follows that they are so for everybody, and that changes for the better on the spiritual or political level should show visible effects on the material. Any discrepancy or shortcoming anywhere would vitiate the whole system, but first, the very transcendence of God. Divine transcendence does not permit any differentiation between human creatures as objects of divine care or ethical normativeness; or as recipients of God’s bounty independently of their personal efforts.[^35]
 
 From this major premise of Islam's implication for the economic order, two main principles follow: First, that no individual or group may exploit another; and second, that no group may insulate and separate itself from the rest of mankind with a few restricting their economic condition to themselves, be it one of misery or of affluence. Human nature predisposes the needy to remove the isolating walls preventing them from sharing the well-being of the affluent. It is hence unlikely that they would uphold or practice isolationism. Even if they did, the decision could hardly be that of the suffering masses. It would rather be that of their rulers exploiting them for the benefit of the few. Since the masses are in that case the exploited, their condition of isolation must be temporary, and would soon be the object of revolution.
 
@@ -144,7 +144,7 @@ Beyond the foregoing, al tawhid laid down the principle that the Islamic state s
 
 [^6]: Hans Jonas, The Gnostic Religions, (Boston: Beacon Press, 1958), p. 46.
 
-[^7]: See the author's Christian Ethics, part Il.
+[^7]: See the author's Christian Ethics, part II.
 
 [^8]: Isma‘il R. al Faruqi, Historical Atlas... pp. 237-8.
 
@@ -206,9 +206,9 @@ Beyond the foregoing, al tawhid laid down the principle that the Islamic state s
 
 [^37]: Ismail ‘Abd Allah, World Chaos or a New Order: A Third World View, “World Faiths and the New World Order” eds. Joseph Gremillion and William Ryan (Washington: The Interreligious Peace Colloquium, 1978), pp. 48-68.
 
-[^38]: This century has witnessed numerous revolutions of the underpriviledged against their capitalist exploiters. The next century is certain to see more.
+[^38]: This century has witnessed numerous revolutions of the underprivileged against their capitalist exploiters. The next century is certain to see more.
 
-[^39]: When a village/city/community has beome ripe for destruction, its aristocracy is allowed to spread corruption and thus bring about the total destruction due (17:16).
+[^39]: When a village/city/community has become ripe for destruction, its aristocracy is allowed to spread corruption and thus bring about the total destruction due (17:16).
 
 [^40]: Al Murshid, s.v.
 
@@ -242,7 +242,7 @@ Beyond the foregoing, al tawhid laid down the principle that the Islamic state s
 
 [^55]: This is an obvious implication of the Quranic commands to act, to rule or judge with justice (‘adl, gist, negation of zulm, and their derivatives). See also The Muslim World and the Future Economic Order (London: The Islamic Council of Europe, 1979), especially part II, pp. 35 ff.
 
-[^56]: Thoughts on Islamic Economics (Dacca, Bangladesh: Islamic Economics Research Bureau, 1979), chaps. 1-4, on “Distributon of Wealth.”
+[^56]: Thoughts on Islamic Economics (Dacca, Bangladesh: Islamic Economics Research Bureau, 1979), chaps. 1-4, on “Distribution of Wealth.”
 
 [^57]: They ask what portion of their wealth they should spend in charity. Answer- What remains after you have covered the necessities (2:219).
 

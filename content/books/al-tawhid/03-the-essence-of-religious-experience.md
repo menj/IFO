@@ -88,7 +88,7 @@ To be a Muslim is precisely to perceive God alone (that is, the Creator, and not
 
 [^12]: And I [Allah] have not created the jinn and humans but to serve Me (51:56).
 
-[^13]: Tt is Allah Who created life and death that you may prove yourselves worthy in your deeds (or, that you may excel one another by deeds of righteousness). (67:2).
+[^13]: It is Allah Who created life and death that you may prove yourselves worthy in your deeds (or, that you may excel one another by deeds of righteousness). (67:2).
 
 [^14]: There is no compulsion in religion. Truth and righteousness are henceforth manifestly distinguished from their opposites (2:256). Then whosoever will, let him believe, and whosoever will let him disbelieve (18:29).
 
@@ -98,7 +98,7 @@ To be a Muslim is precisely to perceive God alone (that is, the Creator, and not
 
 [^17]: Have We not created for men their eyes, their tongues and lips? Have we not granted them their senses of orientation? (90:8-10). Allah has indeed made all that is in heaven and earth subservient to humankind (45:13)... It is He indeed Who made the earth men's dwelling place; Who made for you roads thereby you may find guidance (to destinations) (43:10).
 
-[^18]: M.M. al Zubaydi, Taj al ‘Arus (Dar Maktabat al Hayah, 1965), sv. “f-I-h? vol. 2, 199
+[^18]: M.M. al Zubaydi, Taj al ‘Arus (Dar Maktabat al Hayah, 1965), s.v. “f-l-h,” vol. 2, 199
 
 [^19]: On that day [the Day of Judgment], all people will be resurrected and shown their own deeds. Whoever does an atom's weight of good will behold it then, and whoever does an atom's weight in evil, it will be reckoned unto him with equal precision (99:6-8).
 
@@ -132,7 +132,7 @@ To be a Muslim is precisely to perceive God alone (that is, the Creator, and not
 
 [^34]: This is what Islam understands by the idea of hisab. Yawm al Hisab is the Day of Judgment. The idea that Allah (SWT) is going to “reckon” (to do hisab) with humans is ubiquitous in the Qur'an and it may be said to be the very foundation of the whole moral/religious system.
 
-[^35]: Any casual reading of the Qur'anic surah(s) revealed in Makkah will confirm this understanding of Allah's relation to man as covenantal, It is equally the understanding of all previous prophets and their followers. The same covenantal spirit provides the religious and moral foundation of the ancients. It is evident in Mesopotamia’s Enuma Elish and the codes of law of Lippit Ishtar and Hammurabi. See James B. Pritchard, Ancient Near Eastern Texts (Princeton: Princeton University Press, 1955).
+[^35]: Any casual reading of the Qur'anic surah(s) revealed in Makkah will confirm this understanding of Allah's relation to man as covenantal, It is equally the understanding of all previous prophets and their followers. The same covenantal spirit provides the religious and moral foundation of the ancients. It is evident in Mesopotamia’s Enuma Elish and the codes of law of Lipit Ishtar and Hammurabi. See James B. Pritchard, Ancient Near Eastern Texts (Princeton: Princeton University Press, 1955).
 
 [^36]: And turn yourself to primordial religion as a hanif, true to the innate religion with which Allah endowed al! humans. Immutable is Allah's creation. It is the true and valuable religion, but most people do not know (30;30).
 

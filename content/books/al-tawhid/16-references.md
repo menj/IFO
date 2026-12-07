@@ -16,7 +16,7 @@ Barth, Karl. Church Dogmatics, tr. G. W. Bromley and T. F. Torrence (London: T.&
 
 Bell, Norman W. and Vogel, Ezra F. eds. The Family (Glencoe, IL: The Free Press, 1960).
 
-Battenson, Henry. Documents of the Christian Church (London: Oxford University Press, 1956).
+Bettenson, Henry. Documents of the Christian Church (London: Oxford University Press, 1956).
 
 Brhadaranyaka Upanisad. 3.7.3.
 
@@ -24,7 +24,7 @@ Buber, Martin. On Judaism (New York: Schocken Books, 1972).
 
 Al Bukhari, Muhammad ibn Isma‘il, al Jami‘al Sahih.
 
-Clemen, Carl. Primitive Christianity and Its Non-Jewish Sources, tr. Robert G. Nisbert (Edinburgh: T.&T. Clark, 1912).
+Clemen, Carl. Primitive Christianity and Its Non-Jewish Sources, tr. Robert G. Nisbet (Edinburgh: T.&T. Clark, 1912).
 
 Cox, Harvey, The Secular City (New York: Macmillan, 1956).
 
@@ -72,7 +72,7 @@ Haykal, Muhammad Husayn. Al Faruqi ‘Umar (Cairo: Matba‘at Misr, 1364).
 
 Haykal, Muhammad Husayn. The Life of Muhammad, tr. Isma‘ll R. Al Faruqi (Indianapolis: American Trust Publications, 1976).
 
-Hiriyanna, M. Outlines of Indian Philisophy (London: Allen and Unwin, 1961, 1st. ed., 1932).
+Hiriyanna, M. Outlines of Indian Philosophy (London: Allen and Unwin, 1961, 1st. ed., 1932).
 
 Hitti, Philip K. History of the Arabs (London: Macmillan Co., 1963).
 
@@ -110,13 +110,13 @@ Kaufmann, Walter, Nietzsche: Philosopher, Psychologist, Antichrist (Princeton: P
 
 Kenkel, William F. The Family in Perspective (New York: Meredith Corporation, 1973).
 
-Khallaf, ‘Abd al Wahhab. ‘T/m Usul al Fiqh (Cairo: Dar al Qalam, 1392/1972).
+Khallaf, ‘Abd al Wahhab. ‘Ilm Usul al Fiqh (Cairo: Dar al Qalam, 1392/1972).
 
 Larrabee, Harold A. Reliable Knowledge (New York: Houghton Mifflin Company, 1945).
 
 Lewis, C. I. Analysis of Knowledge and Valuation (La Salle: The Open Court Publishing Co., 1946).
 
-MacNeil, William. The Rise of the West (Chicago: Chicago Univesity Press, 1964),
+MacNeil, William. The Rise of the West (Chicago: Chicago University Press, 1964),
 
 Merton, Robert K. Social Theory and Social Structure (Glencoe, IL: The Free Press, 1962).
 
@@ -144,7 +144,7 @@ Niebuhr, Reinhold, Moral Man and Immoral Society (New York: Scribner’s, 1955).
 
 Niebuhr, Reinhold, The Nature and Destiny of Man: A Christian Interpretation (New York: Scribner, 1941).
 
-Nietzche, Friedrich, Works, tr. and ed. Walter Kaufmann (New York: The Viking Press, 1954).
+Nietzsche, Friedrich, Works, tr. and ed. Walter Kaufmann (New York: The Viking Press, 1954).
 
 Noss, John B. Man's Religions (New York: Macmillan, 1974).
 
@@ -164,7 +164,7 @@ Santayana, George. Skepticism and Animal Faith (New York: Scribner's, 1923).
 
 Saqr, Muhammad. Al Iqtisad al Islami (Jeddah; Al Ma‘had al ‘Alami li Abhath al Iqtisad al Islami, 1980).
 
-Schleiemacher, Friedrich, D. Religion-Speeches to its Cultural Despisers, tr. John Oman (New York: Harper and Brothers, Publishers, 1958).
+Schleiermacher, Friedrich, D. Religion-Speeches to its Cultural Despisers, tr. John Oman (New York: Harper and Brothers, Publishers, 1958).
 
 Schopenhauer, Arthur, The World as Will and Idea, tr. R. B. Haldane and J. Kemp (London: Routledge and Kegan Paul Limited).
 
@@ -172,7 +172,7 @@ Al Shahristani, Muhammad ‘Abd al Karim. A/ Milal wa al Nihal (Cairo: Al Azhar 
 
 St. Augustine. “Against Two Letters of the Pelagians,” Nicene and Post Nicene Fathers, First Series vol. 5 (Grand Rapids, Michigan: Wm. B. Eerdmans Publishing Co., 1978),
 
-St. Augustine. “De Diversi Quaestionibus, Ad Simplicianum.” St. Augustine. The Enchiridion, A Select Library of the Nicene and Post-Nicene Fathers of the Christian Church, First Series eds. Philip Schaff (Grand Rapids: Wm. B. Eerdmans, 1978).
+St. Augustine. “De Diversis Quaestionibus, Ad Simplicianum.” St. Augustine. The Enchiridion, A Select Library of the Nicene and Post-Nicene Fathers of the Christian Church, First Series eds. Philip Schaff (Grand Rapids: Wm. B. Eerdmans, 1978).
 
 Al Tawhidi, Abu Hayyan. Risalah fi ‘Ilm al Kitabah. An unpublished MS, Cairo University Library.
 

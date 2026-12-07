@@ -75,11 +75,19 @@ def main():
     fixes = json.load(open(fixes_path))
     used = set()
     for f in sorted(os.listdir(rawdir)):
-        if not re.match(r'\d\d-.*\.md$', f):
+        if not re.match(r'\d\d-.*\.md$', f) or f == 'printed':
             continue
         text = open(os.path.join(rawdir, f)).read()
         text, pairs = repair(text, manual.get(f, []))
         text = wordfix(text, pairs, manual.get('*', []), used)
+        # misspellings printed in the book itself, corrected on the owner's instruction; logged apart from the OCR repairs
+        printed = []
+        text = wordfix(text, printed, manual.get('printed', {}).get('*', []), used)
+        if printed:
+            seen = {}
+            for a, b in printed:
+                seen[(a, b)] = seen.get((a, b), 0) + 1
+            fixes[os.environ.get('BOOK', 'christian-ethics') + '/' + f + ' (printed misspellings)'] = [[a, b] if n == 1 else [a, b, n] for (a, b), n in seen.items()]
         open(os.path.join(outdir, f), 'w').write(text)
         # collapse identical mechanical repairs into one entry with a count
         seen = {}
@@ -88,7 +96,7 @@ def main():
             seen[(a, b)] += 1
         fixes[os.environ.get('BOOK', 'christian-ethics') + '/' + f] = [[a, b] if n == 1 else [a, b, n] for (a, b), n in seen.items()]
         print(f, len(pairs), 'repairs')
-    unused = [a for a, _ in manual.get('*', []) if a not in used]
+    unused = [a for a, _ in manual.get('*', []) + manual.get('printed', {}).get('*', []) if a not in used]
     if unused:
         raise SystemExit('word fixes not found: %r' % unused)
     json.dump(fixes, open(fixes_path, 'w'), ensure_ascii=False, indent=1)

@@ -82,7 +82,7 @@ Combining elements of Egyptian and Greek religions, of Mithraism and Near Easter
 
 It was a refreshing clarification that Islam achieved. It put aside both claims of India and Egypt which identified the absolute with the world, the Creator with the creature, whether to the advantage of the creature as in Egypt and ancient Greece, or to that of the “creator” as in India. It reaffirmed the ancient Mesopotamian vision of the utter desperateness of Creator and creature, and of man as servant in the manor of God. Benefitting from history, Islam's reaffirmation was to be a crystallization of this ancient Mesopotamian wisdom as well.[^22]
 
-[^1]: Isma‘il R. al Faruqi, “Jawhar al Hadarah al Islamiyah,” Al Muslim al Mu ‘asir, vol. 7, no, 27 (1901/1981), 1-27. This article was published along with “Critical Response” and “Response to the Response” in Al Islam wa al Hadarah (Riyadh: W.A.MLY. Publications, 1401/1981), vol. 2, 583-668.
+[^1]: Isma‘il R. al Faruqi, “Jawhar al Hadarah al Islamiyah,” Al Muslim al Mu‘asir, vol. 7, no, 27 (1901/1981), 1-27. This article was published along with “Critical Response” and “Response to the Response” in Al Islam wa al Hadarah (Riyadh: W.A.M.Y. Publications, 1401/1981), vol. 2, 583-668.
 
 [^2]: I have not created the jinn and humankind but to serve Me (51:56)... Unto every people We have sent a messenger to teach that service is due only to Allah, and that evil ought to be avoided (16:36)... Your Lord has prescribed that you shall serve none but Him (17:36)... Serve Allah and do not associate aught with Him (4:36)... Say [O Muhammad] to the people, “Come now, let me tell you what your Lord has prohibited, First, that you associate no god with Him” (6:151).
 
@@ -118,10 +118,10 @@ It was a refreshing clarification that Islam achieved. It put aside both claims 
 
 [^18]: It is Allah Who created everything and did so perfectly (32:7)... There is no flaw in Allah's creation, Look into if once, twice and more for any discrepancy or shortcoming. You will find none. Your quizzical sight will return to you humbled but convinced [of the perfection of Allah's creation] (67:3-4).
 
-[^19]: We have created what is on earth as ornament, an enjoyment to you, that We may lest who among them are best in condut. (18:7)... He created life and death that you may prove yourselves worthy in your deeds (67:2).
+[^19]: We have created what is on earth as ornament, an enjoyment to you, that We may lest who among them are best in conduct. (18:7)... He created life and death that you may prove yourselves worthy in your deeds (67:2).
 
 [^20]: O Sons of Adam! Put on your best ornaments when you go out to the mosque [for a communal prayer or function]. Eat and drink [of Allah's bounty], but do not go to excess. Allah does not love those who do so. Say: [O Muhammad], who prohibited the ornaments [the delicacies, beautiful things] which Allah provided for His servants? Say, Such belong in this very world to those who believe. And they will enjoy it once more in purity in the other world (7:31-32).
 
-[^21]: St. Augustine, “De Diversi Quaestionibus,” Ad Simplicianum, i.g., 1:4 and 10.
+[^21]: St. Augustine, “De Diversis Quaestionibus,” Ad Simplicianum, i.g., 1:4 and 10.
 
 [^22]: Ismail R. al Faruqi, Historical Atlas of the Religions of the World (New York: The Macmillan Co., 1974), “The Ancient Near East,” chaps. 1, 2 and 3.

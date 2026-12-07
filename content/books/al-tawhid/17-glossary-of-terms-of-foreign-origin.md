@@ -20,7 +20,7 @@ Akhirah, al: the other-world, the life after death.
 
 Al Amr bi al Ma'ruf wa al Nahy an al Munkar: the promotion of the good and prevention of evil.
 
-Al Agrabun Awla bi al Ma’‘ruf: relatives are more deserving of charity.
+Al Aqrabun Awla bi al Ma’‘ruf: relatives are more deserving of charity.
 
 Allah Alam: Allah knows better!
 
@@ -98,7 +98,7 @@ De jure: by right, from the law.
 
 Demut: humility.
 
-Denov issue, solution.
+Denouement: issue, solution.
 
 Depasse: exceeding, surpassing.
 
@@ -124,7 +124,7 @@ Esthetique: Aesthetic.
 
 Eudaemonia: an Aristotelian term: happiness as the result of an active life governed by reason.
 
-Ex cathedra:; with high authority.
+Ex cathedra: with high authority.
 
 Ex hypothesi: by speculation.
 
@@ -342,7 +342,7 @@ Nizam, al: the organizational and logistical apparatus capable of crystalizing d
 
 ## O
 
-OM: Om Mani Padue Hum; all hail the jewel in the lotus.
+OM: Om Mani Padme Hum; all hail the jewel in the lotus.
 
 Orthopraxies: the practical religion. lit. right actions.
 
@@ -366,7 +366,7 @@ Qadar, al: capacity for action.
 
 Al qawaid al kulliyah: general principles.
 
-Al qawaid al usuliyah al tashri‘iyah: the general principls of law making.
+Al qawaid al usuliyah al tashri‘iyah: the general principles of law making.
 
 Qawm, al: tribe.
 
@@ -398,7 +398,7 @@ Rerum natura: natural things.
 
 Riddah, al: apostasy.
 
-Rizq, al: God’s desposition of economic conditions.
+Rizq, al: God’s disposition of economic conditions.
 
 ## S
 
@@ -568,7 +568,7 @@ Zann, al: supposition, less than certain knowledge.
 
 Zawiyah, al: ten usrah(s).
 
-Zigurrat: a temple in the form of a pyramidal tower.
+Ziggurat: a temple in the form of a pyramidal tower.
 
 Zinah, al: pleasure, beauty.
 

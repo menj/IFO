@@ -42,7 +42,7 @@ In religion—and there can hardly be anything more important or prior in human 
 
 [^1]: Jews want miracles for proof, and Greeks look for wisdom. As for us, we proclaim the crucified Christ, a message that is offensive to the Jews and nonsense to the Gentiles. St. Paul, I Corinthians 1:22-23.
 
-[^2]: Friedrich D. Schleiemacher, Religion - Speeches to Its Cultural Despisers, tr. John Oman (New York: Harper and Brothers, Publishers, 1958) pp. 94 ff.
+[^2]: Friedrich D. Schleiermacher, Religion - Speeches to Its Cultural Despisers, tr. John Oman (New York: Harper and Brothers, Publishers, 1958) pp. 94 ff.
 
 [^3]: Rather if you only knew the truth with apodeictic certainty, you would then be convinced of the reality of hell as you would when beholding it with your very eyes (102:5-7).
 
@@ -50,7 +50,7 @@ In religion—and there can hardly be anything more important or prior in human 
 
 [^5]: Say, O Muhammad, the truth is now manifest: untruth is confuted, as it should be (17:81)... Truth has become [by this revelation] manifestly distinct from error (2:256).
 
-[^6]: Contrast this rationalism of Islam, its insistence on clear and distinct proofs, its admiration and promotion of knowledge and wisdom, its exhortation to science and the discovery of the patterns of Allah (SWT) in the whole of creation, in nature, in the sky, in the human psyche, with Paul's description of faith in Christianity in I Cornithians 1.
+[^6]: Contrast this rationalism of Islam, its insistence on clear and distinct proofs, its admiration and promotion of knowledge and wisdom, its exhortation to science and the discovery of the patterns of Allah (SWT) in the whole of creation, in nature, in the sky, in the human psyche, with Paul's description of faith in Christianity in I Corinthians 1.
 
 [^7]: I Corinthians 1:1-20.
 
@@ -58,7 +58,7 @@ In religion—and there can hardly be anything more important or prior in human 
 
 [^9]: O People who believe! Avoid suspicion of your fellows. Even a little suspicion is a crime (49:12).
 
-[^10]: For more analysis of this point, see this author's article and response in Al Hadarah al Islamiyah, chap ll, I.
+[^10]: For more analysis of this point, see this author's article and response in Al Hadarah al Islamiyah, chap. II, 1.
 
 [^11]: The knowledge of my Lord encompasses al] things. Will you not mind His commandments (6:80)... It is Allah Who created the seven heavens and the seven corresponding earths. His commandment permeates them all, that you may know that He is Omnipotent: that He knows each and every thing completely (65:12)... Your Lord knows better who strays from His path and who is rightly guided (6:117).
 

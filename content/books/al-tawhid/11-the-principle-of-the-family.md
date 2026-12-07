@@ -8,7 +8,7 @@ In Wester Europe and North America, movement into the great urban concentrations
 
 Anthropologists have also contributed to the downfall of the family institution by teaching that other forms of human association are possible and have been successful among animals and primitives. Their constant reference to the animal world when considering the human condition have brainwashed the people that differences from the animals are unnatural; and their deluge of speculative theories that deviant forms of human association, such as matriarchy, polyandry, etc., were once the rule, have contributed towards the family’s dislodgement from its traditional place of honor and necessity.
 
-Throughout the communist world and the West, the institution of the family has undergone radical change. Today, it stands inextricably associated with the general decay of society. It is affecting and being affected by the decline of morals, of social cohesion, of the continuity of traditions through the generations. Regardless of which is cause and which is effect, civilization and the family seem to be destined for rising together or falling together. The Muslim world and the rest of the Third World, insofar as they preserve their identity from the onslaught of communism and Western idealogies, are the only societies left where the family still keeps its place of honor. The Islamic institution stands the better chance to survive because it is buttressed by Islamic law, and determined by its close relation to al tawhid, the essence of Islamic religious experience,
+Throughout the communist world and the West, the institution of the family has undergone radical change. Today, it stands inextricably associated with the general decay of society. It is affecting and being affected by the decline of morals, of social cohesion, of the continuity of traditions through the generations. Regardless of which is cause and which is effect, civilization and the family seem to be destined for rising together or falling together. The Muslim world and the rest of the Third World, insofar as they preserve their identity from the onslaught of communism and Western ideologies, are the only societies left where the family still keeps its place of honor. The Islamic institution stands the better chance to survive because it is buttressed by Islamic law, and determined by its close relation to al tawhid, the essence of Islamic religious experience,
 
 ## II. THE FAMILY AS A CONSTITUTIVE UNIT OF SOCIETY
 
@@ -60,13 +60,13 @@ Her first task is to undergo training as an Islamic worker, to awaken her mind t
 
 [^3]: This is your ummah, one, united and integral, and I am your Lord. Therefore, serve Me (21:92)... Let there be of you an ummah which calls men to the good, commanding good deeds and prohibiting the evil. Those are the felicitous (3:104),
 
-[^4]: This is your ummah, one, united and indivisible. I am your only Lord. Fear Me. Nonetheless, people divide themselves into factions, each party rejoicing in its own position. But they will last in their delusion but a brief while (23:54)... The hearts of the unbelievers shake with frenzy and resentment, as in the days of al Jahiliyah (pre-Islam). But the hearts of Allah’s messenger and the believers rest in quiescence and reassurance. “For they were worthy of it and the people for it. And Allah is aware of everything.” Their position with which Allah has rightly charged them is the position of piety and righteouness (48:26).
+[^4]: This is your ummah, one, united and indivisible. I am your only Lord. Fear Me. Nonetheless, people divide themselves into factions, each party rejoicing in its own position. But they will last in their delusion but a brief while (23:54)... The hearts of the unbelievers shake with frenzy and resentment, as in the days of al Jahiliyah (pre-Islam). But the hearts of Allah’s messenger and the believers rest in quiescence and reassurance. “For they were worthy of it and the people for it. And Allah is aware of everything.” Their position with which Allah has rightly charged them is the position of piety and righteousness (48:26).
 
 [^5]: It is one of Allah's signs that He created out of yourselves spouses in whom to find quiescence, that He established between you and them love and compassion. For those who are rational, this is certainly a great sign of evidence (30:21).
 
 [^6]: Your wives are yours to enjoy in purity. Come unto them as and when you please, but do good deeds beforehand. Fear Allah and remember that you shall confront Him. Bring good tidings to the believers, O Prophet (2:223). And their husbands would do better to take them back in that case if they desire reconciliation. And they (women) have rights similar to those (of men) over them in kindness (2;228).
 
-[^7]: Treat your women well and be kind to them, for they are your partners and committed helpers. Remeber that you have taken them as your wives and enjoyed their flesh only under Allah's trust and with His permission” (Haykal, The Life of Muhammad, “Farewell Pilgrimage”, p. 486.
+[^7]: Treat your women well and be kind to them, for they are your partners and committed helpers. Remember that you have taken them as your wives and enjoyed their flesh only under Allah's trust and with His permission” (Haykal, The Life of Muhammad, “Farewell Pilgrimage”, p. 486.
 
 [^8]: As witness the large number of verses carrying the term qurba (2:77; 4:7, etc).
 
@@ -78,7 +78,7 @@ Her first task is to undergo training as an Islamic worker, to awaken her mind t
 
 [^12]: Their Lord responded to them that He will never permit any of their good deeds to be lost, whether done by males or females. They proceed one from another (3:195).
 
-[^13]: [O Women], Do not display yourselves as women of pre-Islam used to do (33:33)... [O Muhammad], Command male believers to lower their gazes to keep their chastity. Thal is the pure way befitting them. Lo! Allah is aware of what they do. Command female believers to lower their gazes as well, to keep their chastity, and not to display of their adornment save that which is (per force) apparent (24:30-31).
+[^13]: [O Women], Do not display yourselves as women of pre-Islam used to do (33:33)... [O Muhammad], Command male believers to lower their gazes to keep their chastity. That is the pure way befitting them. Lo! Allah is aware of what they do. Command female believers to lower their gazes as well, to keep their chastity, and not to display of their adornment save that which is (per force) apparent (24:30-31).
 
 [^14]: Ibid.
 
