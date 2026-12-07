@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.7.0 — 2026-12-07
+
+### Added
+- *On Justifying the Good* (Ph.D. dissertation, Indiana University, 1952): the full text of all ten sections (Abstract, Preface, Chapters I–VII and the Bibliography), with their 330 footnotes, taken from the microfilmed typescript. The microfilm vendor's line at the foot of every page is left out. The author's handwritten corrections on the typescript are followed. OCR repairs are listed in `tools/sources/fixes.json`; the unrepaired OCR output is in `tools/sources/on-justifying-the-good/`. Misspellings typed in the dissertation itself are corrected too (spelling only), and listed apart. The footnotes are numbered page by page in the typescript and through each chapter on the site. The two-column bibliography is transcribed from the page images.
+- The book's entry in the content seed (`on-justifying-the-good`, with its title page as the cover), so the importer creates its page.
+- `tools/justifying_good/`: the OCR conversion and repair scripts for the typescript (footnote rule, raised note numbers, underlining read as italics, the PDF's own text layer as a second reading), with the section headings and the corrections checked against the page images.
+
+### Changed
+- Book files: a numbered list starts at the number of its first item, so a list item set apart as its own paragraph ("2. …") keeps its printed number instead of restarting at 1. This also corrects the numbered sections in *Al Tawhid* (chapters X, XIII and XV) and *Christian Ethics*.
+- Book files: in Markdown, a line ending in two spaces keeps its line break (used for the bibliography and the formula legends).
+- The book converter version is raised, so existing chapters are rendered again with these rules.
+
 ## 1.6.0 — 2026-12-07
 
 ### Added

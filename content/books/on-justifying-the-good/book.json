@@ -1,0 +1,73 @@
+{
+ "book": "on-justifying-the-good",
+ "title": "On Justifying the Good",
+ "_note": "Isma'il Ragi el Faruqi's Ph.D. dissertation in philosophy, Indiana University, Summer 1952, from the typescript as microfilmed by University Microfilms. Order and titles follow its table of contents. pdf_page is the page of the scanned PDF where each section starts. The footnotes are numbered page by page in the typescript; here each note is named after the PDF page it stands on.",
+ "chapters": [
+  {
+   "slug": "abstract",
+   "title": "Abstract",
+   "pdf_page": 2
+  },
+  {
+   "slug": "preface",
+   "title": "Preface",
+   "pdf_page": 7
+  },
+  {
+   "part": "Introduction: Critical Study of the Problem of Justifying the Good in Some Philosophies"
+  },
+  {
+   "slug": "the-naturalistic-fallacy-and-the-dislocative-fallacy",
+   "title": "The Naturalistic Fallacy and the Dislocative Fallacy",
+   "label": "Chapter I",
+   "pdf_page": 26
+  },
+  {
+   "slug": "the-naturalistic-and-dislocative-fallacies-in-antiquity",
+   "title": "The Naturalistic and Dislocative Fallacies in Antiquity",
+   "label": "Chapter II",
+   "pdf_page": 80
+  },
+  {
+   "slug": "scholastic-realism",
+   "title": "Scholastic Realism",
+   "label": "Chapter III",
+   "pdf_page": 93
+  },
+  {
+   "slug": "contemporary-naturalism",
+   "title": "Contemporary Naturalism",
+   "label": "Chapter IV",
+   "pdf_page": 150
+  },
+  {
+   "part": "Text: The Epistemological Foundations of a Contemplative Value Theory"
+  },
+  {
+   "slug": "refutation-of-relativism",
+   "title": "Refutation of Relativism",
+   "label": "Chapter V",
+   "pdf_page": 185
+  },
+  {
+   "slug": "values-are-ideally-self-existent-essences",
+   "title": "Values Are Ideally Self-Existent Essences",
+   "label": "Chapter VI",
+   "pdf_page": 231
+  },
+  {
+   "slug": "on-the-testability-of-value-intuitions",
+   "title": "On the Testability of Value-Intuitions",
+   "label": "Chapter VII",
+   "pdf_page": 306
+  },
+  {
+   "part": ""
+  },
+  {
+   "slug": "bibliography",
+   "title": "Bibliography",
+   "pdf_page": 345
+  }
+ ]
+}

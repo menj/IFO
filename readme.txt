@@ -3,7 +3,7 @@ Contributors: menj
 Requires at least: 6.7
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.6.0
+Stable tag: 1.7.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -77,7 +77,7 @@ Each book folder needs a book.json listing its parts and chapters in order:
 File names: NN-<slug>.md, .txt or .html, where NN is the chapter's position in book.json counting chapters only (01, 02, 03 …), e.g. 03-introduction.md, 04-the-jewish-background-jewish-ethic.md. A "file" entry in book.json overrides the name.
 
 Formats (UTF-8):
-* Markdown (.md): blank line between paragraphs (line breaks inside a paragraph are joined); # or ## section heading, ### subsection, #### minor heading, ##### and ###### further levels; "> " quotations; *italic*, **bold**, [link](url); "-" or "1." lists.
+* Markdown (.md): blank line between paragraphs (line breaks inside a paragraph are joined, except after a line ending in two spaces, which keeps its break); # or ## section heading, ### subsection, #### minor heading, ##### and ###### further levels; "> " quotations; *italic*, **bold**, [link](url); "-" or "1." lists (a numbered list starts at the number of its first item, so a list item set apart as its own paragraph keeps its number).
 * Plain text (.txt): the same paragraph, heading and quotation rules, but no other formatting: asterisks, underscores and HTML are shown as typed.
 * HTML (.html): kept as it is. Block markup (<!-- wp:… -->) stays editable as blocks; other HTML becomes a Classic block.
 * Footnotes (.md and .txt): mark the place with [^1] (any label) and give the note on its own line as "[^1]: text". Notes are numbered in the order they are given, as in a printed book, and listed under "Notes" at the end of the chapter, with links both ways. A note the text never refers to (some printed notes have no marker) is still listed, without a link back.
