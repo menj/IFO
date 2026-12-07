@@ -37,12 +37,141 @@ def core(t):
     return m.groups()
 
 
+# real words that are, in this typescript, always a misreading ("as", "is", "see", "was", "in a", "the", "is")
+NOTWORDS = {'ag', 'ig', 'gee', 'wag', 'ina', 'te', 'ls', 'tne'}
+
+
 def word_ok(w):
     w = w.replace('’', "'")
+    if w.lower() in NOTWORDS:
+        return False
     if not re.search(r'[A-Za-z]', w):
         return True
     parts = [x for x in re.split(r"[-/]", w) if x]
     return all(spell.ok(x) or spell.ok(x.lower()) or spell.ok(x.capitalize()) for x in parts)
+
+
+# words Tesseract misreads on this typewriter face where the PDF's text layer has the right one
+# (checked in context: each pair is a misreading wherever it occurs)
+PREFER_ABBYY = {
+    ('hag', 'has'),
+    ('game', 'same'),
+    ('concent', 'concept'),
+    ('es', 'as'),
+    ('vower', 'power'),
+    ('morel', 'moral'),
+    ('wheat', 'what'),
+    ('naturel', 'natural'),
+    ('cower', 'power'),
+    ('whet', 'what'),
+    ('oven', 'open'),
+    ('Goes', 'does'),
+    ('Go', 'do'),
+    ('go', 'so'),
+    ('tyne', 'type'),
+    ('seale', 'scale'),
+    ('prover', 'proper'),
+    ('nero', 'hero'),
+    ('lew', 'law'),
+    ('facet', 'fact'),
+    ('ert', 'art'),
+    ('ell', 'all'),
+    ('cen', 'can'),
+    ('celled', 'called'),
+    ('cage', 'case'),
+    ('anole', 'apple'),
+    ('ane', 'and'),
+    ('ail', 'all'),
+    ('accented', 'accepted'),
+    ('accent', 'accept'),
+    ('Tor', 'for'),
+    ('vain', 'pain'),
+    ('var', 'par'),
+    ('ts', 'is'),
+    ('hes', 'has'),
+    ('Chan', 'Chap'),
+    ('Chav', 'Chap'),
+    ('po', 'pp'),
+    ('vo', 'p'),
+    ('ere', 'are'),
+    ('ea', 'a'),
+    ('e', 'a'),
+    ('en', 'an'),
+    ('end', 'and'),
+    ('et', 'at'),
+    ('pe', 'be'),
+    ('de', 'be'),
+    ('put', 'but'),
+    ('out', 'but'),
+    ('then', 'than'),
+    ('fell', 'fall'),
+    ('fear', 'far'),
+    ('commends', 'commands'),
+    ('commended', 'commanded'),
+    ('Dower', 'power'),
+    ('Morel', 'Moral'),
+    ('Whet', 'What'),
+    ('Wheat', 'What'),
+    ('Trey', 'They'),
+    ('Bus', 'But'),
+    ('Mex', 'Max'),
+    ('Suck', 'Such'),
+    ('Cound', 'bound'),
+    ('Doth', 'both'),
+    ('Dy', 'by'),
+    ('Af', 'if'),
+    ('lite', 'life'),
+    ('lire', 'life'),
+    ('leeds', 'leads'),
+    ('loges', 'logos'),
+    ('mist', 'must'),
+    ('mince', 'mind'),
+    ('ming', 'mind'),
+    ('nut', 'put'),
+    ('oath', 'path'),
+    ('ratner', 'rather'),
+    ('reel', 'real'),
+    ('rung', 'runs'),
+    ('sect', 'act'),
+    ('shell', 'shall'),
+    ('shan', 'than'),
+    ('Shan', 'Chap'),
+    ('sneaker', 'speaker'),
+    ('stags', 'stage'),
+    ('stoop', 'stop'),
+    ('thins', 'thing'),
+    ('tue', 'the'),
+    ('vil', 'vii'),
+    ('gay', 'say'),
+    ('gan', 'gap'),
+    ('git', 'cit'),
+    ('goon', 'soon'),
+    ('gone', 'some'),
+    ('fells', 'falls'),
+    ('fer', 'far'),
+    ('eases', 'cases'),
+    ('eas', 'as'),
+    ('dogs', 'does'),
+    ('diane', 'plane'),
+    ('baa', 'had'),
+    ('hos', 'has'),
+    ('heave', 'have'),
+    ('ir', 'if'),
+    ('maine', 'main'),
+    ('materiel', 'material'),
+    ('mow', 'know'),
+    ('ore', 'are'),
+    ('outs', 'out'),
+    ('pd', 'pp'),
+    ('priors', 'priori'),
+    ('provably', 'probably'),
+    ('Pact', 'fact'),
+    ('oy', 'by'),
+    ('anole', 'apple'),
+    ('cur', 'our'),
+    ('cues', 'ques'),
+    ('Gans', 'dans'),
+}
 
 
 def choose(t, a):
@@ -51,14 +180,16 @@ def choose(t, a):
         return t, None
     lt, ct, tt = core(t)
     la, ca, ta = core(a)
-    if ct == ca or not ca:
+    if ct == ca or not ca or not ct:  # no letters read here: a raised number or punctuation, not a word to replace
         return t, None
+    if (ct, ca) in PREFER_ABBYY:
+        return lt + ca + tt, [t, lt + ca + tt]
     if ct and word_ok(ct) and not re.search(r'\d', ct):
         return t, None
     # the letters Tesseract confuses on this typeface (v for p, a or o for q), and nothing else different
     if len(ct) == len(ca) and all(x == y or (x, y) in TESS_SWAPS for x, y in zip(ct, ca)):
         return lt + ca + tt, [t, lt + ca + tt]
-    if word_ok(ca) and not re.search(r'\d', ca) and (ct == '' or abs(len(ca) - len(ct)) <= 2):
+    if word_ok(ca) and not re.search(r'\d', ca) and abs(len(ca) - len(ct)) <= 2:
         return lt + ca + tt, [t, lt + ca + tt]
     return t, None
 

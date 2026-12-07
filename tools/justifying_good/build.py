@@ -127,8 +127,9 @@ def strip_raised(l, w, x0):
         while k > 0 and cs[k - 1]['bbox'][3] < base - 0.3 * xh and not cs[k - 1]['ch'] in '"\'’”':
             k -= 1
         if k == len(cs):
-            # nothing found raised: a number read on the line ("good.2") is dropped all the same
-            return re.sub(r'(?<=[A-Za-z.,;:!?"”’\')])[0-9+*]{1,2}$', '', w['fixed'])
+            # nothing found raised: a number read on the line ("good.2", "end.k.") is dropped all the same
+            t = re.sub(r'(?<=[A-Za-z.,;:!?"”’\')])[0-9+*]{1,2}$', '', w['fixed'])
+            return re.sub(r'(?<=[a-z][.,;:!?"”’\')])[^\sA-Za-z.,;:!?"”’\')]?[0-9A-Za-z+*~<>!@]?\.?$', '', t)
         x0 = cs[k]['bbox'][0] + 3
     keep = ''.join(c['ch'] for c in w['chars'] if c['bbox'][0] < x0 - 3)
     if w['fixed'] != w['text']:  # corrected from the PDF's text layer: keep that reading's letters
@@ -138,12 +139,24 @@ def strip_raised(l, w, x0):
     return keep
 
 
+NUMJUNK = re.compile(r'^[.,;:]?[0-9+*~^°<>@]{1,2}[.,;:]?$')
+
+
 def line_tokens(l, marks, label):
     """[(text, underlined)] for a line, the note references put in."""
     out = []
-    for wi, w in enumerate(l['words']):
+    ws = l['words']
+    for wi, w in enumerate(ws):
         m = marks.get(wi)
         t = w['fixed'] if m is None else strip_raised(l, w, m[1])
+        if m is None and wi > 0 and marks.get(wi - 1) is not None and NUMJUNK.match(w['text']):
+            # the raised number read as a word of its own after the word given the reference
+            t = re.sub(r'[^.,;:!?]', '', w['text'])
+            if out and t:
+                out[-1][0] = re.sub(r'(\[\^[^\]]+\])$', t + r'\1', out[-1][0])
+            continue
+        if m is not None and not re.search(r'[A-Za-z]', t):
+            t = re.sub(r'[^.,;:!?"”’\')]', '', t)  # the word is the number itself: keep only its punctuation
         if m is not None:
             t = t.rstrip() + '[^%s]' % label(m[0])
             if t.startswith('[^') and out:  # the number read as a word of its own
@@ -221,18 +234,37 @@ def join_lines(lines):
         if not s:
             s = ln
             continue
-        m = re.search(r'(\S*?)([%s]+)$' % HYPHENS, s)
-        if m and not re.search(r'(--|——|-—|—-)$', s) and m.group(1) and m.group(1)[-1].isalpha():
+        # the hyphen at the line end, perhaps misread ("=", "-.", "-|", "-—") or with a speck after it
+        m = re.search(r'(\S*?)([%s=]+)[.|,*;:+\'`]*$' % HYPHENS, s)
+        nxt = re.match(r'^[.|,;:]?\s*([A-Za-z]+)', ln)
+        tailw = nxt.group(1) if nxt else ''
+        dashy = m and (len(m.group(2)) > 1 or '—' in m.group(2))
+        if m and dashy and m.group(1) and m.group(1)[-1].isalpha() and tailw:
+            # a dash, or a hyphen read as one: a hyphen only when the halves make a word and the tail is none
+            hw = re.sub(r'^.*?([A-Za-z]+)$', r'\1', m.group(1))
+            if word_ok(hw + tailw) and not word_ok(tailw):
+                s = s[:m.start(2)] + ln[nxt.start(1):]
+            else:
+                s += ' ' + ln
+            continue
+        if m and m.group(1) and m.group(1)[-1].isalpha():
             head = m.group(1)
-            nxt = re.match(r'^([A-Za-z]+)', ln)
-            tailw = nxt.group(1) if nxt else ''
+            if nxt:
+                ln = ln[nxt.start(1):]
             hw = re.sub(r'^.*?([A-Za-z]+)$', r'\1', head)
-            if tailw and word_ok(hw + tailw) and not (word_ok(hw) and word_ok(tailw) and hw[0].isupper()):
+            if tailw and (word_ok(hw + tailw) and not (word_ok(hw) and word_ok(tailw) and hw[0].isupper())
+                          or not word_ok(hw + tailw) and not (word_ok(hw) and word_ok(tailw))):
                 s = s[:m.start(2)] + ln
             else:
                 s = s[:m.start(2)] + '-' + ln
         else:
-            s += ' ' + ln
+            # a hyphen at the line end lost in the reading ("im" / "portance"): join when the tail is no word
+            hm = re.search(r'([A-Za-z]+)$', s)
+            if hm and tailw and ln.startswith(tailw) and not word_ok(tailw) and word_ok(hm.group(1) + tailw) \
+                    and (not word_ok(hm.group(1)) or len(tailw) <= 4):
+                s += ln
+            else:
+                s += ' ' + ln
     return s
 
 

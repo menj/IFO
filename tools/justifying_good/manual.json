@@ -178,7 +178,11 @@
     "fallacy"
    ]
   ],
-  "carry": true
+  "carry": true,
+  "drop_lines": [
+   "\\ 1 : .",
+   "eae 4, \\ :"
+  ]
  },
  "117": {
   "drop": [
@@ -201,6 +205,9 @@
     "reason why the lew",
     "Case."
    ]
+  ],
+  "drop_lines": [
+   "beep et oe"
   ]
  },
  "122": {
@@ -371,6 +378,9 @@
     "being shared",
     "shared."
    ]
+  ],
+  "drop_lines": [
+   "wena of"
   ]
  },
  "181": {
@@ -423,6 +433,9 @@
     "conception of one",
     "duty."
    ]
+  ],
+  "drop_lines": [
+   "; —"
   ]
  },
  "241": {
@@ -541,6 +554,9 @@
  "322": {
   "note_starts": [
    "7+"
+  ],
+  "drop_lines": [
+   "néitional"
   ]
  },
  "328": {
@@ -559,6 +575,31 @@
   ],
   "note_starts": [
    "An inability"
+  ]
+ },
+ "119": {
+  "drop_lines": [
+   "by MLAMs"
+  ]
+ },
+ "130": {
+  "drop_lines": [
+   "todo so"
+  ]
+ },
+ "277": {
+  "drop_lines": [
+   "acts at ee"
+  ]
+ },
+ "293": {
+  "drop_lines": [
+   "of complete"
+  ]
+ },
+ "87": {
+  "drop_lines": [
+   "? ."
   ]
  }
 }

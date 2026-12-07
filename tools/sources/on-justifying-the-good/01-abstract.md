@@ -1,0 +1,5 @@
+This dissertation is an examination of the epistemological conditions of our apprehension of values. It is primarily concerned with certain misconceptions of long standing in the history of philosophy.
+
+Until Max Scheler, the history of ethics presents us with theories which fall under one or the other of these shortcomings: the naturalistic fallacy or the identification of value with fact, and the dislocative fallacy or the deduction of a pluralistic ethic from a monistic axiology. In Antiquity the dislocative fallacy was the more popular; in the Middle Ages, both this and the naturalistic fallacy in its “metaphysical” form; and in Modern Times, the naturalistic fallacy in its “naturalistic” form. .
+
+With phenomenology and Max Scheler, value theory moved for the first time towards avoiding both these fallacies: The view that value is an ideally self-existent essence known through an a priori emotional intuition saves it from the naturalistic fallacy, and the view that value constitutes a pluralistic realm saves it from the dislocative fallacy. |

@@ -17,8 +17,14 @@ def _proc():
     return _p
 
 
+_EXTRA = {w.strip() for w in open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'words.txt'))
+          if w.strip() and not w.startswith('#')}
+
+
 @functools.lru_cache(maxsize=None)
 def ok(word):
+    if word in _EXTRA or word.replace('’', "'") in _EXTRA:
+        return True
     p = _proc()
     p.stdin.write('^' + word + '\n')
     p.stdin.flush()

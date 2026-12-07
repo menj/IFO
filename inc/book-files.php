@@ -19,7 +19,7 @@
 defined( 'ABSPATH' ) || exit;
 
 /** Bump when the converters change, so existing chapters are re-rendered. */
-const IFO_BOOK_CONVERTER = '3';
+const IFO_BOOK_CONVERTER = '4';
 
 /**
  * Folders searched for book files, most important first.
@@ -185,12 +185,15 @@ function ifo_bf_inline( $text, $markdown ) {
  * Convert Markdown or plain text to blocks.
  *
  * Shared rules: blank lines separate paragraphs (single line breaks inside a
- * paragraph are joined with a space); "#" or "##" starts a section heading (h2),
+ * paragraph are joined with a space, except after a line that ends in two
+ * spaces, where the break is kept); "#" or "##" starts a section heading (h2),
  * "###" a subsection (h3), "####" a minor heading (h4), and "#####"
  * and "######" the further levels (h5, h6) of a deeply divided chapter; lines
  * starting "> " are quotations; footnote markers are [^n] with notes written
  * as "[^n]: text" on their own line. Markdown also handles emphasis, links and
- * lists. Nothing else in the text is changed.
+ * lists; a numbered list keeps the number of its first item, so an item set
+ * apart as its own paragraph ("2. …") is numbered as printed. Nothing else in
+ * the text is changed.
  *
  * @param string $text     Source.
  * @param bool   $markdown Markdown (true) or plain text (false).
@@ -235,7 +238,8 @@ function ifo_bf_convert_text( $text, $markdown, $key ) {
 			continue;
 		}
 		if ( $markdown && preg_match( '/^\s*(?:[-*+]|\d+[.)])\s+/', $lines[0] ) ) {
-			$ordered = (bool) preg_match( '/^\s*\d+[.)]\s+/', $lines[0] );
+			$ordered = (bool) preg_match( '/^\s*(\d+)[.)]\s+/', $lines[0], $num );
+			$start   = $ordered ? (int) $num[1] : 1;
 			$items   = array();
 			foreach ( $lines as $line ) {
 				if ( preg_match( '/^\s*(?:[-*+]|\d+[.)])\s+(.*)$/', $line, $m ) ) {
@@ -248,10 +252,17 @@ function ifo_bf_convert_text( $text, $markdown, $key ) {
 			foreach ( $items as $item ) {
 				$li .= "<!-- wp:list-item -->\n<li>" . ifo_bf_inline( $item, true ) . "</li>\n<!-- /wp:list-item -->\n";
 			}
-			$blocks[] = '<!-- wp:list' . ( $ordered ? ' {"ordered":true}' : '' ) . " -->\n<" . ( $ordered ? 'ol' : 'ul' ) . " class=\"wp-block-list\">\n" . $li . '</' . ( $ordered ? 'ol' : 'ul' ) . ">\n<!-- /wp:list -->";
+			// A list item set apart as its own paragraph keeps its printed number.
+			$attrs    = $ordered ? ( 1 === $start ? ' {"ordered":true}' : ' {"ordered":true,"start":' . $start . '}' ) : '';
+			$blocks[] = '<!-- wp:list' . $attrs . " -->\n<" . ( $ordered ? 'ol' . ( 1 === $start ? '' : ' start="' . $start . '"' ) : 'ul' ) . " class=\"wp-block-list\">\n" . $li . '</' . ( $ordered ? 'ol' : 'ul' ) . ">\n<!-- /wp:list -->";
 			continue;
 		}
-		$blocks[] = ifo_bf_p( ifo_bf_inline( preg_replace( '/\s*\n\s*/', ' ', trim( $chunk ) ), $markdown ) );
+		// A line ending in two spaces keeps its break (bibliographies, formula legends).
+		$parts = array();
+		foreach ( preg_split( '/ {2,}\n/', trim( $chunk ) ) as $part ) {
+			$parts[] = ifo_bf_inline( preg_replace( '/\s*\n\s*/', ' ', trim( $part ) ), $markdown );
+		}
+		$blocks[] = ifo_bf_p( implode( '<br>', $parts ) );
 	}
 
 	return ifo_bf_footnotes( implode( "\n\n", $blocks ), $notes, $key );
