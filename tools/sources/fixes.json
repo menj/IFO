@@ -1,5 +1,5 @@
 {
- "_note": "Repairs applied to the raw 2024 texts before conversion: characters lost in copying (shown as ?) and one scrambled passage. Each pair is [from, to].",
+ "_note": "Repairs applied to the raw 2024 texts before conversion: characters lost in copying (shown as ?) and one scrambled passage. Each pair is [from, to]. Keys ending in \"(printed misspellings)\" list misspellings in the printed book itself, corrected on the owner's instruction (spelling, and one misnumbered heading; wording and grammar are kept as printed).",
  "2024-what-is-islamic-english.txt": [],
  "2024-zionism-as-politics.txt": [
   [
@@ -83,6 +83,18 @@
   [
    "century, [bn Hazm",
    "century, Ibn Hazm"
+  ],
+  [
+   "cannot beso established",
+   "cannot be so established"
+  ],
+  [
+   "on the Jevel that",
+   "on the level that"
+  ],
+  [
+   "[^2]: Wid: 21.",
+   "[^2]: Ibid., 2:1."
   ],
   [
    "“‘",
@@ -290,6 +302,14 @@
   [
    "445 B.c.[^50] °°, a",
    "445 B.c.[^50], a"
+  ],
+  [
+   "matérie/ of",
+   "matériel of"
+  ],
+  [
+   "will te freedom",
+   "will to freedom"
   ],
   [
    "“‘",
@@ -537,6 +557,14 @@
    "to have understood"
   ],
   [
+   "de| stroyed",
+   "destroyed"
+  ],
+  [
+   "an- ; swer",
+   "answer"
+  ],
+  [
    "““",
    "“",
    10
@@ -602,7 +630,7 @@
   [
    " ;",
    ";",
-   4
+   3
   ],
   [
    "’[^",
@@ -696,6 +724,10 @@
   [
    "[brahim replied",
    "Ibrahim replied"
+  ],
+  [
+   "seem te bear",
+   "seem to bear"
   ],
   [
    "““",
@@ -932,6 +964,10 @@
   [
    "being and actuali- ty]...",
    "being and actuality]..."
+  ],
+  [
+   "clear tnough",
+   "clear enough"
   ],
   [
    "“‘",
@@ -1232,6 +1268,34 @@
    "non-Christian world"
   ],
   [
+   "New Y ork",
+   "New York"
+  ],
+  [
+   "second mame is",
+   "second name is"
+  ],
+  [
+   "he is ful of",
+   "he is full of"
+  ],
+  [
+   "natural leve[^43]",
+   "natural level.[^43]"
+  ],
+  [
+   "ch. IT, fn.",
+   "ch. II, fn."
+  ],
+  [
+   "ta’- addi",
+   "ta’addi"
+  ],
+  [
+   "value of infiction",
+   "value of infliction"
+  ],
+  [
    "“‘",
    "“",
    32
@@ -1524,6 +1588,34 @@
    "affirmation of a name!"
   ],
   [
+   "New Y ork",
+   "New York"
+  ],
+  [
+   "brute foree",
+   "brute force"
+  ],
+  [
+   "Luke 5:28, ec.",
+   "Luke 5:28, etc."
+  ],
+  [
+   "téte-d-téte",
+   "tête-à-tête"
+  ],
+  [
+   "ought te be",
+   "ought to be"
+  ],
+  [
+   "ought te regard",
+   "ought to regard"
+  ],
+  [
+   "promot{[ion",
+   "promot[ion"
+  ],
+  [
    "“‘",
    "“",
    79
@@ -1788,6 +1880,2380 @@
   [
    "asa",
    "as a"
+  ]
+ ],
+ "al-tawhid/01-introduction-to-the-second-edition.md (printed misspellings)": [
+  [
+   "Institue",
+   "Institute"
+  ],
+  [
+   "orginal",
+   "original"
+  ]
+ ],
+ "al-tawhid/01-introduction-to-the-second-edition.md": [
+  [
+   "Dr. al Faria.",
+   "Dr. al Faruqi."
+  ],
+  [
+   "Faraqi",
+   "Faruqi"
+  ],
+  [
+   "Fardqi",
+   "Faruqi"
+  ],
+  [
+   "nternational",
+   "International"
+  ]
+ ],
+ "al-tawhid/02-preface.md (printed misspellings)": [
+  [
+   "idealogy",
+   "ideology"
+  ]
+ ],
+ "al-tawhid/02-preface.md": [
+  [
+   "wil] be",
+   "will be"
+  ],
+  [
+   "raison detre",
+   "raison d’être"
+  ],
+  [
+   "Fartqi",
+   "Faruqi"
+  ],
+  [
+   "ummabh’s",
+   "ummah’s"
+  ]
+ ],
+ "al-tawhid/03-the-essence-of-religious-experience.md (printed misspellings)": [
+  [
+   "Lippit",
+   "Lipit"
+  ]
+ ],
+ "al-tawhid/03-the-essence-of-religious-experience.md": [
+  [
+   "unto Him[^22] He",
+   "unto Him.”[^22] He"
+  ],
+  [
+   "wil] by",
+   "will by"
+  ],
+  [
+   "“Yea, | have",
+   "“Yea, I have"
+  ],
+  [
+   "in vain™ (3:191)",
+   "in vain” (3:191)"
+  ],
+  [
+   "[^30]: | [Allah) have",
+   "[^30]: I [Allah] have"
+  ],
+  [
+   "in my left, | would",
+   "in my left, I would"
+  ],
+  [
+   "[^21]: jt is",
+   "[^21]: It is"
+  ],
+  [
+   "[^24]: ** Or,",
+   "[^24]: Or,"
+  ],
+  [
+   "[^27]: \"7 [Allah]",
+   "[^27]: [Allah]"
+  ],
+  [
+   "7aj al Anis",
+   "Taj al ‘Arus"
+  ],
+  [
+   "to do Aisab",
+   "to do hisab"
+  ],
+  [
+   "[^13]: Tt is",
+   "[^13]: It is"
+  ],
+  [
+   "1965), sv. “f-I-h? vol.",
+   "1965), s.v. “f-l-h,” vol."
+  ],
+  [
+   "[^13] ",
+   ".[^13] "
+  ],
+  [
+   "[^19] ",
+   ".[^19] "
+  ],
+  [
+   " ,",
+   ","
+  ],
+  [
+   "expenence",
+   "experience"
+  ],
+  [
+   "Itis",
+   "It is"
+  ],
+  [
+   "issuc",
+   "issue"
+  ],
+  [
+   "moyements",
+   "movements"
+  ],
+  [
+   "Immutubale",
+   "Immutable"
+  ],
+  [
+   "ikbtiyar",
+   "ikhtiyar"
+  ],
+  [
+   "Riwagiyun",
+   "Riwaqiyun"
+  ],
+  [
+   "Hillintyin",
+   "Hilliniyin"
+  ],
+  [
+   "zaklif",
+   "taklif"
+  ]
+ ],
+ "al-tawhid/04-the-quintessence-of-islam.md (printed misspellings)": [
+  [
+   "condut",
+   "conduct"
+  ],
+  [
+   "Diversi",
+   "Diversis"
+  ]
+ ],
+ "al-tawhid/04-the-quintessence-of-islam.md": [
+  [
+   "[0 Muhammad]",
+   "[O Muhammad]"
+  ],
+  [
+   "im4an",
+   "iman"
+  ],
+  [
+   "science of tlm",
+   "science of ‘Ilm"
+  ],
+  [
+   "@ la hindoue",
+   "à la hindoue"
+  ],
+  [
+   "transformations_[^16]",
+   "transformations.[^16]"
+  ],
+  [
+   "[^1]: ' Isma",
+   "[^1]: Isma"
+  ],
+  [
+   "[^2]: | have",
+   "[^2]: I have"
+  ],
+  [
+   "[^3]: + (6:151)",
+   "[^3]: (6:151)"
+  ],
+  [
+   "[^17]: ” Abd al Hasanal",
+   "[^17]: Abu al Hasan al"
+  ],
+  [
+   "[^18]: {tis",
+   "[^18]: It is"
+  ],
+  [
+   "190fF.",
+   "190ff."
+  ],
+  [
+   "“Tf he",
+   "“If he"
+  ],
+  [
+   "W.A.MLY.",
+   "W.A.M.Y."
+  ],
+  [
+   "al Mu ‘asir",
+   "al Mu‘asir"
+  ],
+  [
+   "[^10] ",
+   ".[^10] "
+  ],
+  [
+   "[^19] ",
+   ".[^19] "
+  ],
+  [
+   "Faragi",
+   "Faruqi"
+  ],
+  [
+   "Faraqi",
+   "Faruqi"
+  ],
+  [
+   "Magalar",
+   "Maqalat"
+  ],
+  [
+   "Misa",
+   "Musa",
+   3
+  ],
+  [
+   "Masa",
+   "Musa"
+  ],
+  [
+   "omaments",
+   "ornaments"
+  ],
+  [
+   "spint",
+   "spirit"
+  ],
+  [
+   "Syilogism",
+   "Syllogism"
+  ]
+ ],
+ "al-tawhid/05-the-principle-of-history.md (printed misspellings)": [
+  [
+   "ethonocentrism",
+   "ethnocentrism"
+  ]
+ ],
+ "al-tawhid/05-the-principle-of-history.md": [
+  [
+   "[^7]: * Supra",
+   "[^7]: Supra"
+  ],
+  [
+   "“‘",
+   "“"
+  ],
+  [
+   "[^1] ",
+   ".[^1] "
+  ],
+  [
+   "Ugbah",
+   "Uqbah"
+  ]
+ ],
+ "al-tawhid/06-the-principle-of-knowledge.md (printed misspellings)": [
+  [
+   "Cornithians",
+   "Corinthians"
+  ],
+  [
+   "Schleiemacher",
+   "Schleiermacher"
+  ]
+ ],
+ "al-tawhid/06-the-principle-of-knowledge.md": [
+  [
+   "#### lil.",
+   "## III."
+  ],
+  [
+   "mund@fiq",
+   "munafiq"
+  ],
+  [
+   "but 7man",
+   "but iman"
+  ],
+  [
+   "in | Cornithians",
+   "in I Cornithians"
+  ],
+  [
+   "[^7]: | Corinthians",
+   "[^7]: I Corinthians"
+  ],
+  [
+   "my_Lord",
+   "my Lord"
+  ],
+  [
+   "[^23]: © believers",
+   "[^23]: O believers"
+  ],
+  [
+   "[^15]: * Allah",
+   "[^15]: Allah"
+  ],
+  [
+   "[^19]: * “ ‘T have",
+   "[^19]: “ ‘I have"
+  ],
+  [
+   "Taj al Aras",
+   "Taj al ‘Arus"
+  ],
+  [
+   "chap ll, I.",
+   "chap. II, 1."
+  ],
+  [
+   "[^10] ",
+   ".[^10] "
+  ],
+  [
+   "[^16] ",
+   ".[^16] "
+  ],
+  [
+   "[^19] ",
+   ".[^19] "
+  ],
+  [
+   "imnan",
+   "iman"
+  ],
+  [
+   "Jman",
+   "Iman",
+   2
+  ],
+  [
+   "yagin",
+   "yaqin",
+   3
+  ],
+  [
+   "Yagin",
+   "Yaqin"
+  ],
+  [
+   "Kuwavtivah",
+   "Kuwaytiyah"
+  ],
+  [
+   "Mungidh",
+   "Munqidh"
+  ],
+  [
+   "usiliyiin",
+   "usuliyin"
+  ]
+ ],
+ "al-tawhid/07-the-principle-of-metaphysics.md (printed misspellings)": [
+  [
+   "vicergerents",
+   "vicegerents"
+  ],
+  [
+   "ethymematic",
+   "enthymematic"
+  ]
+ ],
+ "al-tawhid/07-the-principle-of-metaphysics.md": [
+  [
+   "(3°26)",
+   "(3:26)"
+  ],
+  [
+   "wr. Sabih Afmad",
+   "tr. Sabih Ahmad"
+  ],
+  [
+   "/ndian",
+   "Indian"
+  ],
+  [
+   "[^1]: ‘That",
+   "[^1]: That"
+  ],
+  [
+   "[^2]: \"Ibid",
+   "[^2]: Ibid"
+  ],
+  [
+   "[^4]: ‘This",
+   "[^4]: This"
+  ],
+  [
+   "[^5]: ‘The",
+   "[^5]: The"
+  ],
+  [
+   "[^19]: *As",
+   "[^19]: As"
+  ],
+  [
+   "[^1] ",
+   ".[^1] "
+  ],
+  [
+   "[^10] ",
+   ".[^10] "
+  ],
+  [
+   "[^15] ",
+   ".[^15] "
+  ],
+  [
+   "Farugi",
+   "Faruqi"
+  ],
+  [
+   "Tahafur",
+   "Tahafut"
+  ]
+ ],
+ "al-tawhid/08-the-principle-of-ethics.md (printed misspellings)": [
+  [
+   "apolegetics",
+   "apologetics"
+  ],
+  [
+   "convenant",
+   "covenant"
+  ],
+  [
+   "devine",
+   "divine"
+  ],
+  [
+   "discerming",
+   "discerning"
+  ],
+  [
+   "Guatama",
+   "Gautama"
+  ],
+  [
+   "hierarchial",
+   "hierarchical"
+  ],
+  [
+   "Moveover",
+   "Moreover"
+  ],
+  [
+   "prohibted",
+   "prohibited"
+  ],
+  [
+   "siezed",
+   "seized"
+  ],
+  [
+   "Scaff",
+   "Schaff"
+  ],
+  [
+   "Obert",
+   "Robert"
+  ]
+ ],
+ "al-tawhid/08-the-principle-of-ethics.md": [
+  [
+   "[^10]: T have",
+   "[^10]: I have"
+  ],
+  [
+   "breath of God[^25] Man",
+   "breath of God.”[^25] Man"
+  ],
+  [
+   "answered: | have",
+   "answered: I have"
+  ],
+  [
+   "creation, | breathed",
+   "creation, I breathed"
+  ],
+  [
+   "ancestor. | tell",
+   "ancestor. I tell"
+  ],
+  [
+   "Raison @etre",
+   "Raison d’etre"
+  ],
+  [
+   "[^39]: {t is",
+   "[^39]: It is"
+  ],
+  [
+   "/ndian",
+   "Indian"
+  ],
+  [
+   "#### Vill.",
+   "## VIII."
+  ],
+  [
+   "#### IIT.",
+   "## III."
+  ],
+  [
+   "[^1]: ‘I have",
+   "[^1]: I have"
+  ],
+  [
+   "[^2]: 7And",
+   "[^2]: And"
+  ],
+  [
+   "[^20]: *No",
+   "[^20]: No"
+  ],
+  [
+   "[^27]: 0 humankind",
+   "[^27]: O humankind"
+  ],
+  [
+   "[^37]: 7For",
+   "[^37]: For"
+  ],
+  [
+   "[^43]: 5O mankind",
+   "[^43]: O mankind"
+  ],
+  [
+   "[^49]: 'Those",
+   "[^49]: Those"
+  ],
+  [
+   "raison detre",
+   "raison d’être"
+  ],
+  [
+   "gada'",
+   "qada’"
+  ],
+  [
+   "gu‘ud",
+   "qu‘ud"
+  ],
+  [
+   "chap, Il, n. 21",
+   "chap. II, n. 21"
+  ],
+  [
+   "promised u reward",
+   "promised a reward"
+  ],
+  [
+   "[^1] ",
+   ".[^1] "
+  ],
+  [
+   "[^11] ",
+   ".[^11] "
+  ],
+  [
+   "[^14] ",
+   ".[^14] "
+  ],
+  [
+   " ;",
+   ";"
+  ],
+  [
+   "Mungidh",
+   "Munqidh"
+  ],
+  [
+   "gadar",
+   "qadar",
+   2
+  ],
+  [
+   "swnmum",
+   "summum"
+  ],
+  [
+   "yol",
+   "vol"
+  ],
+  [
+   "illich",
+   "Tillich"
+  ],
+  [
+   "Encyclopediu",
+   "Encyclopedia"
+  ]
+ ],
+ "al-tawhid/09-the-principle-of-social-order.md (printed misspellings)": [
+  [
+   "consitute",
+   "constitute"
+  ],
+  [
+   "hierarchial",
+   "hierarchical"
+  ],
+  [
+   "Niebur",
+   "Niebuhr"
+  ]
+ ],
+ "al-tawhid/09-the-principle-of-social-order.md": [
+  [
+   "## I. THEORETICAL",
+   "## III. THEORETICAL"
+  ],
+  [
+   "cost. | [Muhammad]",
+   "cost. I [Muhammad]"
+  ],
+  [
+   "[^20]: °The",
+   "[^20]: The"
+  ],
+  [
+   "[^24]: ™Duwaydar",
+   "[^24]: Duwaydar"
+  ],
+  [
+   "[^4]: ‘Murti",
+   "[^4]: Murti"
+  ],
+  [
+   "[^5]: ‘John",
+   "[^5]: John"
+  ],
+  [
+   "[^6]: ‘Ismal‘ll",
+   "[^6]: Isma‘il"
+  ],
+  [
+   "[^15]: sHarvey",
+   "[^15]: Harvey"
+  ],
+  [
+   "[^18]: \"Ibid",
+   "[^18]: Ibid"
+  ],
+  [
+   "[^22]: 0 Mankind",
+   "[^22]: O Mankind"
+  ],
+  [
+   "[^27]: pp. 293-94",
+   "[^27]: Ibid., pp. 293-94"
+  ],
+  [
+   "[^29]: *Whoever",
+   "[^29]: Whoever"
+  ],
+  [
+   "Por, since",
+   "For, since"
+  ],
+  [
+   "raison detre",
+   "raison d’être"
+  ],
+  [
+   "Knowledge, sv, “Reformation”",
+   "Knowledge, s.v. “Reformation”"
+  ],
+  [
+   "”\"",
+   "”"
+  ],
+  [
+   "Farugi",
+   "Faruqi"
+  ],
+  [
+   "industnes",
+   "industries"
+  ],
+  [
+   "Mathad",
+   "Ma‘had"
+  ],
+  [
+   "prescnbed",
+   "prescribed"
+  ],
+  [
+   "selfs",
+   "self’s"
+  ],
+  [
+   "Sth",
+   "5th"
+  ],
+  [
+   "ummiah",
+   "ummah"
+  ],
+  [
+   "wmmah",
+   "ummah",
+   2
+  ],
+  [
+   "wznmah",
+   "ummah"
+  ]
+ ],
+ "al-tawhid/10-the-principle-of-the-ummah.md (printed misspellings)": [
+  [
+   "brethen",
+   "brethren"
+  ],
+  [
+   "virture",
+   "virtue",
+   2
+  ],
+  [
+   "Hartamann",
+   "Hartmann"
+  ]
+ ],
+ "al-tawhid/10-the-principle-of-the-ummah.md": [
+  [
+   "Shafi‘T",
+   "Shafi‘i"
+  ],
+  [
+   "{reconstruction of the earth})",
+   "[reconstruction of the earth])"
+  ],
+  [
+   "in | A.H.",
+   "in 1 A.H."
+  ],
+  [
+   "Ris@lat",
+   "Risalat"
+  ],
+  [
+   "ta@wun",
+   "ta‘awun"
+  ],
+  [
+   "ta@nus",
+   "ta’annus"
+  ],
+  [
+   "@mil",
+   "‘amil"
+  ],
+  [
+   "salat al isha}",
+   "salat al ‘isha’,"
+  ],
+  [
+   "integral—and | am",
+   "integral—and I am"
+  ],
+  [
+   "[^30]: 2¢Abd",
+   "[^30]: ‘Abd"
+  ],
+  [
+   "[^1]: ‘In",
+   "[^1]: In"
+  ],
+  [
+   "[^4]: ‘This",
+   "[^4]: This"
+  ],
+  [
+   "ummah-—one",
+   "ummah—one"
+  ],
+  [
+   "[^5]: ‘See",
+   "[^5]: See"
+  ],
+  [
+   "[^15]: ‘Ishaq",
+   "[^15]: Ishaq"
+  ],
+  [
+   "Al /khwan",
+   "Al Ikhwan"
+  ],
+  [
+   "[^26]: *Or",
+   "[^26]: Or"
+  ],
+  [
+   "[^28]: 4/ agrabun awia",
+   "[^28]: Al aqrabun awla"
+  ],
+  [
+   "[^32]: 32A",
+   "[^32]: A"
+  ],
+  [
+   "[smaill ibn Kathir, 7afsir",
+   "Isma‘il ibn Kathir, Tafsir"
+  ],
+  [
+   "shab and gawm",
+   "sha‘b and gawm"
+  ],
+  [
+   "a shab or",
+   "a sha‘b or"
+  ],
+  [
+   "Shar‘tyah",
+   "Shar‘iyah"
+  ],
+  [
+   ", toa whole",
+   ", to a whole"
+  ],
+  [
+   "usd al figh",
+   "usul al figh"
+  ],
+  [
+   "‘Yim Usul",
+   "‘Ilm Usul"
+  ],
+  [
+   "al Maward)",
+   "al Mawardi)"
+  ],
+  [
+   "raison détre",
+   "raison d’être"
+  ],
+  [
+   "[^21]: Tf you",
+   "[^21]: If you"
+  ],
+  [
+   "Sciences, sv. “The State.” é",
+   "Sciences, s.v. “The State.”"
+  ],
+  [
+   "[^3]: SA] Zubaydi",
+   "[^3]: Al Zubaydi"
+  ],
+  [
+   "n.c)., sv. “Beginning",
+   "n.d.), s.v. “Beginning"
+  ],
+  [
+   "the i/lah (",
+   "the ‘illah ("
+  ],
+  [
+   "Muslims ts that",
+   "Muslims is that"
+  ],
+  [
+   "i.c.,",
+   "i.e.,"
+  ],
+  [
+   "in Egypt. j\n",
+   "in Egypt.\n"
+  ],
+  [
+   "seek fo reconcile",
+   "seek to reconcile"
+  ],
+  [
+   " .",
+   "",
+   2
+  ],
+  [
+   "[^10] ",
+   ".[^10] "
+  ],
+  [
+   "[^13] ",
+   ".[^13] "
+  ],
+  [
+   "[^16] ",
+   ".[^16] "
+  ],
+  [
+   "ikhlasg",
+   "ikhlas"
+  ],
+  [
+   "Lemer",
+   "Lerner"
+  ],
+  [
+   "makrith",
+   "makruh"
+  ],
+  [
+   "cloquent",
+   "eloquent"
+  ],
+  [
+   "Efhics",
+   "Ethics"
+  ],
+  [
+   "qulib",
+   "qulub"
+  ],
+  [
+   "gawm",
+   "qawm",
+   2
+  ],
+  [
+   "giyas",
+   "qiyas"
+  ],
+  [
+   "Figh",
+   "Fiqh",
+   2
+  ],
+  [
+   "figh",
+   "fiqh"
+  ],
+  [
+   "wuthga",
+   "wuthqa",
+   2
+  ],
+  [
+   "Yagzan",
+   "Yaqzan"
+  ],
+  [
+   "ummmah",
+   "ummah"
+  ],
+  [
+   "umunah",
+   "ummah"
+  ],
+  [
+   "ununah",
+   "ummah",
+   2
+  ],
+  [
+   "wnmah",
+   "ummah",
+   6
+  ],
+  [
+   "wmmah",
+   "ummah",
+   5
+  ],
+  [
+   "usmmah",
+   "ummah",
+   2
+  ],
+  [
+   "UMMAHB’S",
+   "UMMAH’S"
+  ],
+  [
+   "ummiatism",
+   "ummatism"
+  ],
+  [
+   "taTif",
+   "ta’lif"
+  ],
+  [
+   "Td",
+   "‘Id"
+  ],
+  [
+   "shira",
+   "shura"
+  ],
+  [
+   "Usiliyiin",
+   "Usuliyin"
+  ],
+  [
+   "Shawwél",
+   "Shawwal"
+  ]
+ ],
+ "al-tawhid/11-the-principle-of-the-family.md (printed misspellings)": [
+  [
+   "idealogies",
+   "ideologies"
+  ],
+  [
+   "Remeber",
+   "Remember"
+  ],
+  [
+   "righteouness",
+   "righteousness"
+  ]
+ ],
+ "al-tawhid/11-the-principle-of-the-family.md": [
+  [
+   "#### lil.",
+   "## III."
+  ],
+  [
+   "[^7]: _™Treat",
+   "[^7]: Treat"
+  ],
+  [
+   "(¢.g.,",
+   "(e.g.,"
+  ],
+  [
+   "[^1]: ‘See",
+   "[^1]: See"
+  ],
+  [
+   "[^4]: ‘This",
+   "[^4]: This"
+  ],
+  [
+   "[^13]: 10 Women]",
+   "[^13]: [O Women]"
+  ],
+  [
+   "[^14]: “bd 3",
+   "[^14]: Ibid."
+  ],
+  [
+   "[^16]: ft is",
+   "[^16]: It is"
+  ],
+  [
+   "chastity. Thal is",
+   "chastity. That is"
+  ],
+  [
+   "[^10] ",
+   ".[^10] "
+  ],
+  [
+   "[^14] ",
+   ".[^14] "
+  ],
+  [
+   "nghts",
+   "rights",
+   2
+  ],
+  [
+   "hving",
+   "living"
+  ],
+  [
+   "gurba",
+   "qurba"
+  ],
+  [
+   "Figh",
+   "Fiqh"
+  ],
+  [
+   "umnah",
+   "ummah"
+  ],
+  [
+   "wmmah",
+   "ummah"
+  ],
+  [
+   "uwmmah",
+   "ummah"
+  ],
+  [
+   "whorn",
+   "whom"
+  ]
+ ],
+ "al-tawhid/12-the-principle-of-political-order.md (printed misspellings)": [
+  [
+   "destitue",
+   "destitute"
+  ],
+  [
+   "forgivness",
+   "forgiveness"
+  ],
+  [
+   "zigurrat",
+   "ziggurat"
+  ]
+ ],
+ "al-tawhid/12-the-principle-of-political-order.md": [
+  [
+   "@mil",
+   "‘amil"
+  ],
+  [
+   "manor of God}'",
+   "manor of God,"
+  ],
+  [
+   "[^18]: © People",
+   "[^18]: O People"
+  ],
+  [
+   "[^5]: ‘Obey",
+   "[^5]: Obey"
+  ],
+  [
+   "[^15]: ‘In",
+   "[^15]: In"
+  ],
+  [
+   "[^25]: nd in",
+   "[^25]: And in"
+  ],
+  [
+   "[^33]: 8Say, [O Believers)",
+   "[^33]: Say, [O Believers]"
+  ],
+  [
+   "shar tah",
+   "shari‘ah"
+  ],
+  [
+   "Atlah made",
+   "Allah made"
+  ],
+  [
+   "raison détre",
+   "raison d’être"
+  ],
+  [
+   "(3:104). iE\n",
+   "(3:104).\n"
+  ],
+  [
+   "“‘",
+   "“"
+  ],
+  [
+   "[^10] ",
+   ".[^10] "
+  ],
+  [
+   "[^11] ",
+   ".[^11] "
+  ],
+  [
+   "[^19] ",
+   ".[^19] "
+  ],
+  [
+   "Farug",
+   "Faruq"
+  ],
+  [
+   "nghteous",
+   "righteous"
+  ],
+  [
+   "ijfihad",
+   "ijtihad"
+  ],
+  [
+   "kKhutbah",
+   "khutbah"
+  ],
+  [
+   "LJMA",
+   "IJMA"
+  ],
+  [
+   "Khaldin",
+   "Khaldun"
+  ],
+  [
+   "Mugaddimah",
+   "Muqaddimah"
+  ],
+  [
+   "sadagah",
+   "sadaqah"
+  ],
+  [
+   "umunah",
+   "ummah"
+  ],
+  [
+   "uvnah",
+   "ummah"
+  ],
+  [
+   "usvnah",
+   "ummah"
+  ],
+  [
+   "usnah",
+   "ummah"
+  ],
+  [
+   "wnmah",
+   "ummah",
+   4
+  ],
+  [
+   "uwmmah",
+   "ummah",
+   4
+  ],
+  [
+   "usmmah",
+   "ummah"
+  ],
+  [
+   "usunah’s",
+   "ummah’s"
+  ],
+  [
+   "zigurrar",
+   "zigurrat"
+  ]
+ ],
+ "al-tawhid/13-the-principle-of-the-economic-order.md (printed misspellings)": [
+  [
+   "balanace",
+   "balance"
+  ],
+  [
+   "beome",
+   "become"
+  ],
+  [
+   "Distributon",
+   "Distribution"
+  ],
+  [
+   "underpriviledged",
+   "underprivileged"
+  ],
+  [
+   "## IV. ETHICS OF CONSUMPTION",
+   "## V. ETHICS OF CONSUMPTION"
+  ]
+ ],
+ "al-tawhid/13-the-principle-of-the-economic-order.md": [
+  [
+   "[0 Muhammad]",
+   "[O Muhammad]"
+  ],
+  [
+   " 2°\n",
+   "\n"
+  ],
+  [
+   "[^60] ®° The",
+   "[^60] The"
+  ],
+  [
+   "zaka@h",
+   "zakah"
+  ],
+  [
+   "[O Believers}",
+   "[O Believers]"
+  ],
+  [
+   "[^66]: | Doomed is]",
+   "[^66]: [Doomed is]"
+  ],
+  [
+   "i.¢.",
+   "i.e."
+  ],
+  [
+   "¢. Worldism",
+   "c. Worldism"
+  ],
+  [
+   "[^8]: ‘Ismail",
+   "[^8]: Isma‘il"
+  ],
+  [
+   "[^11]: “Ibid",
+   "[^11]: Ibid"
+  ],
+  [
+   "[^15]: ‘It",
+   "[^15]: It"
+  ],
+  [
+   "[^23]: 3nd",
+   "[^23]: And"
+  ],
+  [
+   "[^42]: “*Consider",
+   "[^42]: Consider"
+  ],
+  [
+   "[^50]: *The",
+   "[^50]: The"
+  ],
+  [
+   "[^51]: ‘Allah",
+   "[^51]: Allah"
+  ],
+  [
+   "[^52]: 2To Allah all things return (11123)",
+   "[^52]: To Allah all things return (11:123)"
+  ],
+  [
+   "[^54]: “Taqiyy",
+   "[^54]: Taqiyy"
+  ],
+  [
+   "Wazi fat",
+   "Wazifat"
+  ],
+  [
+   "[^63]: ‘sBarakat Al Murshid sy salah zakah",
+   "[^63]: Barakat, Al Murshid, s.v. salah, zakah."
+  ],
+  [
+   "/aissez",
+   "laissez"
+  ],
+  [
+   "negation of gulm",
+   "negation of zulm"
+  ],
+  [
+   "raison detre",
+   "raison d’être"
+  ],
+  [
+   "would ning hollow",
+   "would ring hollow"
+  ],
+  [
+   "part Il.",
+   "part II."
+  ],
+  [
+   "[^10] ",
+   ".[^10] "
+  ],
+  [
+   "[^16] ",
+   ".[^16] "
+  ],
+  [
+   "[^17] ",
+   ".[^17] "
+  ],
+  [
+   "Endeayor",
+   "Endeavor"
+  ],
+  [
+   "nght",
+   "right"
+  ],
+  [
+   "nghteousness",
+   "righteousness"
+  ],
+  [
+   "Igtisad",
+   "Iqtisad"
+  ],
+  [
+   "muGmalah",
+   "mu‘amalah"
+  ],
+  [
+   "Muhdjirin",
+   "Muhajirin"
+  ],
+  [
+   "Amold",
+   "Arnold"
+  ],
+  [
+   "datyah",
+   "da‘iyah"
+  ],
+  [
+   "fabdhir",
+   "tabdhir"
+  ],
+  [
+   "Hisdab",
+   "Hisab"
+  ],
+  [
+   "Hukimah",
+   "Hukumah"
+  ],
+  [
+   "Khaldin",
+   "Khaldun"
+  ],
+  [
+   "rizg",
+   "rizq",
+   2
+  ],
+  [
+   "sadagah",
+   "sadaqah",
+   3
+  ],
+  [
+   "spiril",
+   "spirit"
+  ],
+  [
+   "wnmah",
+   "ummah",
+   3
+  ],
+  [
+   "Onder",
+   "Order"
+  ],
+  [
+   "sumply",
+   "simply"
+  ],
+  [
+   "Thid",
+   "Ibid"
+  ],
+  [
+   "jai",
+   "j’ai"
+  ]
+ ],
+ "al-tawhid/14-the-principle-of-world-order.md (printed misspellings)": [
+  [
+   "consituted",
+   "constituted"
+  ],
+  [
+   "Sharput",
+   "Shaprut"
+  ]
+ ],
+ "al-tawhid/14-the-principle-of-world-order.md": [
+  [
+   "[^5]: ‘This",
+   "[^5]: This"
+  ],
+  [
+   "[^7]: ’O",
+   "[^7]: O"
+  ],
+  [
+   "[^10]: ‘fbn",
+   "[^10]: Ibn"
+  ],
+  [
+   "[^12]: 'See",
+   "[^12]: See"
+  ],
+  [
+   "/slamica",
+   "Islamica"
+  ],
+  [
+   "a/ istiman",
+   "al istiman"
+  ],
+  [
+   "borne dy",
+   "borne by"
+  ],
+  [
+   "raison détre",
+   "raison d’être"
+  ],
+  [
+   "nght",
+   "right"
+  ],
+  [
+   "nghts",
+   "rights"
+  ],
+  [
+   "intemational",
+   "international"
+  ],
+  [
+   "Amold",
+   "Arnold"
+  ],
+  [
+   "wnmah",
+   "ummah",
+   3
+  ],
+  [
+   "wmmah",
+   "ummah",
+   2
+  ]
+ ],
+ "al-tawhid/15-the-principle-of-esthetics.md (printed misspellings)": [
+  [
+   "judment",
+   "judgment"
+  ],
+  [
+   "Schopenhauser",
+   "Schopenhauer"
+  ],
+  [
+   "transcedent",
+   "transcendent"
+  ],
+  [
+   "virture",
+   "virtue"
+  ],
+  [
+   "Earnst",
+   "Ernst"
+  ],
+  [
+   "fascicull",
+   "fasciculi"
+  ],
+  [
+   "improvisions",
+   "improvisations"
+  ],
+  [
+   "Fais",
+   "Faris"
+  ]
+ ],
+ "al-tawhid/15-the-principle-of-esthetics.md": [
+  [
+   "[^31]: \\Non!",
+   "[^31]: Nun!"
+  ],
+  [
+   "/@ ilaha",
+   "la ilaha"
+  ],
+  [
+   "[^5]: {Allah]",
+   "[^5]: [Allah]"
+  ],
+  [
+   "[^4]: ‘It",
+   "[^4]: It"
+  ],
+  [
+   "[^7]: ’Friedrich",
+   "[^7]: Friedrich"
+  ],
+  [
+   "[^10]: p. 76",
+   "[^10]: Ibid., p. 76"
+  ],
+  [
+   "[^11]: \"See",
+   "[^11]: See"
+  ],
+  [
+   "[^16]: ‘See",
+   "[^16]: See"
+  ],
+  [
+   "[^17]: 7The",
+   "[^17]: The"
+  ],
+  [
+   "[^30]: “Ibid",
+   "[^30]: Ibid"
+  ],
+  [
+   "chef doeuvre",
+   "chef d’oeuvre"
+  ],
+  [
+   "af Quran",
+   "al Quran"
+  ],
+  [
+   "Hamrda’",
+   "Hamra’"
+  ],
+  [
+   "‘Imi",
+   "‘Ilmi"
+  ],
+  [
+   "the kui (",
+   "the kufi ("
+  ],
+  [
+   "his 7/m al Kitabah",
+   "his ‘Ilm al Kitabah"
+  ],
+  [
+   "[^15] ",
+   ".[^15] "
+  ],
+  [
+   " ,",
+   ","
+  ],
+  [
+   "gracity",
+   "gravity"
+  ],
+  [
+   "areie",
+   "arete"
+  ],
+  [
+   "Thagafah",
+   "Thaqafah"
+  ]
+ ],
+ "al-tawhid/16-references.md (printed misspellings)": [
+  [
+   "Nietzche",
+   "Nietzsche"
+  ],
+  [
+   "Schleiemacher",
+   "Schleiermacher"
+  ],
+  [
+   "Philisophy",
+   "Philosophy"
+  ],
+  [
+   "Univesity",
+   "University"
+  ],
+  [
+   "Battenson",
+   "Bettenson"
+  ],
+  [
+   "Nisbert",
+   "Nisbet"
+  ],
+  [
+   "Diversi",
+   "Diversis"
+  ]
+ ],
+ "al-tawhid/16-references.md": [
+  [
+   "Manh{j",
+   "Manhaj"
+  ],
+  [
+   " inda ",
+   " ‘inda "
+  ],
+  [
+   "Moder Age",
+   "Modern Age"
+  ],
+  [
+   "Tashrifi",
+   "Tashri‘ fi"
+  ],
+  [
+   "A/ Mungidh",
+   "Al Mungidh"
+  ],
+  [
+   "/slamic",
+   "Islamic"
+  ],
+  [
+   "/slam ",
+   "Islam "
+  ],
+  [
+   "Jhe World",
+   "The World"
+  ],
+  [
+   "[sma‘il",
+   "Isma‘il"
+  ],
+  [
+   "Taj al ‘Aris",
+   "Taj al ‘Arus"
+  ],
+  [
+   "‘T/m Usul",
+   "‘Ilm Usul"
+  ],
+  [
+   "Faraqi",
+   "Faruqi",
+   2
+  ],
+  [
+   "Fardqi",
+   "Faruqi"
+  ],
+  [
+   "Farigi",
+   "Faruqi",
+   2
+  ],
+  [
+   "Farigqi",
+   "Faruqi",
+   2
+  ],
+  [
+   "Fariig",
+   "Faruqi"
+  ],
+  [
+   "Fariqi",
+   "Faruqi"
+  ],
+  [
+   "Farugi",
+   "Faruqi"
+  ],
+  [
+   "Faragqi",
+   "Faruqi",
+   3
+  ],
+  [
+   "Magalat",
+   "Maqalat"
+  ],
+  [
+   "Mungidh",
+   "Munqidh"
+  ],
+  [
+   "Igtisad",
+   "Iqtisad",
+   2
+  ],
+  [
+   "Sagr",
+   "Saqr"
+  ],
+  [
+   "Jnternational",
+   "International"
+  ],
+  [
+   "Hukimah",
+   "Hukumah"
+  ],
+  [
+   "Mawdiidi",
+   "Mawdudi"
+  ],
+  [
+   "Mugaddimah",
+   "Muqaddimah"
+  ],
+  [
+   "Figh",
+   "Fiqh",
+   2
+  ],
+  [
+   "Ist",
+   "1st",
+   2
+  ]
+ ],
+ "al-tawhid/17-glossary-of-terms-of-foreign-origin.md (printed misspellings)": [
+  [
+   "principls",
+   "principles"
+  ],
+  [
+   "desposition",
+   "disposition"
+  ],
+  [
+   "Zigurrat",
+   "Ziggurat"
+  ],
+  [
+   "Padue",
+   "Padme"
+  ]
+ ],
+ "al-tawhid/17-glossary-of-terms-of-foreign-origin.md": [
+  [
+   "Demut~ humility",
+   "Demut: humility"
+  ],
+  [
+   "\n\nCc\n\n",
+   "\n\n## C\n\n"
+  ],
+  [
+   "\n\ni\n\n",
+   "\n\n## I\n\n"
+  ],
+  [
+   "\n\noO\n\n",
+   "\n\n## O\n\n"
+  ],
+  [
+   "\n\nSs\n\n",
+   "\n\n## S\n\n"
+  ],
+  [
+   "\n\nVv\n\n",
+   "\n\n## V\n\n"
+  ],
+  [
+   "\n\nWw\n\n",
+   "\n\n## W\n\n"
+  ],
+  [
+   "\n\nZz\n\n",
+   "\n\n## Z\n\n"
+  ],
+  [
+   "a \\eader",
+   "a leader"
+  ],
+  [
+   "\\iar",
+   "liar"
+  ],
+  [
+   "Qada;} al",
+   "Qada’, al"
+  ],
+  [
+   "Shu tubtyah",
+   "Shu‘ubiyah"
+  ],
+  [
+   "Denov issue, solution",
+   "Denouement: issue, solution"
+  ],
+  [
+   "Ex cathedra:;",
+   "Ex cathedra:"
+  ],
+  [
+   "Al Agrabun Awla",
+   "Al Aqrabun Awla"
+  ],
+  [
+   "Yagin",
+   "Yaqin"
+  ],
+  [
+   "muGmalah",
+   "mu‘amalah"
+  ],
+  [
+   "Hudid",
+   "Hudud"
+  ],
+  [
+   "Jahiltyah",
+   "Jahiliyah"
+  ],
+  [
+   "Sadagah",
+   "Sadaqah"
+  ],
+  [
+   "Sidg",
+   "Sidq"
+  ],
+  [
+   "Figh",
+   "Fiqh",
+   2
+  ],
+  [
+   "TaTif",
+   "Ta’lif"
+  ],
+  [
+   "Shira",
+   "Shura"
+  ],
+  [
+   "Quiid",
+   "Qu‘ud"
+  ],
+  [
+   "usultyah",
+   "usuliyah"
+  ],
+  [
+   "tashrityah",
+   "tashri‘iyah"
+  ]
+ ],
+ "christian-ethics/01-preface.md (printed misspellings)": [
+  [
+   "epistomological",
+   "epistemological"
+  ]
+ ],
+ "christian-ethics/02-acknowledgements.md (printed misspellings)": [
+  [
+   "Chirstianity",
+   "Christianity"
+  ]
+ ],
+ "christian-ethics/03-introduction.md (printed misspellings)": [
+  [
+   "acknoweldge",
+   "acknowledge"
+  ],
+  [
+   "Chrisianity",
+   "Christianity"
+  ],
+  [
+   "Christain",
+   "Christian"
+  ],
+  [
+   "exsitence",
+   "existence"
+  ],
+  [
+   "instutionalized",
+   "institutionalized"
+  ],
+  [
+   "tthe",
+   "the"
+  ]
+ ],
+ "christian-ethics/04-the-jewish-background-jewish-ethic.md (printed misspellings)": [
+  [
+   "Austrain",
+   "Austrian"
+  ],
+  [
+   "divison",
+   "division"
+  ],
+  [
+   "endoctrinated",
+   "indoctrinated"
+  ],
+  [
+   "Guiseppe",
+   "Giuseppe"
+  ],
+  [
+   "millenia",
+   "millennia",
+   2
+  ],
+  [
+   "millenium",
+   "millennium",
+   2
+  ],
+  [
+   "Pharasaic",
+   "Pharisaic"
+  ],
+  [
+   "probihitive",
+   "prohibitive"
+  ],
+  [
+   "Westminister",
+   "Westminster"
+  ]
+ ],
+ "christian-ethics/05-the-ethical-breakthrough-of-jesus.md (printed misspellings)": [
+  [
+   "conscoiusness",
+   "consciousness"
+  ],
+  [
+   "tranformed",
+   "transformed"
+  ],
+  [
+   "unchristain",
+   "unchristian"
+  ]
+ ],
+ "christian-ethics/06-dialectic-of-the-new-ethic.md (printed misspellings)": [
+  [
+   "akcnowledgement",
+   "acknowledgement"
+  ],
+  [
+   "Diatesseron",
+   "Diatessaron",
+   3
+  ],
+  [
+   "espistles",
+   "epistles"
+  ],
+  [
+   "hyprocrisy",
+   "hypocrisy"
+  ],
+  [
+   "intance",
+   "instance"
+  ],
+  [
+   "meaing",
+   "meaning"
+  ],
+  [
+   "millenia",
+   "millennia"
+  ],
+  [
+   "nineteeth",
+   "nineteenth"
+  ],
+  [
+   "Philadephia",
+   "Philadelphia"
+  ],
+  [
+   "rasion",
+   "raison"
+  ],
+  [
+   "thoughout",
+   "throughout"
+  ],
+  [
+   "wicknedness",
+   "wickedness"
+  ]
+ ],
+ "christian-ethics/07-the-sufi-parallel.md (printed misspellings)": [
+  [
+   "indentify",
+   "identify"
+  ],
+  [
+   "vocabularly",
+   "vocabulary"
+  ]
+ ],
+ "christian-ethics/08-what-is-man-the-imago-dei.md (printed misspellings)": [
+  [
+   "childeren",
+   "children"
+  ],
+  [
+   "critiscism",
+   "criticism"
+  ],
+  [
+   "Edingburh",
+   "Edinburgh"
+  ],
+  [
+   "Masoritic",
+   "Masoretic"
+  ],
+  [
+   "palce",
+   "place"
+  ],
+  [
+   "slighest",
+   "slightest"
+  ]
+ ],
+ "christian-ethics/09-what-ought-man-to-be-sin-and-salvation.md (printed misspellings)": [
+  [
+   "accomodate",
+   "accommodate"
+  ],
+  [
+   "antother",
+   "another"
+  ],
+  [
+   "authropology",
+   "anthropology"
+  ],
+  [
+   "catastrophy",
+   "catastrophe"
+  ],
+  [
+   "centrury",
+   "century"
+  ],
+  [
+   "cirticism",
+   "criticism"
+  ],
+  [
+   "conciousness",
+   "consciousness"
+  ],
+  [
+   "consciouness",
+   "consciousness"
+  ],
+  [
+   "consistenly",
+   "consistently"
+  ],
+  [
+   "consits",
+   "consists"
+  ],
+  [
+   "concupiscense",
+   "concupiscence",
+   2
+  ],
+  [
+   "discoverty",
+   "discovery"
+  ],
+  [
+   "Encylopaedia",
+   "Encyclopaedia"
+  ],
+  [
+   "enthusiam",
+   "enthusiasm"
+  ],
+  [
+   "epistomology",
+   "epistemology"
+  ],
+  [
+   "espression",
+   "expression"
+  ],
+  [
+   "Frangments",
+   "Fragments"
+  ],
+  [
+   "Gethsemene",
+   "Gethsemane"
+  ],
+  [
+   "iniquites",
+   "iniquities"
+  ],
+  [
+   "inocents",
+   "innocents"
+  ],
+  [
+   "instrisically",
+   "intrinsically"
+  ],
+  [
+   "intrument",
+   "instrument"
+  ],
+  [
+   "Isreal",
+   "Israel"
+  ],
+  [
+   "justifiying",
+   "justifying"
+  ],
+  [
+   "neverheless",
+   "nevertheless"
+  ],
+  [
+   "obstactles",
+   "obstacles"
+  ],
+  [
+   "onself",
+   "oneself"
+  ],
+  [
+   "orgininal",
+   "original"
+  ],
+  [
+   "Perseverence",
+   "Perseverance"
+  ],
+  [
+   "presuppostion",
+   "presupposition"
+  ],
+  [
+   "Prostestant",
+   "Protestant"
+  ],
+  [
+   "repentence",
+   "repentance"
+  ],
+  [
+   "trangression",
+   "transgression"
+  ],
+  [
+   "undubitably",
+   "indubitably"
+  ],
+  [
+   "unparellelled",
+   "unparalleled"
+  ],
+  [
+   "Wihout",
+   "Without"
+  ],
+  [
+   "Heathcliffe",
+   "Heathcliff"
+  ]
+ ],
+ "christian-ethics/10-what-ought-man-to-be-church-and-society.md (printed misspellings)": [
+  [
+   "Christain",
+   "Christian"
+  ],
+  [
+   "diserable",
+   "desirable"
+  ],
+  [
+   "disvover",
+   "discover"
+  ],
+  [
+   "easlily",
+   "easily"
+  ],
+  [
+   "ecomomic",
+   "economic"
+  ],
+  [
+   "imperalism",
+   "imperialism"
+  ],
+  [
+   "inadvertantly",
+   "inadvertently"
+  ],
+  [
+   "meaningsless",
+   "meaningless"
+  ],
+  [
+   "millennarianism",
+   "millenarianism"
+  ],
+  [
+   "prepsuppositions",
+   "presuppositions"
+  ],
+  [
+   "prnciple",
+   "principle"
+  ],
+  [
+   "rancourous",
+   "rancorous"
+  ],
+  [
+   "religous",
+   "religious"
+  ],
+  [
+   "Rienhold",
+   "Reinhold"
+  ],
+  [
+   "rigteous",
+   "righteous"
+  ],
+  [
+   "Sanheddrin’s",
+   "Sanhedrin’s"
+  ],
+  [
+   "siocal",
+   "social"
+  ],
+  [
+   "trasform",
+   "transform"
+  ],
+  [
+   "tthe",
+   "the"
   ]
  ]
 }

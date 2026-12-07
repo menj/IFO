@@ -1,0 +1,105 @@
+{
+ "book": "al-tawhid",
+ "title": "Al Tawhid: Its Implications for Thought and Life",
+ "_note": "Order and titles follow the book's table of contents (second edition, 1992; this printing 2000). pdf_page is the page of the scanned PDF where each section starts. The index of the printed book (pages 223-228) refers to its page numbers and is not included.",
+ "chapters": [
+  {
+   "slug": "introduction-to-the-second-edition",
+   "title": "Introduction to the Second Edition",
+   "pdf_page": 13
+  },
+  {
+   "slug": "preface",
+   "title": "Preface",
+   "pdf_page": 15
+  },
+  {
+   "slug": "the-essence-of-religious-experience",
+   "title": "The Essence of Religious Experience",
+   "label": "Chapter I",
+   "pdf_page": 19
+  },
+  {
+   "slug": "the-quintessence-of-islam",
+   "title": "The Quintessence of Islam",
+   "label": "Chapter II",
+   "pdf_page": 35
+  },
+  {
+   "slug": "the-principle-of-history",
+   "title": "The Principle of History",
+   "label": "Chapter III",
+   "pdf_page": 51
+  },
+  {
+   "slug": "the-principle-of-knowledge",
+   "title": "The Principle of Knowledge",
+   "label": "Chapter IV",
+   "pdf_page": 56
+  },
+  {
+   "slug": "the-principle-of-metaphysics",
+   "title": "The Principle of Metaphysics",
+   "label": "Chapter V",
+   "pdf_page": 66
+  },
+  {
+   "slug": "the-principle-of-ethics",
+   "title": "The Principle of Ethics",
+   "label": "Chapter VI",
+   "pdf_page": 78
+  },
+  {
+   "slug": "the-principle-of-social-order",
+   "title": "The Principle of Social Order",
+   "label": "Chapter VII",
+   "pdf_page": 102
+  },
+  {
+   "slug": "the-principle-of-the-ummah",
+   "title": "The Principle of the Ummah",
+   "label": "Chapter VIII",
+   "pdf_page": 120
+  },
+  {
+   "slug": "the-principle-of-the-family",
+   "title": "The Principle of the Family",
+   "label": "Chapter IX",
+   "pdf_page": 146
+  },
+  {
+   "slug": "the-principle-of-political-order",
+   "title": "The Principle of Political Order",
+   "label": "Chapter X",
+   "pdf_page": 158
+  },
+  {
+   "slug": "the-principle-of-the-economic-order",
+   "title": "The Principle of the Economic Order",
+   "label": "Chapter XI",
+   "pdf_page": 174
+  },
+  {
+   "slug": "the-principle-of-world-order",
+   "title": "The Principle of World Order",
+   "label": "Chapter XII",
+   "pdf_page": 202
+  },
+  {
+   "slug": "the-principle-of-esthetics",
+   "title": "The Principle of Esthetics",
+   "label": "Chapter XIII",
+   "pdf_page": 211
+  },
+  {
+   "slug": "references",
+   "title": "References",
+   "pdf_page": 233
+  },
+  {
+   "slug": "glossary-of-terms-of-foreign-origin",
+   "title": "Glossary of Terms of Foreign Origin",
+   "pdf_page": 245
+  }
+ ]
+}

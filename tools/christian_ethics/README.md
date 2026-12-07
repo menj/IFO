@@ -33,4 +33,4 @@ The helpers `sheet.py`, `tokcrop.py`, `rangecrop.py`, `gapcrop2.py` and `spell.p
 
 ## Rules
 
-The wording is the book's. Only OCR errors are corrected; the printed book's own misspellings (e.g. "Chirstianity", "Isreal", "Rienhold") are kept. Italics are not recovered by the OCR and are not marked.
+The wording is the book's. OCR errors are corrected, and so are the misspellings printed in the book itself (e.g. "Chirstianity", "Isreal", "Rienhold"), on the owner's instruction: they are the `"printed"` list in `manual_text.json`, logged in `fixes.json` under `christian-ethics/<file> (printed misspellings)`. Grammar and wording are not changed. Italics are not recovered by the OCR and are not marked.

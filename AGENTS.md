@@ -17,6 +17,7 @@ Publishing in full means publishing the authors' **actual words**, taken from a 
 - Never write, reconstruct, paraphrase or "fill in" any of the authors' text from memory or by generation. If the source text is not available, say what is needed and stop.
 - Never add empty or placeholder chapter files. The importer publishes a chapter as soon as its file appears.
 - Keep the wording as published. Repairs (OCR errors, characters lost in copying, scrambled lines) are allowed only to restore the source, and each one is listed in `tools/sources/fixes.json`.
+- Misspellings printed in the source itself (e.g. "apolegetics", "forgivness", a misspelt name) are corrected, on the owner's instruction (December 2026). Correct spelling only: the authors' wording, grammar and style stay as printed. List these corrections in `tools/sources/fixes.json` apart from the OCR repairs, under keys ending in "(printed misspellings)". A plain misprint in the numbering of a heading (a section numbered IV where the contents and the sequence give V) is corrected the same way and listed there too.
 
 ## Where works go
 
