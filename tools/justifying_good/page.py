@@ -70,6 +70,10 @@ class Page:
         self.ink = np.asarray(Image.open(img).convert('L')) < 128
         H, Wd = self.ink.shape
         ls = page_lines(os.path.join(WORK, 'ocr', '%03d.hocr' % p))
+        a = abbyy(p)
+        s = Wd / a['w']
+        self.abw = [(x0 * s, y0 * s, x1 * s, y1 * s, t) for x0, y0, x1, y1, t in a['words']]
+        ls = sorted(ls + self.missed_lines(ls, H), key=lambda l: (l['y0'], l['x0']))
         # the ProQuest footer and everything below it
         cut = next((l['y0'] for l in ls if 'Reproduced' in l['text'] or 'reproduction prohibited' in l['text']), H)
         ls = [l for l in ls if l['y1'] < cut - 5]
@@ -84,11 +88,8 @@ class Page:
         top = ls[0]['y0'] if ls else 0
         self.rule = RULE_AT.get(p) or find_rule(img, self.left, top + 150)
         self.body = [l for l in ls if self.rule is None or l['y1'] < self.rule]
-        self.notes = [l for l in ls if self.rule is not None and l['y0'] > self.rule]
-        # ABBYY words in image coordinates
-        a = abbyy(p)
-        s = Wd / a['w']
-        self.abw = [(x0 * s, y0 * s, x1 * s, y1 * s, t) for x0, y0, x1, y1, t in a['words']]
+        # a note's first line can sit close under the rule, its raised number reaching above it
+        self.notes = [l for l in ls if self.rule is not None and l['y1'] >= self.rule and l['y0'] > self.rule - 40]
         self.swaps = []
         for l in ls:
             for w in l['words']:
@@ -99,6 +100,43 @@ class Page:
                     w['fixed'] = t
                     if sw:
                         self.swaps.append(sw)
+
+    def missed_lines(self, ls, H):
+        """Lines Tesseract left out (a few, mostly first lines of footnotes), made from the PDF's text layer."""
+        miss = []
+        for x0, y0, x1, y1, t in self.abw:
+            cx, cy = (x0 + x1) / 2, (y0 + y1) / 2
+            if cy < 330 or cy > H - 260:
+                continue  # page numbers; the ProQuest footer
+            if not any(l['x0'] - 10 <= cx <= l['x1'] + 10 and l['y0'] - 8 <= cy <= l['y1'] + 8 for l in ls):
+                miss.append((x0, y0, x1, y1, t))
+        out = []
+        for w in sorted(miss, key=lambda w: (w[1] + w[3]) / 2):
+            cy = (w[1] + w[3]) / 2
+            if out and abs(cy - out[-1]['cy']) < 20:
+                out[-1]['ws'].append(w)
+            else:
+                out.append({'cy': cy, 'ws': [w]})
+        lines = []
+        for g in out:
+            ws = sorted(g['ws'])
+            if sum(len(w[4]) for w in ws) < 3:
+                continue
+            words = []
+            for x0, y0, x1, y1, t in ws:
+                bb = tuple(int(v) for v in (x0, y0, x1, y1))
+                n = max(1, len(t))
+                chars = [{'ch': ch, 'bbox': (int(x0 + (x1 - x0) * k / n), bb[1], int(x0 + (x1 - x0) * (k + 1) / n), bb[3])}
+                         for k, ch in enumerate(t)]
+                words.append({'bbox': bb, 'conf': 0, 'chars': chars, 'text': t})
+            y0 = min(w['bbox'][1] for w in words)
+            y1 = max(w['bbox'][3] for w in words)
+            ln = {'x0': words[0]['bbox'][0], 'y0': y0, 'x1': words[-1]['bbox'][2], 'y1': y1, 'par': -1, 'slope': 0.0,
+                  'off': 0, 'xsize': 0, 'words': words, 'text': ' '.join(w['text'] for w in words), 'xh': 27,
+                  'conf': 0, 'h': 36, 'abbyy': True}
+            ln['base'] = lambda x, b=y1 - 6: b
+            lines.append(ln)
+        return lines
 
     def abbyy_at(self, bb):
         x0, y0, x1, y1 = bb
@@ -177,8 +215,12 @@ def parse_notes(pg):
     for l in pg.notes:
         ind = l['x0'] - pg.left
         first = l['words'][0]['text']
-        # a note's first line is indented about two hundred pixels; its other lines start at the margin
-        starts = ind > 100
+        # a note's first line is indented about two hundred pixels and opens with its raised number; its other
+        # lines start at the margin (a quotation inside a note is indented too, but opens with a word)
+        c = l['words'][0]['chars'][0] if l['words'][0]['chars'] else None
+        base = l['base'](l['x0'])
+        raised = c is not None and c['bbox'][3] < base - 0.3 * (l['xh'] or 27)
+        starts = ind > 100 and (not first[:1].isalpha() or raised or len(core(first)[1]) <= 1)
         if starts or not notes:
             notes.append([first if starts else None, [l]])
         else:
@@ -186,14 +228,30 @@ def parse_notes(pg):
     return notes
 
 
-def ink_base(pg, l):
-    """The baseline of a line of type, from the image: the lowest row where the line's ink is still dense."""
-    y0, y1 = l['y0'], l['y1'] + 4
-    prof = pg.ink[y0:y1, l['x0']:l['x1']].mean(axis=1)
-    if prof.size == 0 or prof.max() == 0:
+def ink_base(pg, l, xa=None, xb=None):
+    """The baseline of a line of type, from the image: the lowest row where the line's ink is still dense
+    (the foot of the lower-case letters), looking no further than a few pixels under Tesseract's baseline
+    (an underline lies lower)."""
+    y0 = l['y0']
+    y1 = int(l['base'](l['x0'] if xa is None else xa)) + 4
+    prof = pg.ink[y0:y1 + 1, (l['x0'] if xa is None else max(0, xa)):(l['x1'] if xb is None else xb)].mean(axis=1)
+    if prof.size < 3 or prof.max() == 0:
         return l['base'](l['x0'])
-    dense = np.where(prof >= 0.3 * prof.max())[0]
-    return y0 + dense[-1]
+    dense = np.where(prof >= 0.4 * prof.max())[0]
+    return y0 + int(dense[-1])
+
+
+def local_base(pg, l, gx0, gx1):
+    """The baseline beside columns gx0..gx1 (the text on either side, not what lies between)."""
+    y0 = l['y0']
+    y1 = int(l['base'](gx0)) + 4
+    cols = np.concatenate([pg.ink[y0:y1 + 1, max(0, gx0 - 250):max(0, gx0 - 4)],
+                           pg.ink[y0:y1 + 1, gx1 + 4:gx1 + 250]], axis=1)
+    prof = cols.mean(axis=1)
+    if prof.size < 3 or prof.max() == 0:
+        return l['base'](gx0)
+    dense = np.where(prof >= 0.4 * prof.max())[0]
+    return y0 + int(dense[-1])
 
 
 def raised_blobs(pg):
@@ -208,20 +266,35 @@ def raised_blobs(pg):
     bases = [ink_base(pg, l) for l in body]
     for i, l in enumerate(body):
         base = bases[i]
-        top = bases[i - 1] + 0.7 * xh if i else base - 3.5 * xh
-        bot = base - 0.3 * xh  # letters reach down to here; a component touching this edge is text
+        top = bases[i - 1] + 0.7 * xh if i else base - 2.4 * xh  # not as high as a page number
+        bot = base - 0.18 * xh  # letters reach down to here; a component touching this edge is text
         if bot - top < 1.6 * xh:
             continue  # single-spaced lines: no room for a raised number
         y0, y1 = int(top), int(bot)
         band = pg.ink[y0:y1, pg.left - 40:]
         lab, n = ndimage.label(band, structure=np.ones((3, 3)))
         blobs = []
-        for sl in ndimage.find_objects(lab):
+        for k, sl in enumerate(ndimage.find_objects(lab)):
             h = sl[0].stop - sl[0].start
             w = sl[1].stop - sl[1].start
             if sl[0].stop >= band.shape[0] - 1 or sl[0].start == 0:
                 continue
-            if 1.15 * xh <= h <= 2.1 * xh and w <= 1.3 * xh and (lab[sl] > 0).sum() > 25:
+            if 1.15 * xh <= h <= 2.1 * xh and w <= 1.3 * xh and (lab[sl] == k + 1).sum() > 25:
+                # a raised number stands alone at its height; a letter of a line Tesseract missed has neighbours
+                r0, r1 = sl[0].start, sl[0].stop
+                c0, c1 = sl[1].start, sl[1].stop
+                # look only above the line's x-height, where the line itself has nothing but ascenders
+                r1w = max(r0 + 4, min(r1, int(base - 1.1 * xh) - y0))
+                win = band[r0:r1w, max(0, c0 - 120):c1 + 120]
+                own = (lab[r0:r1w, max(0, c0 - 120):c1 + 120] == k + 1).sum()
+                near = (win.sum() - own) / win.size
+                if near > 0.08:
+                    continue
+                # the line may slant: its baseline measured beside the blob
+                gx0, gx1 = c0 + pg.left - 40, c1 + pg.left - 40
+                lb = local_base(pg, l, gx0, gx1)
+                if y0 + r1 > lb - 0.18 * xh:
+                    continue
                 blobs.append([sl[1].start + pg.left - 40, sl[1].stop + pg.left - 40, sl[0].start + y0, sl[0].stop + y0])
         blobs.sort()
         merged = []

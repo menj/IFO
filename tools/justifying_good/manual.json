@@ -1,0 +1,564 @@
+{
+ "_note": "Corrections checked on the page images, by PDF page. add: [part of the line, start of the word the raised note number follows]; drop: start of a word the detector wrongly took a number after; drop_lines: lines that are not text; note_starts: the first lines of the notes, where the indentation misleads.",
+ "16": {
+  "add": [
+   [
+    "in evidence",
+    "evidence"
+   ]
+  ]
+ },
+ "19": {
+  "add": [
+   [
+    "ness of value enjoys",
+    "mathematics"
+   ]
+  ]
+ },
+ "34": {
+  "add": [
+   [
+    "audible",
+    "it."
+   ]
+  ]
+ },
+ "35": {
+  "drop": [
+   "Mill"
+  ]
+ },
+ "36": {
+  "add": [
+   [
+    "morality....L",
+    "morality"
+   ]
+  ],
+  "note_starts": [
+   "Mill, Util",
+   "Frankena,"
+  ]
+ },
+ "37": {
+  "add": [
+   [
+    "Therefore, pleasure",
+    "good."
+   ]
+  ]
+ },
+ "38": {
+  "drop": [
+   "and"
+  ]
+ },
+ "40": {
+  "add": [
+   [
+    "is good.",
+    "good."
+   ]
+  ]
+ },
+ "44": {
+  "note_starts": [
+   "Frankena, op",
+   "474-75",
+   "p. 475"
+  ]
+ },
+ "49": {
+  "add": [
+   [
+    "as an objective",
+    "sposition"
+   ]
+  ]
+ },
+ "45": {
+  "drop": [
+   "omnot"
+  ]
+ },
+ "52": {
+  "drop": [
+   "administered"
+  ]
+ },
+ "71": {
+  "drop": [
+   "goodness",
+   "goodness"
+  ]
+ },
+ "72": {
+  "drop": [
+   "valuable"
+  ]
+ },
+ "81": {
+  "add": [
+   [
+    "complete life",
+    "life"
+   ]
+  ]
+ },
+ "88": {
+  "add": [
+   [
+    "wise reflection",
+    "reflection"
+   ],
+   [
+    "possession of",
+    "friendship"
+   ]
+  ]
+ },
+ "91": {
+  "drop": [
+   "Rather"
+  ]
+ },
+ "94": {
+  "note_starts": [
+   "Jaeger",
+   "Aristotle; ",
+   "Aristotle, Eth",
+   "Aristotle: ",
+   "ristotle; Eth"
+  ]
+ },
+ "96": {
+  "drop": [
+   "Nichomac"
+  ],
+  "note_starts": [
+   "analysis of the",
+   "Aristotle, Eth"
+  ]
+ },
+ "99": {
+  "note_starts": [
+   "Bonum est quod",
+   "Comment, in",
+   "Summa Theologica, I, Q. 5, art. ii",
+   "Bonum est id"
+  ],
+  "order": [
+   0,
+   2,
+   3,
+   1
+  ]
+ },
+ "100": {
+  "add": [
+   [
+    "deficient",
+    "deficient"
+   ]
+  ]
+ },
+ "108": {
+  "add": [
+   [
+    "perfection and measure",
+    "measure"
+   ]
+  ]
+ },
+ "115": {
+  "add": [
+   [
+    "of the naturalistic fallacy",
+    "fallacy"
+   ]
+  ],
+  "carry": true
+ },
+ "117": {
+  "drop": [
+   "est",
+   "\"Il",
+   "mais"
+  ]
+ },
+ "118": {
+  "add": [
+   [
+    "life.",
+    "life"
+   ]
+  ]
+ },
+ "121": {
+  "add": [
+   [
+    "reason why the lew",
+    "Case."
+   ]
+  ]
+ },
+ "122": {
+  "add": [
+   [
+    "be good Por the coward",
+    "coward"
+   ]
+  ]
+ },
+ "127": {
+  "add": [
+   [
+    "cannot be a",
+    "empirical."
+   ]
+  ]
+ },
+ "129": {
+  "add": [
+   [
+    "personal desire",
+    "desire."
+   ]
+  ]
+ },
+ "128": {
+  "note_starts": [
+   "For a @iscussion",
+   "For an anelysis",
+   "La raison"
+  ],
+  "add": [
+   [
+    "Reagon",
+    "\"Reagon"
+   ]
+  ]
+ },
+ "135": {
+  "note_starts": [
+   "@@none"
+  ]
+ },
+ "139": {
+  "add": [
+   [
+    "status. Bus",
+    "status."
+   ]
+  ]
+ },
+ "141": {
+  "drop": [
+   "egked",
+   "proclivity"
+  ]
+ },
+ "146": {
+  "add": [
+   [
+    "we leve learned",
+    "learned"
+   ],
+   [
+    "causal series",
+    "series"
+   ]
+  ]
+ },
+ "148": {
+  "drop": [
+   "Nous",
+   "BY",
+   "cue",
+   "est"
+  ]
+ },
+ "151": {
+  "add": [
+   [
+    "determinable a priori",
+    "priori"
+   ]
+  ]
+ },
+ "153": {
+  "add": [
+   [
+    "this latter sort",
+    "valuations."
+   ]
+  ]
+ },
+ "154": {
+  "add": [
+   [
+    "absolutely without value",
+    "value."
+   ],
+   [
+    "resident in this thing",
+    "thing."
+   ]
+  ]
+ },
+ "155": {
+  "add": [
+   [
+    "present joy",
+    "joy."
+   ],
+   [
+    "whole of experience",
+    "experience."
+   ]
+  ]
+ },
+ "156": {
+  "add": [
+   [
+    "it is included",
+    "included."
+   ]
+  ]
+ },
+ "158": {
+  "add": [
+   [
+    "upon further experience",
+    "experience."
+   ],
+   [
+    "felt in passing",
+    "passing."
+   ]
+  ]
+ },
+ "162": {
+  "note_starts": [
+   "Lewis, op"
+  ]
+ },
+ "167": {
+  "note_starts": [
+   "p. 400",
+   "p. 413",
+   "p. 379"
+  ],
+  "add": [
+   [
+    "hardly tell him",
+    "him,1"
+   ],
+   [
+    "differences might be",
+    "comnosed.2"
+   ]
+  ]
+ },
+ "175": {
+  "add": [
+   [
+    "away toward action",
+    "action."
+   ],
+   [
+    "being shared",
+    "shared."
+   ]
+  ]
+ },
+ "181": {
+  "add": [
+   [
+    "remain small together",
+    "\""
+   ]
+  ]
+ },
+ "189": {
+  "note_starts": [
+   "Carnap"
+  ]
+ },
+ "212": {
+  "drop": [
+   "ase,"
+  ]
+ },
+ "190": {
+  "drop_lines": [
+   "| 165"
+  ],
+  "note_starts": [
+   "If emotive"
+  ]
+ },
+ "191": {
+  "no_notes": true
+ },
+ "237": {
+  "add": [
+   [
+    "of classification",
+    "classification"
+   ]
+  ]
+ },
+ "239": {
+  "drop": [
+   "2."
+  ],
+  "add": [
+   [
+    "Here Kant is pre",
+    "Morals"
+   ],
+   [
+    "conception of one",
+    "duty."
+   ]
+  ]
+ },
+ "241": {
+  "add": [
+   [
+    "you do not see",
+    "see)"
+   ]
+  ]
+ },
+ "246": {
+  "add": [
+   [
+    "of its own nature",
+    "nature."
+   ]
+  ]
+ },
+ "247": {
+  "drop": [
+   "3."
+  ]
+ },
+ "249": {
+  "add": [
+   [
+    "their finalistic nexus",
+    "nexus."
+   ]
+  ]
+ },
+ "252": {
+  "add": [
+   [
+    "which they may apply",
+    "apply.2"
+   ]
+  ]
+ },
+ "269": {
+  "drop": [
+   "the"
+  ]
+ },
+ "259": {
+  "add": [
+   [
+    "attained.1",
+    "attained.1"
+   ]
+  ]
+ },
+ "271": {
+  "add": [
+   [
+    "has nothing to do with the contrast",
+    "material"
+   ]
+  ]
+ },
+ "282": {
+  "add": [
+   [
+    "bound up into unity",
+    ",\"*"
+   ]
+  ]
+ },
+ "285": {
+  "add": [
+   [
+    "faculty of desire",
+    "\"+"
+   ]
+  ]
+ },
+ "292": {
+  "add": [
+   [
+    "philosophy.",
+    "philosophy."
+   ]
+  ]
+ },
+ "295": {
+  "add": [
+   [
+    "be no morality",
+    "morality."
+   ]
+  ]
+ },
+ "314": {
+  "add": [
+   [
+    "none else whatever",
+    "whatever."
+   ]
+  ]
+ },
+ "317": {
+  "drop": [
+   "when"
+  ],
+  "add": [
+   [
+    "of that same height",
+    "height."
+   ]
+  ],
+  "note_starts": [
+   "Brentano",
+   "As to the em"
+  ]
+ },
+ "322": {
+  "note_starts": [
+   "7+"
+  ]
+ },
+ "328": {
+  "drop": [
+   "this"
+  ]
+ },
+ "329": {
+  "note_starts": [
+   "@@none"
+  ]
+ },
+ "339": {
+  "drop": [
+   "naif"
+  ],
+  "note_starts": [
+   "An inability"
+  ]
+ }
+}

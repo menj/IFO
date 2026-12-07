@@ -1,0 +1,333 @@
+{
+ "_note": "PDF pages of each chapter (first, last), the lines of the chapter's own title to leave out on its first page, and the section headings: [pdf page, start of the heading's OCR line, level, heading as printed]. Numbered list items inside the text (pp. 139-140, 187-190, 330-331) are not headings.",
+ "abstract": {
+  "pages": [
+   2,
+   2
+  ],
+  "skip": 2
+ },
+ "preface": {
+  "pages": [
+   7,
+   25
+  ],
+  "skip": 1,
+  "headings": [
+   [
+    7,
+    "The Problem of Justifying",
+    2,
+    "The Problem of Justifying the Good"
+   ]
+  ]
+ },
+ "the-naturalistic-fallacy-and-the-dislocative-fallacy": {
+  "pages": [
+   26,
+   79
+  ],
+  "skip": 5,
+  "headings": [
+   [
+    27,
+    "Nature of the Naturalistic",
+    2,
+    "A. The Nature of the Naturalistic Fallacy"
+   ],
+   [
+    52,
+    "B. The Nature of the Dislocative",
+    2,
+    "B. The Nature of the Dislocative Fallacy"
+   ],
+   [
+    64,
+    "C. Types of Definability",
+    2,
+    "C. Types of Definability of Value"
+   ],
+   [
+    69,
+    "Sources of the Dislocative",
+    2,
+    "D. Sources of the Dislocative Fallacy"
+   ],
+   [
+    77,
+    "E. Comparison with",
+    2,
+    null
+   ]
+  ]
+ },
+ "the-naturalistic-and-dislocative-fallacies-in-antiquity": {
+  "pages": [
+   80,
+   92
+  ],
+  "skip": 2
+ },
+ "scholastic-realism": {
+  "pages": [
+   93,
+   149
+  ],
+  "skip": 2,
+  "headings": [
+   [
+    93,
+    "A. Aret",
+    2,
+    "A. Areté and Becoming"
+   ],
+   [
+    98,
+    "B. The Good as Object",
+    2,
+    "B. The Good as Object of a Natural Tendency; Perfection"
+   ],
+   [
+    102,
+    "@That which is included in the idea of Being",
+    2,
+    "C. The Good and Being"
+   ],
+   [
+    108,
+    "D. The Status of Evil",
+    2,
+    "D. The Status of Evil"
+   ],
+   [
+    112,
+    "Knowableness of the Good",
+    2,
+    "E. The Knowableness of the Good"
+   ],
+   [
+    119,
+    "F. The Good Is Not",
+    2,
+    "F. The Good Is Not an Empirical Generalization"
+   ],
+   [
+    129,
+    "G. Realism Commits",
+    2,
+    "G. Realism Commits the Dislocative Fallacy"
+   ],
+   [
+    136,
+    "H. Final Causation",
+    2,
+    "H. Final Causation and Cosmic Teleology"
+   ],
+   [
+    146,
+    "I. Moral Freedom",
+    2,
+    "I. Moral Freedom: The Final Stumbling Block of Scholastic Realism"
+   ]
+  ]
+ },
+ "contemporary-naturalism": {
+  "pages": [
+   150,
+   184
+  ],
+  "skip": 2,
+  "headings": [
+   [
+    152,
+    "A. Three Kinds",
+    2,
+    "A. Three Kinds of Value-Propositions"
+   ],
+   [
+    155,
+    "B. Goods Are Not",
+    2,
+    "B. Goods Are Not All Conducive to Apprehension of Positive Value-Quality"
+   ],
+   [
+    160,
+    "C. Axiological Naturalism Commits",
+    2,
+    "C. Axiological Naturalism Commits the Naturalistic Fallacy"
+   ],
+   [
+    166,
+    "D. The Test of",
+    2,
+    "D. The Test of Pragmaticality Is Inapplicable to Axiology"
+   ],
+   [
+    170,
+    "E. Axiological Naturalism Commits",
+    2,
+    "E. Axiological Naturalism Commits the Dislocative Fallacy"
+   ],
+   [
+    174,
+    "F. Axiological Naturalism Implies",
+    2,
+    "F. Axiological Naturalism Implies Relativism"
+   ],
+   [
+    178,
+    "G. Further Ethical",
+    2,
+    "G. Further Ethical Shortcomings of Naturalistic Eudaemonism"
+   ],
+   [
+    181,
+    "Modern Nihilism",
+    2,
+    "H. Modern Nihilism"
+   ]
+  ]
+ },
+ "refutation-of-relativism": {
+  "pages": [
+   185,
+   230
+  ],
+  "skip": 5,
+  "headings": [
+   [
+    188,
+    "A. Individual Protagorean",
+    2,
+    "A. Individual Protagorean Relativism"
+   ],
+   [
+    195,
+    "B. Individual Ethical",
+    2,
+    "B. Individual Ethical Relativism"
+   ],
+   [
+    203,
+    "C. Cultural Protagorean",
+    2,
+    "C. Cultural Protagorean Relativism"
+   ],
+   [
+    211,
+    "D. Cultural Ethical",
+    2,
+    "D. Cultural Ethical Relativism"
+   ],
+   [
+    220,
+    "E. Universal Protagorean",
+    2,
+    "E. Universal Protagorean Relativism"
+   ],
+   [
+    221,
+    "F. Universal Ethical",
+    2,
+    "F. Universal Ethical Relativism"
+   ]
+  ]
+ },
+ "values-are-ideally-self-existent-essences": {
+  "pages": [
+   231,
+   305
+  ],
+  "skip": 2,
+  "headings": [
+   [
+    231,
+    "A. The A Priori",
+    2,
+    "A. The A Priori Status of Value"
+   ],
+   [
+    233,
+    "1. Goo",
+    3,
+    "1. Goods-Values"
+   ],
+   [
+    239,
+    "2. Moral Values",
+    3,
+    "2. Moral Values"
+   ],
+   [
+    247,
+    "3. Esthetic Values",
+    3,
+    "3. Esthetic Values"
+   ],
+   [
+    255,
+    "B. Value as Real",
+    2,
+    "B. Value as Real"
+   ],
+   [
+    268,
+    "C. Value as Knowable",
+    2,
+    "C. Value as Knowable"
+   ],
+   [
+    268,
+    "1. Our Valuational",
+    3,
+    "1. Our Valuational Sense: The Primary Consciousness of Value"
+   ],
+   [
+    279,
+    "2. Value Knowledge",
+    3,
+    "2. Value Knowledge and Knowledge of the Theoretical A Priori"
+   ]
+  ]
+ },
+ "on-the-testability-of-value-intuitions": {
+  "pages": [
+   306,
+   344
+  ],
+  "skip": 2,
+  "headings": [
+   [
+    308,
+    "Physical Science",
+    2,
+    "A. The Analogy of Physical Science"
+   ],
+   [
+    313,
+    "B. Phenomenology",
+    2,
+    "B. Phenomenology of Values"
+   ],
+   [
+    323,
+    "Philosophic Anthropology",
+    2,
+    "C. Philosophic Anthropology"
+   ],
+   [
+    329,
+    "D. On Testing",
+    2,
+    "D. On Testing Value-Intuitions"
+   ]
+  ]
+ },
+ "bibliography": {
+  "pages": [
+   345,
+   348
+  ],
+  "skip": 1
+ }
+}
