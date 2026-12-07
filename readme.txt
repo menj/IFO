@@ -3,7 +3,7 @@ Contributors: menj
 Requires at least: 6.7
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.7.1
+Stable tag: 1.8.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -26,6 +26,12 @@ Redirects (301): /category/<x>/ → /<x>/; /news/… → /journal/…; any other
 Books is its own section in wp-admin. A top-level item is a book (cover = featured image; author, year, publisher, ISBN and a source note in the "Book and chapter details" box). An item with a book chosen as Parent is a chapter; set its order under Page Attributes and its label (e.g. "Chapter VII") in the details box.
 A book can also carry a PDF ("PDF of the book" field), which adds a "Read the book (PDF)" button.
 Book pages show the cover, details, a "Begin reading" button and the contents; chapter pages show the book link, label, previous/next chapter and a link back to the contents. Book and Chapter structured data is added to both. /books/ lists all books.
+
+== Structured data ==
+
+Every page carries schema.org data as one JSON-LD graph: Organization and WebSite (with a site-search SearchAction); the page itself (WebPage, CollectionPage for archives and /books/, SearchResultsPage, ContactPage where the contact form is, ItemPage for books and chapters); a BreadcrumbList; and what the page is about: Article for posts (guest author, categories, tags), Book and Chapter for books (authors, year, publisher, ISBN, cover, PDF, chapters in order), an ItemList of what an archive lists, a VideoObject for the front-page video and for videos saved by the old theme, and a Person for the hero.
+
+With Rank Math's Schema module on, Rank Math describes the site, the pages, articles and breadcrumbs, and the theme adds to Rank Math's own graph only what Rank Math does not produce: Book, Chapter, ItemList, VideoObject and the hero Person. It never replaces Rank Math's entities; it fills a page's mainEntity or about only when Rank Math left them empty, and a Book or Chapter set up in Rank Math wins over the theme's. Set the Schema Type of Books to "None" under Rank Math → Titles & Meta → Books, so books are not also described as articles. With Yoast, AIOSEO or SEOPress the theme prints only those same theme-only entities. Switch the markup off under IFO Options → Structured Data.
 
 == Content seed ==
 

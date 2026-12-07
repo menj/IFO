@@ -76,6 +76,22 @@ if ( ifo_flag( 'legacy_shortcodes' ) ) {
 }
 
 /**
+ * Featured video address that Newspaper saved with a post.
+ *
+ * @param int $post_id Post ID.
+ * @return string Empty when there is none.
+ */
+function ifo_legacy_video_url( $post_id ) {
+	$meta = get_post_meta( (int) $post_id, 'td_post_video', true );
+	// Stored data from the old theme: decode it without creating objects.
+	if ( is_string( $meta ) && is_serialized( $meta ) ) {
+		$meta = @unserialize( trim( $meta ), array( 'allowed_classes' => false ) ); // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions, WordPress.PHP.NoSilencedErrors
+	}
+	$url = is_array( $meta ) && ! empty( $meta['td_video'] ) ? esc_url_raw( (string) $meta['td_video'], array( 'http', 'https' ) ) : '';
+	return (string) $url;
+}
+
+/**
  * Newspaper stored a post's featured video in the `td_post_video` meta.
  * Show it in place of the featured image on single posts.
  */
@@ -86,12 +102,7 @@ if ( ifo_flag( 'legacy_video_meta' ) ) {
 			if ( ! is_singular() || ! in_the_loop() ) {
 				return $html;
 			}
-			$meta = get_post_meta( get_the_ID(), 'td_post_video', true );
-			// Stored data from the old theme: decode it without creating objects.
-			if ( is_string( $meta ) && is_serialized( $meta ) ) {
-				$meta = @unserialize( trim( $meta ), array( 'allowed_classes' => false ) ); // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions, WordPress.PHP.NoSilencedErrors
-			}
-			$url  = is_array( $meta ) && ! empty( $meta['td_video'] ) ? $meta['td_video'] : '';
+			$url = ifo_legacy_video_url( get_the_ID() );
 			if ( ! $url ) {
 				return $html;
 			}

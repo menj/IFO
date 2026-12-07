@@ -641,6 +641,33 @@ add_filter(
 	3
 );
 
+/**
+ * Short plain-text summary of a post: its excerpt, else its opening
+ * paragraphs without headings, footnote markers or notes.
+ *
+ * @param WP_Post|int $post Post.
+ * @param int         $max  Longest length, in characters.
+ * @return string
+ */
+function ifo_text_summary( $post, $max = 158 ) {
+	$post = get_post( $post );
+	if ( ! $post || post_password_required( $post ) ) {
+		return '';
+	}
+	$text = (string) $post->post_excerpt;
+	if ( '' === trim( $text ) ) {
+		$body = preg_replace( '~<sup class="ifo-fnref">.*?</sup>~s', '', (string) $post->post_content );
+		$body = preg_split( '~<h2[^>]*ifo-footnotes-title~', strip_shortcodes( $body ) )[0];
+		preg_match_all( '~<p[^>]*>(.*?)</p>~s', $body, $paras );
+		$text = wp_strip_all_tags( implode( ' ', array_slice( $paras[1], 0, 3 ) ) );
+	}
+	$text = trim( preg_replace( '/\s+/', ' ', html_entity_decode( wp_strip_all_tags( $text ), ENT_QUOTES, 'UTF-8' ) ) );
+	if ( mb_strlen( $text ) > $max ) {
+		$text = rtrim( mb_substr( $text, 0, $max - 3 ), ' ,.;:' ) . '…';
+	}
+	return $text;
+}
+
 // Meta description for books and chapters when no SEO plugin provides one.
 add_action(
 	'wp_head',
@@ -648,21 +675,9 @@ add_action(
 		if ( ! is_singular( 'ifo_book' ) || defined( 'RANK_MATH_VERSION' ) || defined( 'WPSEO_VERSION' ) || defined( 'AIOSEO_VERSION' ) || defined( 'SEOPRESS_VERSION' ) ) {
 			return;
 		}
-		$post = get_queried_object();
-		$text = $post->post_excerpt;
-		if ( '' === trim( $text ) ) {
-			// Opening paragraphs only: no headings, footnote markers or notes.
-			$body = preg_replace( '~<sup class="ifo-fnref">.*?</sup>~s', '', (string) $post->post_content );
-			$body = preg_split( '~<h2[^>]*ifo-footnotes-title~', $body )[0];
-			preg_match_all( '~<p[^>]*>(.*?)</p>~s', $body, $paras );
-			$text = wp_strip_all_tags( implode( ' ', array_slice( $paras[1], 0, 3 ) ) );
-		}
-		$text = trim( preg_replace( '/\s+/', ' ', $text ) );
+		$text = ifo_text_summary( get_queried_object() );
 		if ( '' === $text ) {
 			return;
-		}
-		if ( mb_strlen( $text ) > 158 ) {
-			$text = rtrim( mb_substr( $text, 0, 155 ), " ,.;:" ) . '…';
 		}
 		echo '<meta name="description" content="' . esc_attr( $text ) . '" />' . "\n";
 	},

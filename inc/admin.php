@@ -225,6 +225,7 @@ function ifo_render_options_page() {
 		'footer'   => __( 'Footer', 'ifo' ),
 		'colours'  => __( 'Colours', 'ifo' ),
 		'security' => __( 'Security', 'ifo' ),
+		'schema'   => __( 'Structured Data', 'ifo' ),
 		'legacy'   => __( 'Legacy Content', 'ifo' ),
 		'content'  => __( 'Content', 'ifo' ),
 	);
@@ -382,6 +383,20 @@ function ifo_render_options_page() {
 				ifo_toggle( 'disable_file_edit', __( 'Disable the file editors', 'ifo' ), __( 'Removes Appearance → Theme File Editor and Plugins → Plugin File Editor, so a stolen admin login cannot be used to write PHP.', 'ifo' ) );
 				ifo_toggle( 'block_user_enum', __( 'Block username discovery', 'ifo' ), __( 'Stops <code>?author=1</code> lookups, hides the public users REST endpoint from visitors, and leaves author pages out of the core sitemap.', 'ifo' ) );
 				?>
+			</section>
+
+			<?php /* ---------------- Structured data ---------------- */ ?>
+			<section class="ifo-panel" role="tabpanel" id="ifo-panel-schema" aria-labelledby="ifo-tab-schema" hidden>
+				<h2 class="ifo-panel__title"><?php esc_html_e( 'Schema.org markup', 'ifo' ); ?></h2>
+				<?php
+				ifo_toggle( 'schema_markup', __( 'Describe pages for search engines', 'ifo' ), __( 'Adds schema.org data (JSON-LD) to every page: the site, the page, its breadcrumb trail, articles, books and chapters, archive lists, the homepage video and the person in the hero. While Rank Math’s Schema module is on, Rank Math describes the site, pages, articles and breadcrumbs, and the theme adds only what Rank Math does not: books, chapters, lists, videos and the hero person.', 'ifo' ) );
+				$ifo_modes = array(
+					'theme'     => __( 'No SEO plugin with its own schema is active: the theme prints the full description of every page.', 'ifo' ),
+					'rank_math' => __( 'Rank Math’s Schema module is active: the theme adds its books, chapters, lists, videos and hero person to Rank Math’s graph and leaves everything else to Rank Math. Set the Schema Type of the Books post type to “None” in Rank Math → Titles & Meta → Books, so books and chapters are not also described as articles.', 'ifo' ),
+					'other'     => __( 'Another SEO plugin describes the site and its pages: the theme prints only its books, chapters, lists, videos and hero person.', 'ifo' ),
+				);
+				?>
+				<p class="ifo-note"><?php echo esc_html( $ifo_modes[ ifo_schema_mode() ] ); ?></p>
 			</section>
 
 			<?php /* ---------------- Legacy ---------------- */ ?>
