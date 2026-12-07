@@ -374,6 +374,14 @@ function ifo_seed_item( $type, $item, $ctx, &$report ) {
 		clean_post_cache( $id );
 	}
 
+	// Book chapters: mark the text as the theme's own, so a book file can
+	// replace it (see inc/book-files.php), and drop any earlier file hash so
+	// the file is imported again over the seeded text.
+	if ( 'ifo_book' === $type && $parent ) {
+		delete_post_meta( $id, '_ifo_source_hash' );
+		update_post_meta( $id, '_ifo_imported_modified', get_post_field( 'post_modified_gmt', $id ) );
+	}
+
 	// Former slugs: WordPress and the theme's 404 fallback redirect them here.
 	foreach ( isset( $item['old_slugs'] ) ? (array) $item['old_slugs'] : array() as $old ) {
 		$old = sanitize_title( $old );

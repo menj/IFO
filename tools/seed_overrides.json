@@ -71,7 +71,9 @@
    "title": "Islam and the Problem of Israel",
    "year": "1980",
    "publisher": "Islamic Council of Europe, London",
-   "excerpt": "Isma'il al-Faruqi's study of Zionism and the Palestine question, from Jewish history in the Christian West to Zionism as religion and as politics.",
+   "featured": "islam-and-the-problem-of-israel.webp",
+   "file": "content/islam-and-the-problem-of-israel/contents.html",
+   "excerpt": "Isma'il al-Faruqi's study of Zionism and the Palestine question, from Jewish history in the Christian West to Zionism as religion and as politics, and the Islamic answer to it, in full.",
    "chapters": [
     {
      "from": "islam-and-the-problem-of-israel-the-three-cornered-nature-of-the-problem",
@@ -79,11 +81,13 @@
     },
     {
      "from": "islam-and-the-problem-of-israel-apercu-of-jewish-history-in-the-christian-west-prior-to-the-emancipation",
-     "label": "Chapter II"
+     "label": "Chapter II",
+     "title": "Aperçu of Jewish History in the Christian West Prior to the Emancipation"
     },
     {
      "from": "islam-and-the-problem-of-israel-the-emancipation-and-its-aftermath",
-     "label": "Chapter III"
+     "label": "Chapter III",
+     "title": "The Emancipation and Its Aftermath"
     },
     {
      "from": "islam-and-the-problem-of-israel-the-romantic-relapse-of-europe",
@@ -91,7 +95,8 @@
     },
     {
      "from": "islam-and-the-problem-of-israel-zionism-the-european-jews-counsel-of-despair",
-     "label": "Chapter V"
+     "label": "Chapter V",
+     "title": "Zionism: The European Jew’s Counsel of Despair"
     },
     {
      "from": "islam-problem-israel-jewish-universalism-ethnocentrism",

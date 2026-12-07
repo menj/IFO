@@ -1,5 +1,18 @@
 # Changelog
 
+## 1.10.0 — 2026-12-07
+
+### Added
+- *Islam and the Problem of Israel* (London: Islamic Council of Europe, 1980) in full, from the scan of the 2003 edition (Kuala Lumpur: The Other Press): all ten chapters, with their lettered and numbered sections and the book’s one footnote. Chapters IX, *Islam and Judaism*, and X, *Islam and Zionism*, are new to the site. Chapters I–VIII replace the text carried over from the old site, which had lost about three hundred words of Chapter IV and many characters elsewhere.
+  - The scan’s own OCR was checked against a second reading with Tesseract and against the old site’s text, with the page images deciding. Each repair is listed in `tools/sources/fixes.json`, with the misspellings of the printed book listed apart.
+  - `tools/problem_of_israel/` holds the scripts, and `tools/sources/islam-and-the-problem-of-israel/` the unrepaired text.
+  - Chapter titles follow the book’s contents: *Aperçu of Jewish History…*, *The Emancipation and Its Aftermath*, *Zionism: The European Jew’s Counsel of Despair*.
+  - The book page gets an introduction and the cover of the 2003 edition.
+
+### Fixed
+- Chapters created by the content seed can now be replaced by their book file. The seed marks the chapters it writes, and a chapter seeded before this release counts as unedited while its modified date is still the seed’s. A chapter edited on the site is still kept unless “Also replace chapters edited on the site” is ticked.
+- The covers of *On Arabism*, *On Justifying the Good* and *The Ethics of Reason and the Ethics of Life* were missing from the seed’s media list, so a new site created those books without their covers.
+
 ## 1.9.0 — 2026-12-07
 
 ### Added

@@ -69,7 +69,7 @@ for b in ov.get('books',[]):
         used.add(ch['from'])
         title=re.sub(r'^Islam and the Problem of Israel:\s*','',html.unescape(src['title'])).strip()
         slug=ch.get('slug') or re.sub(r'[^a-z0-9]+','-',title.lower().replace("'",'').replace('’','')).strip('-')
-        c={'slug':slug,'title':title,'label':ch.get('label',''),'content':src['content'],'excerpt':src['excerpt'],'date':src['date'],'date_gmt':src['date_gmt'],'modified':src['modified'],'comment_status':src['comment_status'],'old_slugs':[src['slug']] if src['slug']!=slug else []}
+        c={'slug':slug,'title':ch.get('title',title),'label':ch.get('label',''),'content':src['content'],'excerpt':src['excerpt'],'date':src['date'],'date_gmt':src['date_gmt'],'modified':src['modified'],'comment_status':src['comment_status'],'old_slugs':[src['slug']] if src['slug']!=slug else []}
         for k in ('featured','meta'):
             if k in src: c[k]=src[k]
         book['chapters'].append(c)

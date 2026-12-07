@@ -1,0 +1,67 @@
+{
+ "book": "islam-and-the-problem-of-israel",
+ "title": "Islam and the Problem of Israel",
+ "_note": "Isma'il Raji al-Faruqi, Islam and the Problem of Israel (London: Islamic Council of Europe, 1980), from the scan of the 2003 edition (Kuala Lumpur: The Other Press) at the Internet Archive. Order and titles follow its table of contents; pdf_page is the page of that scan where each chapter starts (book page = pdf_page - 10). The index is not reproduced. Transliteration marks lost in the scan's text are not restored; ‘ayn and hamza are kept as ‘ and ’.",
+ "chapters": [
+  {
+   "slug": "the-three-cornered-nature-of-the-problem",
+   "title": "The Three-Cornered Nature of the Problem",
+   "label": "Chapter I",
+   "pdf_page": 11
+  },
+  {
+   "slug": "apercu-of-jewish-history-in-the-christian-west-prior-to-the-emancipation",
+   "title": "Aperçu of Jewish History in the Christian West Prior to the Emancipation",
+   "label": "Chapter II",
+   "pdf_page": 17
+  },
+  {
+   "slug": "the-emancipation-and-its-aftermath",
+   "title": "The Emancipation and Its Aftermath",
+   "label": "Chapter III",
+   "pdf_page": 23
+  },
+  {
+   "slug": "the-romantic-relapse-of-europe",
+   "title": "The Romantic Relapse of Europe",
+   "label": "Chapter IV",
+   "pdf_page": 31
+  },
+  {
+   "slug": "zionism-the-european-jews-counsel-of-despair",
+   "title": "Zionism: The European Jew’s Counsel of Despair",
+   "label": "Chapter V",
+   "pdf_page": 38
+  },
+  {
+   "slug": "jewish-universalism-and-ethnocentrism",
+   "title": "Jewish Universalism and Ethnocentrism",
+   "label": "Chapter VI",
+   "pdf_page": 46
+  },
+  {
+   "slug": "zionism-as-religion",
+   "title": "Zionism as Religion",
+   "label": "Chapter VII",
+   "pdf_page": 57
+  },
+  {
+   "slug": "zionism-as-politics",
+   "title": "Zionism as Politics",
+   "label": "Chapter VIII",
+   "pdf_page": 63
+  },
+  {
+   "slug": "islam-and-judaism",
+   "title": "Islam and Judaism",
+   "label": "Chapter IX",
+   "pdf_page": 83
+  },
+  {
+   "slug": "islam-and-zionism",
+   "title": "Islam and Zionism",
+   "label": "Chapter X",
+   "pdf_page": 102
+  }
+ ]
+}

@@ -354,7 +354,7 @@ function ifo_book_files_status() {
 				$state = 'new';
 				if ( $id ) {
 					$state = get_post_meta( $id, '_ifo_source_hash', true ) === $hash ? 'current' : 'changed';
-					if ( 'changed' === $state && get_post_meta( $id, '_ifo_imported_modified', true ) !== get_post_field( 'post_modified_gmt', $id ) ) {
+					if ( 'changed' === $state && ifo_bf_edited( $id, $book, $ch['slug'] ) ) {
 						$state = 'edited';
 					}
 				}
@@ -373,6 +373,41 @@ function ifo_book_files_status() {
 		);
 	}
 	return $out;
+}
+
+/**
+ * Whether a chapter was edited on the site since the theme last wrote it,
+ * from a book file or from the content seed.
+ *
+ * Chapters the seed created before 1.10.0 carry no stamp. They count as
+ * unedited while their modified date is still the one the seed gave them.
+ *
+ * @param int    $id   Chapter post ID.
+ * @param string $book Book slug.
+ * @param string $slug Chapter slug.
+ * @return bool
+ */
+function ifo_bf_edited( $id, $book, $slug ) {
+	$modified = (string) get_post_field( 'post_modified_gmt', $id );
+	$stamp    = (string) get_post_meta( $id, '_ifo_imported_modified', true );
+	if ( '' !== $stamp ) {
+		return $stamp !== $modified;
+	}
+	$seed = get_post_meta( $id, '_ifo_seed', true ) ? ifo_seed_data() : null;
+	if ( ! is_array( $seed ) ) {
+		return true;
+	}
+	foreach ( (array) $seed['books'] as $b ) {
+		if ( ! isset( $b['slug'] ) || $b['slug'] !== $book ) {
+			continue;
+		}
+		foreach ( isset( $b['chapters'] ) ? (array) $b['chapters'] : array() as $c ) {
+			if ( isset( $c['slug'], $c['modified'] ) && $c['slug'] === $slug ) {
+				return get_gmt_from_date( $c['modified'] ) !== $modified;
+			}
+		}
+	}
+	return true;
 }
 
 /**
@@ -417,7 +452,7 @@ function ifo_book_files_import( $args = array() ) {
 				++$report['unchanged'];
 				continue;
 			}
-			if ( $id && ! $args['force'] && get_post_meta( $id, '_ifo_imported_modified', true ) !== get_post_field( 'post_modified_gmt', $id ) ) {
+			if ( $id && ! $args['force'] && ifo_bf_edited( $id, $book, $ch['slug'] ) ) {
 				++$report['kept'];
 				continue;
 			}
