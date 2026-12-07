@@ -1,0 +1,34 @@
+{
+ "_note": "Settled by checking every proposed form against the scan (review.py, missed.py, find.py).",
+ "map": "ş=ṣ,ţ=ṭ,ä=ā,ü=ū,ï=ī",
+ "reject": ["jeremiah", "sparta"],
+ "forms": {
+  "subhanahu": "subḥānahu",
+  "wahhabi": "wahhābī",
+  "hayfa": "ḥayfā",
+  "hakim": "ḥakīm",
+  "hanif": "ḥanīf",
+  "hairin": "ḥāirīn",
+  "fawzi": "fawzī",
+  "karim": "karīm",
+  "hanifi": "ḥanīfī",
+  "israil": "israīl",
+  "dhimmi": "dhimmī",
+  "dhimmis": "dhimmīs",
+  "uhud": "uḥud",
+  "kifayah": "kifāyah",
+  "maslahah": "maṣlaḥah",
+  "yasifun": "yaṣifūn",
+  "shahristani": "shahristānī",
+  "rasul": "rasūl",
+  "dawud": "dāwūd",
+  "muhajirun": "muhājirūn",
+  "suud": "suūd",
+  "fard": "farḍ"
+ },
+ "words": {
+  "‘Amir": "‘Āmir",
+  "Amir": "Amīr",
+  "amir": "amīr"
+ }
+}

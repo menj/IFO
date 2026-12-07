@@ -10,17 +10,17 @@ A priori; prior to, from cause to effect.
 
 Actus: deed.
 
-“dhab al Akhirah: punishment in the next world.
+‘Adhāb al Ākhirah: punishment in the next world.
 
 Ad infinitum: to infinity.
 
 Ad nauseam: to a sickening extreme.
 
-Akhirah, al: the other-world, the life after death.
+Ākhirah, al: the other-world, the life after death.
 
-Al Amr bi al Ma'ruf wa al Nahy an al Munkar: the promotion of the good and prevention of evil.
+Al Amr bi al Ma'rūf wa al Nahy an al Munkar: the promotion of the good and prevention of evil.
 
-Al Aqrabun Awla bi al Ma’‘ruf: relatives are more deserving of charity.
+Al Aqrabūn Awlā bi al Ma’‘ruf: relatives are more deserving of charity.
 
 Allah Alam: Allah knows better!
 
@@ -28,23 +28,23 @@ Allah akbar: Allah is greater.
 
 Amal, al: deed or works by means of which one earns either reward or punishment.
 
-‘Amil, al (1): The founder, organizer and leader of an urwah wuthqa., (2): governor.
+‘Āmil, al (1): The founder, organizer and leader of an urwah wuthqā., (2): governor.
 
-Amanakh, al: divine trust.
+Amānah, al: divine trust.
 
 Amn: security.
 
-Ansar, al: early Muslims from Madinah.
+Anṣār, al: early Muslims from Madīnah.
 
 Arete: a ridge in the mountains.
 
-Asabiyah, al: (sensus communis) social cohesiveness.
+Aṣabīyah, al: (sensus communis) social cohesiveness.
 
-Awjuh al Balaghah; facets of eloquence.
+Awjuh al Balāghah; facets of eloquence.
 
 Ayah: sign, index or evidence.
 
-Ayat: pl. of Ayah.
+Āyāt: pl. of Ayah.
 
 ## B
 
@@ -60,13 +60,13 @@ Bete noire: a bugbear, something that causes needless fear.
 
 Bidah, al: condemned innovation.
 
-Bila kayf: without reference to how,
+Bilā kayf: without reference to how,
 
 Blut und Boden: blood and flesh.
 
 Blut und Erde: blood and dust.
 
-Buyu; al: sales transactions.
+Buyū; al: sales transactions.
 
 ## C
 
@@ -78,17 +78,17 @@ Coup de grace: a finishing stroke.
 
 ## D
 
-Daiyah, al: a caller to Islam.
+Dāīyah, al: a caller to Islam.
 
 Dawah, al: mission.
 
-Dar al Akhirah, al: the final abode, the next world.
+Dār al Ākhirah, al: the final abode, the next world.
 
-Dar al Harb: house of war.
+Dār al Ḥarb: house of war.
 
-Dar al Islam; the house of Islam, the truly Islamic state.
+Dār al Islam; the house of Islam, the truly Islamic state.
 
-Dar al Salam: the house of peace.
+Dār al Salām: the house of peace.
 
 Das Volk: the people.
 
@@ -104,17 +104,17 @@ Depasse: exceeding, surpassing.
 
 Deus otiosus: an ineffective, idle god.
 
-Dhimmi, al: covenantor, a non-Muslim subject of an Islamic state.
+Dhimmī, al: covenantor, a non-Muslim subject of an Islamic state.
 
-Dhi Qurba: kinship, kinsperson.
+Dhi Qurbā: kinship, kinsperson.
 
 Die Willkur: choice, arbitrariness.
 
-Din al Fitrah: the religion of God, of nature and reason, of balance and the golden mean.
+Dīn al Fiṭrah: the religion of God, of nature and reason, of balance and the golden mean.
 
-Din al Hanif, al: the true religion,
+Dīn al Ḥanīf, al: the true religion,
 
-Diwan, al: court.
+Dīwān, al: court.
 
 ## E
 
@@ -134,13 +134,13 @@ Ex nihilo: from nothing.
 
 Facta; deed.
 
-Falah, al: felicity through works, success, happiness and ease.
+Falāḥ, al: felicity through works, success, happiness and ease.
 
 Fard, al: duty.
 
-Fard kifayah: collective duty.
+Fard kifāyah: collective duty.
 
-Fitrah, al: the state of nature in which every person is born.
+Fiṭrah, al: the state of nature in which every person is born.
 
 ## G
 
@@ -158,17 +158,17 @@ Hadith, al: a narrative conveying the words or deeds of the Prophet, upon him be
 
 Hajj, al: the annual pilgrimage to Makkah for the purpose of performing specific acts of worship at specific times and places.
 
-Haqq, al: the truth.
+Ḥaqq, al: the truth.
 
-Haram, al: the prohibited.
+Ḥarām, al: the prohibited.
 
 Heilsgeschichte: salvation.
 
-Hidayah, al: guidance to what is right and true.
+Hidāyah, al: guidance to what is right and true.
 
 Hijrah, al: emigration for the sake of Islam.
 
-Hisab, al: the reckoning.
+Ḥisāb, al: the reckoning.
 
 Homo economicus: an economic being.
 
@@ -176,73 +176,73 @@ Homo religious: a being whose consciousness has always worked.
 
 Horror vacui: nature abhors a vacuum.
 
-Hu: abb. for the Arabic, Hawa, or He is, referring to Allah.
+Hu: abb. for the Arabic, Hūwa, or He is, referring to Allah.
 
-Hudud, al: particular punishment prescribed by Allah in the Quran for specific crimes under specific conditions.
+Ḥudūd, al: particular punishment prescribed by Allah in the Qur’an for specific crimes under specific conditions.
 
-Husnayayn, al: the two happinesses.
+Ḥusnayayn, al: the two happinesses.
 
 ## I
 
-Ijaz, al: power to incapacitate.
+Ijāz, al: power to incapacitate.
 
-Ibtigha’ wajh Allah; seeking the countenance of Allah.
+Ibtighā’ wajh Allah; seeking the countenance of Allah.
 
 Idee-fixe: a fixed notion.
 
-Ijma? al: consensus.
+Ijmā? al: consensus.
 
-Ijma‘ al amal: consensus of deed.
+Ijmā‘ al amal: consensus of deed.
 
-Ijma‘ al Iradah: consensus of will.
+Ijmā‘ al Irādah: consensus of will.
 
-Ijma‘ al ruyah: consensus of vision.
+Ijmā‘ al ruyah: consensus of vision.
 
-Ijma‘ al ijtihad: consensus of production.
+Ijmā‘ al ijtihād: consensus of production.
 
-Ijtihad, al: the exercise of juristic principles and anxious in the formulation of Islamic law.
+Ijtihād, al: the exercise of juristic principles and anxious in the formulation of Islamic law.
 
-Ikhlas, al: sincerity and purity of intention.
+Ikhlāṣ, al: sincerity and purity of intention.
 
-Ikmal, al: giving every letter all that accords with its visual personality expressed in posture - standing arightness, lying flatness, resolute bentness, self-abandon, experienced curvedness. Illah, al: sufficient reason, underlying explanation. ‘Ilm al tawhid: theology.
+Ikmāl, al: giving every letter all that accords with its visual personality expressed in posture - standing arightness, lying flatness, resolute bentness, self-abandon, experienced curvedness. Illah, al: sufficient reason, underlying explanation. ‘Ilm al tawḥīd: theology.
 
-Ilmam, al: giving every letter its due of space and power or emphasis.
+Ilmām, al: giving every letter its due of space and power or emphasis.
 
 Imago Dei: image of God.
 
-Imam, al: a leader, religious, political, academic, or otherwise.
+Imām, al: a leader, religious, political, academic, or otherwise.
 
-Iman, al: belief, faith.
+Īmān, al: belief, faith.
 
 Imperium Mundi: world government, state.
 
 Imperium Romanum: Roman state.
 
-Inna al din al mu‘amalah; Religion is indeed man’s treatment of his fellows.
+Inna al dīn al mu‘āmalah; Religion is indeed man’s treatment of his fellows.
 
 Ipso facto: by the fact itself.
 
-Irsal, al: the jetting of the line in free movement unhampered by either hesitation or any inner inhibition, thus generating momentum of high speed.
+Irsāl, al: the jetting of the line in free movement unhampered by either hesitation or any inner inhibition, thus generating momentum of high speed.
 
-Ishba; al: giving every letter all that is demanded by its internalaudial personality expressed in finesse or assertion.
+Ishbā; al: giving every letter all that is demanded by its internalaudial personality expressed in finesse or assertion.
 
-Istiman, al: to ask for a promise of security.
+Istimān, al: to ask for a promise of security.
 
-Istimar, al: reconstruction, development for the better.
+Istimār, al: reconstruction, development for the better.
 
-Istimar al Ard: reconstruction of the earth.
+Istimār al Arḍ: reconstruction of the earth.
 
-Istihsan, al: juristic preference of one legal deduction over another.
+Istiḥsān, al: juristic preference of one legal deduction over another.
 
 ## J
 
 Jahili, al: a non-Muslim, a pre-Islam Arab.
 
-Jahiliyah, al: pre-Islamic period.
+Jāhilīyah, al: pre-Islamic period.
 
-Jamaah al: ten zawiyah(s), the group.
+Jamāah al: ten zāwīyah(s), the group.
 
-Jihad, al: self-exertion, a just war fought for Islam.
+Jihād, al: self-exertion, a just war fought for Islam.
 
 Jinn: beings created by Allah from fire, some of whom are believers and others of whom are not.
 
@@ -250,7 +250,7 @@ Jizyah, al; a tax levied once a year on all non-Muslim subjects of the Islamic s
 
 ## K
 
-Kadhib, al: liar.
+Kādhib, al: liar.
 
 Kalimah, al: pronouncement, the creed of Islam.
 
@@ -258,37 +258,37 @@ Karma: the law of self-perpetuation.
 
 Kasb, al: capacity for acquisition of the consequences of action.
 
-Khalaif, al: successors.
+Khalāif, al: successors.
 
 Khalifah, al: vicegerent, vicegerent of God.
 
-Khatt, al: linear, line.
+Khaṭṭ, al: linear, line.
 
-Khilafah, al: vicegerency.
+Khilāfah, al: vicegerency.
 
-Khulafa; al: vicegerents of God.
+Khulafā; al: vicegerents of God.
 
-Khutbah, al: speech, rhetorical segment of the salat al jumu‘ah.
+Khuṭbah, al: speech, rhetorical segment of the ṣalāt al jumu‘ah.
 
-Kufi, al: angular, a form of Arabic calligraphy.
+Kūfi, al: angular, a form of Arabic calligraphy.
 
 Kufr, al: disbelief.
 
 ## L
 
-La bonte chretienne: christian kindness.
+Lā bonte chretienne: christian kindness.
 
-La ilaha illa Allah: there is no god but God.
+Lā ilāha illā Allah: there is no god but God.
 
 La nation: The nation.
 
-Labbayka Allahumma Labbayk!: At Your call, O Lord. Here we come! At Your call!
+Labbayka Allāhumma Labbayk!: At Your call, O Lord. Here we come! At Your call!
 
 Laissez-faire: the theory that upholds the autonomous character of the economic order. The doctrine of noninterference in the affairs of others.
 
 ## M
 
-Makruh, al: the recommended-against.
+Makrūh, al: the recommended-against.
 
 Mal a-propos: ill-timed.
 
@@ -296,7 +296,7 @@ Mana: grace.
 
 Mandib, al: the recommended.
 
-Masalih al Mursalah, al: the juristic principle of favoring something in the interest of the greater good.
+Maṣāliḥ al Mursalah, al: the juristic principle of favoring something in the interest of the greater good.
 
 Massa peccata: fallen creature.
 
@@ -312,33 +312,33 @@ Modus vivendi: manner of living; a temporary agreement.
 
 Monaster: monastery, convent.
 
-Mu‘amalat, al: transactions.
+Mu‘āmalāt, al: transactions.
 
-Mubah: permissible.
+Mubāḥ: permissible.
 
-Muhajirin, al: Muslims who emigrated to Madinah, or anywhere else for the sake of Islam.
+Muhājirīn, al: Muslims who emigrated to Madīnah, or anywhere else for the sake of Islam.
 
-Muhasib, al: public accountant.
+Muḥāsib, al: public accountant.
 
 Mukallaf, al: charged, legally responsible, competent.
 
-Munafiq, al: hypocrite.
+Munāfiq, al: hypocrite.
 
-Muraah, al: courage, chivalry, generosity.
+Murū’ah, al: courage, chivalry, generosity.
 
-Muzaraah, al: agricultural partnership.
+Muzāraah, al: agricultural partnership.
 
 ## N
 
-Nasthah, al: freely given advice; meaning well toward another.
+Naṣīḥah, al: freely given advice; meaning well toward another.
 
 Naskh, al: cursive, Arabic script.
 
-Nisab, al: a prescribed minimum of wealth, prescribed as a pre-condition to the giving of zakah.
+Niṣāb, al: a prescribed minimum of wealth, prescribed as a pre-condition to the giving of zakāh.
 
-Niyah, al: personal, internal decision, intention.
+Nīyah, al: personal, internal decision, intention.
 
-Nizam, al: the organizational and logistical apparatus capable of crystalizing decision.
+Nizām, al: the organizational and logistical apparatus capable of crystalizing decision.
 
 ## O
 
@@ -360,33 +360,33 @@ Per se: by, or in, itself.
 
 ## Q
 
-Qada’, al: public judiciary.
+Qaḍā’, al: public judiciary.
 
 Qadar, al: capacity for action.
 
-Al qawaid al kulliyah: general principles.
+Al qawāid al kullīyah: general principles.
 
-Al qawaid al usuliyah al tashri‘iyah: the general principles of law making.
+Al qawāid al uṣūlīyah al tashri‘iyah: the general principles of law making.
 
 Qawm, al: tribe.
 
-Qist, al: equity, fair-mindedness.
+Qiṣt, al: equity, fair-mindedness.
 
-Qiyas, al: legal deduction by means of analogy.
+Qiyās, al: legal deduction by means of analogy.
 
-Qu‘ud, al: rest, inaction.
+Qu‘ūd, al: rest, inaction.
 
-Qurba, al: kinship.
+Qurbā, al: kinship.
 
 ## R
 
 Raison détre: the reason for a thing's existence.
 
-Rakhwi, al: combined floral and geometric arabesques.
+Rakhwī, al: combined floral and geometric arabesques.
 
-Rami, al: trajectory, marksmanship.
+Rāmī, al: trajectory, marksmanship.
 
-Rashidun, al: rightly-guided.
+Rāshidūn, al: rightly-guided.
 
 Rasm, al: drawing.
 
@@ -402,51 +402,51 @@ Rizq, al: God’s disposition of economic conditions.
 
 ## S
 
-Saah, al: the hour, the last day.
+Sāah, al: the hour, the last day.
 
-Sadaqah, al: (literally, a piece of truthfulness), charity.
+Ṣadaqah, al: (literally, a piece of truthfulness), charity.
 
-Sahabah, al: the Prophet's companions.
+Ṣaḥābah, al: the Prophet's companions.
 
 Salaf, al: preceding generations.
 
-Salah, al: prescribed prayer.
+Ṣalāh, al: prescribed prayer.
 
-Salat al isha’: evening prayer.
+Ṣalāt al īshā’: evening prayer.
 
-Salat al jumuah: Friday congregational prayer.
+Ṣalāt al jumuah: Friday congregational prayer.
 
-Sawm, al: fasting.
+Ṣawm, al: fasting.
 
 Scandalon: stumbling block to the mind.
 
-Sensus communis: (Asabiyah, al) social cohesiveness.
+Sensus communis: (Aṣabīyah, al) social cohesiveness.
 
 Sha'b, al: the people.
 
-Shahadah, al (I): confession of Islamic faith, the witnessing that there is no god but God and that Muhammad is His Messenger; witness; witnessing.
+Shahādah, al (I): confession of Islamic faith, the witnessing that there is no god but God and that Muhammad is His Messenger; witness; witnessing.
 
-Shahadah, al (2): martyrdom.
+Shahādah, al (2): martyrdom.
 
-Sharh al Sadr: satisfaction; lit.
+Sharḥ al Ṣadr: satisfaction; lit.
 
-Shariah, al: law, Islamic law, law of God.
+Sharīah, al: law, Islamic law, law of God.
 
-Shirk, al: the association of other gods with God, violation of al Tawhid.
+Shirk, al: the association of other gods with God, violation of al Tawḥīd.
 
-Shu‘ubiyah, al: tribalism.
+Shu‘ūbīyah, al: tribalism.
 
-Shura, al: mutual consultation.
+Shūrā, al: mutual consultation.
 
-Sidq, al: Truth
+Ṣidq, al: Truth
 
 Simpliciter: literally.
 
 Sine qua non: without which, not; something essential, an indispensable condition.
 
-Sirah, al: biographies, esp. of the Prophet (SAAS).
+Sīrah, al: biographies, esp. of the Prophet (SAAS).
 
-Siyar, al: biographies, pl. of Sirah.
+Sīyar, al: biographies, pl. of Sīrah.
 
 Status quo: the existing state or condition.
 
@@ -460,65 +460,65 @@ Sunan, al: laws and patterns.
 
 Sunnah, al: the way of the Prophet (SAAS)
 
-Surah: a chapter of the Quran.
+Sūrah: a chapter of the Qur’an.
 
 ## T
 
-Taakhi, al: brothering, joining people together as brothers, with all the same rights and responsibilities.
+Taākhī, al: brothering, joining people together as brothers, with all the same rights and responsibilities.
 
-Taalum, al; learning,
+Taālum, al; learning,
 
-Taawun, al: cooperation.
+Taāwun, al: cooperation.
 
-Ta’lif al qulub: reconciliation of hearts.
+Ta’līf al qulūb: reconciliation of hearts.
 
 Tail, al: neutralization of God’s attributes through allegorical interpretation of them.
 
-Tabdhir, al: extravagance, indulgence.
+Tabdhīr, al: extravagance, indulgence.
 
-Taghut, al: a false god; tempter.
+Tāghūt, al: a false god; tempter.
 
-Tahabbub, al: mutual loving.
+Taḥābub, al: mutual loving.
 
-Tahannuth, al: to break on oath.
+Taḥannuth, al: to break on oath.
 
-Taklif, al: charge, moral obligation, responsibility.
+Taklīf, al: charge, moral obligation, responsibility.
 
-Taqwa, al: piety, righteousness.
+Taqwā, al: piety, righteousness.
 
-Targhib, al: promise of reward in this life or the hereafter.
+Targhīb, al: promise of reward in this life or the hereafter.
 
-Tarhib, al: a threat of punishment, of suffering and ill.
+Tarhīb, al: a threat of punishment, of suffering and ill.
 
-Tasaduq wa al taannus, al: befriending.
+Taṣāduq wa al taannus, al: befriending.
 
-Tasawwuf, al: mysticism.
+Ṭaṣawwuf, al: mysticism.
 
-Tawasi, al: consoling.
+Tawāṣī, al: consoling.
 
-Tawazun, al: balance.
+Tawāzun, al: balance.
 
-Tawfiyah, al: giving the word its full share of the letters of which it is composed so that the relation between the whole and part is balanced and harmonious.
+Tawfīyah, al: giving the word its full share of the letters of which it is composed so that the relation between the whole and part is balanced and harmonious.
 
-Tawhid, al: unization, unization of God, unization of divinity.
+Tawḥīd, al: unization, unization of God, unization of divinity.
 
-Tawriq, al: the stalk-leaf-flower design.
+Tawrīq, al: the stalk-leaf-flower design.
 
-Tazawuj, al: mixing, intermarriage.
+Tazāwuj, al: mixing, intermarriage.
 
-Thawab al ‘Akhirah: The reward in the hereafter.
+Thawāb al ‘Ākhirah: The reward in the hereafter.
 
 Toto: entire.
 
 Travail de singe: trial by fire.
 
-Tuhr, al: purification, purity.
+Ṭuhr, al: purification, purity.
 
 ## U
 
 Ummah, al: the community of the Muslim faithful.
 
-Ummah wasat: the median among the peoples of mankind.
+Ummah wasaṭ: the median among the peoples of mankind.
 
 Una substantia: one substance.
 
@@ -526,15 +526,15 @@ Una substantia: one substance.
 
 ‘Urwah al: family unit, lit. bond, tie.
 
-‘Urawah wuthqa: an association of ten adult Muslims inclusive of their families.
+‘Urawah wuthqā: an association of ten adult Muslims inclusive of their families.
 
 Usrah al: ten urwah(s).
 
 Untergang: downfall, decline.
 
-Usul al Fiqh: jurisprudence, the study of judicial source methodology.
+Uṣūl al Fiqh: jurisprudence, the study of judicial source methodology.
 
-Usuliyun, al: scholars of Usul al Fiqh.
+Uṣūliyūn, al: scholars of Uṣūl al Fiqh.
 
 ## V
 
@@ -546,30 +546,30 @@ Vox Populi, Vox Dei: the voice of the people is the voice of God,
 
 ## W
 
-Wa Islamah: Alas Islam! an expression of grief.
+Wa Islāmāh: Alas Islam! an expression of grief.
 
-Wajib, al: the obligatory.
+Wājib, al: the obligatory.
 
 ## Y
 
-Yaqin, al: certainly untainted by doubt.
+Yaqīn, al: certainly untainted by doubt.
 
 Yastakhlifukum: He makes you, will make you, (His) successors,
 
-Yawm al Hisab; the Day of Judgement.
+Yawm al Ḥisāb; the Day of Judgement.
 
 Yusr, al: ease, tolerance, accepting the desires until the establishment of their undesirableness.
 
 ## Z
 
-Zakah, al: purification through payment of a percentage of excess wealth to the poor and needy.
+Zakāh, al: purification through payment of a percentage of excess wealth to the poor and needy.
 
-Zann, al: supposition, less than certain knowledge.
+Ẓann, al: supposition, less than certain knowledge.
 
-Zawiyah, al: ten usrah(s).
+Zāwīyah, al: ten usrah(s).
 
 Ziggurat: a temple in the form of a pyramidal tower.
 
-Zinah, al: pleasure, beauty.
+Zīnah, al: pleasure, beauty.
 
-Zulm, al; injustice.
+Ẓulm, al; injustice.

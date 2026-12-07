@@ -1,0 +1,263 @@
+{
+ "_note": "Settled by checking every proposed form against the scan (review.py, missed.py, find.py). The book prints Qur’an without a macron.",
+ "map": "ş=ṣ,ţ=ṭ,ä=ā,ü=ū,ï=ī",
+ "reject": [
+  "ultimates",
+  "ungodly",
+  "accounted",
+  "mysterium",
+  "spanish",
+  "ismai",
+  "ijmato",
+  "ijmais",
+  "ijmahas"
+ ],
+ "ocr": [
+  [
+   "Quran",
+   "Qur’an"
+  ],
+  [
+   "Quranic",
+   "Qur’anic"
+  ],
+  [
+   "Qur'an",
+   "Qur’an"
+  ],
+  [
+   "Qur‘an",
+   "Qur’an"
+  ],
+  [
+   "Qur'anic",
+   "Qur’anic"
+  ],
+  [
+   "ijma‘to",
+   "ijma‘ to"
+  ],
+  [
+   "ijma‘is",
+   "ijma‘ is"
+  ],
+  [
+   "ijma‘has",
+   "ijma‘ has"
+  ],
+  [
+   "Isma‘ll",
+   "Isma‘il"
+  ],
+  [
+   "mutakallimiin",
+   "mutakallimun"
+  ],
+  [
+   "Uriibah",
+   "‘Urubah"
+  ],
+  [
+   "Urdbah",
+   "‘Urubah"
+  ],
+  [
+   "Matbalat",
+   "Matba‘at"
+  ],
+  [
+   "Matbe'ah",
+   "Matba‘ah"
+  ],
+  [
+   "Amanakh",
+   "Amanah"
+  ],
+  [
+   "Nasthah",
+   "Nasihah"
+  ],
+  [
+   "Sahth",
+   "Sahih"
+  ],
+  [
+   "ma'riif",
+   "ma‘ruf"
+  ],
+  [
+   "ijmma‘al",
+   "ijma‘ al"
+  ],
+  [
+   "[jma‘al",
+   "Ijma‘ al"
+  ],
+  [
+   "/jtihad",
+   "Ijtihad"
+  ],
+  [
+   "mandib",
+   "mandub"
+  ],
+  [
+   "al shia ubiyah",
+   "al shu‘ubiyah"
+  ],
+  [
+   "“dhab al Akhirah",
+   "‘Adhab al Akhirah"
+  ],
+  [
+   "Thaqfah",
+   "Thaqafah"
+  ],
+  [
+   "Muraah",
+   "Muru’ah"
+  ],
+  [
+   "Tahabbub",
+   "Tahabub"
+  ],
+  [
+   "Hawa, or He is",
+   "Huwa, or He is"
+  ],
+  [
+   "Murtay, Five Stages",
+   "Murray, Five Stages"
+  ],
+  [
+   "A/ Muqaddimah",
+   "Al Muqaddimah"
+  ],
+  [
+   "Al /khwan",
+   "Al Ikhwan"
+  ],
+  [
+   "Dalai! al Ijaz",
+   "Dala’il al I‘jaz"
+  ],
+  [
+   "Dalail al I'jaz",
+   "Dala’il al I‘jaz"
+  ]
+ ],
+ "forms": {
+  "isa": "īsā",
+  "sahih": "ṣaḥīḥ",
+  "qawaid": "qawāid",
+  "bukhari": "bukhārī",
+  "istihsan": "istiḥsān",
+  "hayyan": "ḥayyān",
+  "bayt": "bayt",
+  "shahristani": "shahristānī",
+  "jahiliyah": "jāhilīyah",
+  "makruh": "makrūh",
+  "subhi": "ṣubḥi",
+  "usuliyah": "uṣūlīyah",
+  "ibtigha": "ibtighā",
+  "muhsin": "muḥsin",
+  "sahabah": "ṣaḥābah",
+  "masalih": "maṣāliḥ",
+  "tasaduq": "taṣāduq",
+  "hidayah": "hidāyah",
+  "zawiyah": "zāwīyah",
+  "siddiq": "ṣiddīq",
+  "siddiqs": "ṣiddīqs",
+  "jurjani": "jurjānī",
+  "brhadaranyaka": "brḥādaraṇyaka",
+  "kamali": "kamālī",
+  "husayni": "ḥusaynī",
+  "azim": "aẓīm",
+  "jaziri": "jazīrī",
+  "alami": "ālamī",
+  "hayah": "ḥayāh",
+  "taakhi": "taākhī",
+  "farabi": "fārābī",
+  "safa": "ṣafā",
+  "talib": "ṭālib",
+  "samit": "ṣāmit",
+  "uqbah": "uqbah",
+  "yaqzans": "yaqẓāns",
+  "tahabub": "taḥābub",
+  "naji": "nājī",
+  "iraqi": "irāqī",
+  "yahudi": "yahūdī",
+  "halim": "ḥalīm",
+  "khalaif": "khalāif",
+  "qada": "qaḍā",
+  "tatil": "taṭīl",
+  "hamra": "ḥamrā",
+  "haram": "ḥarām",
+  "zamakhshari": "zamakhsharī",
+  "tawfiyah": "tawfīyah",
+  "arabiyah": "arabīyah",
+  "arabi": "arabī",
+  "kifayah": "kifāyah",
+  "husnayayn": "ḥusnayayn",
+  "hanif": "ḥanīf",
+  "saqr": "ṣaqr",
+  "mawlana": "mawlānā",
+  "taqiyy": "taqīyy",
+  "wazifat": "waẓifat",
+  "idris": "idrīs",
+  "hijjah": "ḥijjah",
+  "quud": "quūd",
+  "maarif": "maārif",
+  "hayy": "ḥayy",
+  "misriyah": "miṣrīyah",
+  "ayat": "āyāt",
+  "ishaq": "isḥāq",
+  "mutawahhid": "mutawaḥḥid",
+  "kathir": "kathīr",
+  "tafsir": "tafsīr",
+  "atiyah": "atīyah",
+  "tashri": "tashrī",
+  "malayin": "malāyīn",
+  "albani": "albānī",
+  "kuwaytiyah": "kuwaytīyah",
+  "muslimin": "muslimīn",
+  "zubaydi": "zubaydī",
+  "ard": "arḍ",
+  "kulliyah": "kullīyah",
+  "aqrabun": "aqrabūn",
+  "tijariyah": "tijārīyah",
+  "haqq": "ḥaqq",
+  "hanaf": "ḥanaf",
+  "siyar": "sīyar",
+  "dhimmi": "dhimmī",
+  "kindi": "kindī",
+  "mutakallimun": "mutakallimūn",
+  "maruf": "marūf",
+  "mandub": "mandūb",
+  "huwa": "hūwa",
+  "urubah": "urūbah",
+  "nasihah": "naṣīḥah",
+  "amanah": "amānah",
+  "thaqafah": "thaqāfah",
+  "muruah": "murūah",
+  "adhab": "adhāb",
+  "shuubiyah": "shuūbīyah",
+  "dalail": "dalāil",
+  "ijaz": "ijāz",
+  "matbaat": "maṭbaat",
+  "matbaah": "maṭbaah",
+  "ijma": "ijmā",
+  "ijtihad": "ijtihād",
+  "ismail": "ismāīl"
+ },
+ "words": {},
+ "keep": [
+  "à la hindoue",
+  "a la Pascal",
+  "A la Pascal",
+  "A la West",
+  "La Salle",
+  "of la nation",
+  "La nation"
+ ]
+}
