@@ -1,0 +1,750 @@
+{
+ "_note": "Checked against the page images. drop: [page, word, or the y of its box on the enlarged page] a detected marker that is not one; markers: [page, word, note number, word as printed with {} for the marker] a marker the detector missed; note_starts: [page, start of the line, note number, renumbered] a note whose number the OCR misread; renumbered (true) where the print numbers this note and those after it lower than their place (chapter four repeats notes 53-57). headings: [page or null for any, text the line contains, level (0: a bold run-in line below h6), heading as printed, lines it takes]: the section headings, transcribed from the page images (the contents page lists only some levels). drop_lines: [page, text] a line of scanner noise to leave out.",
+ "drop": [
+  [
+   27,
+   "their"
+  ],
+  [
+   94,
+   2764
+  ],
+  [
+   215,
+   2263
+  ],
+  [
+   247,
+   2581
+  ],
+  [
+   253,
+   1854
+  ],
+  [
+   253,
+   1974
+  ],
+  [
+   272,
+   2306
+  ],
+  [
+   33,
+   1809
+  ],
+  [
+   49,
+   "thought"
+  ]
+ ],
+ "markers": [
+  [
+   46,
+   "satisfactory",
+   91,
+   "satisfactory{}—namely,"
+  ],
+  [
+   80,
+   "city.”44",
+   44,
+   "city.”{}"
+  ],
+  [
+   162,
+   "248",
+   153,
+   "{}"
+  ],
+  [
+   184,
+   "cloudedness.",
+   4,
+   "cloudedness.{}"
+  ],
+  [
+   248,
+   "days.>3",
+   53,
+   "days.{}"
+  ],
+  [
+   188,
+   "Parvez.",
+   9,
+   "Parvez.{}"
+  ],
+  [
+   49,
+   "purpose.",
+   97,
+   "purpose.{}"
+  ]
+ ],
+ "note_starts": [
+  [
+   64,
+   "$7.",
+   57
+  ],
+  [
+   122,
+   "2).",
+   21
+  ],
+  [
+   175,
+   "{0.",
+   10
+  ],
+  [
+   176,
+   "$2.",
+   52
+  ],
+  [
+   176,
+   "53. ibid",
+   58,
+   true
+  ],
+  [
+   176,
+   "54. See review",
+   59,
+   true
+  ],
+  [
+   176,
+   "55. Sayegh",
+   60,
+   true
+  ],
+  [
+   176,
+   "56. Ibid.,.p",
+   61,
+   true
+  ],
+  [
+   176,
+   "57. ‘Whatever",
+   62,
+   true
+  ],
+  [
+   178,
+   "&4.",
+   84
+  ],
+  [
+   207,
+   "418,",
+   18
+  ],
+  [
+   207,
+   "27. Quran",
+   26
+  ],
+  [
+   285,
+   ". 7%.",
+   78
+  ],
+  [
+   177,
+   "10. Hadha",
+   75
+  ],
+  [
+   179,
+   "\"412.",
+   117
+  ]
+ ],
+ "headings": [
+  [
+   12,
+   "I. THE MEANING",
+   2,
+   "I. THE MEANING OF ARABISM",
+   1
+  ],
+  [
+   14,
+   "BEST PEOPLE",
+   2,
+   "II. ‘YE ARE THE BEST PEOPLE...’",
+   1
+  ],
+  [
+   18,
+   "CARRIERS OF A DIVINE",
+   2,
+   "III. THE ARABS AS CARRIERS OF A DIVINE MESSAGE",
+   1
+  ],
+  [
+   22,
+   "ESSENCE OF THE DIVINE",
+   2,
+   "IV. THE ESSENCE OF THE DIVINE MESSAGE",
+   1
+  ],
+  [
+   29,
+   "EXODUS FROM EGYPT",
+   2,
+   "I. THE EXODUS FROM EGYPT WAS THE RESULT, NOT THE CAUSE, OF HEBREW BEING",
+   2
+  ],
+  [
+   32,
+   "DOCTRINE OF ELECTION",
+   2,
+   "II. THE DOCTRINE OF ELECTION",
+   1
+  ],
+  [
+   34,
+   "SELECTION WAS NOT",
+   2,
+   "III. ABRAHAM’S SELECTION WAS NOT ARBITRARY",
+   1
+  ],
+  [
+   39,
+   "COVENANT WITH ALL FLESH",
+   2,
+   "IV. THE COVENANT WITH ALL FLESH",
+   1
+  ],
+  [
+   42,
+   "COVENANT IN THE FLESH",
+   2,
+   "V. THE ‘COVENANT IN THE FLESH’ AS FOUNDATION OF HEBREW SEPARATISM",
+   2
+  ],
+  [
+   48,
+   "JUDAIC MONOTHEISM",
+   2,
+   "VI. JUDAIC MONOTHEISM, AS ARAB UNIVERSALISM, IN REACTION AGAINST HEBREW SEPARATISM",
+   2
+  ],
+  [
+   69,
+   "MISSION OF JESUS",
+   2,
+   "I. THE MISSION OF JESUS",
+   1
+  ],
+  [
+   69,
+   "Methodological Considerations",
+   3,
+   "A. Methodological Considerations",
+   1
+  ],
+  [
+   null,
+   "Skeptic Phenomenologist",
+   4,
+   "1. The Position of the Skeptic Phenomenologist of Religion",
+   1
+  ],
+  [
+   70,
+   "Position of Western",
+   4,
+   "2. The Position of Western ‘Orthodoxy’",
+   1
+  ],
+  [
+   74,
+   "Internal Coherence",
+   3,
+   "B. The Internal Coherence of Jesus’ Mission",
+   1
+  ],
+  [
+   null,
+   "Towards a Reconstruction",
+   4,
+   "1. Towards a Reconstruction of the Personality of Jesus",
+   1
+  ],
+  [
+   null,
+   "Transvaluation of the Values of Jesus",
+   4,
+   "2. The Transvaluation of the Values of Jesus",
+   1
+  ],
+  [
+   80,
+   "Logic of Transvaluation",
+   5,
+   "a. The Logic of Transvaluation",
+   1
+  ],
+  [
+   null,
+   "Four Great Transvaluations",
+   5,
+   "b. The Four Great Transvaluations",
+   1
+  ],
+  [
+   84,
+   "In Matters Ethical",
+   6,
+   "(1) In Matters Ethical",
+   1
+  ],
+  [
+   84,
+   "Life Affirmation Became",
+   0,
+   "(a) Life Affirmation Became Life Negation",
+   1
+  ],
+  [
+   85,
+   "Universalism Became Christianism",
+   0,
+   "(b) Universalism Became Christianism",
+   1
+  ],
+  [
+   86,
+   "In Matters Doctrinal",
+   6,
+   "(2) In Matters Doctrinal",
+   1
+  ],
+  [
+   86,
+   "Rationalism Became Mysticism",
+   0,
+   "(a) Rationalism Became Mysticism",
+   1
+  ],
+  [
+   88,
+   "Monotheism Became Trinitarianism",
+   0,
+   "(b) Monotheism Became Trinitarianism",
+   1
+  ],
+  [
+   88,
+   "Arguments from Jesus",
+   0,
+   "I The Arguments from Jesus’ Idea of Himself",
+   1
+  ],
+  [
+   94,
+   "Argument from the Disciples",
+   0,
+   "II The Argument from the Disciples’ Idea of Jesus",
+   1
+  ],
+  [
+   97,
+   "Idea of Transcendence and",
+   0,
+   "III The Idea of Transcendence and its Communicability",
+   1
+  ],
+  [
+   98,
+   "with the Prophetic",
+   3,
+   "C. The Coherence of Jesus’ Mission with the Prophetic Tradition",
+   1
+  ],
+  [
+   98,
+   "Historic Need for",
+   4,
+   "1. The Historic Need for Christianity",
+   1
+  ],
+  [
+   null,
+   "Effect of Saviourism",
+   4,
+   "2. The Effect of Saviourism upon the History of Revelation",
+   1
+  ],
+  [
+   100,
+   "Fall of Man Is",
+   5,
+   "a. The Fall of Man Is a Misinterpretation",
+   1
+  ],
+  [
+   101,
+   "Shortcomings of the Divine",
+   5,
+   "b. Shortcomings of the Divine Plan",
+   1
+  ],
+  [
+   105,
+   "with Ethical Reality",
+   3,
+   "D. The Coherence of Jesus’ Mission with Ethical Reality",
+   1
+  ],
+  [
+   null,
+   "Implies the Repudiation",
+   4,
+   "1. Saviourism Implies the Repudiation of Religion and Ethics",
+   1
+  ],
+  [
+   108,
+   "Finalistic Determinism",
+   4,
+   "2. Saviourism Is Finalistic Determinism",
+   1
+  ],
+  [
+   null,
+   "Moral Annulment of Man",
+   4,
+   "3. Saviourism Is the Moral Annulment of Man",
+   1
+  ],
+  [
+   111,
+   "MISSION OF JESUS IN HISTORY",
+   2,
+   "II. THE MISSION OF JESUS IN HISTORY: ARAB CHRISTIANITY AND WESTERN CHRISTIANITY",
+   2
+  ],
+  [
+   132,
+   "PLACE OF ISLAM IN ARAB NATIONALISM",
+   2,
+   "I. THE PLACE OF ISLAM IN ARAB NATIONALISM[^1]",
+   1
+  ],
+  [
+   133,
+   "Convinced",
+   3,
+   "A. The Convinced Nationalist Position",
+   1
+  ],
+  [
+   136,
+   "Confused Nationalist",
+   3,
+   "B. The Confused Nationalist Position",
+   1
+  ],
+  [
+   139,
+   "Ambivalent Nationalist",
+   3,
+   "C. The Ambivalent Nationalist Position",
+   1
+  ],
+  [
+   143,
+   "NATIONALIST CONCEPTION",
+   2,
+   "II. THE NATIONALIST CONCEPTION OF ‘URUBAH",
+   1
+  ],
+  [
+   144,
+   "Descriptive School",
+   3,
+   "A. The Descriptive School",
+   1
+  ],
+  [
+   145,
+   "Normative School",
+   3,
+   "B. The Normative School",
+   1
+  ],
+  [
+   150,
+   "Factitive School",
+   3,
+   "C. The Factitive School",
+   1
+  ],
+  [
+   155,
+   "NATIONALIST CRITIQUE",
+   2,
+   "III. THE ARAB NATIONALIST CRITIQUE OF ISLAMISM",
+   1
+  ],
+  [
+   156,
+   "from Practicality",
+   3,
+   "A. Arguments from Practicality",
+   1
+  ],
+  [
+   157,
+   "from Impossibility",
+   3,
+   "B. Arguments from Impossibility",
+   1
+  ],
+  [
+   160,
+   "from Undesirability",
+   3,
+   "C. Arguments from Undesirability",
+   1
+  ],
+  [
+   162,
+   "Argument from the Status",
+   3,
+   "D. The Argument from the *Status Quo*",
+   1
+  ],
+  [
+   163,
+   "AXIOLOGICAL METHODOLOGY",
+   2,
+   "IV. ARAB NATIONALISM AND AXIOLOGICAL METHODOLOGY",
+   1
+  ],
+  [
+   183,
+   "SUFFICIENCY",
+   2,
+   "I. THE ISLAMIST NOTION OF QUR’ANIC SUFFICIENCY",
+   1
+  ],
+  [
+   186,
+   "AXIOLOGICAL SYSTEMATIZATION",
+   2,
+   "II. THE NEED FOR AXIOLOGICAL SYSTEMATIZATION",
+   1
+  ],
+  [
+   190,
+   "AND GOD",
+   2,
+   "III. THE QUR’AN AND GOD",
+   1
+  ],
+  [
+   195,
+   "PROPHETIC REVELATION",
+   2,
+   "IV. THE QUR’AN AND PROPHETIC REVELATION",
+   1
+  ],
+  [
+   198,
+   "IDEAS OF REASON",
+   2,
+   "V. THE QUR’ANIC MEANINGS ARE ‘IDEAS OF REASON’",
+   1
+  ],
+  [
+   199,
+   "PRESUPPOSITIONS",
+   2,
+   "VI. THE PRESUPPOSITIONS OF VALUE-DISCOVERY",
+   1
+  ],
+  [
+   209,
+   "PLACE OF ISLAM IN ARABISM",
+   2,
+   "I. THE PLACE OF ISLAM IN ARABISM",
+   1
+  ],
+  [
+   209,
+   "Arab Stream of Being",
+   3,
+   "A. The Arab Stream of Being",
+   1
+  ],
+  [
+   211,
+   "Meaning of",
+   3,
+   "B. The Meaning of ‘Islam’",
+   1
+  ],
+  [
+   213,
+   "Confusing Islam with the Arab",
+   3,
+   "C. On Confusing Islam with the Arab Stream of Being",
+   1
+  ],
+  [
+   217,
+   "Confusing Islam with",
+   3,
+   "D. On Confusing Islam with ‘Urubah",
+   1
+  ],
+  [
+   219,
+   "Christian Arabs and",
+   3,
+   "E. Christian Arabs and Non-Arabic Speaking Muslims",
+   1
+  ],
+  [
+   222,
+   "ARABIST CONCEPTION",
+   2,
+   "II. THE ARABIST CONCEPTION OF ‘URUBAH",
+   1
+  ],
+  [
+   222,
+   "as Piety",
+   3,
+   "A. ‘Urubah as Piety",
+   1
+  ],
+  [
+   232,
+   "as Ethicality",
+   3,
+   "B. ‘Urubah as Ethicality",
+   1
+  ],
+  [
+   238,
+   "Universalistic Ummatism",
+   3,
+   "C. Arabism as Universalistic Ummatism",
+   1
+  ],
+  [
+   238,
+   "Axiological Methodology",
+   4,
+   "1. The Ummah and Axiological Methodology",
+   1
+  ],
+  [
+   238,
+   "Ethic of the Act",
+   5,
+   "a. The Ethic of the Act",
+   1
+  ],
+  [
+   240,
+   "Significance for Value",
+   5,
+   "b. Society’s Significance for Value-theory",
+   1
+  ],
+  [
+   242,
+   "Universalist Character",
+   5,
+   "c. The Universalist Character of the Ummah",
+   1
+  ],
+  [
+   null,
+   "Universal Brotherhood under",
+   4,
+   "2. The Universal Brotherhood under the Moral Law",
+   1
+  ],
+  [
+   252,
+   "Eclipse of the Ummah",
+   4,
+   "3. Sufism: The Eclipse of the Ummah",
+   1
+  ],
+  [
+   255,
+   "Awakening",
+   4,
+   "4. The Awakening: Ibn Taymiyah",
+   1
+  ],
+  [
+   null,
+   "as World Affirmation",
+   3,
+   "D. ‘Urubah as World Affirmation",
+   1
+  ],
+  [
+   264,
+   "That Values Are",
+   4,
+   "1. That Values Are",
+   1
+  ],
+  [
+   270,
+   "Values Are Knowable",
+   4,
+   "2. That Values Are Knowable",
+   1
+  ],
+  [
+   270,
+   "Gnoseological Credentials",
+   5,
+   "a. The Gnoseological Credentials of Value-sense",
+   1
+  ],
+  [
+   273,
+   "Value-sensing and Revelation",
+   5,
+   "b. Value-sensing and Revelation",
+   1
+  ],
+  [
+   null,
+   "Realizable in",
+   4,
+   "3. That Values Are Realizable in This World",
+   1
+  ]
+ ],
+ "drop_lines": [
+  [
+   89,
+   "RRR GAN"
+  ],
+  [
+   111,
+   "meee Oe AIRES"
+  ],
+  [
+   103,
+   "RAGE G4"
+  ]
+ ]
+}

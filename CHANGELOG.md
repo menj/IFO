@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.6.0 — 2026-12-07
+
+### Added
+- *On Arabism: ‘Urubah and Religion* (Djambatan, 1962): the full text of all eight sections (Acknowledgement, Preface, Chapters One to Six), with their 656 notes, taken from the scanned PDF. The Arabic script is left out. OCR repairs are listed in `tools/sources/fixes.json`; the unrepaired OCR output is in `tools/sources/on-arabism/`. Misspellings printed in the book itself are corrected too (spelling only), and listed apart. Chapter Four prints notes 53–57 twice; the site numbers its notes in sequence, so its notes from the second run on are five higher than in print (said on the book's page). Three printed notes with no marker in the text (Chapter Three, note 117; Chapter Five, notes 10 and 11) are listed without a link back.
+- The book's entry in the content seed (`on-arabism`, with its title page as the cover), so the importer creates its page.
+- `tools/on_arabism/`: the page splitting, OCR conversion and repair scripts, with the section headings and the corrections checked against the page images.
+
+### Changed
+- Book files: `#####` and `######` headings give h5 and h6 (they were capped at h4), for the deeply divided chapters of *On Arabism*.
+
 ## 1.5.1 — 2026-12-06
 
 ### Changed
