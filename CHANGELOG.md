@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.9.0 — 2026-12-07
+
+### Added
+- *The Ethics of Reason and the Ethics of Life (Kantian and Nietzschean Ethics)*, al-Faruqi's M.A. thesis (Indiana University, May 1949), in full: the list of abbreviations and the two parts on Kant and on Nietzsche, with their 87 footnotes, and the title page as cover.
+  - The PDF is a retyping of the typescript with many misreadings. 748 repairs restore the text from the context and from the works it quotes; each is listed in `tools/sources/fixes.json`, with the misspellings of the thesis itself listed apart. A few passages that cannot be restored with certainty are left as they are.
+  - `tools/ethics_of_reason/` holds the scripts, and `tools/sources/the-ethics-of-reason-and-the-ethics-of-life/` the unrepaired text.
+
 ## 1.8.0 — 2026-12-07
 
 ### Added

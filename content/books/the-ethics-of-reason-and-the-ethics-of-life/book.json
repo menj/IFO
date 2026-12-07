@@ -1,0 +1,22 @@
+{
+ "book": "the-ethics-of-reason-and-the-ethics-of-life",
+ "title": "The Ethics of Reason and the Ethics of Life",
+ "_note": "Isma'il Raji al Faruqi's M.A. thesis in philosophy, Indiana University, May 1949, from a retyped copy of the typescript (PDF). The typescript has no section headings: it runs from the list of abbreviations straight through its argument, first on Kant and then on Nietzsche. The text is divided here where the discussion of Kant ends, and the two parts are named from the thesis's own title and subtitle. pdf_page is the page of the PDF where each part starts. The footnotes are named after the PDF page they stand on ([^p33-1]); the notes the typescript numbers through its opening pages keep their numbers.",
+ "chapters": [
+  {
+   "slug": "list-of-abbreviations",
+   "title": "List of Abbreviations",
+   "pdf_page": 2
+  },
+  {
+   "slug": "the-ethics-of-reason",
+   "title": "The Ethics of Reason: Kantian Ethics",
+   "pdf_page": 3
+  },
+  {
+   "slug": "the-ethics-of-life",
+   "title": "The Ethics of Life: Nietzschean Ethics",
+   "pdf_page": 53
+  }
+ ]
+}
