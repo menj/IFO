@@ -1,0 +1,10 @@
+{
+ "_note": "Split pages (split.py numbering) of each section, first and last, notes included. Printed page n is split page n + 11; the preface (ix-xi) is 008-010. The Acknowledgement (split page 003) is one paragraph and is written by hand.",
+ "preface": {"pages": [8, 10]},
+ "the-arabs-in-history": {"pages": [12, 26]},
+ "judaism-as-first-moment-of-arab-consciousness": {"pages": [27, 68]},
+ "christianity-as-second-moment-of-arab-consciousness": {"pages": [69, 131]},
+ "the-nationalist-denial": {"pages": [132, 182]},
+ "the-islamist-assertion": {"pages": [183, 208]},
+ "the-arabist-synthesis": {"pages": [209, 286]}
+}

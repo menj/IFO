@@ -1,0 +1,17 @@
+{
+ "book": "on-arabism",
+ "title": "On Arabism: ‘Urubah and Religion",
+ "_note": "Order and titles follow the book's table of contents (Djambatan, Amsterdam, 1962). pdf_page is the page of the scanned PDF where each section starts; each PDF page shows two pages of the book. The two indexes of the printed book (pages 277-286) refer to its page numbers and are not included.",
+ "chapters": [
+  {"slug": "acknowledgement", "title": "Acknowledgement", "pdf_page": 2},
+  {"slug": "preface", "title": "Preface", "pdf_page": 4},
+  {"slug": "the-arabs-in-history", "title": "The Arabs in History", "label": "Chapter One", "pdf_page": 6},
+  {"part": "Part One: ‘Urubah and the Religions of the Book"},
+  {"slug": "judaism-as-first-moment-of-arab-consciousness", "title": "Judaism as First Moment of Arab Consciousness", "label": "Chapter Two", "pdf_page": 14},
+  {"slug": "christianity-as-second-moment-of-arab-consciousness", "title": "Christianity as Second Moment of Arab Consciousness", "label": "Chapter Three", "pdf_page": 35},
+  {"part": "Part Two: ‘Urubah and Islam"},
+  {"slug": "the-nationalist-denial", "title": "The Nationalist Denial", "label": "Chapter Four", "pdf_page": 66},
+  {"slug": "the-islamist-assertion", "title": "The Islamist Assertion", "label": "Chapter Five", "pdf_page": 92},
+  {"slug": "the-arabist-synthesis", "title": "The Arabist Synthesis", "label": "Chapter Six", "pdf_page": 105}
+ ]
+}

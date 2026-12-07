@@ -146,12 +146,12 @@ function ifo_bf_p( $html ) {
 /**
  * Heading block.
  *
- * @param int    $level 2–4.
+ * @param int    $level 2–6.
  * @param string $html  Inner HTML.
  * @return string
  */
 function ifo_bf_h( $level, $html ) {
-	$level = max( 2, min( 4, (int) $level ) );
+	$level = max( 2, min( 6, (int) $level ) );
 	$attrs = 2 === $level ? '' : ' {"level":' . $level . '}';
 	return '<!-- wp:heading' . $attrs . " -->\n<h" . $level . ' class="wp-block-heading">' . $html . '</h' . $level . ">\n<!-- /wp:heading -->";
 }
@@ -186,7 +186,8 @@ function ifo_bf_inline( $text, $markdown ) {
  *
  * Shared rules: blank lines separate paragraphs (single line breaks inside a
  * paragraph are joined with a space); "#" or "##" starts a section heading (h2),
- * "###" a subsection (h3) and "####" a minor heading (h4); lines
+ * "###" a subsection (h3), "####" a minor heading (h4), and "#####"
+ * and "######" the further levels (h5, h6) of a deeply divided chapter; lines
  * starting "> " are quotations; footnote markers are [^n] with notes written
  * as "[^n]: text" on their own line. Markdown also handles emphasis, links and
  * lists. Nothing else in the text is changed.
@@ -219,7 +220,7 @@ function ifo_bf_convert_text( $text, $markdown, $key ) {
 		}
 		$lines = explode( "\n", $chunk );
 
-		if ( 1 === count( $lines ) && preg_match( '/^(#{1,4})\s+(.+?)\s*#*$/', $lines[0], $m ) ) {
+		if ( 1 === count( $lines ) && preg_match( '/^(#{1,6})\s+(.+?)\s*#*$/', $lines[0], $m ) ) {
 			// The chapter title is the page's h1, so "#" and "##" both give h2.
 			$blocks[] = ifo_bf_h( max( 2, strlen( $m[1] ) ), ifo_bf_inline( $m[2], $markdown ) );
 			continue;
