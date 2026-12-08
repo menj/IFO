@@ -11,6 +11,9 @@
 - The *Christian Ethics* book page says the book is now given in full and links to the Foreword and the Preface.
 - A site that already has the book keeps its Preface chapter page; delete it by hand, or start from a fresh install.
 
+### Fixed
+- *Christian Ethics*: French and German accents the OCR had lost or misread are restored from the scan (*d’être* for *d’étre* in eleven places, *Brontë’s*, *grossièreté*, *Händel*, *Rivière*, *Willkür*, *d’Étude*), and the printed *Vergegewärtigung* is corrected. The book prints its Arabic terms without marks, so it has none to restore.
+
 ## 1.11.0 — 2026-12-08
 
 ### Added

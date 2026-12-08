@@ -43,4 +43,5 @@ The OCR used for the books (a PDF's own text layer, or Tesseract's English model
 - **Al Tawhid**, **Islam and the Problem of Israel** and **The Hijrah**: marks restored as above (`books/`).
 - Where a book marks a word in some places and not in others, the marked form is used throughout.
 - **On Arabism** prints no macrons or dots below, only ‘ and ’, so there is nothing to restore. *Al Tawhid* prints *Qur’an* without a macron.
+- **Christian Ethics** prints its Arabic plain (*Muhasibi*, *Tasawwuf*, *Shari’ah*), the one exception being *maqāmāt*, already in the text. The Latin reading of its scan found instead the French and German accents the OCR had lost or misread (*d’être*, *Händel*, *Rivière*); those are repaired through `tools/christian_ethics/manual_text.json`.
 - Articles taken over from the old site have no scan to check against, so they keep the marks they came with.

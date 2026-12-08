@@ -427,10 +427,6 @@
    "Faruqi"
   ],
   [
-   "Farugi",
-   "Faruqi"
-  ],
-  [
    "ForyoursakeI",
    "For your sake I"
   ],
@@ -1089,6 +1085,38 @@
   [
    "1 am",
    "I am"
+  ],
+  [
+   "d’étre",
+   "d’être"
+  ],
+  [
+   "étre",
+   "être"
+  ],
+  [
+   "Bronté’s",
+   "Brontë’s"
+  ],
+  [
+   "grossiéreté",
+   "grossièreté"
+  ],
+  [
+   "George Handel",
+   "George Händel"
+  ],
+  [
+   "Willkur",
+   "Willkür"
+  ],
+  [
+   "J. Riviere",
+   "J. Rivière"
+  ],
+  [
+   "d’Etude",
+   "d’Étude"
   ]
  ],
  "10-epilogue.md": [
@@ -1222,10 +1250,6 @@
    [
     "enthusiam",
     "enthusiasm"
-   ],
-   [
-    "epistomological",
-    "epistemological"
    ],
    [
     "epistomology",
@@ -1470,6 +1494,10 @@
    [
     "Heathcliffe",
     "Heathcliff"
+   ],
+   [
+    "Vergegewärtigung",
+    "Vergegenwärtigung"
    ]
   ]
  }
