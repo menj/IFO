@@ -99,7 +99,7 @@ function ifo_option_defaults() {
 		'hero_button_url'    => '/biography/',
 		'portrait_id'        => 0,
 		'hero_arabic_image'  => 1,
-		'hero_portrait'      => 'cutout',
+		'hero_portrait'      => 'smoke',
 		// Works grid.
 		'features_heading'   => __( 'Al-Faruqi’s Works & Tribute', 'ifo' ),
 		'features_numbered'  => 1,
@@ -285,7 +285,7 @@ function ifo_sanitize_options( $input ) {
 		$out[ $k ] = empty( $in[ $k ] ) ? 0 : 1;
 	}
 
-	$out['hero_portrait'] = isset( $in['hero_portrait'] ) && 'smoke' === $in['hero_portrait'] ? 'smoke' : 'cutout';
+	$out['hero_portrait'] = isset( $in['hero_portrait'] ) && 'cutout' === $in['hero_portrait'] ? 'cutout' : 'smoke';
 
 	$out['features'] = array();
 	$rows            = isset( $in['features'] ) && is_array( $in['features'] ) ? $in['features'] : array();
