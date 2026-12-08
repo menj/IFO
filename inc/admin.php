@@ -277,10 +277,14 @@ function ifo_render_options_page() {
 				<h2 class="ifo-panel__title"><?php esc_html_e( 'Hero', 'ifo' ); ?></h2>
 				<?php
 				ifo_text( 'hero_arabic', __( 'Name in Arabic', 'ifo' ), '', 'text', array( 'dir' => 'rtl', 'lang' => 'ar' ) );
+				ifo_toggle( 'hero_arabic_image', __( 'Calligraphy for the Arabic name', 'ifo' ), __( 'Shows the lettered artwork instead of typeset text. It is only used while the Arabic name above is unchanged; if you change the name, the text is shown.', 'ifo' ) );
 				ifo_text( 'hero_name', __( 'Name', 'ifo' ) );
 				ifo_textarea( 'hero_text', __( 'Introduction', 'ifo' ), '', 4 );
 				ifo_text( 'hero_button_label', __( 'Button label', 'ifo' ) );
 				ifo_text( 'hero_button_url', __( 'Button link', 'ifo' ), __( 'A full URL, or a path on this site such as <code>/about/</code>.', 'ifo' ) );
+				ifo_row_open( __( 'Portrait style', 'ifo' ), 'ifo-hero-portrait', __( 'The cut-out sits in front of the hero background; the smoke version is the original blended artwork. A portrait chosen below replaces both.', 'ifo' ) );
+				printf( '<select id="ifo-hero-portrait" name="ifo_options[hero_portrait]" class="ifo-input"><option value="cutout"%1$s>%2$s</option><option value="smoke"%3$s>%4$s</option></select>', selected( ifo_opt( 'hero_portrait' ), 'cutout', false ), esc_html__( 'Cut-out', 'ifo' ), selected( ifo_opt( 'hero_portrait' ), 'smoke', false ), esc_html__( 'Smoke', 'ifo' ) );
+				ifo_row_close();
 				ifo_media( 'portrait_id', __( 'Portrait', 'ifo' ), __( 'Blended onto the hero background with a multiply effect, so white areas disappear. Use a photo on a white or very light background.', 'ifo' ), IFO_URI . '/assets/img/portrait.webp' );
 				?>
 

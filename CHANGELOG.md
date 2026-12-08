@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.10.1 — 2026-12-08
+
+### Added
+- Hero: the Arabic name can be shown as calligraphy artwork (transparent; used only while the Arabic name option is unchanged; switch under IFO Options → Front Page). A cut-out portrait is available as "Portrait style: Cut-out"; the smoke portrait stays the default. A portrait chosen in the media field replaces both. The cut-out source is 443 × 538 px, so it looks soft on large screens.
+
 ## 1.10.0 — 2026-12-08
 
 The features of twelve plugins now live in the theme, so the plugins can be deactivated and deleted. Settings saved by the old plugins are imported once, and the theme stays out of the way while a plugin is still active, so nothing runs twice. Nothing was run inside a live WordPress during development: test on staging first.
