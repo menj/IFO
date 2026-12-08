@@ -159,7 +159,7 @@
    "pdf": "/wp-content/pdf/books/christian-ethics-historical-and-systematic-analysis-of-its-dominant-ideas.pdf",
    "featured": "christian-ethics-cover.webp",
    "file": "content/christian-ethics/contents.html",
-   "excerpt": "Isma'il al-Faruqi's 1967 study of the dominant ideas of Christian ethics, available in full as a scanned PDF.",
+   "excerpt": "Isma'il al-Faruqi's 1967 study of the dominant ideas of Christian ethics: the Jewish background, the ethic of Jesus and its Christian transvaluation, in full.",
    "chapters": []
   },
   {
@@ -229,6 +229,21 @@
    "categories": [
     "articles"
    ]
+  },
+  {
+   "file": "content/articles/foreword-to-christian-ethics.html",
+   "slug": "foreword-to-christian-ethics",
+   "title": "Foreword to Christian Ethics",
+   "date": "2026-12-08 12:00:00",
+   "excerpt": "Stanley Brice Frost's foreword to al-Faruqi's Christian Ethics (1967): how a Palestinian scholar came to McGill's Faculty of Divinity, and how Christian readers should approach a Muslim's critique of their ethics.",
+   "categories": [
+    "articles"
+   ],
+   "meta": {
+    "BS_author_type": "BS_author_is_guest",
+    "BS_guest_author_name": "Stanley Brice Frost",
+    "BS_guest_author_description": "Dean of Graduate Studies and Research, McGill University"
+   }
   }
  ],
  "pages_replace": {

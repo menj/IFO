@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.12.0 — 2026-12-08
+
+### Added
+- Stanley Brice Frost’s Foreword to *Christian Ethics* (1967) as an article of its own, credited to him as guest author, from the scan of the book (pp. v–vi). It is not part of al-Faruqi’s text, so the book itself leaves it out. The repairs and the one printed misspelling (“befel”) are listed in `tools/sources/fixes.json`, and the unrepaired reading is in `tools/sources/`.
+- `tools/make_seed.py`: an article added through `posts_add` can carry author meta (a guest author).
+
+### Changed
+- The *Christian Ethics* book page says the book is now given in full and links to the Foreword.
+
 ## 1.11.0 — 2026-12-08
 
 ### Added

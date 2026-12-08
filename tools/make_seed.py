@@ -83,6 +83,7 @@ for a in ov.get('posts_add',[]):
     e={'slug':a['slug'],'title':a['title'],'date':a.get('date',''),'excerpt':a.get('excerpt',''),'comment_status':'closed',
        'content':open(os.path.join(here,a['file']),encoding='utf-8').read(),'categories':a.get('categories',[]),'tags':a.get('tags',[])}
     if 'featured' in a: e['featured']=a['featured']
+    if 'meta' in a: e['meta']=a['meta']
     items['post'].append(e)
 for slug,r in ov.get('pages_replace',{}).items():
     pg=[e for e in items['page'] if e['slug']==slug]
