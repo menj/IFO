@@ -1831,3 +1831,13 @@ a.ifo-features__card:hover .ifo-features__icon img {
 		transition: none !important;
 	}
 }
+
+/* 404 page: section links under the search box. */
+.ifo-notfound__links {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5rem 1.5rem;
+	margin: 2rem 0 0;
+	padding: 0;
+	list-style: none;
+}
