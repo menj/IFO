@@ -324,7 +324,7 @@ function ifo_schema_item_list( $page_id ) {
 	$listed = $wp_query->posts;
 	$total  = (int) $wp_query->found_posts;
 	$per    = max( 1, (int) $wp_query->get( 'posts_per_page' ) );
-	$start  = max( 0, ( (int) get_query_var( 'paged', 1 ) ?: 1 ) - 1 ) * $per;
+	$start  = max( 0, max( 1, (int) get_query_var( 'paged', 1 ) ) - 1 ) * $per;
 	// /books/ shows the shelf: every book, in shelf order, without chapters.
 	if ( is_post_type_archive( 'ifo_book' ) ) {
 		$listed = get_posts(

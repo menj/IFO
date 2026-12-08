@@ -1,0 +1,46 @@
+<?xml version="1.0"?>
+<ruleset name="IFO">
+	<description>Coding standards for the Ismail Faruqi Online theme.</description>
+
+	<file>functions.php</file>
+	<file>inc</file>
+	<file>patterns</file>
+
+	<arg name="extensions" value="php"/>
+	<arg name="colors"/>
+	<arg value="ps"/>
+	<arg name="basepath" value="./"/>
+
+	<rule ref="WordPress-Core"/>
+	<rule ref="WordPress-Extra"/>
+	<rule ref="WordPress-Docs"/>
+
+	<!-- Compact one-line associative arrays and aligned assignments are the house style. -->
+	<rule ref="WordPress.Arrays.ArrayDeclarationSpacing.AssociativeArrayFound"><severity>0</severity></rule>
+	<rule ref="WordPress.Arrays.ArrayDeclarationSpacing.ArrayItemNoNewLine"><severity>0</severity></rule>
+	<rule ref="WordPress.Arrays.MultipleStatementAlignment"><severity>0</severity></rule>
+	<rule ref="Generic.Formatting.MultipleStatementAlignment"><severity>0</severity></rule>
+	<rule ref="Squiz.Commenting.BlockComment.NoNewLine"><severity>0</severity></rule>
+	<rule ref="WordPress.NamingConventions.PrefixAllGlobals.ShortPrefixPassed"><severity>0</severity></rule>
+	<rule ref="Universal.NamingConventions.NoReservedKeywordParameterNames"><severity>0</severity></rule>
+
+	<config name="testVersion" value="7.4-"/>
+	<rule ref="PHPCompatibilityWP"/>
+	<config name="minimum_wp_version" value="6.7"/>
+
+	<rule ref="WordPress.WP.I18n">
+		<properties>
+			<property name="text_domain" type="array">
+				<element value="ifo"/>
+			</property>
+		</properties>
+	</rule>
+	<rule ref="WordPress.NamingConventions.PrefixAllGlobals">
+		<properties>
+			<property name="prefixes" type="array">
+				<element value="ifo"/>
+				<element value="IFO"/>
+			</property>
+		</properties>
+	</rule>
+</ruleset>

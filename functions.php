@@ -88,6 +88,7 @@ add_action(
 // Use the emblem as the favicon until a Site Icon is set in Settings → General.
 add_filter(
 	'get_site_icon_url',
+	// phpcs:ignore Generic.CodeAnalysis.UnusedFunctionParameter.FoundAfterLastUsed -- filter signature.
 	static function ( $url, $size ) {
 		if ( $url ) {
 			return $url;

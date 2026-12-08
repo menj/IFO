@@ -123,7 +123,7 @@ add_action(
 	static function () {
 		$path = ifo_request_path();
 
-		// News was renamed Journal: /news/…, /category/news/… → /journal/…
+		// News was renamed Journal: /news/…, /category/news/… → /journal/….
 		if ( ifo_flag( 'redirect_news' ) && preg_match( '~^/(?:' . preg_quote( ifo_category_base(), '~' ) . '/)?news(/.*)?$~', $path, $m ) ) {
 			if ( ! ( term_exists( 'news', 'category' ) && ! term_exists( 'journal', 'category' ) ) ) {
 				$journal = get_term_by( 'slug', 'journal', 'category' );
