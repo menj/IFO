@@ -8,3 +8,7 @@ __pycache__/
 *.pyc
 .idea/
 .vscode/
+vendor/
+composer.lock
+.phpcs.xml
+phpcs.xml

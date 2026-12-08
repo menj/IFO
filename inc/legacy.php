@@ -98,6 +98,7 @@ function ifo_legacy_video_url( $post_id ) {
 if ( ifo_flag( 'legacy_video_meta' ) ) {
 	add_filter(
 		'render_block_core/post-featured-image',
+		// phpcs:ignore Generic.CodeAnalysis.UnusedFunctionParameter.FoundAfterLastUsed -- filter signature.
 		static function ( $html, $block ) {
 			if ( ! is_singular() || ! in_the_loop() ) {
 				return $html;

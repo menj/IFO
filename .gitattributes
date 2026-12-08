@@ -11,3 +11,8 @@
 /README.md export-ignore
 /AGENTS.md export-ignore
 /CLAUDE.md export-ignore
+
+# Development files stay out of the installable zip.
+.github export-ignore
+composer.json export-ignore
+phpcs.xml.dist export-ignore

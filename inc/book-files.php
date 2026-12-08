@@ -378,7 +378,11 @@ function ifo_book_files_status() {
 /**
  * Import chapter files for every book that exists on the site.
  *
- * @param array $args { @type bool $force Replace chapters edited on the site. }
+ * @param array $args {
+ *     Options.
+ *
+ *     @type bool $force Replace chapters edited on the site.
+ * }
  * @return array{created:int,updated:int,unchanged:int,kept:int,waiting:int,errors:string[]}
  */
 function ifo_book_files_import( $args = array() ) {
