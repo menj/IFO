@@ -7,13 +7,16 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'IFO_VERSION', '1.8.0' );
+define( 'IFO_VERSION', '1.10.0' );
 define( 'IFO_DIR', get_stylesheet_directory() );
 define( 'IFO_URI', get_stylesheet_directory_uri() );
 
 require_once IFO_DIR . '/inc/options.php';
+require_once IFO_DIR . '/inc/citations.php';
+require_once IFO_DIR . '/inc/feature-options.php';
 require_once IFO_DIR . '/inc/colours.php';
 require_once IFO_DIR . '/inc/security.php';
+require_once IFO_DIR . '/inc/login.php';
 require_once IFO_DIR . '/inc/legacy.php';
 require_once IFO_DIR . '/inc/blocks.php';
 require_once IFO_DIR . '/inc/books.php';
@@ -22,8 +25,23 @@ require_once IFO_DIR . '/inc/permalinks.php';
 require_once IFO_DIR . '/inc/seed.php';
 require_once IFO_DIR . '/inc/book-files.php';
 require_once IFO_DIR . '/inc/schema.php';
+require_once IFO_DIR . '/inc/guest-authors.php';
+require_once IFO_DIR . '/inc/modified.php';
+require_once IFO_DIR . '/inc/reading-time.php';
+require_once IFO_DIR . '/inc/search-urls.php';
+require_once IFO_DIR . '/inc/post-options.php';
+require_once IFO_DIR . '/inc/unlist.php';
+require_once IFO_DIR . '/inc/endmark.php';
+require_once IFO_DIR . '/inc/footnotes.php';
+require_once IFO_DIR . '/inc/abstract.php';
+require_once IFO_DIR . '/inc/typography.php';
+require_once IFO_DIR . '/inc/hreflang.php';
+require_once IFO_DIR . '/inc/login-url.php';
+require_once IFO_DIR . '/inc/reorder.php';
+require_once IFO_DIR . '/inc/wikipedia-preview.php';
 if ( is_admin() ) {
 	require_once IFO_DIR . '/inc/admin.php';
+	require_once IFO_DIR . '/inc/admin-features.php';
 }
 
 add_action(

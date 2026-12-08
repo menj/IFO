@@ -197,3 +197,20 @@ function ifo_render_contact_form() {
 		. '<p class="ifo-form__submit"><button type="submit" class="ifo-button">' . esc_html__( 'Send message', 'ifo' ) . '</button></p>'
 		. '</form></div>';
 }
+
+/*
+ * Contact Form 7 replaced: pages that still carry a [contact-form-7 …] shortcode
+ * show the theme's own contact form. The old form's fields are not carried over;
+ * the native form asks for name, email, subject and message.
+ */
+if ( ! defined( 'WPCF7_VERSION' ) ) {
+	foreach ( array( 'contact-form-7', 'contact-form' ) as $ifo_cf_tag ) {
+		add_shortcode(
+			$ifo_cf_tag,
+			static function () {
+				return ifo_render_contact_form();
+			}
+		);
+	}
+	unset( $ifo_cf_tag );
+}

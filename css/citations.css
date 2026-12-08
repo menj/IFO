@@ -1,0 +1,118 @@
+/* Citation box and in-text citations. */
+.ifo-cite {
+	--cite-accent: var(--ifo-gold, #c5974b);
+	margin: 2rem 0;
+	padding: 1rem 1.25rem;
+	color: var(--ifo-ink, #1c2142);
+	font-size: 0.95rem;
+	background: var(--ifo-cream, #fdf5e0);
+	border: 1px solid var(--ifo-line, #e4e2e8);
+	border-top: 4px solid var(--cite-accent);
+	border-radius: 14px;
+	text-align: left;
+	hyphens: manual;
+}
+
+.ifo-cite__head {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.6rem 0.9rem;
+	align-items: center;
+	margin-bottom: 0.75rem;
+}
+
+.ifo-cite__label {
+	color: var(--ifo-bronze, #9e6d2f);
+	font: 400 0.9rem Marcellus, Georgia, serif;
+	letter-spacing: 0.1em;
+	text-transform: uppercase;
+}
+
+.ifo-cite__single { font-weight: 600; }
+
+.ifo-cite__select {
+	padding: 0.3rem 0.6rem;
+	color: inherit;
+	font: inherit;
+	background: #fff;
+	border: 1px solid var(--cite-accent);
+	border-radius: 8px;
+}
+
+.ifo-cite__tabs { display: flex; flex-wrap: wrap; gap: 0.3rem; }
+
+.ifo-cite__tab,
+.ifo-cite__btn {
+	padding: 0.3rem 0.75rem;
+	color: var(--ifo-ink, #1c2142);
+	font: inherit;
+	font-size: 0.85rem;
+	cursor: pointer;
+	background: transparent;
+	border: 1px solid var(--cite-accent);
+	border-radius: 999px;
+}
+
+.ifo-cite__tab[aria-pressed="true"],
+.ifo-cite__btn.is-done {
+	color: var(--ifo-midnight, #0c112e);
+	font-weight: 600;
+	background: linear-gradient(100deg, var(--ifo-gold-light, #e3c48a), var(--cite-accent));
+}
+
+.ifo-cite__tab:hover,
+.ifo-cite__btn:hover { background: var(--ifo-gold-light, #e3c48a); }
+
+.ifo-cite__tab:focus-visible,
+.ifo-cite__btn:focus-visible,
+.ifo-cite__select:focus-visible,
+.ifo-cite__option:focus-visible { outline: 3px solid var(--ifo-royal, #252f61); outline-offset: 2px; }
+
+.ifo-cite__tools { display: inline-flex; gap: 0.4rem; margin-left: auto; }
+.ifo-cite__export { position: relative; }
+
+.ifo-cite__menu {
+	position: absolute;
+	right: 0;
+	z-index: 10;
+	display: flex;
+	flex-direction: column;
+	min-width: 12rem;
+	margin-top: 0.3rem;
+	padding: 0.3rem;
+	background: #fff;
+	border: 1px solid var(--ifo-line, #e4e2e8);
+	border-radius: 12px;
+	box-shadow: 0 10px 24px rgba(12, 17, 46, 0.18);
+}
+
+.ifo-cite__menu[hidden] { display: none; }
+
+.ifo-cite__option {
+	padding: 0.45rem 0.7rem;
+	color: inherit;
+	font: inherit;
+	font-size: 0.9rem;
+	text-align: left;
+	cursor: pointer;
+	background: none;
+	border: 0;
+	border-radius: 8px;
+}
+
+.ifo-cite__option:hover { background: var(--ifo-cream, #fdf5e0); }
+
+.ifo-cite__output {
+	padding: 0.75rem 0.9rem;
+	overflow-wrap: anywhere;
+	line-height: 1.6;
+	background: #fff;
+	border-left: 3px solid var(--cite-accent);
+	border-radius: 8px;
+}
+
+.ifo-cite__output.is-wiki { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.85rem; white-space: pre-wrap; }
+
+.ifo-cite__output a { color: var(--ifo-royal, #252f61); }
+
+@media print { .ifo-cite__tools { display: none; } }

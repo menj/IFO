@@ -1,0 +1,51 @@
+# Error pages and maintenance mode: add to the top of public_html/.htaccess,
+# above the "BEGIN WordPress" block. Upload the errors/ folder to public_html/errors/.
+#
+# Written for Apache 2.4 (cPanel EasyApache). Not tested on the live server:
+# after adding it, check each page with `curl -I` (see errors/README.md).
+
+# --- Error pages -------------------------------------------------------------
+# Static files, so they still show when PHP, WordPress or the database fail.
+ErrorDocument 403 /errors/403.html
+ErrorDocument 500 /errors/500.html
+ErrorDocument 502 /errors/502.html
+ErrorDocument 503 /errors/503.html
+ErrorDocument 504 /errors/504.html
+# 404 stays with WordPress (templates/404.html in the theme) so visitors get the
+# site header, footer and search. If WordPress itself is down, Apache falls back
+# to the static page:
+#   ErrorDocument 404 /errors/404.html
+
+# Never let the error pages be redirected, rewritten or cached as normal pages.
+<IfModule mod_headers.c>
+	<FilesMatch "^(403|404|500|502|503|504|maintenance)\.html$">
+		Header set X-Robots-Tag "noindex, nofollow"
+		Header set Cache-Control "no-store"
+	</FilesMatch>
+</IfModule>
+
+# --- Maintenance mode ----------------------------------------------------------
+# Switch on:  create an empty file named "maintenance.flag" in public_html/
+# Switch off: delete it.
+# Visitors get HTTP 503 with errors/maintenance.html; search engines read 503 as
+# "temporary" and keep their index. Replace 203.0.113.7 with your own address so
+# you can keep working (one RewriteCond line per address).
+<IfModule mod_rewrite.c>
+	RewriteEngine On
+	RewriteCond %{DOCUMENT_ROOT}/maintenance.flag -f
+	RewriteCond %{REQUEST_URI} !^/errors/
+	RewriteCond %{REMOTE_ADDR} !^203\.0\.113\.7$
+	RewriteRule ^ - [E=MAINTENANCE:1,R=503,L]
+</IfModule>
+<IfModule mod_headers.c>
+	Header always set Retry-After "3600" env=REDIRECT_MAINTENANCE
+</IfModule>
+<If "%{ENV:REDIRECT_MAINTENANCE} == '1'">
+	ErrorDocument 503 /errors/maintenance.html
+</If>
+
+# --- Legacy address seen in the logs ------------------------------------------
+# Visitors still arrive at "/ biography.html" (a space before the name).
+<IfModule mod_rewrite.c>
+	RewriteRule ^(?:%20|\s)biography\.html$ /biography/ [R=301,L]
+</IfModule>

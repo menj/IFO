@@ -224,6 +224,9 @@ function ifo_render_options_page() {
 		'front'    => __( 'Front Page', 'ifo' ),
 		'footer'   => __( 'Footer', 'ifo' ),
 		'colours'  => __( 'Colours', 'ifo' ),
+		'authors'  => __( 'Authors & Posts', 'ifo' ),
+		'typography' => __( 'Typography', 'ifo' ),
+		'reading'  => __( 'Reading Tools', 'ifo' ),
 		'security' => __( 'Security', 'ifo' ),
 		'schema'   => __( 'Structured Data', 'ifo' ),
 		'legacy'   => __( 'Legacy Content', 'ifo' ),
@@ -382,7 +385,22 @@ function ifo_render_options_page() {
 				ifo_toggle( 'hide_generator', __( 'Hide the WordPress version', 'ifo' ), __( 'Removes the generator tag from pages and feeds.', 'ifo' ) );
 				ifo_toggle( 'disable_file_edit', __( 'Disable the file editors', 'ifo' ), __( 'Removes Appearance → Theme File Editor and Plugins → Plugin File Editor, so a stolen admin login cannot be used to write PHP.', 'ifo' ) );
 				ifo_toggle( 'block_user_enum', __( 'Block username discovery', 'ifo' ), __( 'Stops <code>?author=1</code> lookups, hides the public users REST endpoint from visitors, and leaves author pages out of the core sitemap.', 'ifo' ) );
+				ifo_text( 'login_slug', __( 'Login address', 'ifo' ), __( 'Move the login form from <code>wp-login.php</code> to <code>/your-word/</code>. Visitors who are not logged in get a 404 at the old address and at wp-admin. Empty keeps WordPress\'s own. Locked out? Add <code>define( \'IFO_LOGIN_SLUG_OFF\', true );</code> to wp-config.php.', 'ifo' ) );
+				ifo_text( 'login_redirect', __( 'Send blocked visitors to', 'ifo' ), __( 'Page slug; default 404.', 'ifo' ) );
+				ifo_toggle( 'custom_login', __( 'Branded login page', 'ifo' ), __( 'Shows the emblem and the site colours on the login screen, links the emblem to the site, and gives the same message for a wrong username or a wrong password.', 'ifo' ) );
 				?>
+			</section>
+
+			<section class="ifo-panel" role="tabpanel" id="ifo-panel-authors" aria-labelledby="ifo-tab-authors" hidden>
+				<?php ifo_render_feature_panel( 'authors' ); ?>
+			</section>
+
+			<section class="ifo-panel" role="tabpanel" id="ifo-panel-typography" aria-labelledby="ifo-tab-typography" hidden>
+				<?php ifo_render_feature_panel( 'typography' ); ?>
+			</section>
+
+			<section class="ifo-panel" role="tabpanel" id="ifo-panel-reading" aria-labelledby="ifo-tab-reading" hidden>
+				<?php ifo_render_feature_panel( 'reading' ); ?>
 			</section>
 
 			<?php /* ---------------- Structured data ---------------- */ ?>

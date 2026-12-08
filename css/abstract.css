@@ -1,0 +1,123 @@
+/*
+ * Abstract box. Seven styles, drawn from the theme's colour scheme; a box can
+ * override colours through the --ifo-ab-* custom properties.
+ */
+.ifo-abstract {
+	--ab-bg: var(--ifo-ab-bg, var(--ifo-cream, #fdf5e0));
+	--ab-bg-end: var(--ifo-ab-bg-end, #fff);
+	--ab-text: var(--ifo-ab-text, var(--ifo-ink, #1c2142));
+	--ab-title: var(--ifo-ab-title, var(--ifo-navy, #151d46));
+	--ab-accent: var(--ifo-ab-accent, var(--ifo-gold, #c5974b));
+	--ab-radius: var(--ifo-ab-radius, 12px);
+
+	position: relative;
+	margin: 1.5rem 0 1rem;
+	padding: 1.1rem 1.4rem;
+	color: var(--ab-text);
+	line-height: 1.65;
+	text-align: left;
+	hyphens: manual;
+	transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.ifo-abstract__title {
+	margin: 0 0 0.25rem;
+	color: var(--ab-title);
+	font-family: Marcellus, Georgia, serif;
+	font-size: 1.15rem;
+	letter-spacing: 0.04em;
+}
+
+.ifo-abstract__subtitle {
+	margin: 0 0 0.6rem;
+	color: var(--ab-accent);
+	font-size: 0.9rem;
+	font-style: italic;
+}
+
+.ifo-abstract__content > :first-child { margin-top: 0; }
+.ifo-abstract__content > :last-child { margin-bottom: 0; }
+
+/* Modern: gradient, accent bar, soft shadow. */
+.ifo-abstract--modern {
+	background: linear-gradient(to right top, var(--ab-bg), var(--ab-bg-end));
+	border-left: 4px solid var(--ab-accent);
+	border-radius: var(--ab-radius);
+	box-shadow: 0 4px 10px rgba(12, 17, 46, 0.08);
+}
+
+/* Academic: framed with a double rule. */
+.ifo-abstract--academic {
+	background: var(--ab-bg);
+	border: 1px solid var(--ab-accent);
+	border-radius: var(--ab-radius);
+	box-shadow: inset 0 0 0 4px var(--ab-bg), inset 0 0 0 5px var(--ab-accent);
+	padding: 1.3rem 1.6rem;
+}
+
+/* Minimal: only a left rule. */
+.ifo-abstract--minimal {
+	padding: 0.3rem 0 0.3rem 1.1rem;
+	border-left: 2px solid var(--ab-accent);
+}
+
+/* Card: raised, centred title. */
+.ifo-abstract--card {
+	background: var(--ab-bg-end);
+	border: 1px solid var(--ifo-line, #e4e2e8);
+	border-top: 4px solid var(--ab-accent);
+	border-radius: var(--ab-radius);
+	box-shadow: 0 8px 20px rgba(12, 17, 46, 0.1);
+}
+
+.ifo-abstract--card .ifo-abstract__title,
+.ifo-abstract--card .ifo-abstract__subtitle { text-align: center; }
+
+/* Ruled: rules above and below. */
+.ifo-abstract--ruled {
+	padding-left: 0;
+	padding-right: 0;
+	border-top: 2px solid var(--ab-accent);
+	border-bottom: 1px solid var(--ab-accent);
+}
+
+/* Editorial: large serif opening, hanging title. */
+.ifo-abstract--editorial {
+	padding-left: 1.6rem;
+	background: linear-gradient(to right, var(--ab-bg), transparent);
+	border-radius: var(--ab-radius) 0 0 var(--ab-radius);
+}
+
+.ifo-abstract--editorial .ifo-abstract__title {
+	font-size: 1.4rem;
+	text-transform: uppercase;
+	letter-spacing: 0.14em;
+}
+
+/* Summary: tinted panel, accent label. */
+.ifo-abstract--summary {
+	background: var(--ab-bg);
+	border-radius: var(--ab-radius);
+}
+
+.ifo-abstract--summary .ifo-abstract__title {
+	display: inline-block;
+	padding: 0.1rem 0.7rem;
+	color: var(--ifo-midnight, #0c112e);
+	font-size: 0.85rem;
+	text-transform: uppercase;
+	letter-spacing: 0.12em;
+	background: var(--ab-accent);
+	border-radius: 999px;
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+	.ifo-abstract--hover:hover {
+		transform: translateY(-3px);
+		box-shadow: 0 10px 24px rgba(12, 17, 46, 0.14);
+	}
+}
+
+@media print {
+	.ifo-abstract { box-shadow: none; break-inside: avoid; }
+}

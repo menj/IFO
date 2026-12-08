@@ -1,5 +1,33 @@
 # Changelog
 
+## 1.10.0 — 2026-12-08
+
+The features of twelve plugins now live in the theme, so the plugins can be deactivated and deleted. Settings saved by the old plugins are imported once, and the theme stays out of the way while a plugin is still active, so nothing runs twice. Nothing was run inside a live WordPress during development: test on staging first.
+
+### Added
+- **Guest authors** (Custom Guest Authors): "Author names" field, shown in the byline, author link and structured data. Reads the existing `guest-author` field.
+- **Abstract box** (Abstract Box): `Abstract` block and `[abstract]`, seven styles; old `abstract-box/abstract` blocks keep working. Adds the abstract to the JSON-LD.
+- **Typography** (Auto Justify Content): justified text, hyphenation, drop caps, single-word-line prevention, small caps, old-style figures, hanging quotes, measure. Per-page overrides.
+- **Citations** (CitePress): `[cite]` box with 20 citation styles, copy, six export formats, inline `[cite]`, Google Scholar tags.
+- **Login address** (WPS Hide Login): Security → Login address; the old address and wp-admin answer 404 to visitors. Recovery: `define( 'IFO_LOGIN_SLUG_OFF', true );`.
+- **Contact Form 7**: the theme's own form already existed; `[contact-form-7]` shortcodes now show it. The old forms' fields are not carried over.
+- **End mark** (Endmark), **footnotes** with `((…))` (Footnotes Made Easy; not applied to books), **unlisted posts and pages** (Unlist Posts & Pages), **hreflang** and page language (HrefMaster), **Reorder** under Posts (Reorder Post Within Categories), **Wikipedia previews** (Wikipedia Preview; the Wikimedia script is vendored under the MIT licence).
+- **Last updated** (WP Last Modified Info): a "last updated" line on posts, `[modified]` and `[site-modified]`, a lock that stops saves from changing the date, a date that can be set by hand, an optional `Last-Modified` header. Settings and post fields of the old plugin are carried over once; its shortcode names keep working.
+- **Reading time** (Reading Time WP): line on posts and excerpts, `[reading_time]`, words per minute, picture allowance. **Search addresses** (Pretty Search Permalinks): `/search/word/` instead of `/?s=word`, with a 301 from the old address.
+- A "Page options" box on posts and pages (unlisted, end mark, typography overrides, language, translations).
+- IFO Options tabs: Authors & Posts, Typography, Reading Tools.
+
+### Not carried over
+CitePress analytics, bibliography and its block; HrefMaster bulk editing, CSV, validator, multisite, WooCommerce and Rank Math extras; Abstract Box customizer and colour presets; Auto Justify Google Fonts and Elementor support; Contact Form 7 form builder, mail templates and submissions; Wikipedia Preview editor button; WP Last Modified Info's blocks, e-mail notifications, dashboard widget, bulk edit, admin bar and WooCommerce extras.
+
+## 1.9.0 — 2026-12-08
+
+### Added
+- Branded login screen: the emblem (linked to the site), the theme's colours and fonts, rounded gold-and-cream form card, a short welcome line and `noindex`. A wrong username and a wrong password now give the same message. Switch off under IFO Options → Security → "Branded login page".
+- A WordPress 404 page (`templates/404.html`) with search and links to the main sections.
+- `errors/`: static 403, 404, 500, 502, 503, 504 and maintenance pages with the emblem, an `.htaccess` snippet (error documents, flag-file maintenance mode returning 503 with `Retry-After`) and notes from the December 2026 server logs. Upload to `public_html/errors/`; not part of the theme proper.
+- CI (GitHub Actions): PHP lint on 7.4, 8.1 and 8.3, and PHPCS with WordPress Coding Standards (`composer.json`, `phpcs.xml.dist`).
+
 ## 1.8.0 — 2026-12-07
 
 ### Added
