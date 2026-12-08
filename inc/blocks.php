@@ -220,7 +220,15 @@ function ifo_render_hero() {
 	$portrait = IFO_URI . '/assets/img/portrait.webp';
 	$w        = 1600;
 	$h        = 1098;
+	$cutout   = false;
+	if ( 'cutout' === $o['hero_portrait'] ) {
+		$portrait = IFO_URI . '/assets/img/portrait-cutout.webp';
+		$w        = 443;
+		$h        = 538;
+		$cutout   = true;
+	}
 	if ( ! empty( $o['portrait_id'] ) ) {
+		$cutout = false;
 		$src = wp_get_attachment_image_src( (int) $o['portrait_id'], 'full' );
 		if ( $src ) {
 			list( $portrait, $w, $h ) = $src;
@@ -231,13 +239,15 @@ function ifo_render_hero() {
 	ob_start();
 	?>
 	<section <?php echo ifo_wrap( 'ifo-hero' ); // phpcs:ignore WordPress.Security.EscapeOutput ?>>
-		<div class="ifo-hero__portrait" aria-hidden="true">
+		<div class="ifo-hero__portrait<?php echo $cutout ? ' ifo-hero__portrait--cutout' : ''; ?>" aria-hidden="true">
 			<img src="<?php echo esc_url( $portrait ); ?>" width="<?php echo (int) $w; ?>" height="<?php echo (int) $h; ?>" alt="" fetchpriority="high" decoding="async" />
 		</div>
 		<div class="ifo-hero__inner">
 			<div class="ifo-hero__text">
 				<div class="ifo-hero__names">
-					<?php if ( $o['hero_arabic'] ) : ?>
+					<?php if ( $o['hero_arabic'] && $o['hero_arabic_image'] && ifo_option_defaults()['hero_arabic'] === $o['hero_arabic'] ) : ?>
+						<p class="ifo-hero__arabic ifo-hero__arabic--image" lang="ar" dir="rtl"><img src="<?php echo esc_url( IFO_URI . '/assets/img/title-arabic.webp' ); ?>" width="726" height="142" alt="<?php echo esc_attr( $o['hero_arabic'] ); ?>" decoding="async" /></p>
+					<?php elseif ( $o['hero_arabic'] ) : ?>
 						<p class="ifo-hero__arabic ifo-gold-text" lang="ar" dir="rtl"><?php echo esc_html( $o['hero_arabic'] ); ?></p>
 					<?php endif; ?>
 					<<?php echo $heading; // phpcs:ignore WordPress.Security.EscapeOutput ?> class="ifo-hero__name ifo-gold-text"><?php echo esc_html( $o['hero_name'] ); ?></<?php echo $heading; // phpcs:ignore WordPress.Security.EscapeOutput ?>>

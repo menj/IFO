@@ -427,6 +427,30 @@ body,
 	padding-bottom: 0.05em;
 }
 
+.ifo-hero__arabic--image {
+	line-height: 0;
+	margin: 0;
+	padding: 0;
+}
+
+.ifo-hero__arabic--image img {
+	display: block;
+	height: auto;
+	margin-inline: auto;
+	width: clamp(15rem, 28vw, 27rem);
+}
+
+/* The cut-out stands on the bottom edge, to the right of the text. */
+.ifo-hero__portrait--cutout {
+	mix-blend-mode: normal;
+	width: 46%;
+}
+
+.ifo-hero__portrait--cutout img {
+	object-fit: contain;
+	object-position: right bottom;
+}
+
 .ifo-hero__name {
 	font-family: var(--wp--preset--font-family--marcellus);
 	font-size: clamp(1.9rem, 3.9vw, 3.9rem);
@@ -1779,6 +1803,10 @@ a.ifo-features__card:hover .ifo-features__icon img {
 
 	.ifo-hero__portrait img {
 		height: auto;
+	}
+
+	.ifo-hero__portrait--cutout {
+		width: min(78%, 420px);
 	}
 
 	.ifo-search__row {

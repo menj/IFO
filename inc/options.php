@@ -98,6 +98,8 @@ function ifo_option_defaults() {
 		'hero_button_label'  => __( 'Read More', 'ifo' ),
 		'hero_button_url'    => '/biography/',
 		'portrait_id'        => 0,
+		'hero_arabic_image'  => 1,
+		'hero_portrait'      => 'cutout',
 		// Works grid.
 		'features_heading'   => __( 'Al-Faruqi’s Works & Tribute', 'ifo' ),
 		'features_numbered'  => 1,
@@ -278,10 +280,12 @@ function ifo_sanitize_options( $input ) {
 		$out[ $k ] = isset( $in[ $k ] ) ? absint( $in[ $k ] ) : 0;
 	}
 
-	$checks = array( 'show_pennant', 'features_numbered', 'disable_app_passwords', 'disable_xmlrpc', 'hide_generator', 'disable_file_edit', 'block_user_enum', 'custom_login', 'legacy_shortcodes', 'legacy_video_meta', 'redirect_news', 'strip_category_base', 'seed_on_activate', 'book_files_auto', 'schema_markup' );
+	$checks = array( 'show_pennant', 'features_numbered', 'disable_app_passwords', 'disable_xmlrpc', 'hide_generator', 'disable_file_edit', 'block_user_enum', 'custom_login', 'legacy_shortcodes', 'legacy_video_meta', 'redirect_news', 'strip_category_base', 'seed_on_activate', 'book_files_auto', 'schema_markup', 'hero_arabic_image' );
 	foreach ( $checks as $k ) {
 		$out[ $k ] = empty( $in[ $k ] ) ? 0 : 1;
 	}
+
+	$out['hero_portrait'] = isset( $in['hero_portrait'] ) && 'smoke' === $in['hero_portrait'] ? 'smoke' : 'cutout';
 
 	$out['features'] = array();
 	$rows            = isset( $in['features'] ) && is_array( $in['features'] ) ? $in['features'] : array();
