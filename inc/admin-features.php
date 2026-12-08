@@ -185,6 +185,17 @@ function ifo_render_feature_panel( $tab ) {
 	$f( 'fn_combine', __( 'Combine repeated notes', 'ifo' ) );
 	$f( 'fn_tooltips', __( 'Show the note on hover', 'ifo' ) );
 
+	echo '<h2 class="ifo-panel__title">' . esc_html__( 'Last updated', 'ifo' ) . '</h2>';
+	$f( 'lm_enabled', __( 'Show the modified date', 'ifo' ), __( 'A "last updated" line on posts. Or place <code>[modified]</code> anywhere.', 'ifo' ) );
+	$f( 'lm_post_types', __( 'Post types', 'ifo' ) );
+	$f( 'lm_position', __( 'Position', 'ifo' ), '', array( 'before' => __( 'Before the text', 'ifo' ), 'after' => __( 'After the text', 'ifo' ) ) );
+	$f( 'lm_template', __( 'Wording', 'ifo' ), __( 'Tags: <code>%modified_date%</code>, <code>%published_date%</code>, <code>%author_name%</code>.', 'ifo' ) );
+	$f( 'lm_format', __( 'Date format', 'ifo' ), __( 'PHP date format. Empty uses Settings → General.', 'ifo' ) );
+	$f( 'lm_relative', __( 'Show as "3 days ago"', 'ifo' ) );
+	$f( 'lm_gap', __( 'Hide when updated within … minutes of publishing', 'ifo' ) );
+	$f( 'lm_author', __( 'Author tag shows', 'ifo' ), '', array( 'editor' => __( 'Last person to edit', 'ifo' ), 'author' => __( 'Original author', 'ifo' ) ) );
+	$f( 'lm_header', __( 'Send a Last-Modified header', 'ifo' ), __( 'Lets browsers and search engines know when a page last changed.', 'ifo' ) );
+
 	echo '<h2 class="ifo-panel__title">' . esc_html__( 'Wikipedia previews', 'ifo' ) . '</h2>';
 	$f( 'wp_enabled', __( 'Wikipedia previews', 'ifo' ), __( 'A card with the start of the article appears when a marked link is used. When one is opened, the reader\'s browser asks wikipedia.org for it; nothing is requested before that.', 'ifo' ) );
 	$f( 'wp_detect', __( 'Detect links', 'ifo' ), __( 'Also treats ordinary links to Wikipedia as previews.', 'ifo' ) );

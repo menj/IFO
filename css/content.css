@@ -49,3 +49,7 @@
 @media (prefers-reduced-motion: reduce) {
 	.ifo-fnref a[data-note]::after { transition: none; }
 }
+
+/* Last updated line. */
+.ifo-modified { margin: 0 0 1.2em; color: var(--ifo-muted, #6b6455); font-size: 0.9em; font-style: italic; }
+span.ifo-modified { display: inline; margin: 0; }

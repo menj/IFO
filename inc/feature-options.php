@@ -113,6 +113,17 @@ function ifo_feature_schema() {
 		'hl_html_lang'     => array( 'type' => 'flag', 'default' => 0 ),
 		'hl_post_types'    => array( 'type' => 'types', 'default' => array( 'post', 'page', 'ifo_book' ) ),
 
+		// Modified date.
+		'lm_enabled'       => array( 'type' => 'flag', 'default' => 0 ),
+		'lm_post_types'    => array( 'type' => 'types', 'default' => array( 'post' ) ),
+		'lm_position'      => array( 'type' => 'key', 'default' => 'before', 'choices' => array( 'before', 'after' ) ),
+		'lm_template'      => array( 'type' => 'text', 'default' => 'Last updated: %modified_date%' ),
+		'lm_format'        => array( 'type' => 'text', 'default' => '' ),
+		'lm_relative'      => array( 'type' => 'flag', 'default' => 0 ),
+		'lm_gap'           => array( 'type' => 'int', 'default' => 0, 'min' => 0, 'max' => 525600 ),
+		'lm_author'        => array( 'type' => 'key', 'default' => 'editor', 'choices' => array( 'editor', 'author' ) ),
+		'lm_header'        => array( 'type' => 'flag', 'default' => 0 ),
+
 		// Wikipedia Preview.
 		'wp_enabled'       => array( 'type' => 'flag', 'default' => 1 ),
 		'wp_detect'        => array( 'type' => 'flag', 'default' => 0 ),
@@ -236,6 +247,7 @@ function ifo_replaced_plugins() {
 		'unlist'        => array( 'Unlist_Posts', 'Unlist Posts & Pages' ),
 		'hreflang'      => array( 'HREFMASTER_VERSION', 'HrefMaster' ),
 		'contact'       => array( 'WPCF7_VERSION', 'Contact Form 7' ),
+		'modified'      => array( 'WPLMI_VERSION', 'WP Last Modified Info' ),
 		'wikipedia'     => array( 'WIKIPEDIAPREVIEW_VERSION', 'Wikipedia Preview' ),
 		'reorder'       => array( 'RPWC_OPTIONS_2', 'Reorder Post Within Categories' ),
 	);

@@ -12,11 +12,12 @@ The features of twelve plugins now live in the theme, so the plugins can be deac
 - **Login address** (WPS Hide Login): Security → Login address; the old address and wp-admin answer 404 to visitors. Recovery: `define( 'IFO_LOGIN_SLUG_OFF', true );`.
 - **Contact Form 7**: the theme's own form already existed; `[contact-form-7]` shortcodes now show it. The old forms' fields are not carried over.
 - **End mark** (Endmark), **footnotes** with `((…))` (Footnotes Made Easy; not applied to books), **unlisted posts and pages** (Unlist Posts & Pages), **hreflang** and page language (HrefMaster), **Reorder** under Posts (Reorder Post Within Categories), **Wikipedia previews** (Wikipedia Preview; the Wikimedia script is vendored under the MIT licence).
+- **Last updated** (WP Last Modified Info): a "last updated" line on posts, `[modified]` and `[site-modified]`, a lock that stops saves from changing the date, a date that can be set by hand, an optional `Last-Modified` header. Settings and post fields of the old plugin are carried over once; its shortcode names keep working.
 - A "Page options" box on posts and pages (unlisted, end mark, typography overrides, language, translations).
 - IFO Options tabs: Authors & Posts, Typography, Reading Tools.
 
 ### Not carried over
-CitePress analytics, bibliography and its block; HrefMaster bulk editing, CSV, validator, multisite, WooCommerce and Rank Math extras; Abstract Box customizer and colour presets; Auto Justify Google Fonts and Elementor support; Contact Form 7 form builder, mail templates and submissions; Wikipedia Preview editor button.
+CitePress analytics, bibliography and its block; HrefMaster bulk editing, CSV, validator, multisite, WooCommerce and Rank Math extras; Abstract Box customizer and colour presets; Auto Justify Google Fonts and Elementor support; Contact Form 7 form builder, mail templates and submissions; Wikipedia Preview editor button; WP Last Modified Info's blocks, e-mail notifications, dashboard widget, bulk edit, admin bar and WooCommerce extras.
 
 ## 1.9.0 — 2026-12-08
 

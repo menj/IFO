@@ -16,7 +16,7 @@ defined( 'ABSPATH' ) || exit;
  * @return string[]
  */
 function ifo_post_options_types() {
-	return array_values( array_unique( array_merge( array( 'post', 'page', 'ifo_book' ), ifo_option_types( 'em_post_types' ), ifo_option_types( 'hl_post_types' ) ) ) );
+	return array_values( array_unique( array_merge( array( 'post', 'page', 'ifo_book' ), ifo_option_types( 'lm_post_types' ), ifo_option_types( 'em_post_types' ), ifo_option_types( 'hl_post_types' ) ) ) );
 }
 
 /**
@@ -99,6 +99,20 @@ function ifo_render_post_options( $post ) {
 	foreach ( ifo_post_hreflang( $id ) as $lang => $url ) {
 		$lines[] = $lang . ' ' . $url;
 	}
+	if ( ifo_modified_types_has( $post->post_type ) ) {
+		$stamp = get_post_modified_time( 'Y-m-d\TH:i', false, $post );
+		printf(
+			'<hr /><p><label><input type="checkbox" name="ifo_lm_lock" value="1" %1$s /> %2$s</label></p><p><label for="ifo-lm-date">%3$s</label><input type="datetime-local" id="ifo-lm-date" class="widefat" name="ifo_lm_date" value="" placeholder="%4$s" /></p><p class="description">%5$s</p><p><label><input type="checkbox" name="ifo_lm_hide" value="1" %6$s /> %7$s</label></p>',
+			checked( 'yes' === get_post_meta( $id, '_ifo_lm_lock', true ), true, false ),
+			esc_html__( 'Lock the modified date: saving does not change it', 'ifo' ),
+			esc_html__( 'Set the modified date', 'ifo' ),
+			esc_attr( (string) $stamp ),
+			/* translators: %s: current modified date */
+			esc_html( sprintf( __( 'Now: %s. Leave empty to keep it.', 'ifo' ), (string) get_post_modified_time( 'j F Y, H:i', false, $post ) ) ),
+			checked( (bool) get_post_meta( $id, '_ifo_lm_hide', true ), true, false ),
+			esc_html__( 'Do not show "last updated" on this page', 'ifo' )
+		);
+	}
 	printf(
 		'<p><label for="ifo-hreflang">%1$s</label><textarea id="ifo-hreflang" class="widefat" rows="4" name="ifo_hreflang" placeholder="fr https://example.com/fr/page/">%2$s</textarea></p><p class="description">%3$s</p>',
 		esc_html__( 'Translations (hreflang)', 'ifo' ),
@@ -123,6 +137,21 @@ add_action(
 			} else {
 				delete_post_meta( $post_id, $meta );
 			}
+		}
+
+		if ( 'yes' !== get_post_meta( $post_id, '_ifo_lm_lock', true ) && ! empty( $_POST['ifo_lm_lock'] ) ) {
+			update_post_meta( $post_id, '_ifo_lm_lock', 'yes' );
+		} elseif ( empty( $_POST['ifo_lm_lock'] ) ) {
+			delete_post_meta( $post_id, '_ifo_lm_lock' );
+		}
+		if ( ! empty( $_POST['ifo_lm_hide'] ) ) {
+			update_post_meta( $post_id, '_ifo_lm_hide', 1 );
+		} else {
+			delete_post_meta( $post_id, '_ifo_lm_hide' );
+		}
+		$ifo_lm_date = isset( $_POST['ifo_lm_date'] ) ? sanitize_text_field( wp_unslash( $_POST['ifo_lm_date'] ) ) : '';
+		if ( function_exists( 'ifo_modified_apply' ) ) {
+			ifo_modified_apply( $post_id, $ifo_lm_date );
 		}
 
 		$typo = isset( $_POST['ifo_typo'] ) && is_array( $_POST['ifo_typo'] ) ? wp_unslash( $_POST['ifo_typo'] ) : array();

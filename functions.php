@@ -26,6 +26,7 @@ require_once IFO_DIR . '/inc/seed.php';
 require_once IFO_DIR . '/inc/book-files.php';
 require_once IFO_DIR . '/inc/schema.php';
 require_once IFO_DIR . '/inc/guest-authors.php';
+require_once IFO_DIR . '/inc/modified.php';
 require_once IFO_DIR . '/inc/post-options.php';
 require_once IFO_DIR . '/inc/unlist.php';
 require_once IFO_DIR . '/inc/endmark.php';
