@@ -244,6 +244,21 @@
     "BS_guest_author_name": "Stanley Brice Frost",
     "BS_guest_author_description": "Dean of Graduate Studies and Research, McGill University"
    }
+  },
+  {
+   "file": "content/articles/preface-to-christian-ethics.html",
+   "slug": "preface-to-christian-ethics",
+   "title": "Preface to Christian Ethics",
+   "date": "2026-12-08 12:00:00",
+   "excerpt": "Hendrik Kraemer's preface to al-Faruqi's Christian Ethics (1967), written shortly before his death: why he recommended the book's publication, and what Christian readers should take from a Muslim's critique.",
+   "categories": [
+    "articles"
+   ],
+   "meta": {
+    "BS_author_type": "BS_author_is_guest",
+    "BS_guest_author_name": "Hendrik Kraemer",
+    "BS_guest_author_description": "Emeritus Professor, University of Leyden"
+   }
   }
  ],
  "pages_replace": {

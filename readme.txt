@@ -80,7 +80,7 @@ Each book folder needs a book.json listing its parts and chapters in order:
 ] }
 "part" entries start a part heading in the contents ("" ends it). "pdf_page" is the page of the book's PDF where the chapter starts. "file" is optional.
 
-File names: NN-<slug>.md, .txt or .html, where NN is the chapter's position in book.json counting chapters only (01, 02, 03 …), e.g. 03-introduction.md, 04-the-jewish-background-jewish-ethic.md. A "file" entry in book.json overrides the name.
+File names: NN-<slug>.md, .txt or .html, where NN is the chapter's position in book.json counting chapters only (01, 02, 03 …), e.g. 02-introduction.md, 03-the-jewish-background-jewish-ethic.md. A "file" entry in book.json overrides the name.
 
 Formats (UTF-8):
 * Markdown (.md): blank line between paragraphs (line breaks inside a paragraph are joined, except after a line ending in two spaces, which keeps its break); # or ## section heading, ### subsection, #### minor heading, ##### and ###### further levels; "> " quotations; *italic*, **bold**, [link](url); "-" or "1." lists (a numbered list starts at the number of its first item, so a list item set apart as its own paragraph keeps its number).
