@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.12.1 — 2026-12-08
+
+### Fixed
+- *The Ethics of Reason and the Ethics of Life* checked against a scan of al-Faruqi's original typescript (Indiana University Libraries); the text had come from a retyped PDF. Where the two differ, the typescript now decides:
+  - Quotations had been brought into line with the works quoted, chiefly the King James Bible ("pray to thy Father", "give to the poor", "do mortify", "ye mete"); they are back to what al-Faruqi typed. A clause supplied from the Bible that the typescript does not have ("to confound the wise; and God hath chosen the weak things of the world") is removed.
+  - Other repairs the typescript contradicts are undone (e.g. "maintained", not "asserted"; "North or East"; "relaxation of the limits"; "I will repay thus saith the lord"; "whom it can be thankful").
+  - Words the retyped PDF dropped or changed are restored ("Oh, no!", "until", "real", "had joined"), with the handwritten corrections in the typescript ("as it does seem", "all these things").
+  - "immates" and "SABACHTANI" are listed as misspellings in the typescript itself. The new readings are in `tools/ethics_of_reason/fixes11.py` and `tools/sources/fixes.json`.
+
 ## 1.12.0 — 2026-12-08
 
 ### Added

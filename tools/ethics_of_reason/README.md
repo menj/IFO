@@ -20,7 +20,7 @@ Work in a folder of your choice holding the PDF. `T` is this folder.
    python3 $T/join.py
    ```
 
-3. **Repair**: `fixes1.py` to `fixes10.py` list the repairs in page order, each as (text as typed, repaired text, kind). Every one must match the text exactly once, or `apply.py` reports it. Repairs restore what the thesis says: the reading is taken from the context and, for quotations, from the works quoted (Kant, Schopenhauer's *Basis of Morality*, Schiller, Nietzsche in the Levy translations, the King James Bible). Kinds: `ocr` (misread letters and words), `scrambled` (stray fragments, doubled or misplaced lines), `format` (spacing, joined words, page breaks inside a paragraph), `note` (footnote lines typed into the text), and `printed`/`misspelling` (words misspelt in the thesis itself). Passages that cannot be restored with certainty are left as they are. The result goes to `fixed.json`.
+3. **Repair**: `fixes1.py` to `fixes10.py` list the repairs in page order, and `fixes11.py` the readings of the original typescript (see below), each as (text as typed, repaired text, kind). Every one must match the text exactly once, or `apply.py` reports it. Repairs restore what the thesis says: the reading is taken from the context and, for quotations, from the works quoted (Kant, Schopenhauer's *Basis of Morality*, Schiller, Nietzsche in the Levy translations, the King James Bible). Kinds: `ocr` (misread letters and words), `scrambled` (stray fragments, doubled or misplaced lines), `format` (spacing, joined words, page breaks inside a paragraph), `note` (footnote lines typed into the text), and `printed`/`misspelling` (words misspelt in the thesis itself). Passages that cannot be restored with certainty are left as they are. The result goes to `fixed.json`.
 
    ```sh
    python3 $T/apply.py
@@ -37,3 +37,7 @@ Work in a folder of your choice holding the PDF. `T` is this folder.
    ```sh
    python3 $T/fixlog.py /path/to/IFO
    ```
+
+## Checked against the typescript
+
+The text was afterwards checked against a scan of the original typescript (Indiana University Libraries). Where the retyped PDF departs from it, the typescript decides: repairs that had brought quotations into line with the works quoted (the King James Bible above all) were put back to what al-Faruqi typed, a clause supplied from the Bible that the typescript does not have was removed, and `fixes11.py` (kind `typescript`) restores words the PDF dropped or changed and the handwritten corrections it missed.

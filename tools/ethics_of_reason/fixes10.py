@@ -61,7 +61,7 @@ FIX += [
 ]
 # p35: a line dropped from the Schopenhauer quotation, typed at the foot of the page after an asterisk
 FIX += [
-("Since then Kant makes its condition of the moral abstract maxims,", "Since then Kant makes it the condition of the moral worth of an action that it shall proceed from pure, rational abstract maxims,", "scrambled"),
+("Since then Kant makes its condition of the moral abstract maxims,", "Since then Kant makes it a condition of the moral worth of an action that it shall proceed from pure, rational abstract maxims,", "scrambled"),
 ]
 NOTEFIX += [
 ("p. 79 * Worth of an action that in shall proceed from pure, rational", "p. 79", "scrambled"),

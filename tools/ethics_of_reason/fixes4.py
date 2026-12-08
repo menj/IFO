@@ -21,7 +21,6 @@ FIX = [
 # p46
 ("more than tag transcendental ideal. Practical reason, on the other hand, by needing a supreme belag, and in postulating him, assigning to him a necessary job, is supposed to give meaning to this idosases the need once But, the question is still asked, by what, ifag, ass this practical reason enlarged our knowledge Practical reason",
  "more than a transcendental ideal. Practical reason, on the other hand, by needing a supreme being, and in postulating him, assigning to him a necessary job, is supposed to give meaning to this idea. But, the question is still asked, by what, if anything, has this practical reason enlarged our knowledge? Practical reason", "scrambled"),
-("(never mind if we there have always to act", "(never mind if we have always to act", "ocr"),
 ("(mix them well and drink then without swallowing). This union is effected naly through", "(mix them well and drink them without swallowing). This union is effected only through", "ocr"),
 ("For to all remind intents and purposes,", "For to all intents and purposes,", "scrambled"),
 ("they are at least thoughts the objector which are not impossible.", "they are at least thoughts the object of which are not impossible.", "ocr"),

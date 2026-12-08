@@ -1,7 +1,7 @@
 FIX = [
 ("Horace sister-Horace, Corneille Thus the question", "Horace's sister---Horace, Corneille.\n\nThus the question", "format"),
 ("without exections, tortures,", "without executions, tortures,", "ocr"),
-("of the immates.", "of the inmates.", "ocr"),
+("of the immates.", "of the inmates.", "printed"),
 ("when it really comes about that the Juat man remains Just even as regards his injurer,", "when it really comes about that the just man remains just even as regards his injurer,", "ocr"),
 ("personal Insult and slummy,", "personal insult and calumny,", "ocr"),
 ("consciousness of its own\n\npower as to indulge in the most aristocratic luxury of letting its th wrong-doers go scot fros. Here, the justice which began with crteni demanding that every thing can and must be paid off ends, like rouger everything good on earth,",

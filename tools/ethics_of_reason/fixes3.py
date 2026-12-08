@@ -134,7 +134,7 @@ FIX = [
 ("\n\n(1):- Grundlegung: p.50\n\n(2) Quoted in Nietzsche’s Will to Power: 11 p.168\n\n(3):- Grundlegung: p. 67\n\n", "\n\n", "note"),
 # p42
 ("the meaning of \"antagonism is that if a man should auction the precept of injustles,", "the meaning of \"antagonism\" is that if a man should sanction the precept of injustice,", "ocr"),
-("is then, not as attained, a categorical,", "is then, not as asserted, a categorical,", "ocr"),
+("is then, not as attained, a categorical,", "is then, not as maintained, a categorical,", "ocr"),
 ("But if i strike out this proviso", "But if I strike out this proviso", "ocr"),
 ("than reason, i can perfectly well", "than reason, I can perfectly well", "ocr"),
 ("and consequently order the world.\n\n> Upon the simple plan, that they should take,\n\n> Who have the power, and they should keep,\n\n> who can",
@@ -146,7 +146,7 @@ FIX = [
  "exist as an end in oneself is an unthinkable expression, another contradictio in adjecto. For to be an end means to be an object of volition.", "ocr"),
 ("Only thus can the idea, and have say sense, which is lost sa soon as such connection is broken. But this relation, which is essential to the taing,",
  "Only thus can the idea have any sense, which is lost as soon as such connection is broken. But this relation, which is essential to the thing,", "scrambled"),
-("\"Eud in oneself is exactly like sayrning friend in oneself, enemy in oneself, Mark on road in itself,", "\"End in oneself\" is exactly like saying friend in oneself, enemy in oneself, North or South in itself,", "ocr"),
+("\"Eud in oneself is exactly like sayrning friend in oneself, enemy in oneself, Mark on road in itself,", "\"End in oneself\" is exactly like saying friend in oneself, enemy in oneself, North or East in itself,", "ocr"),
 ("the same thought--the theologic 1 lies at the root", "the same thought--the theological--lies at the root", "ocr"),
 ("For is the \"absolute worthe or \"hunan algalty\", which is supposed to be attached to this alleged, though unthinkable, and-la-itself, at all better circumstanced.",
  "Nor is the \"absolute worth\" or \"human dignity\", which is supposed to be attached to this alleged, though unthinkable, end-in-itself, at all better circumstanced.", "ocr"),

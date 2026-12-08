@@ -9,7 +9,7 @@ notes=notes.strip()
 log=[]; fail=[]
 EXTRA_NOTES={"p30-1":"Schopenhauer: Basis of Morality, p. 52.","p41-1":"Grundlegung: p.50",
  "p41-2":"Quoted in Nietzsche's Will to Power: II p.168","p41-3":"Grundlegung: p. 67","p52-1":"Nietzsche: Antichrist paragraph 11."}
-for i in range(1,11):
+for i in range(1,12):
     m=load(f'fixes{i}')
     for old,new,cat in m.FIX:
         c=body.count(old)
