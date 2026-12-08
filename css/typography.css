@@ -1,0 +1,86 @@
+/*
+ * Typography: justified text, drop caps, small caps and the measure.
+ * Switched by the body classes ifo-justify, ifo-hyphen, ifo-dropcap and
+ * ifo-hang, and by the custom properties --ifo-ty-* and --ifo-dc-*, all set
+ * from IFO Options → Typography.
+ */
+
+/* Justified text. */
+body.ifo-justify:not(.ifo-justify--desktop) .wp-block-post-content :is(p, li) {
+	text-align: justify;
+	text-justify: inter-word;
+}
+
+body.ifo-justify:not(.ifo-justify--desktop) .wp-block-post-content p { text-align-last: left; }
+
+body.ifo-justify:not(.ifo-justify--desktop).ifo-hyphen .wp-block-post-content :is(p, li) {
+	hyphens: auto;
+	-webkit-hyphens: auto;
+	overflow-wrap: break-word;
+}
+
+@media (min-width: 768px) {
+	body.ifo-justify--desktop .wp-block-post-content :is(p, li) {
+		text-align: justify;
+		text-justify: inter-word;
+	}
+
+	body.ifo-justify--desktop .wp-block-post-content p { text-align-last: left; }
+
+	body.ifo-justify--desktop.ifo-hyphen .wp-block-post-content :is(p, li) {
+		hyphens: auto;
+		-webkit-hyphens: auto;
+		overflow-wrap: break-word;
+	}
+}
+
+/* Centred, right-aligned and quoted text keeps its alignment. */
+.wp-block-post-content :is(.has-text-align-center, .has-text-align-right, .has-text-align-left) { text-align: inherit; text-align-last: auto; }
+
+/* Drop caps: the first paragraph of the text, or [dropcap] by hand. */
+.ifo-dropcap-letter,
+body.ifo-dropcap:not(.ifo-dropcap--desktop) .wp-block-post-content > p:first-of-type::first-letter {
+	float: left;
+	margin: 0.04em 0.1em -0.05em 0;
+	padding: 0 0.05em 0 0;
+	color: var(--ifo-dc-colour, var(--ifo-gold, #c5974b));
+	font-family: var(--ifo-dc-font, Marcellus, Georgia, serif);
+	font-size: var(--ifo-dc-size, 4em);
+	font-weight: 700;
+	line-height: 0.83;
+}
+
+body.ifo-dropcap--raised .ifo-dropcap-letter,
+body.ifo-dropcap--raised:not(.ifo-dropcap--desktop) .wp-block-post-content > p:first-of-type::first-letter {
+	margin: 0 0.1em 0 0;
+	line-height: 1;
+}
+
+body.ifo-dropcap:not(.ifo-dropcap--desktop) .wp-block-post-content > p:first-of-type { overflow: hidden; }
+
+@media (min-width: 768px) {
+	body.ifo-dropcap--desktop .wp-block-post-content > p:first-of-type::first-letter {
+		float: left;
+		margin: 0.04em 0.1em -0.05em 0;
+		padding: 0 0.05em 0 0;
+		color: var(--ifo-dc-colour, var(--ifo-gold, #c5974b));
+		font-family: var(--ifo-dc-font, Marcellus, Georgia, serif);
+		font-size: var(--ifo-dc-size, 4em);
+		font-weight: 700;
+		line-height: 0.83;
+	}
+
+	body.ifo-dropcap--desktop .wp-block-post-content > p:first-of-type { overflow: hidden; }
+}
+
+/* Small caps, old-style figures, ampersands. */
+.ifo-caps { font-variant-caps: all-small-caps; letter-spacing: 0.04em; font-size: 0.95em; }
+.ifo-num { font-variant-numeric: oldstyle-nums proportional-nums; }
+.ifo-amp { font-family: Georgia, "Times New Roman", serif; font-style: italic; }
+
+/* Hanging opening quotation marks. */
+body.ifo-hang .wp-block-post-content p { hanging-punctuation: first; }
+
+@supports not (hanging-punctuation: first) {
+	body.ifo-hang .ifo-hang-quote { display: inline-block; margin-left: -0.4em; }
+}

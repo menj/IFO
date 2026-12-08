@@ -1,0 +1,6 @@
+/* Reorder screen. */
+.ifo-reorder #ifo-reorder-list { max-width: 720px; margin: 1em 0; padding: 0; }
+.ifo-reorder #ifo-reorder-list li { display: flex; gap: 0.75em; align-items: center; margin: 0 0 4px; padding: 10px 14px; background: #fff; border: 1px solid #c3c4c7; border-radius: 6px; }
+.ifo-reorder #ifo-reorder-list li small { margin-left: auto; color: #646970; }
+.ifo-reorder__handle { cursor: grab; color: #646970; letter-spacing: -2px; }
+.ifo-reorder .ui-sortable-helper { box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15); }

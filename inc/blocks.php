@@ -454,8 +454,7 @@ add_filter(
 );
 
 /**
- * Author line. Uses the guest author saved with the post (Custom Guest
- * Authors fields) when there is one. Posts restored from the content seed
+ * Author line. Uses the guest authors saved with the post when there are any. Posts restored from the content seed
  * have no real author account, so without a guest author they show none;
  * posts written later show their WordPress author.
  *
@@ -469,16 +468,20 @@ function ifo_render_post_author( $attributes, $content, $block ) {
 	if ( ! $id ) {
 		return '';
 	}
-	$guest = 'BS_author_is_guest' === get_post_meta( $id, 'BS_author_type', true );
-	$name  = $guest ? trim( (string) get_post_meta( $id, 'BS_guest_author_name', true ) ) : '';
-	$url   = $guest ? trim( (string) get_post_meta( $id, 'BS_guest_author_url', true ) ) : '';
-	if ( '' === $name && ! get_post_meta( $id, '_ifo_seed', true ) ) {
-		$name = (string) get_the_author_meta( 'display_name', (int) get_post_field( 'post_author', $id ) );
-		$url  = '';
-	}
-	if ( '' === $name ) {
+	$people = ifo_post_people( $id );
+	if ( ! $people ) {
 		return '';
 	}
-	$who = $url ? '<a href="' . esc_url( $url ) . '" rel="author">' . esc_html( $name ) . '</a>' : esc_html( $name );
+	$parts = array();
+	foreach ( $people as $person ) {
+		$parts[] = $person['url'] ? '<a href="' . esc_url( $person['url'] ) . '" rel="author">' . esc_html( $person['name'] ) . '</a>' : esc_html( $person['name'] );
+	}
+	$count = count( $parts );
+	if ( $count > 1 ) {
+		$last = array_pop( $parts );
+		$who  = implode( ', ', $parts ) . ' ' . esc_html__( 'and', 'ifo' ) . ' ' . $last;
+	} else {
+		$who = $parts[0];
+	}
 	return '<span ' . ifo_wrap( 'ifo-post-author' ) . '>' . esc_html__( 'By', 'ifo' ) . ' ' . $who . '</span>';
 }

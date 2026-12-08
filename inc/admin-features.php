@@ -1,0 +1,191 @@
+<?php
+/**
+ * IFO Options tabs for the built-in features that replace plugins: Authors &
+ * Posts, Typography and Reading Tools. The fields are drawn from the schema
+ * in feature-options.php, so a field exists in one place only.
+ *
+ * @package IFO
+ */
+
+defined( 'ABSPATH' ) || exit;
+
+/**
+ * One field, drawn from its schema entry.
+ *
+ * @param string $key   Option key.
+ * @param string $label Label.
+ * @param string $help  Help text.
+ * @param array  $names Display names for the choices of a key or list field.
+ */
+function ifo_feature_field( $key, $label, $help = '', $names = array() ) {
+	$schema = ifo_feature_schema();
+	if ( ! isset( $schema[ $key ] ) ) {
+		return;
+	}
+	$def = $schema[ $key ];
+	$id  = 'ifo-' . str_replace( '_', '-', $key );
+	$val = ifo_opt( $key );
+	$nm  = static function ( $choice ) use ( $names ) {
+		return isset( $names[ $choice ] ) ? $names[ $choice ] : ucfirst( str_replace( '-', ' ', $choice ) );
+	};
+	switch ( $def['type'] ) {
+		case 'flag':
+			ifo_toggle( $key, $label, $help );
+			return;
+		case 'key':
+			ifo_row_open( $label, $id, $help );
+			printf( '<select id="%1$s" name="ifo_options[%2$s]" class="ifo-input">', esc_attr( $id ), esc_attr( $key ) );
+			foreach ( $def['choices'] as $c ) {
+				printf( '<option value="%1$s"%2$s>%3$s</option>', esc_attr( $c ), selected( $val, $c, false ), esc_html( $nm( $c ) ) );
+			}
+			echo '</select>';
+			ifo_row_close();
+			return;
+		case 'int':
+			ifo_text(
+				$key,
+				$label,
+				$help,
+				'number',
+				array(
+					'min'  => $def['min'],
+					'max'  => $def['max'],
+					'step' => 1,
+				)
+			);
+			return;
+		case 'hex':
+			ifo_text( $key, $label, $help, 'text', array( 'placeholder' => '#c5974b', 'maxlength' => 7 ) );
+			return;
+		case 'types':
+		case 'list':
+			$choices = 'types' === $def['type'] ? ifo_feature_post_types() : $def['choices'];
+			$chosen  = (array) $val;
+			ifo_row_open( $label, '', $help );
+			echo '<div class="ifo-checks">';
+			foreach ( $choices as $c ) {
+				$text = $nm( $c );
+				if ( 'types' === $def['type'] ) {
+					$obj  = get_post_type_object( $c );
+					$text = $obj ? $obj->labels->name : $c;
+				}
+				printf(
+					'<label><input type="checkbox" name="ifo_options[%1$s][]" value="%2$s"%3$s /> %4$s</label> ',
+					esc_attr( $key ),
+					esc_attr( $c ),
+					checked( in_array( $c, $chosen, true ), true, false ),
+					esc_html( $text )
+				);
+			}
+			echo '</div>';
+			ifo_row_close();
+			return;
+		default:
+			ifo_text( $key, $label, $help );
+	}
+}
+
+/**
+ * Draw the options of one feature tab.
+ *
+ * @param string $tab Tab slug: authors, typography or reading.
+ */
+function ifo_render_feature_panel( $tab ) {
+	$f = 'ifo_feature_field';
+	if ( 'authors' === $tab ) {
+		echo '<h2 class="ifo-panel__title">' . esc_html__( 'Guest authors', 'ifo' ) . '</h2>';
+		$f( 'ga_enabled', __( 'Guest authors', 'ifo' ), __( 'Adds an "Author names" field to posts. A name there replaces the WordPress user wherever the author is shown, and in the structured data.', 'ifo' ) );
+		$f( 'ga_post_types', __( 'Post types', 'ifo' ) );
+		$f( 'ga_default', __( 'Default author', 'ifo' ), __( 'Shown on posts with no author names. Leave empty to use the post\'s WordPress user.', 'ifo' ) );
+		$f( 'ga_join', __( 'Joining several names', 'ifo' ), '', array( 'natural' => 'A, B and C', 'comma' => 'A, B, C', 'ampersand' => 'A & B & C' ) );
+		$f( 'ga_singular_only', __( 'Single pages only', 'ifo' ), __( 'Leaves the WordPress author in lists and archives.', 'ifo' ) );
+
+		echo '<h2 class="ifo-panel__title">' . esc_html__( 'Unlisted posts', 'ifo' ) . '</h2>';
+		$f( 'ul_enabled', __( 'Unlisted posts and pages', 'ifo' ), __( 'Tick "Unlisted" in the Page options box of a post or page: it keeps its address but leaves archives, search, menus listing pages, the sitemap and the previous/next links, and is marked noindex.', 'ifo' ) );
+
+		echo '<h2 class="ifo-panel__title">' . esc_html__( 'Language alternates', 'ifo' ) . '</h2>';
+		$f( 'hl_enabled', __( 'Hreflang links', 'ifo' ), __( 'Prints a link to each translation entered in the Page options box.', 'ifo' ) );
+		$f( 'hl_html_lang', __( 'Page language', 'ifo' ), __( 'Lets a page set its own language code (for example ar) on the html element.', 'ifo' ) );
+		$f( 'hl_post_types', __( 'Post types', 'ifo' ) );
+		return;
+	}
+
+	if ( 'typography' === $tab ) {
+		echo '<h2 class="ifo-panel__title">' . esc_html__( 'Justified text', 'ifo' ) . '</h2>';
+		$f( 'ty_justify', __( 'Justify text', 'ifo' ) );
+		$f( 'ty_scope', __( 'Where', 'ifo' ), '', array( 'content' => __( 'Page and post content only', 'ifo' ), 'all' => __( 'Whole site', 'ifo' ) ) );
+		$f( 'ty_hyphen', __( 'Hyphenation', 'ifo' ), __( 'Breaks long words at the line end, which keeps justified lines even.', 'ifo' ) );
+		$f( 'ty_mobile_off', __( 'Phones keep ragged text', 'ifo' ), __( 'Justifies only on screens wider than 768px.', 'ifo' ) );
+		$f( 'ty_exclude', __( 'Leave out', 'ifo' ), __( 'CSS selectors, separated by commas, that are never justified.', 'ifo' ) );
+
+		echo '<h2 class="ifo-panel__title">' . esc_html__( 'Drop cap', 'ifo' ) . '</h2>';
+		$f( 'ty_dc', __( 'Drop cap on the first paragraph', 'ifo' ), __( 'Or use <code>[dropcap]</code> by hand.', 'ifo' ) );
+		$f( 'ty_dc_style', __( 'Style', 'ifo' ), '', array( 'drop' => __( 'Dropped', 'ifo' ), 'raised' => __( 'Raised', 'ifo' ) ) );
+		$f( 'ty_dc_lines', __( 'Lines tall', 'ifo' ) );
+		$f( 'ty_dc_font', __( 'Font', 'ifo' ), '', array( 'heading' => __( 'Heading font', 'ifo' ), 'inherit' => __( 'Body font', 'ifo' ), 'custom' => __( 'Custom', 'ifo' ) ) );
+		$f( 'ty_dc_custom', __( 'Custom font stack', 'ifo' ) );
+		$f( 'ty_dc_colour', __( 'Colour', 'ifo' ), __( 'Empty uses the accent colour of the colour scheme.', 'ifo' ) );
+		$f( 'ty_dc_mobile_off', __( 'Not on phones', 'ifo' ) );
+
+		echo '<h2 class="ifo-panel__title">' . esc_html__( 'Text flow', 'ifo' ) . '</h2>';
+		$f( 'ty_widows', __( 'Prevent single-word last lines', 'ifo' ), __( 'Joins the last words of a paragraph with non-breaking spaces.', 'ifo' ) );
+		$f( 'ty_widow_min', __( 'Apply to paragraphs of at least … words', 'ifo' ) );
+		$f( 'ty_widow_pull', __( 'Keep the last … words together', 'ifo' ) );
+		$f( 'ty_dash', __( 'Unbreakable dashes', 'ifo' ) );
+		$f( 'ty_single', __( 'Keep one-letter words with the next word', 'ifo' ) );
+		$f( 'ty_units', __( 'Keep numbers with their units', 'ifo' ) );
+		$f( 'ty_unit_list', __( 'Units', 'ifo' ) );
+		$f( 'ty_caps', __( 'Small capitals for runs of capitals', 'ifo' ) );
+		$f( 'ty_numbers', __( 'Old-style figures', 'ifo' ) );
+		$f( 'ty_amps', __( 'Styled ampersands', 'ifo' ) );
+		$f( 'ty_hang', __( 'Hanging opening quotation marks', 'ifo' ) );
+		$f( 'ty_urls', __( 'Allow long web addresses to wrap', 'ifo' ) );
+
+		echo '<h2 class="ifo-panel__title">' . esc_html__( 'Measure', 'ifo' ) . '</h2>';
+		$f( 'ty_line_height', __( 'Line height', 'ifo' ), __( 'A number (1.7) or length. Empty keeps the theme\'s.', 'ifo' ) );
+		$f( 'ty_para_spacing', __( 'Space between paragraphs', 'ifo' ), __( 'For example 1.2em.', 'ifo' ) );
+		$f( 'ty_max_width', __( 'Maximum text width', 'ifo' ), __( 'For example 68ch.', 'ifo' ) );
+		return;
+	}
+
+	// Reading tools.
+	echo '<h2 class="ifo-panel__title">' . esc_html__( 'Abstract box', 'ifo' ) . '</h2>';
+	$f( 'ab_enabled', __( 'Abstract box', 'ifo' ), __( 'The Abstract block, or <code>[abstract]…[/abstract]</code>. Boxes written for the old plugin keep working.', 'ifo' ) );
+	$f( 'ab_style', __( 'Style', 'ifo' ) );
+	$f( 'ab_hover', __( 'Lift on hover', 'ifo' ) );
+	$f( 'ab_radius', __( 'Corner radius (px)', 'ifo' ) );
+	$f( 'ab_schema', __( 'Structured data', 'ifo' ), __( 'Adds the abstract to the page\'s JSON-LD.', 'ifo' ) );
+	$f( 'ab_schema_type', __( 'Schema type', 'ifo' ) );
+
+	echo '<h2 class="ifo-panel__title">' . esc_html__( 'Citations', 'ifo' ) . '</h2>';
+	$f( 'ci_enabled', __( 'Citation boxes', 'ifo' ), __( '<code>[cite]</code> shows how to cite the page, in the styles chosen below, with copy and export.', 'ifo' ) );
+	$f( 'ci_auto', __( 'Add automatically', 'ifo' ), __( 'Shows the box on every page of the post types below, without the shortcode.', 'ifo' ) );
+	$f( 'ci_position', __( 'Position', 'ifo' ) );
+	$f( 'ci_post_types', __( 'Post types', 'ifo' ) );
+	$f( 'ci_exclude', __( 'Leave out (post IDs)', 'ifo' ) );
+	$f( 'ci_formats', __( 'Citation styles', 'ifo' ), '', array( 'apa' => 'APA', 'mla' => 'MLA', 'ama' => 'AMA', 'asa' => 'ASA', 'ieee' => 'IEEE', 'acs' => 'ACS', 'aip' => 'AIP', 'nlm' => 'NLM', 'aaa' => 'AAA', 'apsa' => 'APSA', 'acm' => 'ACM', 'oscola' => 'OSCOLA', 'iso690' => 'ISO 690' ) );
+	$f( 'ci_default', __( 'Default style', 'ifo' ), '', array( 'apa' => 'APA', 'mla' => 'MLA' ) );
+	$f( 'ci_display', __( 'Style picker', 'ifo' ) );
+	$f( 'ci_exports', __( 'Export formats', 'ifo' ), '', array( 'bibtex' => 'BibTeX', 'ris' => 'RIS', 'endnote' => 'EndNote', 'csl-json' => 'CSL-JSON', 'cff' => 'CFF', 'dublin-core' => 'Dublin Core' ) );
+	$f( 'ci_et_al', __( '"et al." after … authors', 'ifo' ) );
+	$f( 'ci_scholar', __( 'Google Scholar meta tags', 'ifo' ) );
+
+	echo '<h2 class="ifo-panel__title">' . esc_html__( 'End mark', 'ifo' ) . '</h2>';
+	$f( 'em_enabled', __( 'End mark', 'ifo' ), __( 'A small symbol or image after the last paragraph. Also <code>[endmark]</code>; switch it off for one page in Page options.', 'ifo' ) );
+	$f( 'em_post_types', __( 'Post types', 'ifo' ) );
+	$f( 'em_type', __( 'Kind', 'ifo' ) );
+	$f( 'em_symbol', __( 'Symbol', 'ifo' ) );
+	ifo_media( 'em_image_id', __( 'Image', 'ifo' ), __( 'Used when the kind is Image.', 'ifo' ), IFO_URI . '/assets/img/logo.webp' );
+	$f( 'em_size', __( 'Size (px)', 'ifo' ) );
+	$f( 'em_min_words', __( 'Only on texts of at least … words', 'ifo' ) );
+	$f( 'em_exclude', __( 'Leave out (post IDs)', 'ifo' ) );
+
+	echo '<h2 class="ifo-panel__title">' . esc_html__( 'Footnotes', 'ifo' ) . '</h2>';
+	$f( 'fn_enabled', __( 'Footnotes in double brackets', 'ifo' ), __( 'Text written as <code>((a note))</code> becomes a numbered footnote with a list at the end. Books keep their own <code>[^n]</code> notes.', 'ifo' ) );
+	$f( 'fn_combine', __( 'Combine repeated notes', 'ifo' ) );
+	$f( 'fn_tooltips', __( 'Show the note on hover', 'ifo' ) );
+
+	echo '<h2 class="ifo-panel__title">' . esc_html__( 'Wikipedia previews', 'ifo' ) . '</h2>';
+	$f( 'wp_enabled', __( 'Wikipedia previews', 'ifo' ), __( 'A card with the start of the article appears when a marked link is used. When one is opened, the reader\'s browser asks wikipedia.org for it; nothing is requested before that.', 'ifo' ) );
+	$f( 'wp_detect', __( 'Detect links', 'ifo' ), __( 'Also treats ordinary links to Wikipedia as previews.', 'ifo' ) );
+}

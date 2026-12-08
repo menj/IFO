@@ -303,5 +303,5 @@ function ifo_sanitize_options( $input ) {
 		$out['colours'][ $role ] = $hex ? $hex : $base[ $role ];
 	}
 
-	return $out;
+	return array_merge( $out, ifo_feature_sanitize( $in ) );
 }
