@@ -94,7 +94,7 @@ Importing is automatic: the book folders are checked every hour and whenever an 
 Until its file is present, a chapter is listed in the book's contents with a link to its page in the PDF ("PDF, p. 63"). Each imported chapter of a book with a PDF links to its page in the original scan. Books and chapters carry Book/Chapter structured data, and a meta description from the opening paragraphs when no SEO plugin is active.
 
 == Built-in features (replace plugins) ==
-Guest authors, abstract box, typography (justify, drop cap), citations, end mark, `((footnotes))`, unlisted posts, hreflang, private login address, Reorder (Posts → Reorder), Wikipedia previews, a "last updated" line with a lock for the modified date, and a `[contact-form-7]` compatibility shortcode are part of the theme. Options: Appearance → IFO Options (Authors & Posts, Typography, Reading Tools, Security). Per-page settings: the "Page options" box. Settings of the old plugins are imported once; after that the plugins can be deactivated. Wikipedia previews contact wikipedia.org only when a reader opens a card.
+Guest authors, abstract box, typography (justify, drop cap), citations, end mark, `((footnotes))`, unlisted posts, hreflang, private login address, Reorder (Posts → Reorder), Wikipedia previews, reading time, readable search addresses, a "last updated" line with a lock for the modified date, and a `[contact-form-7]` compatibility shortcode are part of the theme. Options: Appearance → IFO Options (Authors & Posts, Typography, Reading Tools, Security). Per-page settings: the "Page options" box. Settings of the old plugins are imported once; after that the plugins can be deactivated. Wikipedia previews contact wikipedia.org only when a reader opens a card.
 
 == Contact form ==
 

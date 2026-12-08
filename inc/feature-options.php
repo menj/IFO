@@ -124,6 +124,21 @@ function ifo_feature_schema() {
 		'lm_author'        => array( 'type' => 'key', 'default' => 'editor', 'choices' => array( 'editor', 'author' ) ),
 		'lm_header'        => array( 'type' => 'flag', 'default' => 0 ),
 
+		// Reading time.
+		'rd_enabled'       => array( 'type' => 'flag', 'default' => 0 ),
+		'rd_post_types'    => array( 'type' => 'types', 'default' => array( 'post' ) ),
+		'rd_position'      => array( 'type' => 'key', 'default' => 'before', 'choices' => array( 'before', 'after' ) ),
+		'rd_excerpt'       => array( 'type' => 'flag', 'default' => 0 ),
+		'rd_wpm'           => array( 'type' => 'int', 'default' => 250, 'min' => 50, 'max' => 1000 ),
+		'rd_label'         => array( 'type' => 'text', 'default' => 'Reading time:' ),
+		'rd_one'           => array( 'type' => 'text', 'default' => 'minute' ),
+		'rd_many'          => array( 'type' => 'text', 'default' => 'minutes' ),
+		'rd_images'        => array( 'type' => 'flag', 'default' => 1 ),
+
+		// Search addresses.
+		'sp_enabled'       => array( 'type' => 'flag', 'default' => 1 ),
+		'sp_base'          => array( 'type' => 'slug', 'default' => 'search' ),
+
 		// Wikipedia Preview.
 		'wp_enabled'       => array( 'type' => 'flag', 'default' => 1 ),
 		'wp_detect'        => array( 'type' => 'flag', 'default' => 0 ),
@@ -222,6 +237,9 @@ function ifo_feature_sanitize( $in ) {
 	if ( '' !== $out['login_slug'] && in_array( $out['login_slug'], ifo_login_forbidden_slugs(), true ) ) {
 		$out['login_slug'] = '';
 	}
+	if ( '' === $out['sp_base'] ) {
+		$out['sp_base'] = 'search';
+	}
 	if ( '' === $out['login_redirect'] ) {
 		$out['login_redirect'] = '404';
 	}
@@ -248,6 +266,8 @@ function ifo_replaced_plugins() {
 		'hreflang'      => array( 'HREFMASTER_VERSION', 'HrefMaster' ),
 		'contact'       => array( 'WPCF7_VERSION', 'Contact Form 7' ),
 		'modified'      => array( 'WPLMI_VERSION', 'WP Last Modified Info' ),
+		'reading_time'  => array( 'Reading_Time_WP', 'Reading Time WP' ),
+		'search'        => array( 'wpseosearch_base', 'Pretty Search Permalinks' ),
 		'wikipedia'     => array( 'WIKIPEDIAPREVIEW_VERSION', 'Wikipedia Preview' ),
 		'reorder'       => array( 'RPWC_OPTIONS_2', 'Reorder Post Within Categories' ),
 	);
@@ -429,6 +449,25 @@ function ifo_features_import_legacy() {
 		foreach ( array_filter( array_map( 'absint', $hidden ) ) as $id ) {
 			update_post_meta( $id, '_ifo_unlisted', 1 );
 		}
+	}
+
+	// Reading Time WP.
+	$rt = get_option( 'rt_reading_time_options' );
+	if ( is_array( $rt ) ) {
+		$set( 'rd_enabled', empty( $rt['before_content'] ) ? 0 : 1 );
+		$set( 'rd_excerpt', empty( $rt['before_excerpt'] ) ? 0 : 1 );
+		$set( 'rd_post_types', isset( $rt['post_types'] ) ? array_keys( array_filter( (array) $rt['post_types'] ) ) : array( 'post' ) );
+		$set( 'rd_wpm', isset( $rt['wpm'] ) ? (int) $rt['wpm'] : 250 );
+		$set( 'rd_images', empty( $rt['exclude_images'] ) ? 1 : 0 );
+		foreach ( array( 'label' => 'rd_label', 'postfix' => 'rd_many', 'postfix_singular' => 'rd_one' ) as $from => $to ) {
+			if ( isset( $rt[ $from ] ) ) {
+				$set( $to, trim( wp_strip_all_tags( (string) $rt[ $from ] ) ) );
+			}
+		}
+	}
+	// Pretty Search Permalinks.
+	if ( false !== get_option( 'wpseosearch_base', false ) ) {
+		$set( 'sp_base', (string) get_option( 'wpseosearch_base' ) );
 	}
 
 	update_option( 'ifo_options', ifo_feature_sanitize_merge( $saved ) );

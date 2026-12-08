@@ -578,7 +578,7 @@ function ifo_schema_graph() {
 			'@type'       => 'SearchAction',
 			'target'      => array(
 				'@type'       => 'EntryPoint',
-				'urlTemplate' => add_query_arg( 's', '{search_term_string}', $home ),
+				'urlTemplate' => apply_filters( 'ifo_search_url_template', add_query_arg( 's', '{search_term_string}', $home ) ),
 			),
 			'query-input' => 'required name=search_term_string',
 		),

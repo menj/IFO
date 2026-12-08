@@ -196,6 +196,21 @@ function ifo_render_feature_panel( $tab ) {
 	$f( 'lm_author', __( 'Author tag shows', 'ifo' ), '', array( 'editor' => __( 'Last person to edit', 'ifo' ), 'author' => __( 'Original author', 'ifo' ) ) );
 	$f( 'lm_header', __( 'Send a Last-Modified header', 'ifo' ), __( 'Lets browsers and search engines know when a page last changed.', 'ifo' ) );
 
+	echo '<h2 class="ifo-panel__title">' . esc_html__( 'Reading time', 'ifo' ) . '</h2>';
+	$f( 'rd_enabled', __( 'Show reading time', 'ifo' ), __( 'Or place <code>[reading_time]</code> anywhere.', 'ifo' ) );
+	$f( 'rd_post_types', __( 'Post types', 'ifo' ) );
+	$f( 'rd_position', __( 'Position', 'ifo' ), '', array( 'before' => __( 'Before the text', 'ifo' ), 'after' => __( 'After the text', 'ifo' ) ) );
+	$f( 'rd_excerpt', __( 'Also in excerpts', 'ifo' ) );
+	$f( 'rd_wpm', __( 'Words per minute', 'ifo' ) );
+	$f( 'rd_images', __( 'Count pictures', 'ifo' ) );
+	$f( 'rd_label', __( 'Label', 'ifo' ) );
+	$f( 'rd_one', __( 'Unit, one', 'ifo' ) );
+	$f( 'rd_many', __( 'Unit, several', 'ifo' ) );
+
+	echo '<h2 class="ifo-panel__title">' . esc_html__( 'Search addresses', 'ifo' ) . '</h2>';
+	$f( 'sp_enabled', __( 'Readable search addresses', 'ifo' ), __( 'Searches go to <code>/search/word/</code> instead of <code>/?s=word</code>. Needs pretty permalinks.', 'ifo' ) );
+	$f( 'sp_base', __( 'Word in the address', 'ifo' ) );
+
 	echo '<h2 class="ifo-panel__title">' . esc_html__( 'Wikipedia previews', 'ifo' ) . '</h2>';
 	$f( 'wp_enabled', __( 'Wikipedia previews', 'ifo' ), __( 'A card with the start of the article appears when a marked link is used. When one is opened, the reader\'s browser asks wikipedia.org for it; nothing is requested before that.', 'ifo' ) );
 	$f( 'wp_detect', __( 'Detect links', 'ifo' ), __( 'Also treats ordinary links to Wikipedia as previews.', 'ifo' ) );
