@@ -51,3 +51,7 @@ Then point an entry in `tools/seed_overrides.json` at the file (`books[].chapter
 `tools/ethics_of_reason/` does it for *The Ethics of Reason and the Ethics of Life* (`content/books/the-ethics-of-reason-and-the-ethics-of-life/`, raw output in `tools/sources/the-ethics-of-reason-and-the-ethics-of-life/`), al-Faruqi's 1949 M.A. thesis. The PDF is a retyping of the typescript with its own text, read with `pdfplumber`; the many misreadings in that retyping are repaired in `fixes1.py` to `fixes10.py`. See `tools/ethics_of_reason/README.md`.
 
 `tools/problem_of_israel/` does it for *Islam and the Problem of Israel* (`content/books/islam-and-the-problem-of-israel/`, raw output in `tools/sources/islam-and-the-problem-of-israel/`): the Internet Archive's own OCR of a printed book, checked against a second reading with Tesseract and against the text of Chapters I–VIII from the old site. See `tools/problem_of_israel/README.md`.
+
+`tools/hijrah/` does it for *The Hijrah: The Necessity of Its Iqāmat or Vergegenwärtigung* (`content/books/the-hijrah/`, raw output in `tools/sources/the-hijrah/`): the scan's own text layer merged word by word with a Tesseract reading that keeps the marks, the doubtful words checked against the page images. See `tools/hijrah/README.md`.
+
+`tools/diacritics/` puts back the transliteration marks (macrons, dots below) that the OCR drops, taking each from the scan and logging it in `tools/sources/fixes.json`. See `tools/diacritics/README.md`.

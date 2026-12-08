@@ -1,0 +1,25 @@
+{
+ "book": "the-hijrah",
+ "title": "The Hijrah: The Necessity of Its Iqāmat or Vergegenwärtigung",
+ "_note": "Isma'il R. al Faruqi, The Hijrah: The Necessity of Its Iqamat or Vergegenwartigung (Islamabad: National Hijra Council, 1405 A.H./1985 A.C.), from a scan of the first edition. pdf_page is the page of the PDF where each chapter starts. The book's endnotes are given at the end of the chapter that refers to them.",
+ "chapters": [
+  {
+   "slug": "the-hijrah-and-its-celebration",
+   "title": "The “Hijrah” and its Celebration",
+   "label": "Chapter I",
+   "pdf_page": 9
+  },
+  {
+   "slug": "iqamat-al-hijrah-or-its-vergegenwartigung",
+   "title": "Iqāmat al-Hijrah or its Vergegenwärtigung",
+   "label": "Chapter II",
+   "pdf_page": 14
+  },
+  {
+   "slug": "iqamat-al-hijrah-and-world-order",
+   "title": "Iqāmat al-Hijrah and World Order",
+   "label": "Chapter III",
+   "pdf_page": 79
+  }
+ ]
+}

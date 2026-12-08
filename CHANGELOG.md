@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.11.0 — 2026-12-08
+
+### Added
+- *The Hijrah: The Necessity of Its Iqāmat or Vergegenwärtigung* (Islamabad: National Hijra Council, 1985) in full, from a scan of the first edition: its three chapters, with the run-in headings of the second set apart as sections, and the 31 endnotes at the end of the chapter that refers to them. The book page gets an introduction and the cover.
+  - The scan's own text layer was merged word by word with a second reading by Tesseract, and every doubtful word checked against the page images. Each repair is listed in `tools/sources/fixes.json`, with the misspellings of the printed book listed apart.
+  - `tools/hijrah/` holds the scripts, and `tools/sources/the-hijrah/` the unrepaired text.
+
+### Changed
+- The transliteration marks printed in *Al Tawhid*, *Islam and the Problem of Israel* and *The Hijrah* (macrons and dots below, as in *Qur’ān*, *Muḥammad*, *ṣalāt*) are restored. The OCR had dropped them. Each is taken from the scan, not supplied from elsewhere, and each change is listed in `tools/sources/fixes.json` under keys ending in “(transliteration)”. `tools/diacritics/` holds the scripts.
+
 ## 1.10.0 — 2026-12-07
 
 ### Added
