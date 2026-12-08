@@ -9,9 +9,9 @@ Static pages for the server, not part of the WordPress theme proper: they have t
 | `500.html` | Internal server error |
 | `502.html`, `503.html`, `504.html` | Bad gateway, unavailable, timeout |
 | `maintenance.html` | Planned maintenance (HTTP 503 with `Retry-After`) |
-| `errors.css` | Shared styles (the theme's classic navy and gold) |
+| `errors.css`, `logo.webp` | Shared styles (the theme's classic navy and gold) and the emblem |
 
-Every page is `noindex`, has no scripts, and loads only `errors.css`, the Marcellus font and the site icon from the theme folder; all three are optional, and the pages read fine without them.
+Every page is `noindex`, has no scripts, and loads only `errors.css`, `logo.webp` and, optionally, the Marcellus font from the theme folder, and the pages read fine without them.
 
 ## What the logs showed
 

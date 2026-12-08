@@ -7,13 +7,14 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'IFO_VERSION', '1.8.0' );
+define( 'IFO_VERSION', '1.9.0' );
 define( 'IFO_DIR', get_stylesheet_directory() );
 define( 'IFO_URI', get_stylesheet_directory_uri() );
 
 require_once IFO_DIR . '/inc/options.php';
 require_once IFO_DIR . '/inc/colours.php';
 require_once IFO_DIR . '/inc/security.php';
+require_once IFO_DIR . '/inc/login.php';
 require_once IFO_DIR . '/inc/legacy.php';
 require_once IFO_DIR . '/inc/blocks.php';
 require_once IFO_DIR . '/inc/books.php';

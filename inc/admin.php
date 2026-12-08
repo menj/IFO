@@ -382,6 +382,7 @@ function ifo_render_options_page() {
 				ifo_toggle( 'hide_generator', __( 'Hide the WordPress version', 'ifo' ), __( 'Removes the generator tag from pages and feeds.', 'ifo' ) );
 				ifo_toggle( 'disable_file_edit', __( 'Disable the file editors', 'ifo' ), __( 'Removes Appearance → Theme File Editor and Plugins → Plugin File Editor, so a stolen admin login cannot be used to write PHP.', 'ifo' ) );
 				ifo_toggle( 'block_user_enum', __( 'Block username discovery', 'ifo' ), __( 'Stops <code>?author=1</code> lookups, hides the public users REST endpoint from visitors, and leaves author pages out of the core sitemap.', 'ifo' ) );
+				ifo_toggle( 'custom_login', __( 'Branded login page', 'ifo' ), __( 'Shows the emblem and the site colours on the login screen, links the emblem to the site, and gives the same message for a wrong username or a wrong password.', 'ifo' ) );
 				?>
 			</section>
 

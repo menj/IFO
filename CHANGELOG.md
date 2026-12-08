@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.9.0 — 2026-12-08
+
+### Added
+- Branded login screen: the emblem (linked to the site), the theme's colours and fonts, rounded gold-and-cream form card, a short welcome line and `noindex`. A wrong username and a wrong password now give the same message. Switch off under IFO Options → Security → "Branded login page".
+- A WordPress 404 page (`templates/404.html`) with search and links to the main sections.
+- `errors/`: static 403, 404, 500, 502, 503, 504 and maintenance pages with the emblem, an `.htaccess` snippet (error documents, flag-file maintenance mode returning 503 with `Retry-After`) and notes from the December 2026 server logs. Upload to `public_html/errors/`; not part of the theme proper.
+- CI (GitHub Actions): PHP lint on 7.4, 8.1 and 8.3, and PHPCS with WordPress Coding Standards (`composer.json`, `phpcs.xml.dist`).
+
 ## 1.8.0 — 2026-12-07
 
 ### Added
