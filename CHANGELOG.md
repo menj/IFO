@@ -1,5 +1,20 @@
 # Changelog
 
+## 1.15.6 — 2026-12-09
+
+Merges pull request 18 (hardening and tests by remotive-man).
+
+### Added
+- Continuous integration: a JavaScript syntax check, PHP 8.4, and a WordPress smoke test (`tests/smoke.php`) with front-end and private-login checks.
+
+### Fixed
+- Stricter checks of submitted options, contact-form fields and reorder requests; the saved order is kept if a save fails.
+- Footnotes no longer replace `((…))` inside HTML attributes or code; footnote tooltips follow their setting.
+- Book importer: chapters edited on the site are detected by content hash; empty chapter files are reported; HTML from the uploads folder is sanitised.
+- Schema and breadcrumbs on paged, search and term pages; safer permalink building in the citation tool.
+- The private login address is handled after the theme loads, and a blocked `wp-login.php` answers 404.
+- Coding-standard errors from the pull request, and the CI step that set the login slug.
+
 ## 1.15.5 — 2026-12-09
 
 ### Fixed

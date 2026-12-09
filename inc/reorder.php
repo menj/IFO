@@ -105,9 +105,14 @@ function ifo_reorder_editable_posts( $term ) {
 			'tax_query'        => array( array( 'taxonomy' => $term->taxonomy, 'terms' => $term->term_id, 'include_children' => false ) ), // phpcs:ignore WordPress.DB.SlowDBQuery
 		)
 	);
-	return array_values( array_filter( $posts, static function ( $post ) {
-		return current_user_can( 'edit_post', $post->ID );
-	} ) );
+	return array_values(
+		array_filter(
+			$posts,
+			static function ( $post ) {
+				return current_user_can( 'edit_post', $post->ID );
+			}
+		)
+	);
 }
 
 /**

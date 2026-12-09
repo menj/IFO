@@ -288,7 +288,15 @@ function ifo_typo_process( $content ) {
 					return mb_strlen( $b ) - mb_strlen( $a );
 				}
 			);
-			$pattern = '/\b(\d+(?:[.,]\d+)?)\s(' . implode( '|', array_map( static function ( $unit ) { return preg_quote( $unit, '/' ); }, $units ) ) . ')\b/u';
+			$pattern = '/\b(\d+(?:[.,]\d+)?)\s(' . implode(
+				'|',
+				array_map(
+					static function ( $unit ) {
+						return preg_quote( $unit, '/' );
+					},
+					$units
+				)
+			) . ')\b/u';
 			$content = ifo_typo_map_text(
 				$content,
 				static function ( $t ) use ( $pattern ) {

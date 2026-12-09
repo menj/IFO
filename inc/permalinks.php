@@ -101,7 +101,7 @@ function ifo_request_path() {
 	$uri  = isset( $_SERVER['REQUEST_URI'] ) ? wp_unslash( $_SERVER['REQUEST_URI'] ) : ''; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput
 	$path = (string) wp_parse_url( $uri, PHP_URL_PATH );
 	$home = (string) wp_parse_url( home_url( '/' ), PHP_URL_PATH );
-	if ( '' !== $home && '/' !== $home && ( $path === rtrim( $home, '/' ) || 0 === strpos( $path, trailingslashit( $home ) ) ) ) {
+	if ( '' !== $home && '/' !== $home && ( rtrim( $home, '/' ) === $path || 0 === strpos( $path, trailingslashit( $home ) ) ) ) {
 		$path = substr( $path, strlen( rtrim( $home, '/' ) ) );
 	}
 	return '/' . ltrim( $path, '/' );

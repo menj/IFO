@@ -25,7 +25,7 @@ function ifo_reading_minutes( $post = null ) {
 		return 0;
 	}
 	$text  = wp_strip_all_tags( strip_shortcodes( $post->post_content ) );
-	$words = count( array_filter( preg_split( '/\s+/u', $text ) ?: array() ) );
+	$words = count( array_filter( (array) preg_split( '/\s+/u', $text ) ) );
 	$wpm   = max( 50, (int) ifo_opt( 'rd_wpm' ) );
 	$extra = 0;
 	if ( ifo_opt( 'rd_images' ) ) {

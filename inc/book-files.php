@@ -321,8 +321,8 @@ function ifo_bf_footnotes( $html, $notes, $key ) {
 /**
  * Convert a chapter file to post content.
  *
- * @param string $path File.
- * @param string $key  Footnote anchor prefix.
+ * @param string      $path File.
+ * @param string      $key  Footnote anchor prefix.
  * @param string|null $raw Already-read chapter text, if available.
  * @return string
  */

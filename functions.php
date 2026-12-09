@@ -7,7 +7,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'IFO_VERSION', '1.15.5' );
+define( 'IFO_VERSION', '1.15.6' );
 define( 'IFO_DIR', get_stylesheet_directory() );
 define( 'IFO_URI', get_stylesheet_directory_uri() );
 
@@ -78,9 +78,12 @@ function ifo_asset_css() {
 }
 
 // Shared reading-tool stylesheet must exist even when the typography plugin is active.
-add_action( 'init', static function () {
-	wp_register_style( 'ifo-content', IFO_URI . '/css/content.css', array( 'ifo' ), IFO_VERSION );
-} );
+add_action(
+	'init',
+	static function () {
+		wp_register_style( 'ifo-content', IFO_URI . '/css/content.css', array( 'ifo' ), IFO_VERSION );
+	}
+);
 
 // Front-end script for the click-to-load YouTube player.
 add_action(

@@ -109,7 +109,7 @@ jobs:
           curl --fail --silent --show-error http://127.0.0.1:8080/ > "$RUNNER_TEMP/ifo-home.html"
           curl --fail --silent --show-error http://127.0.0.1:8080/wp-login.php > "$RUNNER_TEMP/ifo-login.html"
           grep -q 'loginform' "$RUNNER_TEMP/ifo-login.html"
-          wp option patch update ifo_options login_slug ci-login --path="$WP_DIR"
+          wp option patch insert ifo_options login_slug ci-login --path="$WP_DIR"
           curl --fail --silent --show-error 'http://127.0.0.1:8080/?ci-login' > "$RUNNER_TEMP/ifo-private-login.html"
           grep -q 'loginform' "$RUNNER_TEMP/ifo-private-login.html"
           test "$(curl --silent --output /dev/null --write-out '%{http_code}' http://127.0.0.1:8080/wp-login.php)" = 404
