@@ -425,7 +425,7 @@ function ifo_schema_hero_person() {
 		return null;
 	}
 	$o      = ifo_options();
-	$person = ifo_schema_person( '' !== trim( (string) $o['hero_name'] ) ? $o['hero_name'] : 'Isma’il Raji al-Faruqi' );
+	$person = ifo_schema_person( '' !== trim( (string) $o['hero_name'] ) ? $o['hero_name'] : 'Isma’il Raji Al Faruqi' );
 	if ( '' !== trim( (string) $o['hero_arabic'] ) ) {
 		$person['alternateName'] = $o['hero_arabic'];
 	}

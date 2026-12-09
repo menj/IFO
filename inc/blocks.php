@@ -596,7 +596,7 @@ function ifo_render_post_author( $attributes, $content, $block ) {
 }
 
 /*
- * Articles are listed in two groups: by al-Faruqi, and about him. The two query
+ * Articles are listed in two groups: by Al Faruqi, and about him. The two query
  * blocks of the Articles list carry a class that says which; the field is
  * "Article is" in Page options (`_ifo_article_kind`, "about"; empty means by).
  */

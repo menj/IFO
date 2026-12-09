@@ -30,3 +30,7 @@ Publishing in full means publishing the authors' **actual words**, taken from a 
 - JavaScript goes in `/js/` and CSS in `/css/`, enqueued from PHP. Inline output is kept to generated data only (the colour-scheme custom properties, small config objects, JSON-LD).
 - Admin screens follow the existing minimalist design; colours come from the CSS custom properties of the selected colour scheme; settings are organised into the tabs of Appearance → IFO Options.
 - Record every release in `CHANGELOG.md`, `readme.txt` (Stable tag) and `style.css` (Version).
+
+## Spelling of the name
+
+Write the name as **Al Faruqi** (no hyphen) in everything the site and repository say in their own voice: headings, labels, descriptions, documentation. Printed texts by or about him keep the spelling of the source. Machine identifiers such as slugs are left as they are.

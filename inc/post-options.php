@@ -108,9 +108,9 @@ function ifo_render_post_options( $post ) {
 			esc_attr( (string) get_post_meta( $id, '_ifo_year', true ) ),
 			esc_html__( 'Shown in the Articles list.', 'ifo' ),
 			esc_html__( 'Article is', 'ifo' ),
-			esc_html__( 'By Isma’il al-Faruqi', 'ifo' ),
+			esc_html__( 'By Isma’il Al Faruqi', 'ifo' ),
 			selected( 'about', (string) get_post_meta( $id, '_ifo_article_kind', true ), false ),
-			esc_html__( 'About al-Faruqi', 'ifo' )
+			esc_html__( 'About Al Faruqi', 'ifo' )
 		);
 	}
 	if ( ifo_modified_types_has( $post->post_type ) ) {

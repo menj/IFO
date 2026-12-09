@@ -4,14 +4,14 @@
  * Slug: ifo/list-articles
  * Categories: query
  * Inserter: no
- * Description: Articles by al-Faruqi, then articles about him.
+ * Description: Articles by Al Faruqi, then articles about him.
  *
  * @package IFO
  */
 
 ?>
 <!-- wp:heading {"level":2,"className":"ifo-list__section"} -->
-<h2 class="wp-block-heading ifo-list__section"><?php echo esc_html__( 'Articles by Isma’il al-Faruqi', 'ifo' ); ?></h2>
+<h2 class="wp-block-heading ifo-list__section"><?php echo esc_html__( 'Articles by Isma’il Al Faruqi', 'ifo' ); ?></h2>
 <!-- /wp:heading -->
 
 <!-- wp:query {"query":{"perPage":100,"pages":0,"offset":0,"postType":"post","order":"desc","orderBy":"date","author":"","search":"","exclude":[],"sticky":"","inherit":false},"className":"ifo-list ifo-list--articles ifo-articles-by","layout":{"type":"default"}} -->
@@ -39,7 +39,7 @@
 <!-- /wp:query -->
 
 <!-- wp:heading {"level":2,"className":"ifo-list__section"} -->
-<h2 class="wp-block-heading ifo-list__section"><?php echo esc_html__( 'Articles about al-Faruqi', 'ifo' ); ?></h2>
+<h2 class="wp-block-heading ifo-list__section"><?php echo esc_html__( 'Articles about Al Faruqi', 'ifo' ); ?></h2>
 <!-- /wp:heading -->
 
 <!-- wp:query {"query":{"perPage":100,"pages":0,"offset":0,"postType":"post","order":"desc","orderBy":"date","author":"","search":"","exclude":[],"sticky":"","inherit":false},"className":"ifo-list ifo-list--articles ifo-articles-about","layout":{"type":"default"}} -->

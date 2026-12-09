@@ -89,34 +89,34 @@ function ifo_option_defaults() {
 	$defaults = array(
 		// General.
 		'header_quote'       => '…for truth wants to be known. It exerts pressure on the knower to share his vision of it with his peers.',
-		'header_quote_cite'  => 'Isma’il R. al-Faruqi',
+		'header_quote_cite'  => 'Isma’il R. Al Faruqi',
 		'logo_id'            => 0,
 		'show_pennant'       => 1,
 		// Hero.
 		'hero_arabic'        => 'إسماعيل راجي الفاروقي',
-		'hero_name'          => 'Isma’il Raji’ al-Faruqi',
-		'hero_text'          => __( 'Isma’il Raji al-Faruqi (January 1, 1921 – May 27, 1986) was a prominent Palestinian-American philosopher, author, and educator who made significant contributions to Islamic and interfaith studies. He authored over 100 articles and 25 books, including the influential “Christian Ethics: A Historical and Systematic Analysis of Its Dominant Ideas,” and established the International Institute of Islamic Thought. Al-Faruqi’s impact on academic discourse and interfaith dialogue was considerable, both during his lifetime and beyond.', 'ifo' ),
+		'hero_name'          => 'Isma’il Raji’ Al Faruqi',
+		'hero_text'          => __( 'Isma’il Raji Al Faruqi (January 1, 1921 – May 27, 1986) was a prominent Palestinian-American philosopher, author, and educator who made significant contributions to Islamic and interfaith studies. He authored over 100 articles and 25 books, including the influential “Christian Ethics: A Historical and Systematic Analysis of Its Dominant Ideas,” and established the International Institute of Islamic Thought. Al Faruqi’s impact on academic discourse and interfaith dialogue was considerable, both during his lifetime and beyond.', 'ifo' ),
 		'hero_button_label'  => __( 'Read More', 'ifo' ),
 		'hero_button_url'    => '/biography/',
 		'portrait_id'        => 0,
 		'hero_arabic_image'  => 1,
 		'hero_portrait'      => 'smoke',
 		// Works grid.
-		'features_heading'   => __( 'Al-Faruqi’s Works & Tribute', 'ifo' ),
+		'features_heading'   => __( 'Al Faruqi’s Works & Tribute', 'ifo' ),
 		'features_numbered'  => 1,
 		'features'           => $items,
 		// Video.
 		'video_heading'      => __( 'Every Muslim is a Scientist', 'ifo' ),
 		'video_url'          => '',
-		'video_title'        => 'Every Muslim is a Scientist | Isma’il al-Faruqi',
-		'video_text'         => __( 'This clip is from the documentary “The Book of Signs (Science in the Quran),” based on the work of Dr. Maurice Bucaille and features the insights of almarhum Dr. Isma’il al-Faruqi. Dr. al-Faruqi emphasized Islam’s harmony with science, suggesting that being a Muslim entails being a scientist. Understanding nature fulfils the terms of the Khilafah, allowing Muslims to uncover God’s Laws and glorify Him. This contrasts with the Greeks, who saw nature as hostile. al-Faruqi encouraged scientific inquiry to understand and appreciate God’s creation, highlighting Islam’s connection to science.', 'ifo' ),
+		'video_title'        => 'Every Muslim is a Scientist | Isma’il Al Faruqi',
+		'video_text'         => __( 'This clip is from the documentary “The Book of Signs (Science in the Quran),” based on the work of Dr. Maurice Bucaille and features the insights of almarhum Dr. Isma’il Al Faruqi. Dr. Al Faruqi emphasized Islam’s harmony with science, suggesting that being a Muslim entails being a scientist. Understanding nature fulfils the terms of the Khilafah, allowing Muslims to uncover God’s Laws and glorify Him. This contrasts with the Greeks, who saw nature as hostile. Al Faruqi encouraged scientific inquiry to understand and appreciate God’s creation, highlighting Islam’s connection to science.', 'ifo' ),
 		// Search band.
 		'search_heading'     => __( 'Search Ismail Faruqi Online', 'ifo' ),
-		'search_text'        => __( 'Explore Dr. Isma’il al-Faruqi’s intellectual contributions and discover the depth of his scholarly legacy.', 'ifo' ),
+		'search_text'        => __( 'Explore Dr. Isma’il Al Faruqi’s intellectual contributions and discover the depth of his scholarly legacy.', 'ifo' ),
 		'search_placeholder' => __( 'Keyword Search', 'ifo' ),
 		// Footer.
 		'footer_about_title' => __( 'About Ismail Faruqi Online', 'ifo' ),
-		'footer_about'       => __( 'Ismail Faruqi Online is a dedicated platform celebrating the life, works, and intellectual contributions of the esteemed scholar, Dr. Ismail al-Faruqi. Our mission is to preserve his legacy and promote his teachings on Islam, interfaith dialogue, and Islamic thought. We aim to provide a comprehensive resource for scholars, students, and admirers of Dr. Faruqi, offering a wealth of information, articles, and insights into his profound impact on Islamic studies and interfaith understanding.', 'ifo' ),
+		'footer_about'       => __( 'Ismail Faruqi Online is a dedicated platform celebrating the life, works, and intellectual contributions of the esteemed scholar, Dr. Ismail Al Faruqi. Our mission is to preserve his legacy and promote his teachings on Islam, interfaith dialogue, and Islamic thought. We aim to provide a comprehensive resource for scholars, students, and admirers of Dr. Faruqi, offering a wealth of information, articles, and insights into his profound impact on Islamic studies and interfaith understanding.', 'ifo' ),
 		'footer_email'       => '',
 		'footer_phone'       => '',
 		'footer_contact'     => '',
