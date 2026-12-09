@@ -431,8 +431,8 @@ function ifo_render_options_page() {
 				?>
 				<h2 class="ifo-panel__title"><?php esc_html_e( 'Addresses', 'ifo' ); ?></h2>
 				<?php
-				ifo_toggle( 'strip_category_base', __( 'Remove /category/ from category addresses', 'ifo' ), __( 'Categories live at <code>/articles/</code>, <code>/journal/</code> and so on, as on the 2024 site; old <code>/category/…</code> links redirect. Skipped automatically while Rank Math’s “Strip Category Base” is on.', 'ifo' ) );
-				ifo_toggle( 'redirect_news', __( 'Redirect News to Journal', 'ifo' ), __( 'Sends <code>/news/…</code> and <code>/category/news/…</code> to the same address under <code>/journal/</code> with a permanent (301) redirect. Inactive while a category with the slug <code>news</code> exists and none with <code>journal</code>.', 'ifo' ) );
+				ifo_toggle( 'strip_category_base', __( 'Remove /category/ from category addresses', 'ifo' ), __( 'Categories live at <code>/articles/</code>, <code>/news/</code> and so on, as on the 2024 site; old <code>/category/…</code> links redirect. Skipped automatically while Rank Math’s “Strip Category Base” is on.', 'ifo' ) );
+				ifo_toggle( 'redirect_news', __( 'Redirect Journal to News', 'ifo' ), __( 'Sends <code>/journal/…</code> and <code>/category/journal/…</code> to the same address under <code>/news/</code> with a permanent (301) redirect. The section was briefly called Journal.', 'ifo' ) );
 				?>
 			</section>
 

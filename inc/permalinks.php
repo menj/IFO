@@ -3,9 +3,9 @@
  * Addresses, matching the 2024 site:
  *
  * - Posts at /<category>/<post>/ (set on activation when permalinks are plain).
- * - Categories without the /category/ base: /articles/, /journal/ …
+ * - Categories without the /category/ base: /articles/, /news/ …
  *   (skipped when Rank Math's "Strip Category Base" is on, since it does the same).
- * - Old addresses: /category/x/ → /x/; /news/… → /journal/…;
+ * - Old addresses: /category/x/ → /x/; /journal/… → /news/…;
  *   any other 404 whose last segment is a post's current or former slug → that post.
  *
  * @package IFO
@@ -123,11 +123,11 @@ add_action(
 	static function () {
 		$path = ifo_request_path();
 
-		// News was renamed Journal: /news/…, /category/news/… → /journal/….
-		if ( ifo_flag( 'redirect_news' ) && preg_match( '~^/(?:' . preg_quote( ifo_category_base(), '~' ) . '/)?news(/.*)?$~', $path, $m ) ) {
-			if ( ! ( term_exists( 'news', 'category' ) && ! term_exists( 'journal', 'category' ) ) ) {
-				$journal = get_term_by( 'slug', 'journal', 'category' );
-				$base    = $journal ? untrailingslashit( get_category_link( $journal ) ) : home_url( '/journal' );
+		// The section is called News: /journal/…, /category/journal/… → /news/….
+		if ( ifo_flag( 'redirect_news' ) && preg_match( '~^/(?:' . preg_quote( ifo_category_base(), '~' ) . '/)?journal(/.*)?$~', $path, $m ) ) {
+			$news = get_term_by( 'slug', 'news', 'category' );
+			if ( $news ) {
+				$base = untrailingslashit( get_category_link( $news ) );
 				wp_safe_redirect( ifo_with_query( $base . ( isset( $m[1] ) && '' !== $m[1] ? $m[1] : '/' ) ), 301, 'IFO' );
 				exit;
 			}
@@ -184,3 +184,28 @@ add_action(
 	},
 	1
 );
+
+/**
+ * The category that used to be called Journal is now News: rename it once.
+ * Posts keep their category, so their addresses change from /journal/<post>/
+ * to /news/<post>/ and the old ones redirect.
+ */
+function ifo_rename_journal_category() {
+	if ( get_option( 'ifo_journal_renamed' ) || ! current_user_can( 'manage_categories' ) ) {
+		return;
+	}
+	update_option( 'ifo_journal_renamed', 1, false );
+	$journal = get_term_by( 'slug', 'journal', 'category' );
+	if ( $journal && ! term_exists( 'news', 'category' ) ) {
+		wp_update_term(
+			$journal->term_id,
+			'category',
+			array(
+				'name' => 'News',
+				'slug' => 'news',
+			)
+		);
+		flush_rewrite_rules( false );
+	}
+}
+add_action( 'admin_init', 'ifo_rename_journal_category' );

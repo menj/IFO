@@ -3,7 +3,7 @@ Contributors: menj
 Requires at least: 6.7
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.10.2
+Stable tag: 1.11.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -18,8 +18,8 @@ Child theme of Twenty Twenty-Five for ismailfaruqi.com, built from the 2024 desi
 
 == Addresses ==
 
-As on the 2024 site: posts at /articles/<post>/, /journal/<post>/ …; categories at /articles/, /journal/, /reviews/, /obituary/ (no /category/ base; skipped while Rank Math's "Strip Category Base" is on, which does the same); books at /books/<book>/<chapter>/.
-Redirects (301): /category/<x>/ → /<x>/; /news/… → /journal/…; any other missing address whose last part is a current or former slug → that item.
+As on the 2024 site: posts at /articles/<post>/, /news/<post>/ …; categories at /articles/, /reviews/, /news/, /obituary/ (no /category/ base; skipped while Rank Math's "Strip Category Base" is on, which does the same); books at /books/<book>/<chapter>/.
+Redirects (301): /category/<x>/ → /<x>/; /journal/… → /news/…; any other missing address whose last part is a current or former slug → that item.
 
 == Books ==
 
@@ -38,7 +38,7 @@ With Rank Math's Schema module on, Rank Math describes the site, the pages, arti
 content/seed.json holds the site's pages, posts, categories and image list. content/media/ holds the images.
 
 On activation (and from IFO Options → Content → Import seed content) the theme:
-* creates missing categories (articles, journal, obituary, reviews);
+* creates missing categories (articles, news, obituary, reviews);
 * copies the images into the top of the uploads folder under their own names and adds them to the Media Library;
 * creates every page, post, book and chapter whose slug is not already on the site, keeping the original dates, excerpts and guest-author fields, assigning categories and recording former slugs for redirects;
 * rewrites /wp-content/uploads/ links in the content to the restored images, sets featured images, and leaves links to unknown files untouched.
@@ -55,7 +55,7 @@ Seed format: { "source", "generated", "categories": [{ "slug", "name" }], "media
   - Footer: about text, email, phone, contact person, copyright line ({year} is replaced with the current year).
   - Colours: four ready-made schemes plus eleven individual colours. They also replace the block-editor palette.
   - Security: application passwords, XML-RPC, generator tag, file editors, username discovery. All on by default.
-  - Legacy Content: clean-up of Newspaper / WPBakery shortcodes, Newspaper featured videos, News → Journal redirect.
+  - Legacy Content: clean-up of Newspaper / WPBakery shortcodes, Newspaper featured videos, Journal → News redirect.
   - Content: seed status, automatic import on activation, manual import.
 * Site Editor: menus in the header and footer template parts, and the order of front-page sections. Each section is a block in the "Ismail Faruqi Online" category, so it can be moved or removed.
 
@@ -102,7 +102,7 @@ The IFO Contact Form block (used on the Contact page) emails messages to the add
 
 == Redirects ==
 
-The News section is now called Journal. /news/… and /category/news/… addresses (posts, pages and feeds) get a 301 redirect to the same address under /journal/. The redirect switches itself off if a category with the slug "news" exists while none with "journal" does.
+The section is called News. It was briefly called Journal: the category is renamed once (the first time an administrator opens the dashboard), and /journal/… and /category/journal/… addresses (posts, pages and feeds) get a 301 redirect to the same address under /news/.
 
 == Credits ==
 

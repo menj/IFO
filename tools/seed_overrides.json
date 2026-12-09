@@ -1,13 +1,13 @@
 {
- "_note": "Applied by make_seed.py on top of the SQL dump. Categories follow the 2024 site (News renamed Journal). Assignments marked confirmed come from the 2024 homepage; the rest are by title and should be checked. Chapters with a \"file\" take their text from tools/content/ (block markup), e.g. text restored from the 2024 site.",
+ "_note": "Applied by make_seed.py on top of the SQL dump. Categories follow the 2024 site (the section is called News). Assignments marked confirmed come from the 2024 homepage; the rest are by title and should be checked. Chapters with a \"file\" take their text from tools/content/ (block markup), e.g. text restored from the 2024 site.",
  "categories": [
   {
    "slug": "articles",
    "name": "Articles"
   },
   {
-   "slug": "journal",
-   "name": "Journal"
+   "slug": "news",
+   "name": "News"
   },
   {
    "slug": "obituary",
@@ -19,7 +19,7 @@
   }
  ],
  "assign": {
-  "journal": [
+  "news": [
    "prof-john-voll-delivers-annual-ismail-faruqi-lecture",
    "welcome-to-ismail-faruqi-online",
    "new-features-added",

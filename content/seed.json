@@ -8,16 +8,16 @@
    "name": "Articles"
   },
   {
-   "slug": "journal",
-   "name": "Journal"
+   "slug": "reviews",
+   "name": "Reviews"
+  },
+  {
+   "slug": "news",
+   "name": "News"
   },
   {
    "slug": "obituary",
    "name": "Obituary"
-  },
-  {
-   "slug": "reviews",
-   "name": "Reviews"
   }
  ],
  "media": [
@@ -269,7 +269,7 @@
    "comment_status": "open",
    "content": "<!--noadsense-->\n\nWelcome to the new and revamped look of <em>Ismail Faruqi Online</em>.\n\nWho is Isma'il Faruqi? <strong>Dr. Isma'il Raji al-Faruqi</strong> (January 1, 1921 – May 27, 1986) is a renowned Palestinian-American philosopher who is widely recognized by his peers as an authority on Islam and comparative religion. He spent several years at Al-Azhar University in Cairo, taught at several universities in North America, including McGill University in Montreal. He was Professor of Religion at Temple University, where he founded and chaired the Islamic Studies program. He died in 1986.\n\nThis site is dedicated to him and we welcome you to bookmark it. It will contain his articles and books that he had written on various subjects, ranging from comparative religion to Islam. See <a href=\"http://en.wikipedia.org/wiki/Ismail_al-Faruqi\">his biography on Wikipedia</a>.",
    "categories": [
-    "journal"
+    "news"
    ],
    "tags": []
   },
@@ -395,7 +395,7 @@
    "comment_status": "open",
    "content": "The Ismail Faruqi Award Ceremony was a bi-annual award given to International Islamic University of Malaysia scholars who produced outstanding and exemplary academic work, and was named after Dr. Ismail Raji al-Faruqi. At the time of this writing we are unsure whether this Award has been discontinued or still ongoing. \n\nThe following is part of the <a href=\"http://ikdasar.tripod.com/anwar/95-07.htm\">opening text</a> by then Deputy Prime Minister Dato Seri Anwar Ibrahim on 28 February 1995, which summarily highlights the purpose of this Award.\n\n<blockquote>\nThis bi-annual award to IIU scholars who produce outstanding, excellent and exemplary academic work was established in honour of the memory of al-marhum Professor Ismail Raji al-Faruqi who during his lifetime had made profound and invaluable contributions not only to Islamic scholarship but to learning as a whole.\n\nIndeed I was most privileged to have been given the opportunity of knowing him personally, as a leading scholar of his generation and as a friend. To be sure, he exacted uncompromising intellectual standards and lived by a strict regiment of academic discipline. But, at the same time, he was never lost in mere philosophical abstractions. He was acutely conscious of the realities of the time and the condition of the contemporary <em>ummah</em>. In this regard, he exemplified the conjunction between theoretical learning,<em> ilm</em>, and the righteous deeds, amal salih. He devoted the best years of his life, before his death under tragic circumstances, to the upliftment of the ummah, in inspiring and guiding its youth especially.\n\nPerhaps his greatest legacy is the establishment of the <a href=\"http://www.iiit.org\">International Institute of Islamic Thought</a>. It was born out of his concern to revive the culture of learning in the hearts and the minds of the <em>ummah</em>. Through this institution he had enabled the mobilization of the intellectual resources of Muslims worldwide, bringing together scholars who had had Western education and those who had undergone the traditional Islamic disciplines.\n\nIn conferring these awards, we are recognizing scholars who have contributed towards the realization of al-marhum al-Faruqi's vision. </blockquote>\n\n",
    "categories": [
-    "journal"
+    "news"
    ],
    "tags": []
   },
@@ -465,7 +465,7 @@
    "comment_status": "open",
    "content": "<!--noadsense-->\n\nWe have made some changes and added new features to <strong><em>Ismail Faruqi Online</em></strong> in order to enhance reader experience when visiting this website. This includes a <strong>Related Articles</strong> list in every article page and <strong>Bookmark</strong> function for readers to add their favourite articles to social bookmarking websites. We hope that you will enjoy these new additional features. If there are any more features that you would like to see added to this website in the future, do let us know in the comments box below.",
    "categories": [
-    "journal"
+    "news"
    ],
    "tags": []
   },
@@ -479,7 +479,7 @@
    "comment_status": "open",
    "content": "<!--noadsense-->\n\n<em>Ismail Faruqi Online</em> is back online again after being down for two days due to a technical issue with the server. We have contacted our hosting provider and they have resolved the issue. If you have difficulties accessing the site for the past few days, we apologize for the inconvenience caused.\n\nThere will be new updates and we will post more articles by Dr. al-Faruqi very soon, insha'allah.",
    "categories": [
-    "journal"
+    "news"
    ],
    "tags": []
   },
@@ -620,7 +620,7 @@
    "comment_status": "open",
    "content": "<strong>Anwar Ibrahim</strong>\n\nThis bi-annual award to IIU scholars who produce outstanding, excellent and exemplary academic work was established in honour of the memory of <em>al-marhum</em> Professor Ismail Raji al-Faruqi who, during his lifetime, had made profound and invaluable contributions not only to Islamic scholarship but to learning as a whole.\n\nIndeed, I was most privileged to have been given the opportunity of knowing him personally, as a leading scholar of his generation and as a friend. To be sure, he exacted uncompromising intellectual standards and lived by a strict regiment of academic discipline. But, at the same time, he was never lost in mere philosophical abstractions. He was acutely conscious of the realities of the time and the condition of the contemporary <em>ummah</em>. In this regard, he exemplified the conjunction between theoretical learning, <em>ilm</em>, and the righteous deeds, <em>amal salih</em>. He devoted the best years of his life, before his death under tragic circumstances, to the upliftment of the <em>ummah</em>, in inspiring and guiding its youth especially.\n\nPerhaps his greatest legacy is the establishment of the International Institute of Islamic Thought. It was born out of his concern to revive the culture of learning in the hearts and the minds of the <em>ummah</em>. Through this institution he had enabled the mobilization of the intellectual resources of Muslims worldwide, bringing together scholars who had had Western education and those who had undergone the traditional Islamic disciplines.\n\nIn conferring these awards, we are recognizing scholars who have contributed towards the realization of <em>al-marhum</em> al-Faruqi's vision.\n\nIt is our conviction that the continuing crisis of the <em>ummah</em> cannot be resolved without a genuine revitalization of the culture of learning at all levels. Most of the problems afflicting Muslim societies in this day and age can be attributed to illiteracy, ignorance and narrow-mindedness. For instance, the highest rates of illiteracy in the world are in Muslim societies. So is the incidence of gender discrimination and denial of the opportunity of women to receive an education. In fact, one can go on reciting a litany of the ills of the <em>ummah</em>, all of which would have prevented had we lived up to the imperatives of the Quran and Sunnah to acquire and disseminate knowledge.\n\nHowever, the mere acquisition of knowledge without exercising discernment and the exertion of one's intellectual faculties can sometimes be even more dangerous than plain ignorance. In this connection, there is a general misconception among Muslims, be they laymen or jurists, that the application of the Shariah is a very simple and straightforward matter: all we need to do is to look at the established or classical texts on Islamic <em>fiqh</em> and the answers are to be found there. There is no need to really exert one's intellectual faculties in order to derive the <em>fiqh</em> as regards the diverse problems we encounter daily in our contemporary situation. In other words, according to this thinking, present-day Muslims need only to consult the voluminous compendiums of legal rules established centuries ago during the classical period of the great jurists. Such a thinking also implies that anyone who does not apply, or finds difficulty in actually applying those existing rules, can only be either ignorant of them, or worse, perverse and impious.\n\nAs we know surely, this conception of Islamic law is not only myopic but wholly untenable. The very fact of the growth and establishment of the four major sunni schools of law testifies to the dynamism of the Shariah via the doctrine of <em>ijtihad</em>.\n\nUnfortunately after the crystallization of the Madhahib, intellectual inertia set in which finally led to the closing of the door of <em>ijtihad</em> and it is no exaggeration to say that this condition of juristic malaise has persisted till today, give and take the occasional attempts by more forward- looking scholars and jurists to advocate the revival of Islamic juristic rethinking.\n\nThis basic misconception together with this <em>taqlid</em> predisposition has also given rise to a literalist, legalistic and narrow approach to the application of the Shariah rules as expounded by the classical jurist themselves. In the process, there is a preoccupation more with the rules of the Shariah per se rather than its objectives or <em>maqasid</em>, such as the general establishment of peace and security, the promotion of societal welfare, the eradication of poverty, basically the establishment of a civil society. In the process, we have missed the forest for the trees.\n\nIn the context of Malaysia today, this misconception is further compounded by the problem posed by those who, in their desire to gain political mileage, have called for the implementation of the hudud. It did not matter that the hudud laws they have drafted were not based strictly on established methodology of Islamic jurisprudence. Naturally the resultant Bill that was drafted contains serious contradictions and glaring defects in respect of such crucial matters as the scope of the crime, the nature of the evidence required as well as the punishment to be meted out. And worst, they have completely disregarded the paramount objectives of the Shariah itself. This is indeed a most retrograde move.\n\nFortunately enough, recent developments in the Muslim world indicate a trend to refer to the intellectual tradition of the classical period of the great jurists. Although this is still more the exception than the rule, some ulama and writers of modern works alike are now attempting to relate the classical formulations of <em>usul al-fiqh</em> to modern socio-legal conditions. The chasm between theory and practice has developed a rather alarming degree. Perhaps this is what prompted Allama Muhammad Iqbal in his Reconstruction of Religious Thought in Islam to call for the transfer of the power of ijtihad from individuals to a duly constituted collective body with the power to legislate. It is noteworthy that the late Shaykh al-Azhar Mahmud Shaltut went even further by placing greater emphasis on the <em>maslahah</em> (policy based on public or common interest) advocating that, since the <em>maslahah</em> is bound to vary according to circumstances, jurists should be able to take into consideration changed circumstances and review previous consensus in order to realise the <em>maslahah</em>.\n\nThe award recipient, Prof. Hashim Kamali, is one of the few contemporary scholars who have advocated an approach towards Islamic jurisprudence departing from the purely legalistic and literalist position. I believe he has taken the stand that the scope for the reinterpretation of the Shariah principles is wide and ever-expanding. He has called for a comprehensive and well-defined programme for prospective mujtahids which would combine training in both the traditional and modern legal disciplines. And in this regard, I must says that the International Islamic University should be well-poised to take up such a challenge.\n\nThank you.\n\n<em>Speech by Dato' Seri Anwar Ibrahim at <strong>The Ismail Faruqi Award Presentation Ceremony</strong>, International Islamic University Malaysia on the 28th of February 1995 </em>",
    "categories": [
-    "journal"
+    "news"
    ],
    "tags": []
   },
@@ -670,7 +670,7 @@
    "comment_status": "open",
    "content": "\"Isma’il Faruqi is a good case of the modern intellectual who is a believer and provides a good example for thinking about what it means to be a ‘believing intellectual’ in the modern era,\" said Georgetown University’s history professor John Voll who presented the <em><strong>Annual Isma’il Faruqi Lecture</strong></em> at IIIT on August 26 to an audience of over 80 scholars, activists and community leaders. \n\nSpeaking on <em>\"The Challenge of the Believing Intellectual: Religion and Modernity,\"</em> Professor Voll, who is also associated with the Prince Alwaleed bin Talal Center for Muslim-Christian Understanding, reviewed how an understanding of what it means to be an intellectual has evolved over time. \n\n<blockquote>\"In the past, an intellectual could not be committed to anything, any faith or any cause; he would have to be above any commitment to be objective, or be secular in a sense. Times have changed and now it is possible to speak of being an intellectual and yet be committed to a faith or a cause, as Ismai’l Faruqi certainly was. That is why now we can speak of a believing intellectual, an intellectual who can examine issues from a unique perspective. \"</blockquote>\n\nProfessor Voll opined that one of the most frequent conceptual mistakes made in discussing Islam and the West in the modern era was the identification of \"the West\" with \"modernity.\" This mistake has a significant impact on the way people view the processes of modernization in the Islamic world as well as on the way people interpret the relationships between Islam and the West in the contemporary era. Modernity is simply a phase of world history, a \"set of processes that brought an end to the traditional lifestyles of medieval civilizations.\" There can be and there are several “modernities”, each in a different cultural or civilizational environment, such as in Muslim societies. The techniques and infrastructure of change give modernity its unique character, according to Professor Voll. This understanding of modernity and modernization is the only way that we can maintain good relations between Islam and the modern West. \n\n<a href=\"http://www.iiit.org/NewsEvents/News/tabid/62/articleType/ArticleView/articleId/191/Default.aspx\">Source</a>",
    "categories": [
-    "journal"
+    "news"
    ],
    "tags": []
   },

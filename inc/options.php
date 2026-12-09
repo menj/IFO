@@ -81,7 +81,7 @@ function ifo_option_defaults() {
 		array( 'title' => __( 'Chapter VIII: Zionism as Politics', 'ifo' ), 'url' => '/books/islam-and-the-problem-of-israel/zionism-as-politics/' ),
 		array( 'title' => __( 'A Comparison of the Islamic and Christian Approaches to Hebrew Scripture', 'ifo' ), 'url' => '/articles/islamic-and-christian-approaches-to-hebrew-scripture/' ),
 		array( 'title' => __( 'The Essence of Islamic Civilization', 'ifo' ), 'url' => '/articles/essence-of-islamic-civilization/' ),
-		array( 'title' => __( 'Prof. John Voll delivers annual Isma’il Faruqi lecture', 'ifo' ), 'url' => '/journal/prof-john-voll-delivers-annual-ismail-faruqi-lecture/' ),
+		array( 'title' => __( 'Prof. John Voll delivers annual Isma’il Faruqi lecture', 'ifo' ), 'url' => '/news/prof-john-voll-delivers-annual-ismail-faruqi-lecture/' ),
 		array( 'title' => __( 'Chapter VII: Zionism as Religion', 'ifo' ), 'url' => '/books/islam-and-the-problem-of-israel/zionism-as-religion/' ),
 	);
 

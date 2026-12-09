@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.11.0 — 2026-12-09
+
+### Changed
+- The section called Journal is now **News** (`/news/`), placed next to Obituary in the header and footer menus (Home, Articles, Books, Reviews, News, Obituary). The category is renamed once when an administrator opens the dashboard; `/journal/…` addresses redirect to `/news/…`. The seed and the homepage default link follow.
+- Articles, Reviews, News and Obituary each have their own list (`templates/category-*.html`, `patterns/list-*.php`) instead of the shared blog list: no repeated category label, author and date for Articles and Reviews, date first for News, tribute styling for Obituary.
+
 ## 1.10.2 — 2026-12-09
 
 ### Fixed
