@@ -504,9 +504,53 @@ add_action(
 	11
 );
 
+add_action(
+	'init',
+	static function () {
+		register_block_type(
+			'ifo/post-source',
+			array(
+				'api_version'           => 3,
+				'title'                 => __( 'IFO Where Published', 'ifo' ),
+				'category'              => 'ifo',
+				'icon'                  => 'media-document',
+				'uses_context'          => array( 'postId', 'postType' ),
+				'supports'              => array( 'html' => false ),
+				'editor_script_handles' => array( 'ifo-editor-blocks' ),
+				'render_callback'       => 'ifo_render_post_source',
+			)
+		);
+	},
+	11
+);
+
+/**
+ * Where and when a piece first appeared, from the "Published in" and "Year"
+ * fields of the Page options box.
+ *
+ * @param array    $attributes Block attributes.
+ * @param string   $content    Content.
+ * @param WP_Block $block      Block.
+ * @return string
+ */
+function ifo_render_post_source( $attributes, $content, $block ) {
+	$id = isset( $block->context['postId'] ) ? (int) $block->context['postId'] : (int) get_the_ID();
+	if ( ! $id ) {
+		return '';
+	}
+	$source = trim( (string) get_post_meta( $id, '_ifo_source', true ) );
+	$year   = trim( (string) get_post_meta( $id, '_ifo_year', true ) );
+	if ( '' === $source && '' === $year ) {
+		return '';
+	}
+	$text = '' !== $source ? '<i>' . esc_html( $source ) . '</i>' . ( '' !== $year ? ', ' . esc_html( $year ) : '' ) : esc_html( $year );
+	return '<span ' . ifo_wrap( 'ifo-post-source' ) . '>' . $text . '</span>';
+}
+
 add_filter(
 	'ifo_editor_blocks',
 	static function ( $list ) {
+		$list[] = array( 'name' => 'ifo/post-source', 'title' => __( 'IFO Where Published', 'ifo' ), 'icon' => 'media-document' );
 		$list[] = array( 'name' => 'ifo/post-author', 'title' => __( 'IFO Post Author', 'ifo' ), 'icon' => 'admin-users' );
 		return $list;
 	}

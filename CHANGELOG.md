@@ -5,7 +5,8 @@
 ### Changed
 - Homepage "Works & Tribute" cards now say what they are, read from the content they link to (Book, Chapter · <book>, Article, Review, News, Obituary). The default six cover the site's sections: two books, an article, a review, a news item and a tribute. Sites that saved their own six keep them; the labels still appear.
 - The section called Journal is now **News** (`/news/`), placed next to Obituary in the header and footer menus (Home, Articles, Books, Reviews, News, Obituary). The category is renamed once when an administrator opens the dashboard; `/journal/…` addresses redirect to `/news/…`. The seed and the homepage default link follow.
-- Articles, Reviews, News and Obituary each have their own list (`templates/category-*.html`, `patterns/list-*.php`) instead of the shared blog list: no repeated category label, author and date for Articles and Reviews, date first for News, tribute styling for Obituary.
+- Articles list: a scholarly index with the featured image, title, author, and where and when it appeared ("Published in" and "Year first published" in Page options; shown with the new IFO Where Published block). Seeded for the two articles whose text states it: *Islam and the Tehran Hostages* (The Wall Street Journal, 1979) and *On the Nature of Islamic Da'wah* (International Review of Mission, 1976). Obituary list: a timeline with the date on the rail, an optional photograph, title, author and excerpt.
+- Reviews and News lists (`templates/category-*.html`, `patterns/list-*.php`) instead of the shared blog list: no repeated category label, author and date for Articles and Reviews, date first for News, tribute styling for Obituary.
 
 ## 1.10.2 — 2026-12-09
 

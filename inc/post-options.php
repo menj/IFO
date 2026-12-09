@@ -99,6 +99,16 @@ function ifo_render_post_options( $post ) {
 	foreach ( ifo_post_hreflang( $id ) as $lang => $url ) {
 		$lines[] = $lang . ' ' . $url;
 	}
+	if ( 'post' === $post->post_type ) {
+		printf(
+			'<hr /><p><label for="ifo-source">%1$s</label><input type="text" id="ifo-source" class="widefat" name="ifo_source" value="%2$s" /></p><p><label for="ifo-year">%3$s</label><input type="text" id="ifo-year" class="widefat" name="ifo_year" maxlength="4" size="4" value="%4$s" /></p><p class="description">%5$s</p>',
+			esc_html__( 'Published in (journal, book or newspaper)', 'ifo' ),
+			esc_attr( (string) get_post_meta( $id, '_ifo_source', true ) ),
+			esc_html__( 'Year first published', 'ifo' ),
+			esc_attr( (string) get_post_meta( $id, '_ifo_year', true ) ),
+			esc_html__( 'Shown in the Articles list.', 'ifo' )
+		);
+	}
 	if ( ifo_modified_types_has( $post->post_type ) ) {
 		$stamp = get_post_modified_time( 'Y-m-d\TH:i', false, $post );
 		printf(
@@ -152,6 +162,18 @@ add_action(
 		$ifo_lm_date = isset( $_POST['ifo_lm_date'] ) ? sanitize_text_field( wp_unslash( $_POST['ifo_lm_date'] ) ) : '';
 		if ( function_exists( 'ifo_modified_apply' ) ) {
 			ifo_modified_apply( $post_id, $ifo_lm_date );
+		}
+
+		if ( isset( $_POST['ifo_source'], $_POST['ifo_year'] ) ) {
+			$ifo_source = sanitize_text_field( wp_unslash( $_POST['ifo_source'] ) );
+			$ifo_year   = preg_replace( '/\D/', '', sanitize_text_field( wp_unslash( $_POST['ifo_year'] ) ) );
+			foreach ( array( '_ifo_source' => $ifo_source, '_ifo_year' => substr( (string) $ifo_year, 0, 4 ) ) as $meta_key => $meta_value ) {
+				if ( '' !== $meta_value ) {
+					update_post_meta( $post_id, $meta_key, $meta_value );
+				} else {
+					delete_post_meta( $post_id, $meta_key );
+				}
+			}
 		}
 
 		$typo = isset( $_POST['ifo_typo'] ) && is_array( $_POST['ifo_typo'] ) ? wp_unslash( $_POST['ifo_typo'] ) : array();

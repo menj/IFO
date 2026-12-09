@@ -13,11 +13,17 @@
 <!-- wp:query {"query":{"perPage":10,"pages":0,"offset":0,"postType":"post","order":"desc","orderBy":"date","author":"","search":"","exclude":[],"sticky":"","inherit":true,"taxQuery":null,"parents":[]},"className":"ifo-list ifo-list--obituary","layout":{"type":"default"}} -->
 <div class="wp-block-query ifo-list ifo-list--obituary">
 	<!-- wp:post-template {"className":"ifo-list__items","layout":{"type":"default"}} -->
-		<!-- wp:group {"className":"ifo-list__item","layout":{"type":"default"}} -->
-		<div class="wp-block-group ifo-list__item">
-		<!-- wp:post-title {"isLink":true,"level":2,"className":"ifo-list__title"} /-->
-		<!-- wp:post-date {"className":"ifo-list__date"} /-->
-		<!-- wp:post-excerpt {"moreText":"<?php echo esc_attr__( 'Continue reading', 'ifo' ); ?>","excerptLength":60,"className":"ifo-list__excerpt"} /-->
+		<!-- wp:group {"className":"ifo-list__item ifo-list__item--timeline","layout":{"type":"default"}} -->
+		<div class="wp-block-group ifo-list__item ifo-list__item--timeline">
+			<!-- wp:post-date {"className":"ifo-list__date ifo-list__rail"} /-->
+			<!-- wp:group {"className":"ifo-list__body","layout":{"type":"default"}} -->
+			<div class="wp-block-group ifo-list__body">
+				<!-- wp:post-featured-image {"isLink":true,"aspectRatio":"3/2","className":"ifo-list__photo"} /-->
+				<!-- wp:post-title {"isLink":true,"level":2,"className":"ifo-list__title"} /-->
+				<!-- wp:ifo/post-author /-->
+				<!-- wp:post-excerpt {"moreText":"<?php echo esc_attr__( 'Continue reading', 'ifo' ); ?>","excerptLength":45,"className":"ifo-list__excerpt"} /-->
+			</div>
+			<!-- /wp:group -->
 		</div>
 		<!-- /wp:group -->
 	<!-- /wp:post-template -->

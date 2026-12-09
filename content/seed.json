@@ -575,7 +575,11 @@
    "categories": [
     "articles"
    ],
-   "tags": []
+   "tags": [],
+   "meta": {
+    "_ifo_source": "The Wall Street Journal",
+    "_ifo_year": "1979"
+   }
   },
   {
    "slug": "review-of-islam-a-challenge-to-religion-by-ghulam-ahmad-parwez",
@@ -657,7 +661,9 @@
    "tags": [],
    "meta": {
     "BS_author_type": "BS_author_is_guest",
-    "BS_guest_author_name": "Isma’il Raji al-Faruqi"
+    "BS_guest_author_name": "Isma’il Raji al-Faruqi",
+    "_ifo_source": "International Review of Mission",
+    "_ifo_year": "1976"
    }
   },
   {

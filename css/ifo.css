@@ -1875,7 +1875,25 @@ a.ifo-features__card:hover .ifo-features__icon img {
 .ifo-list__meta .ifo-list__date { margin: 0; }
 .ifo-list--news .ifo-list__date { color: var(--ifo-bronze); font-size: 0.75rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; }
 .ifo-list--news .ifo-list__title { font-size: clamp(1.15rem, 1.8vw, 1.45rem); }
-.ifo-list--obituary .ifo-list__item { border-inline-start: 3px solid var(--ifo-gold); padding-inline-start: 1.25rem; }
 
 /* Homepage cards say what they are. */
 .ifo-features__kind { display: block; margin-top: 0.35rem; color: var(--ifo-gold-light); font-size: 0.7rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; }
+
+/* Articles: a scholarly index with a picture, title, author and where it appeared. */
+.ifo-list__item--article { align-items: flex-start; display: grid; gap: 1.25rem; grid-template-columns: 96px minmax(0, 1fr); }
+.ifo-list__item--article > * + * { margin-block-start: 0; }
+.ifo-list__thumb { margin: 0; }
+.ifo-list__thumb img { border-radius: 6px; display: block; height: 128px; object-fit: cover; width: 96px; }
+.ifo-list__body > * + * { margin-block-start: 0.4rem; }
+.ifo-post-source i { font-style: italic; }
+.ifo-list__meta .ifo-post-author + .ifo-post-source::before { content: '·'; margin-inline: 0.5rem 0.25rem; }
+@media (max-width: 600px) { .ifo-list__item--article { grid-template-columns: 72px minmax(0, 1fr); } .ifo-list__thumb img { height: 96px; width: 72px; } }
+
+/* Obituary: a timeline, date on the rail, the tribute beside it. */
+.ifo-list__item--timeline { border-bottom: 0; display: grid; gap: 0 1.5rem; grid-template-columns: 9.5rem minmax(0, 1fr); padding-block: 0 1.75rem; }
+.ifo-list__item--timeline > * + * { margin-block-start: 0; }
+.ifo-list__rail { border-inline-end: 2px solid var(--ifo-gold); color: var(--ifo-bronze); font-weight: 600; margin: 0; padding-inline-end: 1.25rem; position: relative; text-align: right; }
+.ifo-list__rail::after { background: var(--ifo-gold); border-radius: 50%; content: ''; height: 12px; position: absolute; right: -7px; top: 0.35em; width: 12px; }
+.ifo-list__photo { margin: 0 0 0.75rem; }
+.ifo-list__photo img { border-radius: 8px; display: block; height: auto; max-width: 320px; width: 100%; }
+@media (max-width: 600px) { .ifo-list__item--timeline { grid-template-columns: 1fr; } .ifo-list__rail { border: 0; text-align: left; } .ifo-list__rail::after { display: none; } }
