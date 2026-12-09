@@ -1929,7 +1929,7 @@ a.ifo-features__card:hover .ifo-features__icon img {
 .ifo-features__blank { align-items: center; background: linear-gradient(160deg, #1f2c58, #101a3c); border: 1px solid var(--ifo-gold-light); box-sizing: border-box; color: var(--ifo-gold-light); display: flex; font-family: Georgia, serif; justify-content: center; padding: 0.6rem; text-align: center; }
 .ifo-features__book .ifo-features__title { font-size: 0.9rem; }
 .ifo-features__book .ifo-features__kind { margin-top: 0; }
-.ifo-features__section { border: 1px solid color-mix(in srgb, var(--ifo-gold-light) 25%, transparent); border-radius: 14px; padding: 1.25rem; }
+.ifo-features__section { box-sizing: border-box; height: 100%; border: 1px solid color-mix(in srgb, var(--ifo-gold-light) 25%, transparent); border-radius: 14px; padding: 1.25rem; }
 .ifo-features__count { color: var(--ifo-gold-light); font-family: Georgia, serif; font-size: 2.4rem; line-height: 1; }
 .ifo-features__desc { color: #cdd5ea; font-size: 0.85rem; line-height: 1.4; }
 a.ifo-features__book:hover .ifo-features__title, a.ifo-features__section:hover .ifo-features__title { color: var(--ifo-gold-light); }

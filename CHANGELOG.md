@@ -9,7 +9,6 @@
 
 ### Changed
 - The homepage "Al Faruqi's Works & Tribute" grid is built from the site: the six books with their covers, oldest first (year and chapter count under each), then a card for each section (Articles, Reviews, In The Press, Obituary) with the number of items in it. Nothing is typed by hand, and it takes effect on sites that saved their own six cards. Turn off "Build the grid from the site" in IFO Options → Homepage to use the hand-typed items again.
-- The seed gives *Toward Islamic English* its cover.
 - The name is spelled Al Faruqi, without a hyphen, in the site's own text.
 
 ## 1.12.0 — 2026-12-09
