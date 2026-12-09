@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.15.1 — 2026-12-09
+
+### Fixed
+- Load feature options before citations so plugin-detection helpers and feature defaults are available when the options cache is first populated. This prevents a fatal error during WordPress bootstrap and preserves citation-plugin compatibility.
+- Fall back to the default three-line drop cap when the saved typography size is missing or invalid, avoiding an undefined array key warning.
+
 ## 1.15.0 — 2026-12-09
 
 Brings in the books published on a separate line of work (versions 1.11.0 to 1.12.1 there): *The Ethics of Reason and the Ethics of Life*, *Islam and the Problem of Israel*, *The Hijrah*, the restored transliteration marks in *Al Tawhid*, and the Frost and Kraemer pieces on *Christian Ethics*. Its chapters of *Toward Islamic English* are dropped in favour of the complete book in 1.14.0.
