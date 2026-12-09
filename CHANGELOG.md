@@ -3,19 +3,8 @@
 ## 1.15.1 — 2026-12-09
 
 ### Fixed
-- Load feature options before citations so plugin detection and feature defaults are available during theme bootstrap, preventing a fatal error on frontend, admin, AJAX and cron requests.
-- Fall back to the default three-line drop cap when the saved typography option is missing or invalid, preventing undefined array key warnings.
-
-- Fix the branded and private login lifecycle, URL rewriting, and login robots handling.
-- Read feature switches without loading translated defaults during bootstrap; refresh cached options after updates.
-- Reject malformed and oversized contact-form submissions, and use a validated Reply-To address.
-- Validate the complete reorder payload and permissions before changing ranks, preserve old ranks on failed inserts, and avoid duplicate archive rows.
-- Preserve manually edited chapter text and existing publication status, reject empty imports, and sanitize HTML from non-bundled chapter sources.
-- Improve canonical structured-data URLs, subdirectory redirects, footnote parsing, reading-time image counts, citation links and clipboard handling.
-- Avoid requesting missing Wikipedia preview assets, and register reading-tool styles independently of typography.
-
-### Development
-- Add PHP 8.4 to the syntax-check matrix, JavaScript syntax checks, and a disposable WordPress smoke-test job with automated regression coverage.
+- Load feature options before citations so plugin-detection helpers and feature defaults are available when the options cache is first populated. This prevents a fatal error during WordPress bootstrap and preserves citation-plugin compatibility.
+- Fall back to the default three-line drop cap when the saved typography size is missing or invalid, avoiding an undefined array key warning.
 
 ## 1.15.0 — 2026-12-09
 
