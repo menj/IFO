@@ -136,9 +136,9 @@
 	} );
 
 	/* ---------- Import running indicator ---------- */
-	$( '#ifo-seed-form, #ifo-book-files-form' ).on( 'submit', function ( event ) {
+	$( '#ifo-seed-form, #ifo-book-files-form, #ifo-update-form' ).on( 'submit', function ( event ) {
 		var $form = $( this );
-		var ask = ( data.i18n && data.i18n.confirmImport ) || 'Run the import now? It may take a minute.';
+		var ask = ( data.i18n && data.i18n.confirmImport ) || 'Run the update now? It may take a minute.';
 		if ( ! window.confirm( ask ) ) {
 			event.preventDefault();
 			return;

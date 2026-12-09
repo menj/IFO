@@ -439,6 +439,7 @@ function ifo_render_options_page() {
 
 			<?php /* ---------------- Content seed ---------------- */ ?>
 			<section class="ifo-panel" role="tabpanel" id="ifo-panel-content" aria-labelledby="ifo-tab-content" hidden>
+				<p class="ifo-run-update"><button type="submit" class="button button-primary" form="ifo-update-form"><?php esc_html_e( 'Run update', 'ifo' ); ?></button> <span class="description"><?php esc_html_e( 'Adds missing book pages and imports new or changed book files now.', 'ifo' ); ?></span></p>
 				<?php ifo_render_seed_panel(); ?>
 				<?php ifo_render_book_files_panel(); ?>
 			</section>
@@ -451,6 +452,11 @@ function ifo_render_options_page() {
 		<form id="ifo-seed-form" method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
 			<input type="hidden" name="action" value="ifo_seed_import" />
 			<?php wp_nonce_field( 'ifo_seed_import' ); ?>
+		</form>
+
+		<form id="ifo-update-form" method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
+			<input type="hidden" name="action" value="ifo_run_update" />
+			<?php wp_nonce_field( 'ifo_run_update' ); ?>
 		</form>
 
 		<form id="ifo-book-files-form" method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">

@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.15.5 — 2026-12-09
+
+### Added
+- IFO Options → Content: a **Run update** button that adds missing book pages and imports new or changed book files immediately, with the confirmation prompt and running indicator.
+
 ## 1.15.4 — 2026-12-09
 
 ### Added

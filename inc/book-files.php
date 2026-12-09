@@ -583,6 +583,34 @@ function ifo_book_files_auto_import() {
 
 add_action( 'ifo_book_files_auto', 'ifo_book_files_auto_import' );
 
+// "Run update" button: creates missing book pages, then imports changed book files now.
+add_action(
+	'admin_post_ifo_run_update',
+	static function () {
+		if ( ! current_user_can( 'edit_theme_options' ) || ! current_user_can( 'edit_others_pages' ) ) {
+			wp_die( esc_html__( 'You are not allowed to import content.', 'ifo' ), 403 );
+		}
+		check_admin_referer( 'ifo_run_update' );
+		if ( function_exists( 'set_time_limit' ) ) {
+			set_time_limit( 300 ); // phpcs:ignore Squiz.PHP.DiscouragedFunctions
+		}
+		$missing = array();
+		foreach ( array_keys( ifo_book_manifests() ) as $book ) {
+			if ( ! ifo_seed_find( 'ifo_book', $book, 0 ) ) {
+				$missing[] = $book;
+			}
+		}
+		if ( $missing && function_exists( 'ifo_seed_import' ) ) {
+			ifo_seed_import( array( 'books' => $missing ) );
+		}
+		$report = ifo_book_files_import();
+		update_option( 'ifo_book_files_signature', ifo_book_files_signature(), false );
+		update_option( 'ifo_book_files_report', $report, false );
+		wp_safe_redirect( admin_url( 'themes.php?page=ifo-options&ifo-updated=1#content' ) );
+		exit;
+	}
+);
+
 // Hourly check, so files uploaded to wp-content/uploads/ifo-books/ are picked
 // up without anyone visiting the admin.
 add_action(
