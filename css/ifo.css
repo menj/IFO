@@ -1781,7 +1781,7 @@ a.ifo-features__card:hover .ifo-features__icon img {
 	}
 
 	.ifo-hero__inner {
-		padding-top: clamp(4.5rem, 16vw, 7rem);
+		padding-top: clamp(0.5rem, 3vw, 1.5rem);
 		padding-right: var(--ifo-gutter);
 	}
 
@@ -1798,10 +1798,11 @@ a.ifo-features__card:hover .ifo-features__icon img {
 		padding-left: 0;
 	}
 
+	/* On small screens the portrait comes first, then the name and text. */
 	.ifo-hero__portrait {
-		margin-left: auto;
-		margin-top: -4rem;
-		order: 2;
+		margin-inline: auto;
+		margin-top: clamp(1rem, 4vw, 2rem);
+		order: -1;
 		position: relative;
 		width: min(100%, 640px);
 		z-index: -1;
@@ -1813,6 +1814,13 @@ a.ifo-features__card:hover .ifo-features__icon img {
 
 	.ifo-hero__portrait--cutout {
 		width: min(78%, 420px);
+	}
+
+	.ifo-hero__portrait {
+		-webkit-mask-image: linear-gradient(180deg, #000 80%, transparent 100%), linear-gradient(90deg, transparent 0, #000 12%, #000 88%, transparent 100%);
+		-webkit-mask-composite: source-in;
+		mask-image: linear-gradient(180deg, #000 80%, transparent 100%), linear-gradient(90deg, transparent 0, #000 12%, #000 88%, transparent 100%);
+		mask-composite: intersect;
 	}
 
 	.ifo-search__row {
