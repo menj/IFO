@@ -85,8 +85,30 @@ function ifo_schema_url() {
 	if ( is_singular() ) {
 		return (string) get_permalink( get_queried_object_id() );
 	}
+	if ( is_paged() ) {
+		return (string) get_pagenum_link( max( 1, (int) get_query_var( 'paged' ) ), false );
+	}
+	if ( is_search() ) {
+		return get_search_link( get_search_query( false ) );
+	}
 	if ( is_front_page() ) {
 		return home_url( '/' );
+	}
+	$object = get_queried_object();
+	if ( $object instanceof WP_Term ) {
+		$link = get_term_link( $object );
+		if ( ! is_wp_error( $link ) ) {
+			return $link;
+		}
+	}
+	if ( is_post_type_archive() && $object instanceof WP_Post_Type ) {
+		$link = get_post_type_archive_link( $object->name );
+		if ( $link ) {
+			return $link;
+		}
+	}
+	if ( is_home() && get_option( 'page_for_posts' ) ) {
+		return (string) get_permalink( (int) get_option( 'page_for_posts' ) );
 	}
 	return home_url( user_trailingslashit( ifo_request_path() ) );
 }
@@ -512,10 +534,18 @@ function ifo_schema_trail() {
 		$trail[] = array( get_the_title( $object ), get_permalink( $object ) );
 	} elseif ( $object instanceof WP_Term ) {
 		foreach ( array_reverse( get_ancestors( $object->term_id, $object->taxonomy, 'taxonomy' ) ) as $anc ) {
-			$term    = get_term( $anc, $object->taxonomy );
-			$trail[] = array( $term->name, get_term_link( $term ) );
+			$term = get_term( $anc, $object->taxonomy );
+			if ( $term instanceof WP_Term ) {
+				$link = get_term_link( $term );
+				if ( ! is_wp_error( $link ) ) {
+					$trail[] = array( $term->name, $link );
+				}
+			}
 		}
-		$trail[] = array( $object->name, get_term_link( $object ) );
+		$link = get_term_link( $object );
+		if ( ! is_wp_error( $link ) ) {
+			$trail[] = array( $object->name, $link );
+		}
 	} elseif ( is_post_type_archive() ) {
 		$trail[] = array( post_type_archive_title( '', false ), ifo_schema_url() );
 	} elseif ( is_home() ) {

@@ -77,6 +77,7 @@ function ifo_seed_find( $type, $slug, $parent = null ) {
 		'fields'           => 'ids',
 		'suppress_filters' => true,
 		'no_found_rows'    => true,
+		'ifo_include_unlisted' => true,
 	);
 	if ( null !== $parent ) {
 		$query['post_parent'] = (int) $parent;
@@ -380,6 +381,7 @@ function ifo_seed_item( $type, $item, $ctx, &$report ) {
 	if ( 'ifo_book' === $type && $parent ) {
 		delete_post_meta( $id, '_ifo_source_hash' );
 		update_post_meta( $id, '_ifo_imported_modified', get_post_field( 'post_modified_gmt', $id ) );
+		update_post_meta( $id, '_ifo_imported_content_hash', hash( 'sha256', (string) get_post_field( 'post_content', $id, 'raw' ) ) );
 	}
 
 	// Former slugs: WordPress and the theme's 404 fallback redirect them here.
