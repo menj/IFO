@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.15.4 — 2026-12-09
+
+### Added
+- IFO Options → Content: a confirmation prompt before an import starts (Cancel leaves everything untouched).
+
 ## 1.15.3 — 2026-12-09
 
 ### Added
