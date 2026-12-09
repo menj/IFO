@@ -7,13 +7,14 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'IFO_VERSION', '1.15.0' );
+define( 'IFO_VERSION', '1.15.1' );
 define( 'IFO_DIR', get_stylesheet_directory() );
 define( 'IFO_URI', get_stylesheet_directory_uri() );
 
 require_once IFO_DIR . '/inc/options.php';
-require_once IFO_DIR . '/inc/citations.php';
+// Register feature defaults and plugin checks before citations reads any options.
 require_once IFO_DIR . '/inc/feature-options.php';
+require_once IFO_DIR . '/inc/citations.php';
 require_once IFO_DIR . '/inc/colours.php';
 require_once IFO_DIR . '/inc/security.php';
 require_once IFO_DIR . '/inc/login.php';

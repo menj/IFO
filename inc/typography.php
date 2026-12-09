@@ -119,8 +119,9 @@ add_action(
 		if ( '' !== $mw ) {
 			$rules .= '.wp-block-post-content{max-width:' . $mw . '}';
 		}
-		$sizes   = array( 2 => '2.8em', 3 => '4em', 4 => '5.4em' );
-		$props[] = '--ifo-dc-size:' . $sizes[ (int) ifo_opt( 'ty_dc_lines' ) ];
+		$sizes    = array( 2 => '2.8em', 3 => '4em', 4 => '5.4em' );
+		$dc_lines = (int) ifo_opt( 'ty_dc_lines', 3 );
+		$props[]  = '--ifo-dc-size:' . ( $sizes[ $dc_lines ] ?? $sizes[3] );
 		$colour  = sanitize_hex_color( (string) ifo_opt( 'ty_dc_colour' ) );
 		if ( $colour ) {
 			$props[] = '--ifo-dc-colour:' . $colour;
