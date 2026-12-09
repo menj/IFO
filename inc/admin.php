@@ -224,6 +224,9 @@ function ifo_render_options_page() {
 		'front'    => __( 'Front Page', 'ifo' ),
 		'footer'   => __( 'Footer', 'ifo' ),
 		'colours'  => __( 'Colours', 'ifo' ),
+		'authors'  => __( 'Authors & Posts', 'ifo' ),
+		'typography' => __( 'Typography', 'ifo' ),
+		'reading'  => __( 'Reading Tools', 'ifo' ),
 		'security' => __( 'Security', 'ifo' ),
 		'schema'   => __( 'Structured Data', 'ifo' ),
 		'legacy'   => __( 'Legacy Content', 'ifo' ),
@@ -244,6 +247,7 @@ function ifo_render_options_page() {
 
 		<form method="post" action="options.php" class="ifo-admin__form">
 			<?php settings_fields( 'ifo_options_group' ); ?>
+			<input type="hidden" name="ifo_options[_ifo_features_form]" value="1" />
 
 			<nav class="ifo-tabs" role="tablist" aria-label="<?php esc_attr_e( 'Option groups', 'ifo' ); ?>">
 				<?php
@@ -274,16 +278,21 @@ function ifo_render_options_page() {
 				<h2 class="ifo-panel__title"><?php esc_html_e( 'Hero', 'ifo' ); ?></h2>
 				<?php
 				ifo_text( 'hero_arabic', __( 'Name in Arabic', 'ifo' ), '', 'text', array( 'dir' => 'rtl', 'lang' => 'ar' ) );
+				ifo_toggle( 'hero_arabic_image', __( 'Calligraphy for the Arabic name', 'ifo' ), __( 'Shows the lettered artwork instead of typeset text. It is only used while the Arabic name above is unchanged; if you change the name, the text is shown.', 'ifo' ) );
 				ifo_text( 'hero_name', __( 'Name', 'ifo' ) );
 				ifo_textarea( 'hero_text', __( 'Introduction', 'ifo' ), '', 4 );
 				ifo_text( 'hero_button_label', __( 'Button label', 'ifo' ) );
 				ifo_text( 'hero_button_url', __( 'Button link', 'ifo' ), __( 'A full URL, or a path on this site such as <code>/about/</code>.', 'ifo' ) );
+				ifo_row_open( __( 'Portrait style', 'ifo' ), 'ifo-hero-portrait', __( 'The cut-out sits in front of the hero background; the smoke version is the original blended artwork. A portrait chosen below replaces both.', 'ifo' ) );
+				printf( '<select id="ifo-hero-portrait" name="ifo_options[hero_portrait]" class="ifo-input"><option value="cutout"%1$s>%2$s</option><option value="smoke"%3$s>%4$s</option></select>', selected( ifo_opt( 'hero_portrait' ), 'cutout', false ), esc_html__( 'Cut-out', 'ifo' ), selected( ifo_opt( 'hero_portrait' ), 'smoke', false ), esc_html__( 'Smoke', 'ifo' ) );
+				ifo_row_close();
 				ifo_media( 'portrait_id', __( 'Portrait', 'ifo' ), __( 'Blended onto the hero background with a multiply effect, so white areas disappear. Use a photo on a white or very light background.', 'ifo' ), IFO_URI . '/assets/img/portrait.webp' );
 				?>
 
 				<h2 class="ifo-panel__title"><?php esc_html_e( 'Works grid', 'ifo' ); ?></h2>
 				<?php
 				ifo_text( 'features_heading', __( 'Heading', 'ifo' ) );
+				ifo_toggle( 'features_auto', __( 'Build the grid from the site', 'ifo' ), __( 'Shows the books, oldest first, with their covers, then a card for each section with its count. The hand-typed items below are used only when this is off.', 'ifo' ) );
 				ifo_toggle( 'features_numbered', __( 'Show numbers (001–006)', 'ifo' ) );
 				ifo_row_open( __( 'Items', 'ifo' ), '', __( 'Up to six. Empty titles are skipped. Links are optional.', 'ifo' ) );
 				echo '<div class="ifo-repeater">';
@@ -382,7 +391,22 @@ function ifo_render_options_page() {
 				ifo_toggle( 'hide_generator', __( 'Hide the WordPress version', 'ifo' ), __( 'Removes the generator tag from pages and feeds.', 'ifo' ) );
 				ifo_toggle( 'disable_file_edit', __( 'Disable the file editors', 'ifo' ), __( 'Removes Appearance → Theme File Editor and Plugins → Plugin File Editor, so a stolen admin login cannot be used to write PHP.', 'ifo' ) );
 				ifo_toggle( 'block_user_enum', __( 'Block username discovery', 'ifo' ), __( 'Stops <code>?author=1</code> lookups, hides the public users REST endpoint from visitors, and leaves author pages out of the core sitemap.', 'ifo' ) );
+				ifo_text( 'login_slug', __( 'Login address', 'ifo' ), __( 'Move the login form from <code>wp-login.php</code> to <code>/your-word/</code>. Visitors who are not logged in get a 404 at the old address and at wp-admin. Empty keeps WordPress\'s own. Locked out? Add <code>define( \'IFO_LOGIN_SLUG_OFF\', true );</code> to wp-config.php.', 'ifo' ) );
+				ifo_text( 'login_redirect', __( 'Send blocked visitors to', 'ifo' ), __( 'Page slug; default 404.', 'ifo' ) );
+				ifo_toggle( 'custom_login', __( 'Branded login page', 'ifo' ), __( 'Shows the emblem and the site colours on the login screen, links the emblem to the site, and gives the same message for a wrong username or a wrong password.', 'ifo' ) );
 				?>
+			</section>
+
+			<section class="ifo-panel" role="tabpanel" id="ifo-panel-authors" aria-labelledby="ifo-tab-authors" hidden>
+				<?php ifo_render_feature_panel( 'authors' ); ?>
+			</section>
+
+			<section class="ifo-panel" role="tabpanel" id="ifo-panel-typography" aria-labelledby="ifo-tab-typography" hidden>
+				<?php ifo_render_feature_panel( 'typography' ); ?>
+			</section>
+
+			<section class="ifo-panel" role="tabpanel" id="ifo-panel-reading" aria-labelledby="ifo-tab-reading" hidden>
+				<?php ifo_render_feature_panel( 'reading' ); ?>
 			</section>
 
 			<?php /* ---------------- Structured data ---------------- */ ?>
@@ -408,8 +432,8 @@ function ifo_render_options_page() {
 				?>
 				<h2 class="ifo-panel__title"><?php esc_html_e( 'Addresses', 'ifo' ); ?></h2>
 				<?php
-				ifo_toggle( 'strip_category_base', __( 'Remove /category/ from category addresses', 'ifo' ), __( 'Categories live at <code>/articles/</code>, <code>/journal/</code> and so on, as on the 2024 site; old <code>/category/…</code> links redirect. Skipped automatically while Rank Math’s “Strip Category Base” is on.', 'ifo' ) );
-				ifo_toggle( 'redirect_news', __( 'Redirect News to Journal', 'ifo' ), __( 'Sends <code>/news/…</code> and <code>/category/news/…</code> to the same address under <code>/journal/</code> with a permanent (301) redirect. Inactive while a category with the slug <code>news</code> exists and none with <code>journal</code>.', 'ifo' ) );
+				ifo_toggle( 'strip_category_base', __( 'Remove /category/ from category addresses', 'ifo' ), __( 'Categories live at <code>/articles/</code>, <code>/in-the-press/</code> and so on, as on the 2024 site; old <code>/category/…</code> links redirect. Skipped automatically while Rank Math’s “Strip Category Base” is on.', 'ifo' ) );
+				ifo_toggle( 'redirect_news', __( 'Redirect Journal and News to In The Press', 'ifo' ), __( 'Sends <code>/journal/…</code>, <code>/news/…</code> and their <code>/category/…</code> forms to the same address under <code>/in-the-press/</code> with a permanent (301) redirect. The section was earlier called Journal, then News.', 'ifo' ) );
 				?>
 			</section>
 

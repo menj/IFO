@@ -220,7 +220,15 @@ function ifo_render_hero() {
 	$portrait = IFO_URI . '/assets/img/portrait.webp';
 	$w        = 1600;
 	$h        = 1098;
+	$cutout   = false;
+	if ( 'cutout' === $o['hero_portrait'] ) {
+		$portrait = IFO_URI . '/assets/img/portrait-cutout.webp';
+		$w        = 443;
+		$h        = 538;
+		$cutout   = true;
+	}
 	if ( ! empty( $o['portrait_id'] ) ) {
+		$cutout = false;
 		$src = wp_get_attachment_image_src( (int) $o['portrait_id'], 'full' );
 		if ( $src ) {
 			list( $portrait, $w, $h ) = $src;
@@ -231,13 +239,15 @@ function ifo_render_hero() {
 	ob_start();
 	?>
 	<section <?php echo ifo_wrap( 'ifo-hero' ); // phpcs:ignore WordPress.Security.EscapeOutput ?>>
-		<div class="ifo-hero__portrait" aria-hidden="true">
+		<div class="ifo-hero__portrait<?php echo $cutout ? ' ifo-hero__portrait--cutout' : ''; ?>" aria-hidden="true">
 			<img src="<?php echo esc_url( $portrait ); ?>" width="<?php echo (int) $w; ?>" height="<?php echo (int) $h; ?>" alt="" fetchpriority="high" decoding="async" />
 		</div>
 		<div class="ifo-hero__inner">
 			<div class="ifo-hero__text">
 				<div class="ifo-hero__names">
-					<?php if ( $o['hero_arabic'] ) : ?>
+					<?php if ( $o['hero_arabic'] && $o['hero_arabic_image'] && ifo_option_defaults()['hero_arabic'] === $o['hero_arabic'] ) : ?>
+						<p class="ifo-hero__arabic ifo-hero__arabic--image" lang="ar" dir="rtl"><img src="<?php echo esc_url( IFO_URI . '/assets/img/title-arabic.webp' ); ?>" width="726" height="142" alt="<?php echo esc_attr( $o['hero_arabic'] ); ?>" decoding="async" /></p>
+					<?php elseif ( $o['hero_arabic'] ) : ?>
 						<p class="ifo-hero__arabic ifo-gold-text" lang="ar" dir="rtl"><?php echo esc_html( $o['hero_arabic'] ); ?></p>
 					<?php endif; ?>
 					<<?php echo $heading; // phpcs:ignore WordPress.Security.EscapeOutput ?> class="ifo-hero__name ifo-gold-text"><?php echo esc_html( $o['hero_name'] ); ?></<?php echo $heading; // phpcs:ignore WordPress.Security.EscapeOutput ?>>
@@ -255,9 +265,60 @@ function ifo_render_hero() {
 	return ob_get_clean();
 }
 
+/**
+ * What a homepage card points to, read from the content: "Book", "Chapter ·
+ * <book>", or the section of a post (Article, Review, In The Press, Obituary).
+ *
+ * @param string $url Stored link.
+ * @return string Label, or '' when the link is not to content on this site.
+ */
+function ifo_feature_kind( $url ) {
+	$url = (string) $url;
+	if ( '' === $url || '/' !== $url[0] ) {
+		return '';
+	}
+	$path = trim( (string) wp_parse_url( $url, PHP_URL_PATH ), '/' );
+	$post = null;
+	if ( 0 === strpos( $path, 'books/' ) && strlen( $path ) > 6 ) {
+		$post = get_page_by_path( substr( $path, 6 ), OBJECT, 'ifo_book' );
+	}
+	if ( ! $post ) {
+		$id   = url_to_postid( home_url( '/' . $path . '/' ) );
+		$post = $id ? get_post( $id ) : null;
+	}
+	if ( ! $post ) {
+		return '';
+	}
+	if ( 'ifo_book' === $post->post_type ) {
+		if ( $post->post_parent ) {
+			/* translators: %s: book title */
+			return sprintf( __( 'Chapter · %s', 'ifo' ), get_the_title( $post->post_parent ) );
+		}
+		return __( 'Book', 'ifo' );
+	}
+	$kinds = array(
+		'articles' => __( 'Article', 'ifo' ),
+		'reviews'  => __( 'Review', 'ifo' ),
+		'in-the-press' => __( 'In The Press', 'ifo' ),
+		'obituary' => __( 'Obituary', 'ifo' ),
+	);
+	foreach ( (array) get_the_category( $post->ID ) as $cat ) {
+		if ( isset( $kinds[ $cat->slug ] ) ) {
+			return $kinds[ $cat->slug ];
+		}
+	}
+	return 'page' === $post->post_type ? __( 'Page', 'ifo' ) : '';
+}
+
 /** Six numbered items (works, topics or links) on a navy band. */
 function ifo_render_features() {
-	$o     = ifo_options();
+	$o = ifo_options();
+	if ( ! empty( $o['features_auto'] ) ) {
+		$auto = ifo_render_works_auto( $o );
+		if ( '' !== $auto ) {
+			return $auto;
+		}
+	}
 	$items = array_values(
 		array_filter(
 			(array) $o['features'],
@@ -293,11 +354,113 @@ function ifo_render_features() {
 									<span class="ifo-features__num"><?php echo esc_html( sprintf( '%03d', $i + 1 ) ); ?></span>
 								<?php endif; ?>
 								<span class="ifo-features__title"><?php echo esc_html( $row['title'] ); ?></span>
+								<?php $kind = $live ? ifo_feature_kind( $row['url'] ) : ''; ?>
+								<?php if ( '' !== $kind ) : ?>
+									<span class="ifo-features__kind"><?php echo esc_html( $kind ); ?></span>
+								<?php endif; ?>
 							</span>
 						</<?php echo $tag; // phpcs:ignore WordPress.Security.EscapeOutput ?>>
 					</li>
 				<?php endforeach; ?>
 			</ol>
+		</div>
+	</section>
+	<?php
+	return ob_get_clean();
+}
+
+/**
+ * Works grid built from the site itself: the books, oldest first, then one
+ * card for each section with the number of items in it.
+ *
+ * @param array $o Options.
+ * @return string
+ */
+function ifo_render_works_auto( $o ) {
+	$books = get_posts(
+		array(
+			'post_type'   => 'ifo_book',
+			'post_parent' => 0,
+			'post_status' => 'publish',
+			'numberposts' => -1,
+		)
+	);
+	if ( ! $books ) {
+		return '';
+	}
+	$years = array();
+	foreach ( $books as $b ) {
+		$y                = (int) get_post_meta( $b->ID, 'ifo_book_year', true );
+		$years[ $b->ID ] = $y > 0 ? $y : PHP_INT_MAX;
+	}
+	usort(
+		$books,
+		static function ( $a, $b ) use ( $years ) {
+			$by_year = $years[ $a->ID ] <=> $years[ $b->ID ];
+			return 0 !== $by_year ? $by_year : $a->menu_order <=> $b->menu_order;
+		}
+	);
+
+	$sections = array(
+		'articles'     => __( 'By and about Al Faruqi', 'ifo' ),
+		'reviews'      => __( 'Reviews of books', 'ifo' ),
+		'in-the-press' => __( 'Press coverage, events and honours', 'ifo' ),
+		'obituary'     => __( 'Tributes to Isma’il and Lois Lamya’ Al Faruqi', 'ifo' ),
+	);
+
+	ob_start();
+	?>
+	<section <?php echo ifo_wrap( 'ifo-features ifo-band' ); // phpcs:ignore WordPress.Security.EscapeOutput ?>>
+		<div class="ifo-shell">
+			<?php if ( $o['features_heading'] ) : ?>
+				<h2 class="ifo-band__title"><?php echo esc_html( $o['features_heading'] ); ?></h2>
+			<?php endif; ?>
+			<h3 class="ifo-features__group"><?php esc_html_e( 'Books', 'ifo' ); ?></h3>
+			<ul class="ifo-features__grid ifo-features__grid--books">
+				<?php
+				foreach ( $books as $b ) :
+					$count = count( ifo_book_chapters( $b->ID ) );
+					$cover = get_the_post_thumbnail( $b, 'medium', array( 'loading' => 'lazy', 'alt' => '' ) );
+					$year  = (int) get_post_meta( $b->ID, 'ifo_book_year', true );
+					$kind  = ifo_book_kind( $b->ID );
+					?>
+					<li class="ifo-features__item">
+						<a class="ifo-features__book" href="<?php echo esc_url( get_permalink( $b ) ); ?>">
+							<span class="ifo-features__cover"><?php echo $cover ? $cover : '<span class="ifo-features__blank" aria-hidden="true">' . esc_html( get_the_title( $b ) ) . '</span>'; // phpcs:ignore WordPress.Security.EscapeOutput ?></span>
+							<span class="ifo-features__title"><?php echo esc_html( get_the_title( $b ) ); ?></span>
+							<span class="ifo-features__kind">
+								<?php
+								echo esc_html(
+									trim(
+										( '' !== $kind ? $kind . ( $year ? ' · ' : '' ) : '' ) . ( $year ? $year : '' )
+										/* translators: %d: number of chapters */
+										. ( $count ? ( $year ? ' · ' : '' ) . sprintf( _n( '%d chapter', '%d chapters', $count, 'ifo' ), $count ) : '' )
+									)
+								);
+								?>
+							</span>
+						</a>
+					</li>
+				<?php endforeach; ?>
+			</ul>
+			<h3 class="ifo-features__group"><?php esc_html_e( 'Writings and tribute', 'ifo' ); ?></h3>
+			<ul class="ifo-features__grid ifo-features__grid--sections">
+				<?php
+				foreach ( $sections as $slug => $desc ) :
+					$term = get_term_by( 'slug', $slug, 'category' );
+					if ( ! $term || is_wp_error( $term ) ) {
+						continue;
+					}
+					?>
+					<li class="ifo-features__item">
+						<a class="ifo-features__section" href="<?php echo esc_url( get_term_link( $term ) ); ?>">
+							<span class="ifo-features__count"><?php echo esc_html( number_format_i18n( (int) $term->count ) ); ?></span>
+							<span class="ifo-features__title"><?php echo esc_html( $term->name ); ?></span>
+							<span class="ifo-features__desc"><?php echo esc_html( $desc ); ?></span>
+						</a>
+					</li>
+				<?php endforeach; ?>
+			</ul>
 		</div>
 	</section>
 	<?php
@@ -445,17 +608,66 @@ add_action(
 	11
 );
 
+add_action(
+	'init',
+	static function () {
+		register_block_type(
+			'ifo/post-source',
+			array(
+				'api_version'           => 3,
+				'title'                 => __( 'IFO Where Published', 'ifo' ),
+				'category'              => 'ifo',
+				'icon'                  => 'media-document',
+				'attributes'            => array( 'part' => array( 'type' => 'string', 'default' => '' ) ),
+				'uses_context'          => array( 'postId', 'postType' ),
+				'supports'              => array( 'html' => false ),
+				'editor_script_handles' => array( 'ifo-editor-blocks' ),
+				'render_callback'       => 'ifo_render_post_source',
+			)
+		);
+	},
+	11
+);
+
+/**
+ * Where and when a piece first appeared, from the "Published in" and "Year"
+ * fields of the Page options box.
+ *
+ * @param array    $attributes Block attributes.
+ * @param string   $content    Content.
+ * @param WP_Block $block      Block.
+ * @return string
+ */
+function ifo_render_post_source( $attributes, $content, $block ) {
+	$id = isset( $block->context['postId'] ) ? (int) $block->context['postId'] : (int) get_the_ID();
+	if ( ! $id ) {
+		return '';
+	}
+	$source = trim( (string) get_post_meta( $id, '_ifo_source', true ) );
+	$year   = trim( (string) get_post_meta( $id, '_ifo_year', true ) );
+	$part = isset( $attributes['part'] ) ? (string) $attributes['part'] : '';
+	if ( 'year' === $part ) {
+		// Date rail of the Obituary timeline: the year only, an empty cell when unknown so the grid keeps its shape.
+		return '<span ' . ifo_wrap( 'ifo-post-source' ) . '>' . esc_html( $year ) . '</span>';
+	}
+	if ( '' === $source && '' === $year ) {
+		return '';
+	}
+	$text = '' !== $source ? '<i>' . esc_html( $source ) . '</i>' . ( '' !== $year ? ', ' . esc_html( $year ) : '' ) : esc_html( $year );
+	return '<span ' . ifo_wrap( 'ifo-post-source' ) . '>' . $text . '</span>';
+}
+
 add_filter(
 	'ifo_editor_blocks',
 	static function ( $list ) {
+		$list[] = array( 'name' => 'ifo/post-source', 'title' => __( 'IFO Where Published', 'ifo' ), 'icon' => 'media-document' );
 		$list[] = array( 'name' => 'ifo/post-author', 'title' => __( 'IFO Post Author', 'ifo' ), 'icon' => 'admin-users' );
 		return $list;
 	}
 );
 
 /**
- * Author line. Uses the guest author saved with the post (Custom Guest
- * Authors fields) when there is one. Posts restored from the content seed
+ * Author line. Uses the guest authors saved with the post when there are any. Posts restored from the content seed
  * have no real author account, so without a guest author they show none;
  * posts written later show their WordPress author.
  *
@@ -469,16 +681,81 @@ function ifo_render_post_author( $attributes, $content, $block ) {
 	if ( ! $id ) {
 		return '';
 	}
-	$guest = 'BS_author_is_guest' === get_post_meta( $id, 'BS_author_type', true );
-	$name  = $guest ? trim( (string) get_post_meta( $id, 'BS_guest_author_name', true ) ) : '';
-	$url   = $guest ? trim( (string) get_post_meta( $id, 'BS_guest_author_url', true ) ) : '';
-	if ( '' === $name && ! get_post_meta( $id, '_ifo_seed', true ) ) {
-		$name = (string) get_the_author_meta( 'display_name', (int) get_post_field( 'post_author', $id ) );
-		$url  = '';
-	}
-	if ( '' === $name ) {
+	$people = ifo_post_people( $id );
+	if ( ! $people ) {
 		return '';
 	}
-	$who = $url ? '<a href="' . esc_url( $url ) . '" rel="author">' . esc_html( $name ) . '</a>' : esc_html( $name );
+	$parts = array();
+	foreach ( $people as $person ) {
+		$parts[] = $person['url'] ? '<a href="' . esc_url( $person['url'] ) . '" rel="author">' . esc_html( $person['name'] ) . '</a>' : esc_html( $person['name'] );
+	}
+	$count = count( $parts );
+	if ( $count > 1 ) {
+		$last = array_pop( $parts );
+		$who  = implode( ', ', $parts ) . ' ' . esc_html__( 'and', 'ifo' ) . ' ' . $last;
+	} else {
+		$who = $parts[0];
+	}
 	return '<span ' . ifo_wrap( 'ifo-post-author' ) . '>' . esc_html__( 'By', 'ifo' ) . ' ' . $who . '</span>';
 }
+
+/*
+ * Articles are listed in two groups: by Al Faruqi, and about him. The two query
+ * blocks of the Articles list carry a class that says which; the field is
+ * "Article is" in Page options (`_ifo_article_kind`, "about"; empty means by).
+ */
+add_filter(
+	'query_loop_block_query_vars',
+	static function ( $query, $block ) {
+		$class = isset( $block->parsed_block['attrs']['className'] ) ? (string) $block->parsed_block['attrs']['className'] : '';
+		$by    = false !== strpos( $class, 'ifo-articles-by' );
+		$about = false !== strpos( $class, 'ifo-articles-about' );
+		if ( ! $by && ! $about ) {
+			return $query;
+		}
+		$query['category_name'] = 'articles';
+		$query['nopaging']      = true;
+		// phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query
+		$query['meta_query'] = $about
+			? array( array( 'key' => '_ifo_article_kind', 'value' => 'about' ) )
+			: array(
+				'relation' => 'OR',
+				array( 'key' => '_ifo_article_kind', 'compare' => 'NOT EXISTS' ),
+				array( 'key' => '_ifo_article_kind', 'value' => 'about', 'compare' => '!=' ),
+			);
+		return $query;
+	},
+	10,
+	2
+);
+
+/*
+ * The Obituary timeline runs by the year each piece was written (the "Year
+ * first published" field), newest first; pieces without a year come last.
+ */
+add_filter(
+	'query_loop_block_query_vars',
+	static function ( $query, $block ) {
+		$class = isset( $block->parsed_block['attrs']['className'] ) ? (string) $block->parsed_block['attrs']['className'] : '';
+		if ( false === strpos( $class, 'ifo-list--obituary' ) ) {
+			return $query;
+		}
+		// phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query
+		$query['meta_query'] = array(
+			'relation' => 'OR',
+			'ifo_year' => array(
+				'key'     => '_ifo_year',
+				'type'    => 'NUMERIC',
+				'compare' => 'EXISTS',
+			),
+			'ifo_none' => array(
+				'key'     => '_ifo_year',
+				'compare' => 'NOT EXISTS',
+			),
+		);
+		$query['orderby']    = array( 'ifo_year' => 'DESC', 'date' => 'DESC' );
+		return $query;
+	},
+	10,
+	2
+);

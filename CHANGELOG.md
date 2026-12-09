@@ -1,57 +1,123 @@
 # Changelog
 
-## 1.12.1 — 2026-12-08
+## 1.15.0 — 2026-12-09
 
-### Fixed
-- *The Ethics of Reason and the Ethics of Life* checked against a scan of al-Faruqi's original typescript (Indiana University Libraries); the text had come from a retyped PDF. Where the two differ, the typescript now decides:
-  - Quotations had been brought into line with the works quoted, chiefly the King James Bible ("pray to thy Father", "give to the poor", "do mortify", "ye mete"); they are back to what al-Faruqi typed. A clause supplied from the Bible that the typescript does not have ("to confound the wise; and God hath chosen the weak things of the world") is removed.
+Brings in the books published on a separate line of work (versions 1.11.0 to 1.12.1 there): *The Ethics of Reason and the Ethics of Life*, *Islam and the Problem of Israel*, *The Hijrah*, the restored transliteration marks in *Al Tawhid*, and the Frost and Kraemer pieces on *Christian Ethics*. Its chapters of *Toward Islamic English* are dropped in favour of the complete book in 1.14.0.
+
+#### Formerly 1.12.1 — 2026-12-08
+
+
+##### Fixed
+- *The Ethics of Reason and the Ethics of Life* checked against a scan of Al Faruqi's original typescript (Indiana University Libraries); the text had come from a retyped PDF. Where the two differ, the typescript now decides:
+  - Quotations had been brought into line with the works quoted, chiefly the King James Bible ("pray to thy Father", "give to the poor", "do mortify", "ye mete"); they are back to what Al Faruqi typed. A clause supplied from the Bible that the typescript does not have ("to confound the wise; and God hath chosen the weak things of the world") is removed.
   - Other repairs the typescript contradicts are undone (e.g. "maintained", not "asserted"; "North or East"; "relaxation of the limits"; "I will repay thus saith the lord"; "whom it can be thankful").
   - Words the retyped PDF dropped or changed are restored ("Oh, no!", "until", "real", "had joined"), with the handwritten corrections in the typescript ("as it does seem", "all these things").
   - "immates" and "SABACHTANI" are listed as misspellings in the typescript itself. The new readings are in `tools/ethics_of_reason/fixes11.py` and `tools/sources/fixes.json`.
 
-## 1.12.0 — 2026-12-08
+#### Formerly 1.12.0 — 2026-12-08
 
-### Added
-- Stanley Brice Frost’s Foreword to *Christian Ethics* (1967) as an article of its own, credited to him as guest author, from the scan of the book (pp. v–vi). It is not part of al-Faruqi’s text, so the book itself leaves it out. The repairs and the one printed misspelling (“befel”) are listed in `tools/sources/fixes.json`, and the unrepaired reading is in `tools/sources/`.
+
+##### Added
+- Stanley Brice Frost’s Foreword to *Christian Ethics* (1967) as an article of its own, credited to him as guest author, from the scan of the book (pp. v–vi). It is not part of Al Faruqi’s text, so the book itself leaves it out. The repairs and the one printed misspelling (“befel”) are listed in `tools/sources/fixes.json`, and the unrepaired reading is in `tools/sources/`.
 - Hendrik Kraemer’s Preface to *Christian Ethics* likewise becomes an article of its own, credited to him, and leaves the book. The book’s chapter files are renumbered from `01-acknowledgements.md`; their entries in `tools/sources/fixes.json` and `tools/christian_ethics/manual_text.json` follow, and the Preface’s repairs are listed under the article.
 - `tools/make_seed.py`: an article added through `posts_add` can carry author meta (a guest author).
 
-### Changed
+##### Changed
 - The *Christian Ethics* book page says the book is now given in full and links to the Foreword and the Preface.
 - A site that already has the book keeps its Preface chapter page; delete it by hand, or start from a fresh install.
 
-### Fixed
+##### Fixed
 - *Christian Ethics*: French and German accents the OCR had lost or misread are restored from the scan (*d’être* for *d’étre* in eleven places, *Brontë’s*, *grossièreté*, *Händel*, *Rivière*, *Willkür*, *d’Étude*), and the printed *Vergegewärtigung* is corrected. The book prints its Arabic terms without marks, so it has none to restore.
 
-## 1.11.0 — 2026-12-08
+#### Formerly 1.11.0 — 2026-12-08
 
-### Added
+
+##### Added
 - *The Hijrah: The Necessity of Its Iqāmat or Vergegenwärtigung* (Islamabad: National Hijra Council, 1985) in full, from a scan of the first edition: its three chapters, with the run-in headings of the second set apart as sections, and the 31 endnotes at the end of the chapter that refers to them. The book page gets an introduction and the cover.
   - The scan's own text layer was merged word by word with a second reading by Tesseract, and every doubtful word checked against the page images. Each repair is listed in `tools/sources/fixes.json`, with the misspellings of the printed book listed apart.
   - `tools/hijrah/` holds the scripts, and `tools/sources/the-hijrah/` the unrepaired text.
 
-### Changed
+##### Changed
 - The transliteration marks printed in *Al Tawhid*, *Islam and the Problem of Israel* and *The Hijrah* (macrons and dots below, as in *Qur’ān*, *Muḥammad*, *ṣalāt*) are restored. The OCR had dropped them. Each is taken from the scan, not supplied from elsewhere, and each change is listed in `tools/sources/fixes.json` under keys ending in “(transliteration)”. `tools/diacritics/` holds the scripts.
 
-## 1.10.0 — 2026-12-07
+## 1.14.0 — 2026-12-09
 
 ### Added
-- *Islam and the Problem of Israel* (London: Islamic Council of Europe, 1980) in full, from the scan of the 2003 edition (Kuala Lumpur: The Other Press): all ten chapters, with their lettered and numbered sections and the book’s one footnote. Chapters IX, *Islam and Judaism*, and X, *Islam and Zionism*, are new to the site. Chapters I–VIII replace the text carried over from the old site, which had lost about three hundred words of Chapter IV and many characters elsewhere.
-  - The scan’s own OCR was checked against a second reading with Tesseract and against the old site’s text, with the page images deciding. Each repair is listed in `tools/sources/fixes.json`, with the misspellings of the printed book listed apart.
-  - `tools/problem_of_israel/` holds the scripts, and `tools/sources/islam-and-the-problem-of-israel/` the unrepaired text.
-  - Chapter titles follow the book’s contents: *Aperçu of Jewish History…*, *The Emancipation and Its Aftermath*, *Zionism: The European Jew’s Counsel of Despair*.
-  - The book page gets an introduction and the cover of the 2003 edition.
+- *Toward Islamic English* is published in full from the 1995 fourth edition: the essay (parts A–B, already on the site), C, the general rules of D, and the three word lists with their Arabic, transliteration and meanings. Misprints in the source are corrected and listed in `tools/sources/fixes.json`. The Arabic script and the diacritics were transcribed from the scan page by page and should be proofread.
+- Glossary tables (`ifo-glossary`) for book chapters, which stack on phones.
+- The *Every Muslim is a Scientist* video shows by default (see 1.13.1 notes).
+
+## 1.13.1 — 2026-12-09
+
+### Added
+- *Toward Islamic English* has its cover (from the 1995 fourth edition) and its first-publication year is corrected to 1982 (the book's own edition page: 1982, 1986, 1988, 1995).
+- Books have a **Type** field. *On Justifying the Good* (1952) and *On Arabism* (1962) are marked **Thesis** on the homepage grid, the Books shelf and the book's details (and sites that already have them show this without any edit).
 
 ### Fixed
-- Chapters created by the content seed can now be replaced by their book file. The seed marks the chapters it writes, and a chapter seeded before this release counts as unedited while its modified date is still the seed’s. A chapter edited on the site is still kept unless “Also replace chapters edited on the site” is ticked.
-- The covers of *On Arabism*, *On Justifying the Good* and *The Ethics of Reason and the Ethics of Life* were missing from the seed’s media list, so a new site created those books without their covers.
+- The *Every Muslim is a Scientist* video was missing: the YouTube link was empty, so only the text showed. The default is now https://www.youtube.com/watch?v=cdRPVHUhdJM, and an empty saved link falls back to it.
+- The hero introduction, the video text and the footer About text are justified (with hyphenation), like the rest of the running text.
+- The footer's About text was squeezed into a narrow column and the footer was inset differently from the rest of the page. It now uses the same margins and gives the About text more room.
+- On tablets the logo sat further in than the text and cards below it; it now lines up with them.
+- On phones and tablets (up to 1100px wide, portrait or landscape) the portrait now comes first, then the name and text (it used to sit below them, or beside them on larger tablets).
+- On wide screens the header and the hero stretched to the window edges while the rest of the page stayed in its 1280px column, so the logo and the hero text sat far to the left of everything below. The header and hero now use the same column, centred, and the hero portrait is capped in width and fades into the background at both sides. Screens up to about 1400px look as before.
 
-## 1.9.0 — 2026-12-07
+## 1.13.0 — 2026-12-09
+
+### Changed
+- The homepage "Al Faruqi's Works & Tribute" grid is built from the site: the six books with their covers, oldest first (year and chapter count under each), then a card for each section (Articles, Reviews, In The Press, Obituary) with the number of items in it. Nothing is typed by hand, and it takes effect on sites that saved their own six cards. Turn off "Build the grid from the site" in IFO Options → Homepage to use the hand-typed items again.
+- The name is spelled Al Faruqi, without a hyphen, in the site's own text.
+
+## 1.12.0 — 2026-12-09
+
+### Changed
+- The section called News (earlier Journal) is now **In The Press** (`/in-the-press/`), for press coverage over the years and for current events and honours, newest first. Items can be backdated to their original date and carry "Published in" and an author like the other sections. The category is renamed once when an administrator opens the dashboard; `/journal/…` and `/news/…` redirect to `/in-the-press/…`. Menu, footer, 404 page, seed and homepage default follow.
+
+## 1.11.0 — 2026-12-09
+
+### Changed
+- Homepage "Works & Tribute" cards now say what they are, read from the content they link to (Book, Chapter · <book>, Article, Review, News, Obituary). The default six cover the site's sections: two books, an article, a review, a news item and a tribute. Sites that saved their own six keep them; the labels still appear.
+- The section called Journal is now **News** (`/news/`), placed next to Obituary in the header and footer menus (Home, Articles, Books, Reviews, News, Obituary). The category is renamed once when an administrator opens the dashboard; `/journal/…` addresses redirect to `/news/…`. The seed and the homepage default link follow.
+- Articles are listed in two groups, "Articles by Isma’il al-Faruqi" and "Articles about al-Faruqi" (field "Article is" in Page options; empty means by him). Seeded as "about": *Islam on Its Own Terms* and *Dr. Isma’il al-Faruqi's approach to “Islamization of Knowledge”*; check the rest.
+- Articles list: a scholarly index with the featured image, title, author, and where and when it appeared ("Published in" and "Year first published" in Page options; shown with the new IFO Where Published block). Seeded for the two articles whose text states it: *Islam and the Tehran Hostages* (The Wall Street Journal, 1979) and *On the Nature of Islamic Da'wah* (International Review of Mission, 1976). Obituary page opens with an "In memoriam" band: the photograph of the grave, with the names and years as carved on the stone (`patterns/obituary-header.php`, `assets/img/memorial.webp`). Obituary list: a timeline with the date on the rail, an optional photograph, title, author and excerpt.
+- Reviews and News lists (`templates/category-*.html`, `patterns/list-*.php`) instead of the shared blog list: no repeated category label, author and date for Articles and Reviews, date first for News, tribute styling for Obituary.
+
+## 1.10.2 — 2026-12-09
+
+### Fixed
+- Switches that are on by default (justified text, hyphenation, guest authors, abstract box, citations, footnotes, unlisted posts, hreflang, Wikipedia previews, search addresses) were saved as off by the one-time import of the old plugins' settings, so they did nothing. Only the options form can now turn a feature off. A one-time repair puts those switches back on; check IFO Options → Typography and the other new tabs afterwards.
+
+## 1.10.1 — 2026-12-08
 
 ### Added
-- *The Ethics of Reason and the Ethics of Life (Kantian and Nietzschean Ethics)*, al-Faruqi's M.A. thesis (Indiana University, May 1949), in full: the list of abbreviations and the two parts on Kant and on Nietzsche, with their 87 footnotes, and the title page as cover.
-  - The PDF is a retyping of the typescript with many misreadings. 748 repairs restore the text from the context and from the works it quotes; each is listed in `tools/sources/fixes.json`, with the misspellings of the thesis itself listed apart. A few passages that cannot be restored with certainty are left as they are.
-  - `tools/ethics_of_reason/` holds the scripts, and `tools/sources/the-ethics-of-reason-and-the-ethics-of-life/` the unrepaired text.
+- Hero: the Arabic name can be shown as calligraphy artwork (transparent; used only while the Arabic name option is unchanged; switch under IFO Options → Front Page). A cut-out portrait is available as "Portrait style: Cut-out"; the smoke portrait stays the default. A portrait chosen in the media field replaces both. The cut-out source is 443 × 538 px, so it looks soft on large screens.
+
+## 1.10.0 — 2026-12-08
+
+The features of twelve plugins now live in the theme, so the plugins can be deactivated and deleted. Settings saved by the old plugins are imported once, and the theme stays out of the way while a plugin is still active, so nothing runs twice. Nothing was run inside a live WordPress during development: test on staging first.
+
+### Added
+- **Guest authors** (Custom Guest Authors): "Author names" field, shown in the byline, author link and structured data. Reads the existing `guest-author` field.
+- **Abstract box** (Abstract Box): `Abstract` block and `[abstract]`, seven styles; old `abstract-box/abstract` blocks keep working. Adds the abstract to the JSON-LD.
+- **Typography** (Auto Justify Content): justified text, hyphenation, drop caps, single-word-line prevention, small caps, old-style figures, hanging quotes, measure. Per-page overrides.
+- **Citations** (CitePress): `[cite]` box with 20 citation styles, copy, six export formats, inline `[cite]`, Google Scholar tags.
+- **Login address** (WPS Hide Login): Security → Login address; the old address and wp-admin answer 404 to visitors. Recovery: `define( 'IFO_LOGIN_SLUG_OFF', true );`.
+- **Contact Form 7**: the theme's own form already existed; `[contact-form-7]` shortcodes now show it. The old forms' fields are not carried over.
+- **End mark** (Endmark), **footnotes** with `((…))` (Footnotes Made Easy; not applied to books), **unlisted posts and pages** (Unlist Posts & Pages), **hreflang** and page language (HrefMaster), **Reorder** under Posts (Reorder Post Within Categories), **Wikipedia previews** (Wikipedia Preview; the Wikimedia script is vendored under the MIT licence).
+- **Last updated** (WP Last Modified Info): a "last updated" line on posts, `[modified]` and `[site-modified]`, a lock that stops saves from changing the date, a date that can be set by hand, an optional `Last-Modified` header. Settings and post fields of the old plugin are carried over once; its shortcode names keep working.
+- **Reading time** (Reading Time WP): line on posts and excerpts, `[reading_time]`, words per minute, picture allowance. **Search addresses** (Pretty Search Permalinks): `/search/word/` instead of `/?s=word`, with a 301 from the old address.
+- A "Page options" box on posts and pages (unlisted, end mark, typography overrides, language, translations).
+- IFO Options tabs: Authors & Posts, Typography, Reading Tools.
+
+### Not carried over
+CitePress analytics, bibliography and its block; HrefMaster bulk editing, CSV, validator, multisite, WooCommerce and Rank Math extras; Abstract Box customizer and colour presets; Auto Justify Google Fonts and Elementor support; Contact Form 7 form builder, mail templates and submissions; Wikipedia Preview editor button; WP Last Modified Info's blocks, e-mail notifications, dashboard widget, bulk edit, admin bar and WooCommerce extras.
+
+## 1.9.0 — 2026-12-08
+
+### Added
+- Branded login screen: the emblem (linked to the site), the theme's colours and fonts, rounded gold-and-cream form card, a short welcome line and `noindex`. A wrong username and a wrong password now give the same message. Switch off under IFO Options → Security → "Branded login page".
+- A WordPress 404 page (`templates/404.html`) with search and links to the main sections.
+- `errors/`: static 403, 404, 500, 502, 503, 504 and maintenance pages with the emblem, an `.htaccess` snippet (error documents, flag-file maintenance mode returning 503 with `Retry-After`) and notes from the December 2026 server logs. Upload to `public_html/errors/`; not part of the theme proper.
+- CI (GitHub Actions): PHP lint on 7.4, 8.1 and 8.3, and PHPCS with WordPress Coding Standards (`composer.json`, `phpcs.xml.dist`).
 
 ## 1.8.0 — 2026-12-07
 

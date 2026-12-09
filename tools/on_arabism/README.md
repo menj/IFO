@@ -1,6 +1,6 @@
 # On Arabism: from the scanned PDF to chapter files
 
-These scripts produced `content/books/on-arabism/` from the scan of al-Faruqi's *On Arabism: ‘Urubah and Religion* (Djambatan, Amsterdam, 1962) at `/wp-content/pdf/books/on-arabism-urubah-and-religion.pdf`. Needs `pdftoppm` (poppler), `tesseract` (English model), `hunspell` with en_GB/en_US dictionaries, and Python 3 with numpy, scipy and Pillow.
+These scripts produced `content/books/on-arabism/` from the scan of Al Faruqi's *On Arabism: ‘Urubah and Religion* (Djambatan, Amsterdam, 1962) at `/wp-content/pdf/books/on-arabism-urubah-and-religion.pdf`. Needs `pdftoppm` (poppler), `tesseract` (English model), `hunspell` with en_GB/en_US dictionaries, and Python 3 with numpy, scipy and Pillow.
 
 They are adapted from `tools/christian_ethics/`. The differences: each PDF page shows two pages of the book, and the notes are printed together at the end of each chapter, not at the foot of the page.
 

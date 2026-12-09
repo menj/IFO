@@ -190,21 +190,18 @@ function ifo_schema_image( $id, $ref ) {
 }
 
 /**
- * Author of a post: its guest author, its WordPress author (posts written
+ * Author of a post: its guest authors, its WordPress author (posts written
  * on this site), or none for posts restored from the old site without one.
  *
  * @param WP_Post $post Post.
  * @return array|null
  */
 function ifo_schema_post_author( $post ) {
-	$guest = 'BS_author_is_guest' === get_post_meta( $post->ID, 'BS_author_type', true );
-	$name  = $guest ? trim( (string) get_post_meta( $post->ID, 'BS_guest_author_name', true ) ) : '';
-	$url   = $guest ? trim( (string) get_post_meta( $post->ID, 'BS_guest_author_url', true ) ) : '';
-	if ( '' === $name && ! get_post_meta( $post->ID, '_ifo_seed', true ) ) {
-		$name = (string) get_the_author_meta( 'display_name', (int) $post->post_author );
-		$url  = '';
+	$list = array();
+	foreach ( ifo_post_people( $post->ID ) as $person ) {
+		$list[] = ifo_schema_person( $person['name'], $person['url'] );
 	}
-	return '' !== $name ? ifo_schema_person( $name, $url ) : null;
+	return $list ? ifo_schema_one_or_many( $list ) : null;
 }
 
 /* --------------------------------------------------------------------------
@@ -324,7 +321,7 @@ function ifo_schema_item_list( $page_id ) {
 	$listed = $wp_query->posts;
 	$total  = (int) $wp_query->found_posts;
 	$per    = max( 1, (int) $wp_query->get( 'posts_per_page' ) );
-	$start  = max( 0, ( (int) get_query_var( 'paged', 1 ) ?: 1 ) - 1 ) * $per;
+	$start  = max( 0, max( 1, (int) get_query_var( 'paged', 1 ) ) - 1 ) * $per;
 	// /books/ shows the shelf: every book, in shelf order, without chapters.
 	if ( is_post_type_archive( 'ifo_book' ) ) {
 		$listed = get_posts(
@@ -428,7 +425,7 @@ function ifo_schema_hero_person() {
 		return null;
 	}
 	$o      = ifo_options();
-	$person = ifo_schema_person( '' !== trim( (string) $o['hero_name'] ) ? $o['hero_name'] : 'Isma’il Raji al-Faruqi' );
+	$person = ifo_schema_person( '' !== trim( (string) $o['hero_name'] ) ? $o['hero_name'] : 'Isma’il Raji Al Faruqi' );
 	if ( '' !== trim( (string) $o['hero_arabic'] ) ) {
 		$person['alternateName'] = $o['hero_arabic'];
 	}
@@ -581,7 +578,7 @@ function ifo_schema_graph() {
 			'@type'       => 'SearchAction',
 			'target'      => array(
 				'@type'       => 'EntryPoint',
-				'urlTemplate' => add_query_arg( 's', '{search_term_string}', $home ),
+				'urlTemplate' => apply_filters( 'ifo_search_url_template', add_query_arg( 's', '{search_term_string}', $home ) ),
 			),
 			'query-input' => 'required name=search_term_string',
 		),

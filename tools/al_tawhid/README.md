@@ -1,6 +1,6 @@
 # Al Tawhid: from the scanned PDF to chapter files
 
-These scripts produced `content/books/al-tawhid/` from the scan of al-Faruqi's *Al Tawhid: Its Implications for Thought and Life* (IIIT, second edition 1992) at `/wp-content/pdf/books/al-tawhid-its-implications-for-thought-and-life.pdf`. Needs `pdftoppm` (poppler), `tesseract` (English model), `hunspell` with en_GB/en_US dictionaries, and Python 3 with numpy, scipy and Pillow.
+These scripts produced `content/books/al-tawhid/` from the scan of Al Faruqi's *Al Tawhid: Its Implications for Thought and Life* (IIIT, second edition 1992) at `/wp-content/pdf/books/al-tawhid-its-implications-for-thought-and-life.pdf`. Needs `pdftoppm` (poppler), `tesseract` (English model), `hunspell` with en_GB/en_US dictionaries, and Python 3 with numpy, scipy and Pillow.
 
 They are adapted from `tools/christian_ethics/`. The difference is the Arabic: most Quranic verses in the notes are printed in Arabic above their English rendering. The Arabic is left out of the site text (owner's instruction), so it is whited out of the page images before the English is read.
 

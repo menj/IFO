@@ -74,46 +74,50 @@ function ifo_colour_presets() {
  * @return array<string,mixed>
  */
 function ifo_option_defaults() {
-	// The six items on the 2024 homepage. Links to items not on the site yet
-	// are shown without a link until the item exists.
+	// Six cards across the site's sections: books, articles, reviews, in the press and
+	// obituary. Each card names what it is from the content it points to.
+	// Links to items not on the site yet are shown without a link.
 	$items = array(
-		array( 'title' => __( 'I. What Is Islamic English?', 'ifo' ), 'url' => '/books/toward-islamic-english/what-is-islamic-english/' ),
-		array( 'title' => __( 'Chapter VIII: Zionism as Politics', 'ifo' ), 'url' => '/books/islam-and-the-problem-of-israel/zionism-as-politics/' ),
-		array( 'title' => __( 'A Comparison of the Islamic and Christian Approaches to Hebrew Scripture', 'ifo' ), 'url' => '/articles/islamic-and-christian-approaches-to-hebrew-scripture/' ),
-		array( 'title' => __( 'The Essence of Islamic Civilization', 'ifo' ), 'url' => '/articles/essence-of-islamic-civilization/' ),
-		array( 'title' => __( 'Prof. John Voll delivers annual Isma’il Faruqi lecture', 'ifo' ), 'url' => '/journal/prof-john-voll-delivers-annual-ismail-faruqi-lecture/' ),
-		array( 'title' => __( 'Chapter VII: Zionism as Religion', 'ifo' ), 'url' => '/books/islam-and-the-problem-of-israel/zionism-as-religion/' ),
+		array( 'title' => __( 'Al Tawhid: Its Implications for Thought and Life', 'ifo' ), 'url' => '/books/al-tawhid/' ),
+		array( 'title' => __( 'Christian Ethics', 'ifo' ), 'url' => '/books/christian-ethics/' ),
+		array( 'title' => __( 'Islam and Human Rights', 'ifo' ), 'url' => '/articles/islam-and-human-rights/' ),
+		array( 'title' => __( 'Review of “Islam and the Problem of Israel”', 'ifo' ), 'url' => '/reviews/review-of-islam-and-the-problem-of-israel/' ),
+		array( 'title' => __( 'Prof. John Voll delivers annual Isma’il Faruqi lecture', 'ifo' ), 'url' => '/in-the-press/prof-john-voll-delivers-annual-ismail-faruqi-lecture/' ),
+		array( 'title' => __( 'Paying tribute to the Faruqis', 'ifo' ), 'url' => '/obituary/paying-tribute-to-the-faruqis/' ),
 	);
 
 	$defaults = array(
 		// General.
 		'header_quote'       => '…for truth wants to be known. It exerts pressure on the knower to share his vision of it with his peers.',
-		'header_quote_cite'  => 'Isma’il R. al-Faruqi',
+		'header_quote_cite'  => 'Isma’il R. Al Faruqi',
 		'logo_id'            => 0,
 		'show_pennant'       => 1,
 		// Hero.
 		'hero_arabic'        => 'إسماعيل راجي الفاروقي',
-		'hero_name'          => 'Isma’il Raji’ al-Faruqi',
-		'hero_text'          => __( 'Isma’il Raji al-Faruqi (January 1, 1921 – May 27, 1986) was a prominent Palestinian-American philosopher, author, and educator who made significant contributions to Islamic and interfaith studies. He authored over 100 articles and 25 books, including the influential “Christian Ethics: A Historical and Systematic Analysis of Its Dominant Ideas,” and established the International Institute of Islamic Thought. Al-Faruqi’s impact on academic discourse and interfaith dialogue was considerable, both during his lifetime and beyond.', 'ifo' ),
+		'hero_name'          => 'Isma’il Raji’ Al Faruqi',
+		'hero_text'          => __( 'Isma’il Raji Al Faruqi (January 1, 1921 – May 27, 1986) was a prominent Palestinian-American philosopher, author, and educator who made significant contributions to Islamic and interfaith studies. He authored over 100 articles and 25 books, including the influential “Christian Ethics: A Historical and Systematic Analysis of Its Dominant Ideas,” and established the International Institute of Islamic Thought. Al Faruqi’s impact on academic discourse and interfaith dialogue was considerable, both during his lifetime and beyond.', 'ifo' ),
 		'hero_button_label'  => __( 'Read More', 'ifo' ),
 		'hero_button_url'    => '/biography/',
 		'portrait_id'        => 0,
+		'hero_arabic_image'  => 1,
+		'hero_portrait'      => 'smoke',
 		// Works grid.
-		'features_heading'   => __( 'Al-Faruqi’s Works & Tribute', 'ifo' ),
+		'features_heading'   => __( 'Al Faruqi’s Works & Tribute', 'ifo' ),
+		'features_auto'      => 1,
 		'features_numbered'  => 1,
 		'features'           => $items,
 		// Video.
 		'video_heading'      => __( 'Every Muslim is a Scientist', 'ifo' ),
-		'video_url'          => '',
-		'video_title'        => 'Every Muslim is a Scientist | Isma’il al-Faruqi',
-		'video_text'         => __( 'This clip is from the documentary “The Book of Signs (Science in the Quran),” based on the work of Dr. Maurice Bucaille and features the insights of almarhum Dr. Isma’il al-Faruqi. Dr. al-Faruqi emphasized Islam’s harmony with science, suggesting that being a Muslim entails being a scientist. Understanding nature fulfils the terms of the Khilafah, allowing Muslims to uncover God’s Laws and glorify Him. This contrasts with the Greeks, who saw nature as hostile. al-Faruqi encouraged scientific inquiry to understand and appreciate God’s creation, highlighting Islam’s connection to science.', 'ifo' ),
+		'video_url'          => 'https://www.youtube.com/watch?v=cdRPVHUhdJM',
+		'video_title'        => 'Every Muslim is a Scientist | Isma’il Al Faruqi',
+		'video_text'         => __( 'This clip is from the documentary “The Book of Signs (Science in the Quran),” based on the work of Dr. Maurice Bucaille and features the insights of almarhum Dr. Isma’il Al Faruqi. Dr. Al Faruqi emphasized Islam’s harmony with science, suggesting that being a Muslim entails being a scientist. Understanding nature fulfils the terms of the Khilafah, allowing Muslims to uncover God’s Laws and glorify Him. This contrasts with the Greeks, who saw nature as hostile. Al Faruqi encouraged scientific inquiry to understand and appreciate God’s creation, highlighting Islam’s connection to science.', 'ifo' ),
 		// Search band.
 		'search_heading'     => __( 'Search Ismail Faruqi Online', 'ifo' ),
-		'search_text'        => __( 'Explore Dr. Isma’il al-Faruqi’s intellectual contributions and discover the depth of his scholarly legacy.', 'ifo' ),
+		'search_text'        => __( 'Explore Dr. Isma’il Al Faruqi’s intellectual contributions and discover the depth of his scholarly legacy.', 'ifo' ),
 		'search_placeholder' => __( 'Keyword Search', 'ifo' ),
 		// Footer.
 		'footer_about_title' => __( 'About Ismail Faruqi Online', 'ifo' ),
-		'footer_about'       => __( 'Ismail Faruqi Online is a dedicated platform celebrating the life, works, and intellectual contributions of the esteemed scholar, Dr. Ismail al-Faruqi. Our mission is to preserve his legacy and promote his teachings on Islam, interfaith dialogue, and Islamic thought. We aim to provide a comprehensive resource for scholars, students, and admirers of Dr. Faruqi, offering a wealth of information, articles, and insights into his profound impact on Islamic studies and interfaith understanding.', 'ifo' ),
+		'footer_about'       => __( 'Ismail Faruqi Online is a dedicated platform celebrating the life, works, and intellectual contributions of the esteemed scholar, Dr. Ismail Al Faruqi. Our mission is to preserve his legacy and promote his teachings on Islam, interfaith dialogue, and Islamic thought. We aim to provide a comprehensive resource for scholars, students, and admirers of Dr. Faruqi, offering a wealth of information, articles, and insights into his profound impact on Islamic studies and interfaith understanding.', 'ifo' ),
 		'footer_email'       => '',
 		'footer_phone'       => '',
 		'footer_contact'     => '',
@@ -129,6 +133,7 @@ function ifo_option_defaults() {
 		'hide_generator'        => 1,
 		'disable_file_edit'     => 1,
 		'block_user_enum'       => 1,
+		'custom_login'          => 1,
 		// Legacy content.
 		'legacy_shortcodes'     => 1,
 		'legacy_video_meta'     => 1,
@@ -159,6 +164,9 @@ function ifo_options() {
 	if ( null === $cache || doing_action( 'update_option_ifo_options' ) ) {
 		$saved = get_option( 'ifo_options', array() );
 		$cache = wp_parse_args( is_array( $saved ) ? $saved : array(), ifo_option_defaults() );
+		if ( '' === trim( (string) $cache['video_url'] ) ) {
+			$cache['video_url'] = ifo_option_defaults()['video_url'];
+		}
 		$cache['colours'] = wp_parse_args( (array) $cache['colours'], ifo_option_defaults()['colours'] );
 	}
 	return $cache;
@@ -179,6 +187,7 @@ function ifo_flag( $key ) {
 		'hide_generator'        => 1,
 		'disable_file_edit'     => 1,
 		'block_user_enum'       => 1,
+		'custom_login'          => 1,
 		'legacy_shortcodes'     => 1,
 		'legacy_video_meta'     => 1,
 		'redirect_news'         => 1,
@@ -276,10 +285,12 @@ function ifo_sanitize_options( $input ) {
 		$out[ $k ] = isset( $in[ $k ] ) ? absint( $in[ $k ] ) : 0;
 	}
 
-	$checks = array( 'show_pennant', 'features_numbered', 'disable_app_passwords', 'disable_xmlrpc', 'hide_generator', 'disable_file_edit', 'block_user_enum', 'legacy_shortcodes', 'legacy_video_meta', 'redirect_news', 'strip_category_base', 'seed_on_activate', 'book_files_auto', 'schema_markup' );
+	$checks = array( 'show_pennant', 'features_auto', 'features_numbered', 'disable_app_passwords', 'disable_xmlrpc', 'hide_generator', 'disable_file_edit', 'block_user_enum', 'custom_login', 'legacy_shortcodes', 'legacy_video_meta', 'redirect_news', 'strip_category_base', 'seed_on_activate', 'book_files_auto', 'schema_markup', 'hero_arabic_image' );
 	foreach ( $checks as $k ) {
 		$out[ $k ] = empty( $in[ $k ] ) ? 0 : 1;
 	}
+
+	$out['hero_portrait'] = isset( $in['hero_portrait'] ) && 'cutout' === $in['hero_portrait'] ? 'cutout' : 'smoke';
 
 	$out['features'] = array();
 	$rows            = isset( $in['features'] ) && is_array( $in['features'] ) ? $in['features'] : array();
@@ -301,5 +312,5 @@ function ifo_sanitize_options( $input ) {
 		$out['colours'][ $role ] = $hex ? $hex : $base[ $role ];
 	}
 
-	return $out;
+	return array_merge( $out, ifo_feature_sanitize( $in ) );
 }

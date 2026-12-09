@@ -19,7 +19,8 @@ function ifo_book_fields() {
 	return array(
 		'ifo_chapter_label'  => array( 'label' => __( 'Chapter label', 'ifo' ), 'help' => __( 'For chapters, e.g. “Chapter VII” or “Appendix”.', 'ifo' ), 'scope' => 'chapter' ),
 		'ifo_book_subtitle'  => array( 'label' => __( 'Subtitle', 'ifo' ), 'help' => '', 'scope' => 'book' ),
-		'ifo_book_authors'   => array( 'label' => __( 'Author(s)', 'ifo' ), 'help' => __( 'Leave empty for Isma’il Raji al-Faruqi.', 'ifo' ), 'scope' => 'book' ),
+		'ifo_book_authors'   => array( 'label' => __( 'Author(s)', 'ifo' ), 'help' => __( 'Leave empty for Isma’il Raji Al Faruqi.', 'ifo' ), 'scope' => 'book' ),
+		'ifo_book_kind'      => array( 'label' => __( 'Type', 'ifo' ), 'help' => __( 'Say “Thesis” for a thesis or dissertation; it is marked on the book’s card and page. Leave empty for an ordinary book.', 'ifo' ), 'scope' => 'book' ),
 		'ifo_book_year'      => array( 'label' => __( 'Year first published', 'ifo' ), 'help' => '', 'scope' => 'book' ),
 		'ifo_book_publisher' => array( 'label' => __( 'Publisher', 'ifo' ), 'help' => __( 'With place, e.g. “Islamic Council of Europe, London”.', 'ifo' ), 'scope' => 'book' ),
 		'ifo_book_isbn'      => array( 'label' => __( 'ISBN', 'ifo' ), 'help' => '', 'scope' => 'book' ),
@@ -47,7 +48,7 @@ add_action(
 					'not_found'          => __( 'No books found.', 'ifo' ),
 					'menu_name'          => __( 'Books', 'ifo' ),
 				),
-				'description'     => __( 'Books by Isma’il Raji al-Faruqi. A top-level item is a book; set a book as Parent to make an item one of its chapters.', 'ifo' ),
+				'description'     => __( 'Books by Isma’il Raji Al Faruqi. A top-level item is a book; set a book as Parent to make an item one of its chapters.', 'ifo' ),
 				'public'          => true,
 				'hierarchical'    => true,
 				'show_in_rest'    => true,
@@ -219,7 +220,7 @@ function ifo_book_chapters( $book_id ) {
  */
 function ifo_book_authors( $book_id ) {
 	$a = trim( (string) get_post_meta( $book_id, 'ifo_book_authors', true ) );
-	return '' !== $a ? $a : __( 'Isma’il Raji al-Faruqi', 'ifo' );
+	return '' !== $a ? $a : __( 'Isma’il Raji Al Faruqi', 'ifo' );
 }
 
 /**
@@ -307,6 +308,10 @@ function ifo_render_book_header( $attributes, $content, $block ) {
 	$crumb   .= '</nav>';
 	$chapters = ifo_book_chapters( $post->ID );
 	$rows     = array( array( __( 'Author', 'ifo' ), ifo_book_authors( $post->ID ) ) );
+	$kind = ifo_book_kind( $post->ID );
+	if ( '' !== $kind ) {
+		$rows[] = array( __( 'Type', 'ifo' ), $kind );
+	}
 	foreach ( array( 'ifo_book_year' => __( 'First published', 'ifo' ), 'ifo_book_publisher' => __( 'Publisher', 'ifo' ), 'ifo_book_isbn' => __( 'ISBN', 'ifo' ) ) as $key => $label ) {
 		$v = trim( (string) get_post_meta( $post->ID, $key, true ) );
 		if ( '' !== $v ) {
@@ -438,6 +443,21 @@ function ifo_render_book_nav( $attributes, $content, $block ) {
 }
 
 /**
+ * What kind of work a book is, if it is not an ordinary book. Two early works
+ * are theses; a Type set on the book takes precedence.
+ *
+ * @param int $book_id Book ID.
+ * @return string
+ */
+function ifo_book_kind( $book_id ) {
+	$kind = trim( (string) get_post_meta( $book_id, 'ifo_book_kind', true ) );
+	if ( '' === $kind && in_array( get_post_field( 'post_name', $book_id ), array( 'on-justifying-the-good', 'on-arabism' ), true ) ) {
+		$kind = __( 'Thesis', 'ifo' );
+	}
+	return $kind;
+}
+
+/**
  * Shelf of books (top-level items) for /books/.
  *
  * @return string
@@ -459,6 +479,8 @@ function ifo_render_book_shelf() {
 	foreach ( $books as $b ) {
 		$cover = get_the_post_thumbnail( $b, 'medium', array( 'loading' => 'lazy' ) );
 		$year  = (string) get_post_meta( $b->ID, 'ifo_book_year', true );
+		$kind  = ifo_book_kind( $b->ID );
+		$year  = '' !== $kind ? $kind . ( '' !== $year ? ' · ' . $year : '' ) : $year;
 		$count = count( ifo_book_chapters( $b->ID ) );
 		$pdf   = trim( (string) get_post_meta( $b->ID, 'ifo_book_pdf', true ) );
 		$out  .= '<li class="ifo-shelf__item"><a href="' . esc_url( get_permalink( $b ) ) . '">'

@@ -385,7 +385,7 @@ function ifo_seed_item( $type, $item, $ctx, &$report ) {
 	// Former slugs: WordPress and the theme's 404 fallback redirect them here.
 	foreach ( isset( $item['old_slugs'] ) ? (array) $item['old_slugs'] : array() as $old ) {
 		$old = sanitize_title( $old );
-		if ( '' !== $old && $old !== $slug && ! in_array( $old, (array) get_post_meta( $id, '_wp_old_slug' ), true ) ) {
+		if ( '' !== $old && $old !== $slug && ! in_array( $old, (array) get_post_meta( $id, '_wp_old_slug', false ), true ) ) {
 			add_post_meta( $id, '_wp_old_slug', $old );
 		}
 	}
@@ -422,7 +422,11 @@ function ifo_seed_item( $type, $item, $ctx, &$report ) {
 /**
  * Import the seed.
  *
- * @param array $args { @type bool $overwrite Replace items that already exist. }
+ * @param array $args {
+ *     Options.
+ *
+ *     @type bool $overwrite Replace items that already exist.
+ * }
  * @return array{created:int,updated:int,skipped:int,categories:int,errors:string[],time:string}
  */
 function ifo_seed_import( $args = array() ) {
@@ -535,7 +539,7 @@ function ifo_seed_import( $args = array() ) {
 	// Books: the book first, then its chapters as children in order.
 	foreach ( (array) $seed['books'] as $book ) {
 		$fields = array();
-		foreach ( array( 'subtitle', 'authors', 'year', 'publisher', 'isbn', 'source', 'pdf' ) as $f ) {
+		foreach ( array( 'subtitle', 'authors', 'kind', 'year', 'publisher', 'isbn', 'source', 'pdf' ) as $f ) {
 			if ( ! empty( $book[ $f ] ) ) {
 				$fields[ 'ifo_book_' . $f ] = (string) $book[ $f ];
 			}

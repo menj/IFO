@@ -195,6 +195,8 @@ body,
 	box-sizing: border-box;
 	display: flex;
 	justify-content: flex-end;
+	margin-inline: auto;
+	max-width: calc(var(--ifo-shell) + 2 * var(--ifo-gutter));
 	min-height: clamp(84px, 11.3vw, 162px);
 	padding-inline: var(--ifo-gutter);
 	position: relative;
@@ -389,10 +391,12 @@ body,
 	bottom: 0;
 	mix-blend-mode: multiply;
 	position: absolute;
-	right: 0;
+	right: max(0px, calc((100% - var(--ifo-shell) - 2 * var(--ifo-gutter)) / 2));
 	top: 0;
-	width: 63.5%;
+	width: min(63.5%, 920px);
 	z-index: -1;
+	-webkit-mask-image: linear-gradient(90deg, transparent 0, #000 24%, #000 93%, transparent 100%);
+	mask-image: linear-gradient(90deg, transparent 0, #000 24%, #000 93%, transparent 100%);
 }
 
 .ifo-hero__portrait img {
@@ -405,7 +409,9 @@ body,
 
 .ifo-hero__inner {
 	box-sizing: border-box;
-	padding: clamp(5.5rem, 9vw, 9rem) var(--ifo-gutter) clamp(3rem, 6vw, 5.5rem) clamp(1.25rem, 4.2vw, 4rem);
+	margin-inline: auto;
+	max-width: calc(var(--ifo-shell) + 2 * var(--ifo-gutter));
+	padding: clamp(5.5rem, 9vw, 9rem) var(--ifo-gutter) clamp(3rem, 6vw, 5.5rem) var(--ifo-gutter);
 }
 
 .ifo-hero__text {
@@ -425,6 +431,30 @@ body,
 	font-weight: 500;
 	line-height: 1.25;
 	padding-bottom: 0.05em;
+}
+
+.ifo-hero__arabic--image {
+	line-height: 0;
+	margin: 0;
+	padding: 0;
+}
+
+.ifo-hero__arabic--image img {
+	display: block;
+	height: auto;
+	margin-inline: auto;
+	width: clamp(15rem, 28vw, 27rem);
+}
+
+/* The cut-out stands on the bottom edge, to the right of the text. */
+.ifo-hero__portrait--cutout {
+	mix-blend-mode: normal;
+	width: min(46%, 640px);
+}
+
+.ifo-hero__portrait--cutout img {
+	object-fit: contain;
+	object-position: right bottom;
 }
 
 .ifo-hero__name {
@@ -449,7 +479,7 @@ body,
 	font-weight: 500;
 	line-height: 1.5;
 	margin-top: clamp(1rem, 2vw, 1.75rem) !important;
-	max-width: min(46em, 47vw);
+	max-width: min(38em, 47vw);
 }
 
 .ifo-hero__cta {
@@ -878,10 +908,10 @@ a.ifo-features__card:hover .ifo-features__icon img {
 	box-sizing: border-box;
 	display: grid;
 	gap: 2.5rem clamp(1.5rem, 3vw, 3rem);
-	grid-template-columns: minmax(0, 0.85fr) minmax(0, 1fr) minmax(0, 1.55fr) minmax(0, 1fr);
+	grid-template-columns: minmax(0, 0.75fr) minmax(0, 0.8fr) minmax(0, 2.1fr) minmax(0, 0.85fr);
 	margin-inline: auto;
 	max-width: calc(var(--ifo-shell) + 2 * var(--ifo-gutter));
-	padding-inline: clamp(1.25rem, 6.8vw, 6.5rem) var(--ifo-gutter);
+	padding-inline: var(--ifo-gutter);
 }
 
 .ifo-footer__grid > *,
@@ -1751,7 +1781,7 @@ a.ifo-features__card:hover .ifo-features__icon img {
 	}
 
 	.ifo-hero__inner {
-		padding-top: clamp(4.5rem, 16vw, 7rem);
+		padding-top: clamp(0.5rem, 3vw, 1.5rem);
 		padding-right: var(--ifo-gutter);
 	}
 
@@ -1768,10 +1798,11 @@ a.ifo-features__card:hover .ifo-features__icon img {
 		padding-left: 0;
 	}
 
+	/* On small screens the portrait comes first, then the name and text. */
 	.ifo-hero__portrait {
-		margin-left: auto;
-		margin-top: -4rem;
-		order: 2;
+		margin-inline: auto;
+		margin-top: clamp(1rem, 4vw, 2rem);
+		order: -1;
 		position: relative;
 		width: min(100%, 640px);
 		z-index: -1;
@@ -1779,6 +1810,17 @@ a.ifo-features__card:hover .ifo-features__icon img {
 
 	.ifo-hero__portrait img {
 		height: auto;
+	}
+
+	.ifo-hero__portrait--cutout {
+		width: min(78%, 420px);
+	}
+
+	.ifo-hero__portrait {
+		-webkit-mask-image: linear-gradient(180deg, #000 80%, transparent 100%), linear-gradient(90deg, transparent 0, #000 12%, #000 88%, transparent 100%);
+		-webkit-mask-composite: source-in;
+		mask-image: linear-gradient(180deg, #000 80%, transparent 100%), linear-gradient(90deg, transparent 0, #000 12%, #000 88%, transparent 100%);
+		mask-composite: intersect;
 	}
 
 	.ifo-search__row {
@@ -1829,5 +1871,193 @@ a.ifo-features__card:hover .ifo-features__icon img {
 	.ifo-front *,
 	.ifo-footer * {
 		transition: none !important;
+	}
+}
+
+/* 404 page: section links under the search box. */
+.ifo-notfound__links {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5rem 1.5rem;
+	margin: 2rem 0 0;
+	padding: 0;
+	list-style: none;
+}
+
+/* Category lists: each section reads as what it holds. */
+.ifo-list__meta { color: color-mix(in srgb, var(--ifo-ink) 65%, var(--ifo-cream)); font-size: 0.85rem; gap: 0.25rem 1rem; }
+.ifo-list__meta .ifo-list__date { margin: 0; }
+.ifo-list--press .ifo-list__date { color: var(--ifo-bronze); font-size: 0.75rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; }
+.ifo-list--press .ifo-list__title { font-size: clamp(1.15rem, 1.8vw, 1.45rem); }
+
+/* Homepage cards say what they are. */
+.ifo-features__kind { display: block; margin-top: 0.35rem; color: var(--ifo-gold-light); font-size: 0.7rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; }
+
+/* Articles: a scholarly index with a picture, title, author and where it appeared. */
+.ifo-list__item--article { align-items: flex-start; display: grid; gap: 1.25rem; grid-template-columns: 96px minmax(0, 1fr); }
+.ifo-list__item--article > * + * { margin-block-start: 0; }
+.ifo-list__thumb { margin: 0; }
+.ifo-list__thumb img { border-radius: 6px; display: block; height: 128px; object-fit: cover; width: 96px; }
+.ifo-list__body > * + * { margin-block-start: 0.4rem; }
+.ifo-post-source i { font-style: italic; }
+.ifo-list__meta .ifo-post-author + .ifo-post-source::before { content: '·'; margin-inline: 0.5rem 0.25rem; }
+@media (max-width: 600px) { .ifo-list__item--article { grid-template-columns: 72px minmax(0, 1fr); } .ifo-list__thumb img { height: 96px; width: 72px; } }
+
+/* Obituary: a timeline, date on the rail, the tribute beside it. */
+.ifo-list__item--timeline { border-bottom: 0; display: grid; gap: 0 1.5rem; grid-template-columns: 9.5rem minmax(0, 1fr); padding-block: 0 1.75rem; }
+.ifo-list__item--timeline > * + * { margin-block-start: 0; }
+.ifo-list__rail { border-inline-end: 2px solid var(--ifo-gold); color: var(--ifo-bronze); font-weight: 600; margin: 0; padding-inline-end: 1.25rem; position: relative; text-align: right; }
+.ifo-list__rail::after { background: var(--ifo-gold); border-radius: 50%; content: ''; height: 12px; position: absolute; right: -7px; top: 0.35em; width: 12px; }
+.ifo-list__photo { margin: 0 0 0.75rem; }
+.ifo-list__photo img { border-radius: 8px; display: block; height: auto; max-width: 320px; width: 100%; }
+@media (max-width: 600px) { .ifo-list__item--timeline { grid-template-columns: 1fr; } .ifo-list__rail { border: 0; text-align: left; } .ifo-list__rail::after { display: none; } }
+
+.ifo-list__section { font-family: var(--wp--preset--font-family--marcellus); font-size: clamp(1.2rem, 2vw, 1.6rem); font-weight: 400; margin: clamp(2rem, 4vw, 3rem) 0 0; padding-bottom: 0.4rem; border-bottom: 2px solid var(--ifo-gold); }
+
+/* Obituary: in memoriam band with the grave. */
+.ifo-memorial { align-items: center; background: var(--ifo-midnight); border-radius: 16px; color: #fff; display: grid; gap: clamp(1.25rem, 3vw, 2.5rem); grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); margin-block: 0 clamp(1.5rem, 3vw, 2.5rem); overflow: hidden; padding: 0; }
+.ifo-memorial > * + * { margin-block-start: 0; }
+.ifo-memorial__photo { margin: 0; }
+.ifo-memorial__photo img { display: block; height: 100%; max-height: 360px; object-fit: cover; width: 100%; }
+.ifo-memorial__text { padding: clamp(1.25rem, 3vw, 2.5rem) clamp(1.25rem, 3vw, 2.5rem) clamp(1.25rem, 3vw, 2.5rem) 0; }
+.ifo-memorial__kicker { color: var(--ifo-gold-light); font-size: 0.75rem; font-weight: 600; letter-spacing: 0.16em; margin: 0 0 0.75rem; text-transform: uppercase; }
+.ifo-memorial__names { font-family: var(--wp--preset--font-family--marcellus); font-size: clamp(1.15rem, 2vw, 1.6rem); line-height: 1.3; margin: 0 0 0.6rem; }
+.ifo-memorial__names span { color: var(--ifo-gold-light); display: block; font-family: var(--wp--preset--font-family--montserrat); font-size: 0.8em; letter-spacing: 0.08em; }
+@media (max-width: 700px) { .ifo-memorial { grid-template-columns: 1fr; } .ifo-memorial__text { padding: 0 1.25rem 1.5rem; } }
+
+
+/* Works grid built from the site: books with covers, then the sections. */
+.ifo-features__group { color: var(--ifo-gold-light); font-size: 0.8rem; font-weight: 600; letter-spacing: 0.16em; margin: clamp(1.5rem, 3vw, 2.25rem) 0 0; text-align: center; text-transform: uppercase; }
+.ifo-features__group + .ifo-features__grid { margin-top: 1rem; }
+.ifo-features__grid--books { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.ifo-features__grid--sections { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.ifo-features__book, .ifo-features__section { color: #fff; display: flex; flex-direction: column; gap: 0.5rem; text-decoration: none; }
+.ifo-features__cover { display: block; }
+.ifo-features__cover img, .ifo-features__blank { aspect-ratio: 2 / 3; border-radius: 6px; box-shadow: 0 8px 18px rgb(0 0 0 / 0.45); display: block; height: auto; object-fit: cover; width: 100%; }
+.ifo-features__blank { align-items: center; background: linear-gradient(160deg, #1f2c58, #101a3c); border: 1px solid var(--ifo-gold-light); box-sizing: border-box; color: var(--ifo-gold-light); display: flex; font-family: Georgia, serif; justify-content: center; padding: 0.6rem; text-align: center; }
+.ifo-features__book .ifo-features__title { font-size: 0.9rem; }
+.ifo-features__book .ifo-features__kind { margin-top: 0; }
+.ifo-features__section { box-sizing: border-box; height: 100%; border: 1px solid color-mix(in srgb, var(--ifo-gold-light) 25%, transparent); border-radius: 14px; padding: 1.25rem; }
+.ifo-features__count { color: var(--ifo-gold-light); font-family: Georgia, serif; font-size: 2.4rem; line-height: 1; }
+.ifo-features__desc { color: #cdd5ea; font-size: 0.85rem; line-height: 1.4; }
+a.ifo-features__book:hover .ifo-features__title, a.ifo-features__section:hover .ifo-features__title { color: var(--ifo-gold-light); }
+@media (max-width: 1100px) { .ifo-features__grid--books { grid-template-columns: repeat(3, minmax(0, 1fr)); } .ifo-features__grid--sections { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 599px) { .ifo-features__grid--books { grid-template-columns: repeat(2, minmax(0, 1fr)); } .ifo-features__grid--sections { grid-template-columns: minmax(0, 1fr); } }
+
+/* Tablets, portrait and landscape: the photo always comes first, then the name and text. */
+@media (max-width: 1100px) {
+	.ifo-hero {
+		display: flex;
+		flex-direction: column;
+		min-height: 0;
+	}
+
+	.ifo-hero__portrait {
+		-webkit-mask-image: linear-gradient(180deg, #000 80%, transparent 100%), linear-gradient(90deg, transparent 0, #000 12%, #000 88%, transparent 100%);
+		-webkit-mask-composite: source-in;
+		mask-image: linear-gradient(180deg, #000 80%, transparent 100%), linear-gradient(90deg, transparent 0, #000 12%, #000 88%, transparent 100%);
+		mask-composite: intersect;
+		margin-inline: auto;
+		margin-top: clamp(1rem, 4vw, 2rem);
+		order: -1;
+		position: relative;
+		right: auto;
+		width: min(100%, 640px);
+		z-index: -1;
+	}
+
+	.ifo-hero__portrait img {
+		height: auto;
+	}
+
+	.ifo-hero__portrait--cutout {
+		width: min(78%, 420px);
+	}
+
+	.ifo-hero__inner {
+		padding-top: clamp(0.5rem, 3vw, 1.5rem);
+		width: 100%;
+	}
+
+	.ifo-hero__text,
+	.ifo-hero__intro {
+		max-width: 46em;
+	}
+
+	.ifo-hero__cta {
+		margin-top: 1.5rem !important;
+		padding-left: 0;
+	}
+}
+
+/* Tablets: the logo lines up with the text and cards below it. */
+@media (max-width: 1100px) {
+	.ifo-brand {
+		left: var(--ifo-gutter);
+	}
+}
+
+/* Running text is justified; hyphenation keeps narrow columns from opening gaps. */
+.ifo-contact__list li > span,
+.ifo-hero__intro,
+.ifo-video__text p {
+	hyphens: auto;
+	text-align: justify;
+	text-justify: inter-word;
+}
+
+.ifo-contact__list li > span:has(a) {
+	text-align: start;
+}
+
+/* Book glossaries: Arabic, transliteration and meaning in three columns. */
+.ifo-glossary {
+	border-collapse: collapse;
+	margin: 1.25rem 0 2rem;
+	width: 100%;
+}
+
+.ifo-glossary td {
+	border-bottom: 1px solid var(--ifo-line);
+	padding: 0.7em 0.9em;
+	vertical-align: top;
+}
+
+.ifo-glossary td:first-child {
+	font-size: 1.15em;
+	text-align: right;
+	white-space: nowrap;
+	width: 14%;
+}
+
+.ifo-glossary td:nth-child(2) {
+	font-weight: 600;
+	width: 30%;
+}
+
+.ifo-glossary--letters td {
+	text-align: center;
+	width: auto;
+}
+
+@media (max-width: 599px) {
+	.ifo-glossary,
+	.ifo-glossary tbody,
+	.ifo-glossary tr,
+	.ifo-glossary td {
+		display: block;
+	}
+
+	.ifo-glossary:not(.ifo-glossary--letters) tr {
+		border-bottom: 1px solid var(--ifo-line);
+		padding: 0.6em 0;
+	}
+
+	.ifo-glossary:not(.ifo-glossary--letters) td {
+		border: 0;
+		padding: 0.15em 0;
+		text-align: start;
+		white-space: normal;
+		width: auto;
 	}
 }

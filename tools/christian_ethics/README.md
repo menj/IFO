@@ -1,6 +1,6 @@
 # Christian Ethics: from the scanned PDF to chapter files
 
-These scripts produced `content/books/christian-ethics/` from the scan of al-Faruqi's *Christian Ethics* (1967) at `/wp-content/pdf/books/christian-ethics-historical-and-systematic-analysis-of-its-dominant-ideas.pdf`. Needs `pdftoppm` (poppler), `tesseract`, and Python 3 with numpy, scipy and Pillow.
+These scripts produced `content/books/christian-ethics/` from the scan of Al Faruqi's *Christian Ethics* (1967) at `/wp-content/pdf/books/christian-ethics-historical-and-systematic-analysis-of-its-dominant-ideas.pdf`. Needs `pdftoppm` (poppler), `tesseract`, and Python 3 with numpy, scipy and Pillow.
 
 ## Steps
 

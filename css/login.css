@@ -1,0 +1,237 @@
+/*
+ * Login screen (wp-login.php). Loaded after core's login stylesheet.
+ * Colours arrive as --ifo-* custom properties from inc/login.php; the
+ * fallbacks below are the classic scheme.
+ */
+@font-face {
+	font-family: "Marcellus";
+	src: url("../assets/fonts/marcellus-latin-400-normal.woff2") format("woff2");
+	font-weight: 400;
+	font-display: swap;
+}
+
+@font-face {
+	font-family: "Montserrat";
+	src: url("../assets/fonts/montserrat-latin-wght-normal.woff2") format("woff2");
+	font-weight: 100 900;
+	font-display: swap;
+}
+
+body.login {
+	--c-cream: var(--ifo-cream, #fdf5e0);
+	--c-ink: var(--ifo-ink, #1c2142);
+	--c-gold: var(--ifo-gold, #c5974b);
+	--c-bronze: var(--ifo-bronze, #9e6d2f);
+	--c-gold-light: var(--ifo-gold-light, #e3c48a);
+	--c-midnight: var(--ifo-midnight, #0c112e);
+	--c-navy: var(--ifo-navy, #151d46);
+	--c-royal: var(--ifo-royal, #252f61);
+	--c-line: var(--ifo-line, #e4e2e8);
+	--c-gold-grad: linear-gradient(100deg, var(--c-gold-light) 0%, var(--c-gold) 42%, var(--c-bronze) 100%);
+
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	min-height: 100vh;
+	padding: 2rem 1rem;
+	color: var(--c-cream);
+	font-family: Montserrat, "Helvetica Neue", Arial, sans-serif;
+	background:
+		linear-gradient(180deg, rgba(12, 17, 46, 0.78) 0%, rgba(12, 17, 46, 0.9) 100%),
+		var(--ifo-img-lights, none) center top / cover no-repeat,
+		radial-gradient(ellipse at 50% 0%, var(--c-royal) 0%, var(--c-navy) 45%, var(--c-midnight) 100%);
+	background-color: var(--c-midnight);
+}
+
+/* Faint girih pattern over the whole screen. */
+body.login::before {
+	content: "";
+	position: fixed;
+	inset: 0;
+	z-index: 0;
+	pointer-events: none;
+	opacity: 0.07;
+	background: var(--c-gold-light);
+	-webkit-mask: var(--ifo-img-girih, none) center / 140px auto repeat;
+	mask: var(--ifo-img-girih, none) center / 140px auto repeat;
+}
+
+.login #login {
+	position: relative;
+	z-index: 1;
+	width: 100%;
+	max-width: 22rem;
+	margin: 0;
+	padding: 0;
+}
+
+/* Emblem. */
+.login h1 { margin: 0 0 1.25rem; }
+
+.login h1 a {
+	display: block;
+	width: 11rem;
+	height: 11rem;
+	margin: 0 auto;
+	background: var(--ifo-login-logo, none) center / contain no-repeat;
+	filter: drop-shadow(0 0.75rem 1.5rem rgba(0, 0, 0, 0.45));
+	transition: transform 0.2s ease;
+}
+
+.login h1 a:hover,
+.login h1 a:focus-visible { transform: scale(1.03); }
+
+.login h1 a:focus-visible { outline: 3px solid var(--c-gold-light); outline-offset: 4px; border-radius: 50%; box-shadow: none; }
+
+.ifo-login-welcome {
+	margin: 0 0 1rem;
+	text-align: center;
+	color: var(--c-gold-light);
+	font: 400 1.05rem/1.4 Marcellus, Georgia, serif;
+	letter-spacing: 0.08em;
+}
+
+/* Form card. */
+.login form {
+	margin: 0;
+	padding: 1.75rem 1.5rem 1.5rem;
+	color: var(--c-ink);
+	background: var(--c-cream);
+	border: 0;
+	border-top: 4px solid var(--c-gold);
+	border-radius: 18px;
+	box-shadow: 0 1.5rem 3rem rgba(0, 0, 0, 0.4);
+}
+
+.login form label {
+	color: var(--c-ink);
+	font-size: 0.8rem;
+	font-weight: 600;
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+}
+
+.login form .input,
+.login input[type="text"],
+.login input[type="password"],
+.login input[type="email"] {
+	width: 100%;
+	margin: 0.35rem 0 1rem;
+	padding: 0.6rem 0.75rem;
+	color: var(--c-ink);
+	font: inherit;
+	font-size: 1rem;
+	background: #fff;
+	border: 1px solid var(--c-gold);
+	border-radius: 10px;
+	box-shadow: none;
+}
+
+.login form .input:focus,
+.login input[type="text"]:focus,
+.login input[type="password"]:focus,
+.login input[type="email"]:focus {
+	border-color: var(--c-royal);
+	outline: 2px solid var(--c-royal);
+	outline-offset: 1px;
+	box-shadow: none;
+}
+
+.login .button.wp-hide-pw { color: var(--c-bronze); }
+.login .button.wp-hide-pw:focus { border-color: var(--c-royal); box-shadow: none; outline: 2px solid var(--c-royal); }
+
+.login form .forgetmenot { margin: 0.25rem 0 0; font-size: 0.85rem; }
+.login form .forgetmenot label { text-transform: none; font-weight: 400; letter-spacing: 0; }
+.login input[type="checkbox"] { border-color: var(--c-gold); }
+.login input[type="checkbox"]:checked::before { content: "\2713"; margin: -0.1rem 0 0 -0.02rem; color: var(--c-royal); }
+
+/* Submit button: the same gold gradient as the site's buttons. */
+.login .button-primary,
+.login .button-primary:visited {
+	float: none;
+	width: 100%;
+	margin-top: 1.25rem;
+	padding: 0.45rem 1rem;
+	color: var(--c-midnight);
+	font: inherit;
+	font-weight: 700;
+	letter-spacing: 0.06em;
+	text-shadow: none;
+	text-transform: uppercase;
+	background: var(--c-gold-grad);
+	border: 0;
+	border-radius: 10px;
+	box-shadow: none;
+}
+
+.login .button-primary:hover,
+.login .button-primary:focus {
+	color: var(--c-midnight);
+	filter: brightness(1.08);
+	background: var(--c-gold-grad);
+	box-shadow: none;
+}
+
+.login .button-primary:focus-visible { outline: 3px solid var(--c-royal); outline-offset: 2px; }
+.login form .submit { margin: 0; }
+.login form .submit::after { content: none; }
+
+/* Messages. */
+.login .message,
+.login .notice,
+.login .success,
+.login #login_error {
+	margin: 0 0 1rem;
+	color: var(--c-ink);
+	background: var(--c-cream);
+	border: 0;
+	border-left: 4px solid var(--c-gold);
+	border-radius: 10px;
+	box-shadow: 0 0.5rem 1.5rem rgba(0, 0, 0, 0.3);
+}
+
+.login #login_error { border-left-color: #b3261e; }
+.login .message a,
+.login #login_error a { color: var(--c-royal); }
+
+/* Links under the form. */
+.login #nav,
+.login #backtoblog {
+	margin: 1.25rem 0 0;
+	padding: 0;
+	text-align: center;
+	font-size: 0.85rem;
+}
+
+.login #backtoblog { margin-top: 0.5rem; }
+
+.login #nav a,
+.login #backtoblog a {
+	color: var(--c-gold-light);
+	text-decoration: none;
+	border-bottom: 1px solid transparent;
+}
+
+.login #nav a:hover,
+.login #backtoblog a:hover,
+.login #nav a:focus-visible,
+.login #backtoblog a:focus-visible {
+	color: #fff;
+	border-bottom-color: var(--c-gold);
+	box-shadow: none;
+}
+
+.login .privacy-policy-page-link { margin: 1rem 0 0; text-align: center; }
+.login .privacy-policy-page-link a { color: var(--c-gold-light); }
+
+.language-switcher { position: relative; z-index: 1; }
+
+@media (max-width: 30rem) {
+	body.login { justify-content: flex-start; padding-top: 1.5rem; }
+	.login h1 a { width: 8.5rem; height: 8.5rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.login h1 a { transition: none; }
+}

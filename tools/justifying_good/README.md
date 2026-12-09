@@ -1,6 +1,6 @@
 # On Justifying the Good: from the scanned typescript to chapter files
 
-These scripts produced `content/books/on-justifying-the-good/` from the microfilm copy of al-Faruqi's Ph.D. dissertation, *On Justifying the Good* (Indiana University, 1952): a typescript of 348 PDF pages with footnotes at the foot of each page, numbered from 1 on each page. Needs `pdftoppm` and `pdftotext` (poppler), `tesseract` (English model), `hunspell` with en_GB/en_US dictionaries, and Python 3 with numpy, scipy and Pillow.
+These scripts produced `content/books/on-justifying-the-good/` from the microfilm copy of Al Faruqi's Ph.D. dissertation, *On Justifying the Good* (Indiana University, 1952): a typescript of 348 PDF pages with footnotes at the foot of each page, numbered from 1 on each page. Needs `pdftoppm` and `pdftotext` (poppler), `tesseract` (English model), `hunspell` with en_GB/en_US dictionaries, and Python 3 with numpy, scipy and Pillow.
 
 The PDF carries a text layer of its own from the microfilm vendor. Tesseract reads the typescript better on the whole, but the two disagree often enough that each Tesseract word is checked against the text layer and the better reading kept. The vendor's line at the foot of every page ("Reproduced with permission of the copyright owner…") is dropped.
 
