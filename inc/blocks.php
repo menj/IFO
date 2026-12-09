@@ -422,6 +422,7 @@ function ifo_render_works_auto( $o ) {
 					$count = count( ifo_book_chapters( $b->ID ) );
 					$cover = get_the_post_thumbnail( $b, 'medium', array( 'loading' => 'lazy', 'alt' => '' ) );
 					$year  = (int) get_post_meta( $b->ID, 'ifo_book_year', true );
+					$kind  = ifo_book_kind( $b->ID );
 					?>
 					<li class="ifo-features__item">
 						<a class="ifo-features__book" href="<?php echo esc_url( get_permalink( $b ) ); ?>">
@@ -431,7 +432,7 @@ function ifo_render_works_auto( $o ) {
 								<?php
 								echo esc_html(
 									trim(
-										( $year ? $year : '' )
+										( '' !== $kind ? $kind . ( $year ? ' · ' : '' ) : '' ) . ( $year ? $year : '' )
 										/* translators: %d: number of chapters */
 										. ( $count ? ( $year ? ' · ' : '' ) . sprintf( _n( '%d chapter', '%d chapters', $count, 'ifo' ), $count ) : '' )
 									)
