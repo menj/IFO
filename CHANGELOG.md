@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.12.0 — 2026-12-09
+
+### Changed
+- The section called News (earlier Journal) is now **In the Press** (`/in-the-press/`), for press coverage over the years and for current events and honours, newest first. Items can be backdated to their original date and carry "Published in" and an author like the other sections. The category is renamed once when an administrator opens the dashboard; `/journal/…` and `/news/…` redirect to `/in-the-press/…`. Menu, footer, 404 page, seed and homepage default follow.
+
 ## 1.11.0 — 2026-12-09
 
 ### Changed

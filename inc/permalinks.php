@@ -3,9 +3,9 @@
  * Addresses, matching the 2024 site:
  *
  * - Posts at /<category>/<post>/ (set on activation when permalinks are plain).
- * - Categories without the /category/ base: /articles/, /news/ …
+ * - Categories without the /category/ base: /articles/, /in-the-press/ …
  *   (skipped when Rank Math's "Strip Category Base" is on, since it does the same).
- * - Old addresses: /category/x/ → /x/; /journal/… → /news/…;
+ * - Old addresses: /category/x/ → /x/; /journal/… and /news/… → /in-the-press/…;
  *   any other 404 whose last segment is a post's current or former slug → that post.
  *
  * @package IFO
@@ -123,9 +123,9 @@ add_action(
 	static function () {
 		$path = ifo_request_path();
 
-		// The section is called News: /journal/…, /category/journal/… → /news/….
-		if ( ifo_flag( 'redirect_news' ) && preg_match( '~^/(?:' . preg_quote( ifo_category_base(), '~' ) . '/)?journal(/.*)?$~', $path, $m ) ) {
-			$news = get_term_by( 'slug', 'news', 'category' );
+		// The section is called In the Press: /journal/… and /news/… (and /category/…) → /in-the-press/….
+		if ( ifo_flag( 'redirect_news' ) && preg_match( '~^/(?:' . preg_quote( ifo_category_base(), '~' ) . '/)?(?:journal|news)(/.*)?$~', $path, $m ) ) {
+			$news = get_term_by( 'slug', 'in-the-press', 'category' );
 			if ( $news ) {
 				$base = untrailingslashit( get_category_link( $news ) );
 				wp_safe_redirect( ifo_with_query( $base . ( isset( $m[1] ) && '' !== $m[1] ? $m[1] : '/' ) ), 301, 'IFO' );
@@ -186,26 +186,32 @@ add_action(
 );
 
 /**
- * The category that used to be called Journal is now News: rename it once.
- * Posts keep their category, so their addresses change from /journal/<post>/
- * to /news/<post>/ and the old ones redirect.
+ * The category that used to be called Journal, then News, is now In the Press:
+ * rename it once. Posts keep their category, so their addresses change to
+ * /in-the-press/<post>/ and the old ones redirect.
  */
-function ifo_rename_journal_category() {
-	if ( get_option( 'ifo_journal_renamed' ) || ! current_user_can( 'manage_categories' ) ) {
+function ifo_rename_press_category() {
+	if ( get_option( 'ifo_press_renamed' ) || ! current_user_can( 'manage_categories' ) ) {
 		return;
 	}
-	update_option( 'ifo_journal_renamed', 1, false );
-	$journal = get_term_by( 'slug', 'journal', 'category' );
-	if ( $journal && ! term_exists( 'news', 'category' ) ) {
-		wp_update_term(
-			$journal->term_id,
-			'category',
-			array(
-				'name' => 'News',
-				'slug' => 'news',
-			)
-		);
-		flush_rewrite_rules( false );
+	update_option( 'ifo_press_renamed', 1, false );
+	if ( term_exists( 'in-the-press', 'category' ) ) {
+		return;
+	}
+	foreach ( array( 'news', 'journal' ) as $old ) {
+		$term = get_term_by( 'slug', $old, 'category' );
+		if ( $term ) {
+			wp_update_term(
+				$term->term_id,
+				'category',
+				array(
+					'name' => 'In the Press',
+					'slug' => 'in-the-press',
+				)
+			);
+			flush_rewrite_rules( false );
+			return;
+		}
 	}
 }
-add_action( 'admin_init', 'ifo_rename_journal_category' );
+add_action( 'admin_init', 'ifo_rename_press_category' );

@@ -1873,8 +1873,8 @@ a.ifo-features__card:hover .ifo-features__icon img {
 /* Category lists: each section reads as what it holds. */
 .ifo-list__meta { color: color-mix(in srgb, var(--ifo-ink) 65%, var(--ifo-cream)); font-size: 0.85rem; gap: 0.25rem 1rem; }
 .ifo-list__meta .ifo-list__date { margin: 0; }
-.ifo-list--news .ifo-list__date { color: var(--ifo-bronze); font-size: 0.75rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; }
-.ifo-list--news .ifo-list__title { font-size: clamp(1.15rem, 1.8vw, 1.45rem); }
+.ifo-list--press .ifo-list__date { color: var(--ifo-bronze); font-size: 0.75rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; }
+.ifo-list--press .ifo-list__title { font-size: clamp(1.15rem, 1.8vw, 1.45rem); }
 
 /* Homepage cards say what they are. */
 .ifo-features__kind { display: block; margin-top: 0.35rem; color: var(--ifo-gold-light); font-size: 0.7rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; }

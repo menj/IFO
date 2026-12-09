@@ -74,7 +74,7 @@ function ifo_colour_presets() {
  * @return array<string,mixed>
  */
 function ifo_option_defaults() {
-	// Six cards across the site's sections: books, articles, reviews, news and
+	// Six cards across the site's sections: books, articles, reviews, in the press and
 	// obituary. Each card names what it is from the content it points to.
 	// Links to items not on the site yet are shown without a link.
 	$items = array(
@@ -82,7 +82,7 @@ function ifo_option_defaults() {
 		array( 'title' => __( 'Christian Ethics', 'ifo' ), 'url' => '/books/christian-ethics/' ),
 		array( 'title' => __( 'Islam and Human Rights', 'ifo' ), 'url' => '/articles/islam-and-human-rights/' ),
 		array( 'title' => __( 'Review of “Islam and the Problem of Israel”', 'ifo' ), 'url' => '/reviews/review-of-islam-and-the-problem-of-israel/' ),
-		array( 'title' => __( 'Prof. John Voll delivers annual Isma’il Faruqi lecture', 'ifo' ), 'url' => '/news/prof-john-voll-delivers-annual-ismail-faruqi-lecture/' ),
+		array( 'title' => __( 'Prof. John Voll delivers annual Isma’il Faruqi lecture', 'ifo' ), 'url' => '/in-the-press/prof-john-voll-delivers-annual-ismail-faruqi-lecture/' ),
 		array( 'title' => __( 'Paying tribute to the Faruqis', 'ifo' ), 'url' => '/obituary/paying-tribute-to-the-faruqis/' ),
 	);
 
