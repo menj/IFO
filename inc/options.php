@@ -74,15 +74,16 @@ function ifo_colour_presets() {
  * @return array<string,mixed>
  */
 function ifo_option_defaults() {
-	// The six items on the 2024 homepage. Links to items not on the site yet
-	// are shown without a link until the item exists.
+	// Six cards across the site's sections: books, articles, reviews, news and
+	// obituary. Each card names what it is from the content it points to.
+	// Links to items not on the site yet are shown without a link.
 	$items = array(
-		array( 'title' => __( 'I. What Is Islamic English?', 'ifo' ), 'url' => '/books/toward-islamic-english/what-is-islamic-english/' ),
-		array( 'title' => __( 'Chapter VIII: Zionism as Politics', 'ifo' ), 'url' => '/books/islam-and-the-problem-of-israel/zionism-as-politics/' ),
-		array( 'title' => __( 'A Comparison of the Islamic and Christian Approaches to Hebrew Scripture', 'ifo' ), 'url' => '/articles/islamic-and-christian-approaches-to-hebrew-scripture/' ),
-		array( 'title' => __( 'The Essence of Islamic Civilization', 'ifo' ), 'url' => '/articles/essence-of-islamic-civilization/' ),
+		array( 'title' => __( 'Al Tawhid: Its Implications for Thought and Life', 'ifo' ), 'url' => '/books/al-tawhid/' ),
+		array( 'title' => __( 'Christian Ethics', 'ifo' ), 'url' => '/books/christian-ethics/' ),
+		array( 'title' => __( 'Islam and Human Rights', 'ifo' ), 'url' => '/articles/islam-and-human-rights/' ),
+		array( 'title' => __( 'Review of “Islam and the Problem of Israel”', 'ifo' ), 'url' => '/reviews/review-of-islam-and-the-problem-of-israel/' ),
 		array( 'title' => __( 'Prof. John Voll delivers annual Isma’il Faruqi lecture', 'ifo' ), 'url' => '/news/prof-john-voll-delivers-annual-ismail-faruqi-lecture/' ),
-		array( 'title' => __( 'Chapter VII: Zionism as Religion', 'ifo' ), 'url' => '/books/islam-and-the-problem-of-israel/zionism-as-religion/' ),
+		array( 'title' => __( 'Paying tribute to the Faruqis', 'ifo' ), 'url' => '/obituary/paying-tribute-to-the-faruqis/' ),
 	);
 
 	$defaults = array(

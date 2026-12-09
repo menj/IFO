@@ -265,6 +265,51 @@ function ifo_render_hero() {
 	return ob_get_clean();
 }
 
+/**
+ * What a homepage card points to, read from the content: "Book", "Chapter ·
+ * <book>", or the section of a post (Article, Review, News, Obituary).
+ *
+ * @param string $url Stored link.
+ * @return string Label, or '' when the link is not to content on this site.
+ */
+function ifo_feature_kind( $url ) {
+	$url = (string) $url;
+	if ( '' === $url || '/' !== $url[0] ) {
+		return '';
+	}
+	$path = trim( (string) wp_parse_url( $url, PHP_URL_PATH ), '/' );
+	$post = null;
+	if ( 0 === strpos( $path, 'books/' ) && strlen( $path ) > 6 ) {
+		$post = get_page_by_path( substr( $path, 6 ), OBJECT, 'ifo_book' );
+	}
+	if ( ! $post ) {
+		$id   = url_to_postid( home_url( '/' . $path . '/' ) );
+		$post = $id ? get_post( $id ) : null;
+	}
+	if ( ! $post ) {
+		return '';
+	}
+	if ( 'ifo_book' === $post->post_type ) {
+		if ( $post->post_parent ) {
+			/* translators: %s: book title */
+			return sprintf( __( 'Chapter · %s', 'ifo' ), get_the_title( $post->post_parent ) );
+		}
+		return __( 'Book', 'ifo' );
+	}
+	$kinds = array(
+		'articles' => __( 'Article', 'ifo' ),
+		'reviews'  => __( 'Review', 'ifo' ),
+		'news'     => __( 'News', 'ifo' ),
+		'obituary' => __( 'Obituary', 'ifo' ),
+	);
+	foreach ( (array) get_the_category( $post->ID ) as $cat ) {
+		if ( isset( $kinds[ $cat->slug ] ) ) {
+			return $kinds[ $cat->slug ];
+		}
+	}
+	return 'page' === $post->post_type ? __( 'Page', 'ifo' ) : '';
+}
+
 /** Six numbered items (works, topics or links) on a navy band. */
 function ifo_render_features() {
 	$o     = ifo_options();
@@ -303,6 +348,10 @@ function ifo_render_features() {
 									<span class="ifo-features__num"><?php echo esc_html( sprintf( '%03d', $i + 1 ) ); ?></span>
 								<?php endif; ?>
 								<span class="ifo-features__title"><?php echo esc_html( $row['title'] ); ?></span>
+								<?php $kind = $live ? ifo_feature_kind( $row['url'] ) : ''; ?>
+								<?php if ( '' !== $kind ) : ?>
+									<span class="ifo-features__kind"><?php echo esc_html( $kind ); ?></span>
+								<?php endif; ?>
 							</span>
 						</<?php echo $tag; // phpcs:ignore WordPress.Security.EscapeOutput ?>>
 					</li>

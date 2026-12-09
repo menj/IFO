@@ -1876,3 +1876,6 @@ a.ifo-features__card:hover .ifo-features__icon img {
 .ifo-list--news .ifo-list__date { color: var(--ifo-bronze); font-size: 0.75rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; }
 .ifo-list--news .ifo-list__title { font-size: clamp(1.15rem, 1.8vw, 1.45rem); }
 .ifo-list--obituary .ifo-list__item { border-inline-start: 3px solid var(--ifo-gold); padding-inline-start: 1.25rem; }
+
+/* Homepage cards say what they are. */
+.ifo-features__kind { display: block; margin-top: 0.35rem; color: var(--ifo-gold-light); font-size: 0.7rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; }
