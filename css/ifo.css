@@ -2061,3 +2061,53 @@ a.ifo-features__book:hover .ifo-features__title, a.ifo-features__section:hover .
 		width: auto;
 	}
 }
+
+/* Video lightbox. */
+.ifo-lightbox-open {
+	overflow: hidden;
+}
+
+.ifo-lightbox {
+	align-items: center;
+	background: rgba(4, 8, 20, 0.88);
+	display: flex;
+	inset: 0;
+	justify-content: center;
+	padding: clamp(0.75rem, 4vw, 3rem);
+	position: fixed;
+	z-index: 100000;
+}
+
+.ifo-lightbox__inner {
+	aspect-ratio: 16 / 9;
+	max-height: 100%;
+	max-width: min(100%, 1100px);
+	width: 100%;
+}
+
+.ifo-lightbox__inner iframe {
+	background: #000;
+	border: 0;
+	border-radius: 0.5rem;
+	box-shadow: 0 1.5rem 4rem rgba(0, 0, 0, 0.6);
+	height: 100%;
+	width: 100%;
+}
+
+.ifo-lightbox__close {
+	background: transparent;
+	border: 0;
+	color: #fff;
+	cursor: pointer;
+	font-size: 2.25rem;
+	line-height: 1;
+	padding: 0.25rem 0.75rem;
+	position: absolute;
+	right: 0.5rem;
+	top: 0.25rem;
+}
+
+.ifo-lightbox__close:hover,
+.ifo-lightbox__close:focus-visible {
+	color: var(--ifo-gold, #d4af37);
+}

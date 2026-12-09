@@ -328,6 +328,18 @@ function ifo_render_features() {
 		)
 	);
 	if ( ! $items ) {
+		// Nothing saved: show the theme's own list rather than hiding the section.
+		$defaults = ifo_option_defaults();
+		$items    = array_values(
+			array_filter(
+				(array) $defaults['features'],
+				static function ( $row ) {
+					return ! empty( $row['title'] );
+				}
+			)
+		);
+	}
+	if ( ! $items ) {
 		return '';
 	}
 	$icon = IFO_URI . '/assets/img/book-icon.png';

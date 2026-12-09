@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.15.2 — 2026-12-09
+
+### Fixed
+- The Works section no longer disappears when no books are imported and no manual list is saved: it falls back to the theme's default list.
+
+### Changed
+- The home-page video opens in a lightbox when clicked (Escape, the close button or the backdrop closes it).
+
 ## 1.15.1 — 2026-12-09
 
 ### Fixed
