@@ -91,6 +91,7 @@ jobs:
           ln -s "$GITHUB_WORKSPACE" "$WP_DIR/wp-content/themes/ifo"
           wp option update ifo_options '{"seed_on_activate":0,"book_files_auto":0}' --format=json --path="$WP_DIR"
           wp theme activate ifo --path="$WP_DIR"
+          wp option update permalink_structure '' --path="$WP_DIR"
           wp eval-file "$GITHUB_WORKSPACE/tests/smoke.php" --path="$WP_DIR"
       - name: HTTP frontend and login smoke test
         run: |

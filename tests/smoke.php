@@ -33,7 +33,7 @@ ifo_test( ifo_contact_token_age( $token ) >= 5, 'Valid signed contact token' );
 ifo_test( -1 === ifo_contact_token_age( $token . 'x' ), 'Tampered contact token rejected' );
 $root = wp_insert_post( array( 'post_type' => 'ifo_book', 'post_status' => 'publish', 'post_title' => 'Test Book', 'post_name' => 'ci-book' ), true );
 ifo_test( ! is_wp_error( $root ) && $root > 0, 'Book type is available' );
-$chapter = wp_insert_post( array( 'post_type' => 'ifo_book', 'post_status' => 'draft', 'post_parent' => $root, 'post_title' => 'Test Chapter', 'post_content' => 'Original text' ), true );
+$chapter = wp_insert_post( array( 'post_type' => 'ifo_book', 'post_status' => 'draft', 'post_parent' => $root, 'post_title' => 'Test Chapter', 'post_name' => 'test-chapter', 'post_content' => 'Original text' ), true );
 ifo_test( ! is_wp_error( $chapter ) && $chapter > 0, 'Chapter can be created' );
 update_post_meta( $chapter, '_ifo_imported_content_hash', hash( 'sha256', 'Original text' ) );
 ifo_test( ! ifo_bf_edited( $chapter, 'ci-book', 'test-chapter' ), 'Unchanged imported text is recognized' );

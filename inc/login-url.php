@@ -69,6 +69,9 @@ if ( '' !== ifo_login_slug() ) {
 			if ( 'wp-login.php' === $pagenow && isset( $_POST['post_password'], $_REQUEST['action'] ) && is_string( $_POST['post_password'] ) && 'postpass' === $_REQUEST['action'] ) {
 				return;
 			}
+			if ( defined( 'WP_CLI' ) && WP_CLI ) {
+				return;
+			}
 			if ( in_array( $pagenow, array( 'wp-login.php', 'wp-register.php' ), true ) || in_array( $path, array( $site . '/wp-login.php', $site . '/wp-login', $site . '/wp-register.php', $site . '/wp-register' ), true ) ) {
 				$ifo_login_blocked = true;
 				return;
