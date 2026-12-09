@@ -22,7 +22,8 @@ function ifo_login_slug() {
 	if ( defined( 'IFO_LOGIN_SLUG_OFF' ) && IFO_LOGIN_SLUG_OFF ) {
 		return '';
 	}
-	$slug = (string) ifo_opt( 'login_slug' );
+	$value = ifo_feature_opt( 'login_slug' );
+	$slug  = is_string( $value ) ? sanitize_title( $value ) : '';
 	return ifo_plugin_still_active( 'login_url' ) ? '' : $slug;
 }
 
@@ -51,105 +52,102 @@ function ifo_login_redirect_address() {
 }
 
 if ( '' !== ifo_login_slug() ) {
-	global $ifo_login_blocked;
+	global $ifo_login_blocked, $ifo_login_alias;
 	$ifo_login_blocked = false;
+	$ifo_login_alias   = false;
 
-	// Decide what the request is, before WordPress parses it.
+	// Theme functions load after plugins_loaded and setup_theme have fired.
 	add_action(
-		'plugins_loaded',
+		'after_setup_theme',
 		static function () {
-			global $pagenow, $ifo_login_blocked;
-			$uri     = isset( $_SERVER['REQUEST_URI'] ) ? rawurldecode( wp_unslash( $_SERVER['REQUEST_URI'] ) ) : ''; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput
-			$request = wp_parse_url( $uri );
-			$path    = isset( $request['path'] ) ? untrailingslashit( $request['path'] ) : '';
-			// Password-protected posts post to wp-login.php; let that through.
+			global $pagenow, $ifo_login_blocked, $ifo_login_alias;
+			$uri  = isset( $_SERVER['REQUEST_URI'] ) ? wp_unslash( $_SERVER['REQUEST_URI'] ) : ''; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput
+			$path = untrailingslashit( rawurldecode( (string) wp_parse_url( $uri, PHP_URL_PATH ) ) );
+			$site = untrailingslashit( (string) wp_parse_url( get_option( 'siteurl' ), PHP_URL_PATH ) );
+			// Leave the core password-protected post handler available.
 			// phpcs:ignore WordPress.Security.NonceVerification
-			if ( isset( $_REQUEST['action'], $_POST['post_password'] ) && 'postpass' === $_REQUEST['action'] ) {
+			if ( 'wp-login.php' === $pagenow && isset( $_POST['post_password'], $_REQUEST['action'] ) && is_string( $_POST['post_password'] ) && 'postpass' === $_REQUEST['action'] ) {
 				return;
 			}
-			if ( ! is_admin() && ( false !== strpos( $uri, 'wp-login.php' ) || site_url( 'wp-login', 'relative' ) === $path || false !== strpos( $uri, 'wp-register.php' ) || site_url( 'wp-register', 'relative' ) === $path ) ) {
-				$ifo_login_blocked      = true;
-				$_SERVER['REQUEST_URI'] = trailingslashit( '/' . str_repeat( '-/', 10 ) );
-				$pagenow                = 'index.php'; // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited
-			} elseif ( home_url( ifo_login_slug(), 'relative' ) === $path || ( ! get_option( 'permalink_structure' ) && isset( $_GET[ ifo_login_slug() ] ) && '' === $_GET[ ifo_login_slug() ] ) ) { // phpcs:ignore WordPress.Security.NonceVerification
-				$_SERVER['SCRIPT_NAME'] = ifo_login_slug();
-				$pagenow                = 'wp-login.php'; // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited
+			if ( defined( 'WP_CLI' ) && WP_CLI ) {
+				return;
+			}
+			if ( in_array( $pagenow, array( 'wp-login.php', 'wp-register.php' ), true ) || in_array( $path, array( $site . '/wp-login.php', $site . '/wp-login', $site . '/wp-register.php', $site . '/wp-register' ), true ) ) {
+				$ifo_login_blocked = true;
+				return;
+			}
+			$alias = untrailingslashit( (string) wp_parse_url( home_url( ifo_login_slug() ), PHP_URL_PATH ) );
+			// phpcs:ignore WordPress.Security.NonceVerification
+			if ( ( get_option( 'permalink_structure' ) && $alias === $path ) || ( ! get_option( 'permalink_structure' ) && isset( $_GET[ ifo_login_slug() ] ) && '' === $_GET[ ifo_login_slug() ] && untrailingslashit( (string) wp_parse_url( home_url( '/' ), PHP_URL_PATH ) ) === $path ) ) {
+				$ifo_login_alias = true;
+				$pagenow         = 'wp-login.php'; // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited
 			}
 		},
-		9999
+		1
 	);
 
-	// Act on it once WordPress is loaded.
 	add_action(
 		'wp_loaded',
 		static function () {
-			global $pagenow, $ifo_login_blocked;
-			// phpcs:ignore WordPress.Security.NonceVerification
-			if ( isset( $_REQUEST['action'], $_POST['post_password'] ) && 'postpass' === $_REQUEST['action'] ) {
+			global $pagenow, $ifo_login_blocked, $ifo_login_alias;
+			if ( $ifo_login_blocked ) {
+				nocache_headers();
+				wp_die( esc_html__( 'Page not found.', 'ifo' ), '', array( 'response' => 404 ) );
+			}
+			if ( is_admin() && ! is_user_logged_in() && ! ( defined( 'WP_CLI' ) && WP_CLI ) && ! wp_doing_ajax() && ! wp_doing_cron() && 'admin-post.php' !== $pagenow ) {
+				nocache_headers();
+				wp_safe_redirect( ifo_login_redirect_address() );
+				exit;
+			}
+			if ( ! $ifo_login_alias ) {
 				return;
 			}
-			$uri     = isset( $_SERVER['REQUEST_URI'] ) ? rawurldecode( wp_unslash( $_SERVER['REQUEST_URI'] ) ) : ''; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput
-			$request = wp_parse_url( $uri );
-			$path    = isset( $request['path'] ) ? $request['path'] : '';
-
-			// wp-admin without a login: away.
-			if ( is_admin() && ! is_user_logged_in() && ! defined( 'WP_CLI' ) && ! defined( 'DOING_AJAX' ) && ! defined( 'DOING_CRON' ) && 'admin-post.php' !== $pagenow && '/wp-admin/options.php' !== $path ) {
-				wp_safe_redirect( ifo_login_redirect_address() );
+			// Never redirect a login POST merely to append a trailing slash.
+			$uri  = isset( $_SERVER['REQUEST_URI'] ) ? wp_unslash( $_SERVER['REQUEST_URI'] ) : ''; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput
+			$path = (string) wp_parse_url( $uri, PHP_URL_PATH );
+			if ( isset( $_SERVER['REQUEST_METHOD'] ) && 'GET' === $_SERVER['REQUEST_METHOD'] && get_option( 'permalink_structure' ) && '/' === substr( (string) get_option( 'permalink_structure' ), -1 ) && '/' !== substr( $path, -1 ) ) {
+				$query = (string) wp_parse_url( $uri, PHP_URL_QUERY );
+				wp_safe_redirect( ifo_login_address() . ( '' !== $query ? '?' . $query : '' ) );
 				exit;
 			}
-			if ( ! is_user_logged_in() && '/wp-admin/options.php' === $path ) {
-				wp_safe_redirect( ifo_login_redirect_address() );
+			global $error, $interim_login, $action, $user_login;
+			// phpcs:ignore WordPress.Security.NonceVerification
+			if ( is_user_logged_in() && ! isset( $_REQUEST['action'] ) ) {
+				wp_safe_redirect( admin_url() );
 				exit;
 			}
-
-			if ( 'wp-login.php' === $pagenow && get_option( 'permalink_structure' ) && trailingslashit( $path ) !== $path && substr( (string) get_option( 'permalink_structure' ), -1 ) === '/' ) {
-				wp_safe_redirect( trailingslashit( ifo_login_address() ) . ( ! empty( $_SERVER['QUERY_STRING'] ) ? '?' . wp_unslash( $_SERVER['QUERY_STRING'] ) : '' ) ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput
-				exit;
-			}
-
-			if ( $ifo_login_blocked ) {
-				// Show the site's own 404.
-				global $wp_query;
-				$wp_query->set_404();
-				status_header( 404 );
-				nocache_headers();
-				require_once ABSPATH . WPINC . '/template-loader.php';
-				exit;
-			}
-
-			if ( 'wp-login.php' === $pagenow ) {
-				global $error, $interim_login, $action, $user_login;
-				if ( is_user_logged_in() && ! isset( $_REQUEST['action'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification
-					wp_safe_redirect( admin_url() );
-					exit;
-				}
-				require_once ABSPATH . 'wp-login.php';
-				exit;
-			}
+			nocache_headers();
+			require_once ABSPATH . 'wp-login.php';
+			exit;
 		}
 	);
 
 	// Every link WordPress builds to wp-login.php points at the new address.
 	$ifo_login_rewrite = static function ( $url, $scheme = null ) {
 		global $pagenow;
-		if ( false !== strpos( $url, 'wp-login.php?action=postpass' ) || ( is_multisite() && 'install.php' === $pagenow ) ) {
+		if ( is_multisite() && 'install.php' === $pagenow ) {
 			return $url;
 		}
-		if ( false !== strpos( $url, 'wp-login.php' ) && false === strpos( (string) wp_get_referer(), 'wp-login.php' ) ) {
-			if ( is_ssl() ) {
-				$scheme = 'https';
-			}
-			$parts = explode( '?', $url );
-			if ( isset( $parts[1] ) ) {
-				parse_str( $parts[1], $args );
-				if ( isset( $args['login'] ) ) {
-					$args['login'] = rawurlencode( $args['login'] );
-				}
-				return add_query_arg( $args, ifo_login_address( $scheme ) );
-			}
-			return ifo_login_address( $scheme );
+		$target = wp_parse_url( $url );
+		$site   = wp_parse_url( get_option( 'siteurl' ) );
+		if ( ! is_array( $target ) || ! is_array( $site ) || empty( $target['path'] ) ) {
+			return $url;
 		}
-		return $url;
+		// Rewrite only this installation's login endpoint, never a query value.
+		$path = untrailingslashit( isset( $site['path'] ) ? $site['path'] : '' ) . '/wp-login.php';
+		if ( $path !== $target['path'] || ( isset( $target['host'] ) && ( empty( $site['host'] ) || 0 !== strcasecmp( $site['host'], $target['host'] ) ) ) ) {
+			return $url;
+		}
+		$query = isset( $target['query'] ) ? $target['query'] : '';
+		parse_str( $query, $args );
+		if ( isset( $args['action'] ) && 'postpass' === $args['action'] ) {
+			return $url;
+		}
+		if ( is_ssl() || ( in_array( $scheme, array( 'login', 'login_post' ), true ) && force_ssl_admin() ) ) {
+			$scheme = 'https';
+		}
+		$address = ifo_login_address( $scheme );
+		return $address . ( '' !== $query ? ( false === strpos( $address, '?' ) ? '?' : '&' ) . $query : '' );
 	};
 	add_filter(
 		'site_url',
@@ -184,7 +182,7 @@ if ( '' !== ifo_login_slug() ) {
 
 	// The customizer must not open for visitors who are not logged in.
 	add_action(
-		'setup_theme',
+		'after_setup_theme',
 		static function () {
 			global $pagenow;
 			if ( ! is_user_logged_in() && 'customize.php' === $pagenow ) {

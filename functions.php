@@ -12,7 +12,7 @@ define( 'IFO_DIR', get_stylesheet_directory() );
 define( 'IFO_URI', get_stylesheet_directory_uri() );
 
 require_once IFO_DIR . '/inc/options.php';
-// Register feature defaults and plugin checks before citations reads any options.
+// Register feature defaults and plugin detection before loading dependent modules.
 require_once IFO_DIR . '/inc/feature-options.php';
 require_once IFO_DIR . '/inc/citations.php';
 require_once IFO_DIR . '/inc/colours.php';
@@ -76,6 +76,11 @@ function ifo_asset_css() {
 		esc_url( $img )
 	);
 }
+
+// Shared reading-tool stylesheet must exist even when the typography plugin is active.
+add_action( 'init', static function () {
+	wp_register_style( 'ifo-content', IFO_URI . '/css/content.css', array( 'ifo' ), IFO_VERSION );
+} );
 
 // Front-end script for the click-to-load YouTube player.
 add_action(

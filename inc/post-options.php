@@ -43,7 +43,7 @@ function ifo_post_hreflang( $post_id ) {
 			continue;
 		}
 		$lang = ifo_valid_lang_tag( substr( $key, 9 ) );
-		$url  = esc_url_raw( (string) $values[0], array( 'http', 'https' ) );
+		$url  = esc_url_raw( isset( $values[0] ) && is_string( $values[0] ) ? $values[0] : '', array( 'http', 'https' ) );
 		if ( $lang && $url ) {
 			$out[ $lang ] = $url;
 		}
@@ -141,7 +141,7 @@ add_action(
 		if ( ! isset( $_POST['ifo_post_options_nonce'] ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['ifo_post_options_nonce'] ) ), 'ifo_post_options' ) ) {
 			return;
 		}
-		if ( ( defined( 'DOING_AUTOSAVE' ) && DOING_AUTOSAVE ) || ! current_user_can( 'edit_post', $post_id ) ) {
+		if ( ( defined( 'DOING_AUTOSAVE' ) && DOING_AUTOSAVE ) || wp_is_post_revision( $post_id ) || ! current_user_can( 'edit_post', $post_id ) ) {
 			return;
 		}
 

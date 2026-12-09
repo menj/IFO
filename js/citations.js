@@ -34,6 +34,23 @@
 		return String( text ).replace( /\\/g, '\\\\' ).replace( /"/g, '\\"' );
 	}
 
+	/** Build a link with DOM attributes, not concatenated HTML. */
+	function permalink( value ) {
+		var link = document.createElement( 'a' );
+		try {
+			var url = new URL( String( value ), document.baseURI );
+			if ( url.protocol !== 'https:' && url.protocol !== 'http:' ) {
+				return esc( value );
+			}
+			link.href = url.href;
+			link.rel = 'bookmark';
+			link.textContent = String( value );
+			return link.outerHTML;
+		} catch ( e ) {
+			return esc( value );
+		}
+	}
+
 	/** Fill a template; every value is escaped, the link is built here. */
 	function fill( template, d, extra ) {
 		var map = {
@@ -46,7 +63,7 @@
 			publication_date_dmy: esc( d.publishedDMY ),
 			publication_year: esc( d.year ),
 			permalink_url: esc( d.url ),
-			permalink: '<a href="' + esc( d.url ) + '" rel="bookmark">' + esc( d.url ) + '</a>',
+			permalink: permalink( d.url ),
 			language: esc( d.language || 'en' ),
 		};
 		Object.keys( extra || {} ).forEach( function ( k ) {
@@ -148,6 +165,9 @@
 			return;
 		}
 		var out = box.querySelector( '.ifo-cite__output' );
+		if ( ! d || ! out ) {
+			return;
+		}
 		var select = box.querySelector( '.ifo-cite__select' );
 		var tabs = box.querySelectorAll( '.ifo-cite__tab' );
 		var status = box.querySelector( '.ifo-cite__status' );
@@ -185,16 +205,14 @@
 			copy.addEventListener( 'click', function () {
 				var text = out.textContent;
 				var done = function () {
-					status.textContent = shared.copied || '';
+					if ( status ) { status.textContent = shared.copied || ''; }
 					copy.classList.add( 'is-done' );
 					setTimeout( function () {
 						copy.classList.remove( 'is-done' );
-						status.textContent = '';
+						if ( status ) { status.textContent = ''; }
 					}, 1800 );
 				};
-				if ( navigator.clipboard && navigator.clipboard.writeText ) {
-					navigator.clipboard.writeText( text ).then( done );
-				} else {
+				var fallback = function () {
 					var ta = document.createElement( 'textarea' );
 					ta.value = text;
 					ta.setAttribute( 'readonly', '' );
@@ -203,10 +221,14 @@
 					document.body.appendChild( ta );
 					ta.select();
 					try {
-						document.execCommand( 'copy' );
-						done();
+						if ( document.execCommand( 'copy' ) ) { done(); }
 					} catch ( e ) { /* nothing to do */ }
 					document.body.removeChild( ta );
+				};
+				if ( navigator.clipboard && navigator.clipboard.writeText ) {
+					navigator.clipboard.writeText( text ).then( done, fallback );
+				} else {
+					fallback();
 				}
 			} );
 		}

@@ -151,6 +151,22 @@ function ifo_feature_schema() {
 }
 
 /**
+ * Read a feature switch before after_setup_theme without evaluating translated
+ * theme defaults. WordPress caches get_option() for the current request.
+ *
+ * @param string $key Feature option.
+ * @return mixed
+ */
+function ifo_feature_opt( $key ) {
+	$saved = get_option( 'ifo_options', array() );
+	if ( is_array( $saved ) && array_key_exists( $key, $saved ) ) {
+		return $saved[ $key ];
+	}
+	$schema = ifo_feature_schema();
+	return $schema[ $key ]['default'] ?? null;
+}
+
+/**
  * Defaults of the feature options.
  *
  * @return array<string,mixed>
@@ -202,6 +218,10 @@ function ifo_feature_sanitize( $in ) {
 			continue;
 		}
 		$raw = $has ? $in[ $key ] : null;
+		if ( ! in_array( $def['type'], array( 'types', 'list' ), true ) && ! is_scalar( $raw ) && null !== $raw ) {
+			$out[ $key ] = $def['default'];
+			continue;
+		}
 		switch ( $def['type'] ) {
 			case 'flag':
 				$out[ $key ] = empty( $raw ) ? 0 : 1;
@@ -224,10 +244,10 @@ function ifo_feature_sanitize( $in ) {
 				$out[ $key ] = implode( ', ', array_unique( $ids ) );
 				break;
 			case 'types':
-				$out[ $key ] = array_values( array_intersect( array_map( 'sanitize_key', (array) $raw ), ifo_feature_post_types() ) );
+				$out[ $key ] = array_values( array_intersect( array_map( 'sanitize_key', array_filter( (array) $raw, 'is_string' ) ), ifo_feature_post_types() ) );
 				break;
 			case 'list':
-				$out[ $key ] = array_values( array_intersect( (array) $raw, $def['choices'] ) );
+				$out[ $key ] = array_values( array_intersect( array_filter( (array) $raw, 'is_string' ), $def['choices'] ) );
 				if ( ! $out[ $key ] ) {
 					$out[ $key ] = array_slice( $def['choices'], 0, 1 );
 				}

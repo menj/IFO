@@ -99,7 +99,6 @@ function ifo_typo_exclusions() {
 add_action(
 	'wp_enqueue_scripts',
 	static function () {
-		wp_register_style( 'ifo-content', IFO_URI . '/css/content.css', array( 'ifo' ), IFO_VERSION );
 		if ( ! ifo_typo_in_scope() ) {
 			return;
 		}
@@ -187,7 +186,7 @@ function ifo_typo_map_text( $html, $fn, $skip_in = array() ) {
 			continue;
 		}
 		if ( 0 === $depth && '' !== trim( $part ) ) {
-			$parts[ $i ] = $fn( $part );
+			$parts[ $i ] = $fn( $part ) ?? $part;
 		}
 	}
 	return implode( '', $parts );
@@ -289,7 +288,7 @@ function ifo_typo_process( $content ) {
 					return mb_strlen( $b ) - mb_strlen( $a );
 				}
 			);
-			$pattern = '/\b(\d+(?:[.,]\d+)?)\s(' . implode( '|', array_map( 'preg_quote', $units ) ) . ')\b/u';
+			$pattern = '/\b(\d+(?:[.,]\d+)?)\s(' . implode( '|', array_map( static function ( $unit ) { return preg_quote( $unit, '/' ); }, $units ) ) . ')\b/u';
 			$content = ifo_typo_map_text(
 				$content,
 				static function ( $t ) use ( $pattern ) {

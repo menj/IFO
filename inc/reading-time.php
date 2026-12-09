@@ -25,12 +25,12 @@ function ifo_reading_minutes( $post = null ) {
 		return 0;
 	}
 	$text  = wp_strip_all_tags( strip_shortcodes( $post->post_content ) );
-	$words = count( array_filter( preg_split( '/\s+/u', $text ) ) );
+	$words = count( array_filter( preg_split( '/\s+/u', $text ) ?: array() ) );
 	$wpm   = max( 50, (int) ifo_opt( 'rd_wpm' ) );
 	$extra = 0;
 	if ( ifo_opt( 'rd_images' ) ) {
 		// Each picture holds the eye a moment: 12 seconds for the first, 3 from the tenth on.
-		$images = preg_match_all( '/<img\s|wp:image\b/i', $post->post_content );
+		$images = preg_match_all( '/<img\s/i', $post->post_content );
 		for ( $i = 1; $i <= $images; $i++ ) {
 			$extra += ( $i >= 10 ? 3 : 13 - $i ) * $wpm / 60;
 		}

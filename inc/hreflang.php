@@ -27,7 +27,7 @@ function ifo_site_lang_tag() {
 	return str_replace( '_', '-', get_locale() );
 }
 
-if ( ifo_opt( 'hl_enabled' ) ) {
+if ( ifo_feature_opt( 'hl_enabled' ) ) {
 	add_action(
 		'wp_head',
 		static function () {
@@ -64,7 +64,7 @@ if ( ifo_opt( 'hl_enabled' ) ) {
 	);
 }
 
-if ( ifo_opt( 'hl_html_lang' ) ) {
+if ( ifo_feature_opt( 'hl_html_lang' ) ) {
 	add_filter(
 		'language_attributes',
 		static function ( $output ) {
