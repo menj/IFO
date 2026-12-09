@@ -1996,3 +1996,16 @@ a.ifo-features__book:hover .ifo-features__title, a.ifo-features__section:hover .
 		left: var(--ifo-gutter);
 	}
 }
+
+/* Running text is justified; hyphenation keeps narrow columns from opening gaps. */
+.ifo-contact__list li > span,
+.ifo-hero__intro,
+.ifo-video__text p {
+	hyphens: auto;
+	text-align: justify;
+	text-justify: inter-word;
+}
+
+.ifo-contact__list li > span:has(a) {
+	text-align: start;
+}
