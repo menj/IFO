@@ -99,13 +99,20 @@ add_action(
 		$back = is_singular() ? get_permalink( get_queried_object_id() ) : home_url( '/' );
 		$back = remove_query_arg( 'ifo-contact', $back );
 		$fail = static function ( $code ) use ( $back ) {
-			wp_safe_redirect( add_query_arg( 'ifo-contact', $code, $back ) . '#ifo-contact' );
+			wp_safe_redirect( add_query_arg( 'ifo-contact', $code, $back ) . '#ifo-contact', 303 );
 			exit;
 		};
 
+		// Reject malformed or oversized input before processing or sending mail.
+		foreach ( array( 'ifo_name' => 200, 'ifo_email' => 320, 'ifo_subject' => 300, 'ifo_message' => 20000, 'ifo_token' => 64, 'ifo_website' => 200 ) as $field => $limit ) {
+			if ( isset( $_POST[ $field ] ) && ( ! is_string( $_POST[ $field ] ) || strlen( wp_unslash( $_POST[ $field ] ) ) > $limit ) ) {
+				$fail( 'invalid' );
+			}
+		}
+
 		// Trap field: humans never see it.
 		if ( ! empty( $_POST['ifo_website'] ) ) {
-			wp_safe_redirect( add_query_arg( 'ifo-contact', 'sent', $back ) . '#ifo-contact' );
+			wp_safe_redirect( add_query_arg( 'ifo-contact', 'sent', $back ) . '#ifo-contact', 303 );
 			exit;
 		}
 		$age = ifo_contact_token_age( isset( $_POST['ifo_token'] ) ? sanitize_text_field( wp_unslash( $_POST['ifo_token'] ) ) : '' );
@@ -114,7 +121,7 @@ add_action(
 		}
 
 		$name    = isset( $_POST['ifo_name'] ) ? sanitize_text_field( wp_unslash( $_POST['ifo_name'] ) ) : '';
-		$email   = isset( $_POST['ifo_email'] ) ? sanitize_email( wp_unslash( $_POST['ifo_email'] ) ) : '';
+		$email   = isset( $_POST['ifo_email'] ) ? trim( wp_unslash( $_POST['ifo_email'] ) ) : '';
 		$subject = isset( $_POST['ifo_subject'] ) ? sanitize_text_field( wp_unslash( $_POST['ifo_subject'] ) ) : '';
 		$message = isset( $_POST['ifo_message'] ) ? sanitize_textarea_field( wp_unslash( $_POST['ifo_message'] ) ) : '';
 		// phpcs:enable
@@ -141,14 +148,14 @@ add_action(
 			$back,
 			'' !== $message ? $message : __( '(no message)', 'ifo' )
 		);
-		$headers = array( 'Reply-To: ' . str_replace( array( "\r", "\n", '<', '>' ), '', $name ) . ' <' . $email . '>' );
+		$headers = array( 'Reply-To: ' . sanitize_email( $email ) );
 		/* translators: 1: site name, 2: subject */
 		$sent = wp_mail( ifo_contact_recipient(), sprintf( '[%1$s] %2$s', wp_specialchars_decode( get_bloginfo( 'name' ), ENT_QUOTES ), $subject ), $body, $headers );
 
 		if ( ! $sent ) {
 			$fail( 'mail' );
 		}
-		wp_safe_redirect( add_query_arg( 'ifo-contact', 'sent', $back ) . '#ifo-contact' );
+		wp_safe_redirect( add_query_arg( 'ifo-contact', 'sent', $back ) . '#ifo-contact', 303 );
 		exit;
 	},
 	0
@@ -178,16 +185,18 @@ function ifo_render_contact_form() {
 		$req = $required ? ' required aria-required="true"' : '';
 		$opt = $required ? '' : ' <span class="ifo-form__optional">' . esc_html__( '(optional)', 'ifo' ) . '</span>';
 		$ac  = $auto ? ' autocomplete="' . esc_attr( $auto ) . '"' : '';
+		$limits = array( 'name' => 200, 'email' => 320, 'subject' => 300, 'message' => 20000 );
+		$max = ' maxlength="' . (int) $limits[ $name ] . '"';
 		if ( 'textarea' === $type ) {
-			$input = '<textarea id="' . esc_attr( $id ) . '" name="ifo_' . esc_attr( $name ) . '" rows="6"' . $req . '></textarea>';
+			$input = '<textarea id="' . esc_attr( $id ) . '" name="ifo_' . esc_attr( $name ) . '" rows="6"' . $req . $max . '></textarea>';
 		} else {
-			$input = '<input id="' . esc_attr( $id ) . '" type="' . esc_attr( $type ) . '" name="ifo_' . esc_attr( $name ) . '"' . $req . $ac . ' />';
+			$input = '<input id="' . esc_attr( $id ) . '" type="' . esc_attr( $type ) . '" name="ifo_' . esc_attr( $name ) . '"' . $req . $ac . $max . ' />';
 		}
 		return '<p class="ifo-form__field ifo-form__field--' . esc_attr( $name ) . '"><label for="' . esc_attr( $id ) . '">' . esc_html( $label ) . $opt . '</label>' . $input . '</p>';
 	};
 
 	return '<div ' . ifo_wrap( 'ifo-form' ) . ' id="ifo-contact">' . $notice
-		. '<form method="post" action="" novalidate>'
+		. '<form method="post" action="">'
 		. '<input type="hidden" name="ifo_contact" value="1" />'
 		. '<input type="hidden" name="ifo_token" value="' . esc_attr( ifo_contact_token( time() ) ) . '" />'
 		. '<p class="ifo-form__trap" aria-hidden="true"><label for="ifo-contact-website">Website</label><input id="ifo-contact-website" type="text" name="ifo_website" tabindex="-1" autocomplete="off" /></p>'

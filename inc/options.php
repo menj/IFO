@@ -161,13 +161,20 @@ function ifo_option_defaults() {
  */
 function ifo_options() {
 	static $cache = null;
-	if ( null === $cache || doing_action( 'update_option_ifo_options' ) ) {
-		$saved = get_option( 'ifo_options', array() );
-		$cache = wp_parse_args( is_array( $saved ) ? $saved : array(), ifo_option_defaults() );
-		if ( '' === trim( (string) $cache['video_url'] ) ) {
-			$cache['video_url'] = ifo_option_defaults()['video_url'];
+	static $previous = null;
+	static $blog_id = null;
+	$saved = get_option( 'ifo_options', array() );
+	$saved = is_array( $saved ) ? $saved : array();
+	$blog  = get_current_blog_id();
+	if ( null === $cache || $saved !== $previous || $blog !== $blog_id ) {
+		$defaults = ifo_option_defaults();
+		$cache    = wp_parse_args( $saved, $defaults );
+		if ( ! is_string( $cache['video_url'] ) || '' === trim( $cache['video_url'] ) ) {
+			$cache['video_url'] = $defaults['video_url'];
 		}
-		$cache['colours'] = wp_parse_args( (array) $cache['colours'], ifo_option_defaults()['colours'] );
+		$cache['colours'] = wp_parse_args( (array) $cache['colours'], $defaults['colours'] );
+		$previous = $saved;
+		$blog_id  = $blog;
 	}
 	return $cache;
 }
@@ -255,7 +262,11 @@ function ifo_link( $url ) {
  */
 function ifo_sanitize_options( $input ) {
 	$d   = ifo_option_defaults();
-	$in  = is_array( $input ) ? wp_unslash( $input ) : array();
+	// The Settings API already unslashes POST data before sanitizing an option.
+	$in  = is_array( $input ) ? $input : array();
+	if ( empty( $in['_ifo_features_form'] ) ) {
+		$in = wp_parse_args( $in, $d );
+	}
 	$out = array();
 
 	$text = array( 'header_quote_cite', 'hero_arabic', 'hero_name', 'hero_button_label', 'features_heading', 'video_heading', 'video_title', 'search_heading', 'search_placeholder', 'footer_about_title', 'footer_contact', 'footer_phone' );
@@ -273,11 +284,11 @@ function ifo_sanitize_options( $input ) {
 		'strong' => array(), 'em' => array(), 'b' => array(), 'i' => array(), 'br' => array(), 'p' => array(),
 		'span'   => array( 'lang' => true, 'dir' => true, 'class' => true ),
 	);
-	$out['video_text']       = isset( $in['video_text'] ) ? wp_kses( $in['video_text'], $allowed ) : $d['video_text'];
-	$out['footer_copyright'] = isset( $in['footer_copyright'] ) ? wp_kses( $in['footer_copyright'], $allowed ) : $d['footer_copyright'];
+	$out['video_text']       = isset( $in['video_text'] ) ? wp_kses( is_string( $in['video_text'] ) ? $in['video_text'] : '', $allowed ) : $d['video_text'];
+	$out['footer_copyright'] = isset( $in['footer_copyright'] ) ? wp_kses( is_string( $in['footer_copyright'] ) ? $in['footer_copyright'] : '', $allowed ) : $d['footer_copyright'];
 
-	$out['hero_button_url'] = isset( $in['hero_button_url'] ) ? ifo_sanitize_link( $in['hero_button_url'] ) : $d['hero_button_url'];
-	$out['video_url']       = isset( $in['video_url'] ) ? esc_url_raw( trim( $in['video_url'] ), array( 'http', 'https' ) ) : '';
+	$out['hero_button_url'] = isset( $in['hero_button_url'] ) ? ifo_sanitize_link( is_string( $in['hero_button_url'] ) ? $in['hero_button_url'] : '' ) : $d['hero_button_url'];
+	$out['video_url']       = isset( $in['video_url'] ) ? esc_url_raw( trim( is_string( $in['video_url'] ) ? $in['video_url'] : '' ), array( 'http', 'https' ) ) : '';
 	$out['footer_email']    = isset( $in['footer_email'] ) ? sanitize_email( $in['footer_email'] ) : '';
 	$out['contact_email']   = isset( $in['contact_email'] ) ? sanitize_email( $in['contact_email'] ) : '';
 

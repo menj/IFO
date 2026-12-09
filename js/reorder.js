@@ -12,8 +12,8 @@
 			return $( this ).data( 'id' );
 		} ).get();
 		$.post( ifoReorder.ajax, { action: 'ifo_reorder_save', nonce: ifoReorder.nonce, term: list.data( 'term' ), order: order } )
-			.done( function () {
-				status.text( ifoReorder.saved );
+			.done( function ( response ) {
+				status.text( response && response.success ? ifoReorder.saved : ifoReorder.error );
 			} )
 			.fail( function () {
 				status.text( ifoReorder.error );
