@@ -309,7 +309,7 @@ function ifo_sanitize_options( $input ) {
 		$row               = isset( $rows[ $i ] ) && is_array( $rows[ $i ] ) ? $rows[ $i ] : array();
 		$out['features'][] = array(
 			'title' => isset( $row['title'] ) ? sanitize_text_field( $row['title'] ) : '',
-			'url'   => isset( $row['url'] ) ? ifo_sanitize_link( $row['url'] ) : '',
+			'url'   => isset( $row['url'] ) ? ifo_sanitize_link( is_string( $row['url'] ) ? $row['url'] : '' ) : '',
 		);
 	}
 
@@ -319,7 +319,7 @@ function ifo_sanitize_options( $input ) {
 	$out['colours']       = array();
 	$base                 = isset( $presets[ $out['colour_preset'] ] ) ? $presets[ $out['colour_preset'] ]['colours'] : $d['colours'];
 	foreach ( ifo_colour_roles() as $role => $meta ) {
-		$hex                     = isset( $in['colours'][ $role ] ) ? sanitize_hex_color( $in['colours'][ $role ] ) : '';
+		$hex                     = isset( $in['colours'][ $role ] ) ? sanitize_hex_color( is_string( $in['colours'][ $role ] ) ? $in['colours'][ $role ] : '' ) : '';
 		$out['colours'][ $role ] = $hex ? $hex : $base[ $role ];
 	}
 

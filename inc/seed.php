@@ -356,9 +356,9 @@ function ifo_seed_item( $type, $item, $ctx, &$report ) {
 	}
 
 	$id = wp_insert_post( wp_slash( $post ), true );
-	if ( is_wp_error( $id ) ) {
+	if ( is_wp_error( $id ) || ! $id ) {
 		/* translators: 1: item title, 2: error message */
-		$report['errors'][] = sprintf( __( '“%1$s” could not be imported: %2$s', 'ifo' ), $item['title'], $id->get_error_message() );
+		$report['errors'][] = sprintf( __( '“%1$s” could not be imported: %2$s', 'ifo' ), $item['title'], is_wp_error( $id ) ? $id->get_error_message() : __( 'Post could not be saved.', 'ifo' ) );
 		return 0;
 	}
 

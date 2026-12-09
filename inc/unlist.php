@@ -45,7 +45,7 @@ add_action(
 	}
 );
 
-if ( ifo_opt( 'ul_enabled' ) && ! ifo_plugin_still_active( 'unlist' ) ) {
+if ( ifo_feature_opt( 'ul_enabled' ) && ! ifo_plugin_still_active( 'unlist' ) ) {
 	// Lists, search, archives and feeds. Singular views and wp-admin are left alone.
 	add_action(
 		'pre_get_posts',

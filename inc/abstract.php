@@ -71,7 +71,7 @@ function ifo_abstract_render( $atts, $content = '' ) {
 	return $out;
 }
 
-if ( ifo_opt( 'ab_enabled' ) && ! ifo_plugin_still_active( 'abstract' ) ) {
+if ( ifo_feature_opt( 'ab_enabled' ) && ! ifo_plugin_still_active( 'abstract' ) ) {
 	add_shortcode( 'abstract', 'ifo_abstract_render' );
 
 	add_action(

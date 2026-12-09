@@ -112,7 +112,7 @@ function ifo_footnotes_process( $content, $post_id ) {
 	);
 }
 
-if ( ifo_opt( 'fn_enabled' ) && ! ifo_plugin_still_active( 'footnotes' ) ) {
+if ( ifo_feature_opt( 'fn_enabled' ) && ! ifo_plugin_still_active( 'footnotes' ) ) {
 	add_filter(
 		'the_content',
 		static function ( $content ) {

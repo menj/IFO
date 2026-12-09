@@ -486,13 +486,20 @@ function ifo_book_files_import( $args = array() ) {
 			}
 
 			$content = ifo_bf_convert_file( $ch['file'], $ch['slug'], $raw );
+			// The shipped archive is trusted theme code; files in uploads
+			// must not bypass WordPress's post HTML sanitization.
+			$trusted = realpath( IFO_DIR . '/content/books' );
+			$source  = realpath( $ch['file'] );
+			if ( false === $trusted || false === $source || 0 !== strpos( $source, $trusted . DIRECTORY_SEPARATOR ) ) {
+				$content = wp_kses_post( $content );
+			}
 			if ( '' === trim( $content ) ) {
 				$report['errors'][] = $ch['title'] . ': ' . __( 'No chapter content could be converted.', 'ifo' );
 				continue;
 			}
 			$post = array(
 				'post_type'      => 'ifo_book',
-				'post_status'    => $id ? get_post_status( $id ) : 'publish',
+				'post_status'    => $id ? get_post_status( $id ) : ( 'publish' === get_post_status( $book_id ) ? 'publish' : 'draft' ),
 				'post_parent'    => $book_id,
 				'post_name'      => $ch['slug'],
 				'post_title'     => $ch['title'],
@@ -507,8 +514,8 @@ function ifo_book_files_import( $args = array() ) {
 				$post['post_author'] = $author;
 			}
 			$saved = wp_insert_post( wp_slash( $post ), true );
-			if ( is_wp_error( $saved ) ) {
-				$report['errors'][] = $ch['title'] . ': ' . $saved->get_error_message();
+			if ( is_wp_error( $saved ) || ! $saved ) {
+				$report['errors'][] = $ch['title'] . ': ' . ( is_wp_error( $saved ) ? $saved->get_error_message() : __( 'The chapter could not be saved.', 'ifo' ) );
 				continue;
 			}
 			update_post_meta( $saved, 'ifo_chapter_label', $ch['label'] );

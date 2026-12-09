@@ -22,7 +22,8 @@ function ifo_login_slug() {
 	if ( defined( 'IFO_LOGIN_SLUG_OFF' ) && IFO_LOGIN_SLUG_OFF ) {
 		return '';
 	}
-	$slug = (string) ifo_opt( 'login_slug' );
+	$value = ifo_feature_opt( 'login_slug' );
+	$slug  = is_string( $value ) ? sanitize_title( $value ) : '';
 	return ifo_plugin_still_active( 'login_url' ) ? '' : $slug;
 }
 
@@ -74,7 +75,7 @@ if ( '' !== ifo_login_slug() ) {
 			}
 			$alias = untrailingslashit( (string) wp_parse_url( home_url( ifo_login_slug() ), PHP_URL_PATH ) );
 			// phpcs:ignore WordPress.Security.NonceVerification
-			if ( ( get_option( 'permalink_structure' ) && $alias === $path ) || ( ! get_option( 'permalink_structure' ) && isset( $_GET[ ifo_login_slug() ] ) && '' === $_GET[ ifo_login_slug() ] ) ) {
+			if ( ( get_option( 'permalink_structure' ) && $alias === $path ) || ( ! get_option( 'permalink_structure' ) && isset( $_GET[ ifo_login_slug() ] ) && '' === $_GET[ ifo_login_slug() ] && untrailingslashit( (string) wp_parse_url( home_url( '/' ), PHP_URL_PATH ) ) === $path ) ) {
 				$ifo_login_alias = true;
 				$pagenow         = 'wp-login.php'; // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited
 			}

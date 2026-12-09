@@ -185,18 +185,31 @@ add_action(
 		if ( $sorted !== $expected ) {
 			wp_send_json_error( null, 409 );
 		}
-		$previous = array_unique( ifo_reorder_ranked_ids( $term_id ) );
-		foreach ( $previous as $post_id ) {
-			if ( ! current_user_can( 'edit_post', $post_id ) ) {
+		global $wpdb;
+		$previous = $wpdb->get_results( $wpdb->prepare( "SELECT meta_id, post_id FROM {$wpdb->postmeta} WHERE meta_key = '_rpwc2' AND meta_value = %d ORDER BY meta_id ASC", $term_id ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+		if ( null === $previous || $wpdb->last_error ) {
+			wp_send_json_error( null, 500 );
+		}
+		foreach ( $previous as $row ) {
+			if ( ! current_user_can( 'edit_post', (int) $row->post_id ) ) {
 				wp_send_json_error( null, 403 );
 			}
 		}
-		// Use the metadata API so persistent object caches stay synchronized.
-		foreach ( $previous as $post_id ) {
-			delete_post_meta( $post_id, '_rpwc2', $term_id );
-		}
+		// Stage new rows before removing old ranks. A failed insert must not
+		// wipe the current order. The metadata API invalidates object caches.
+		$inserted = array();
 		foreach ( $order as $post_id ) {
-			if ( ! add_post_meta( $post_id, '_rpwc2', $term_id ) ) {
+			$meta_id = add_post_meta( $post_id, '_rpwc2', $term_id );
+			if ( ! $meta_id ) {
+				foreach ( $inserted as $new_id ) {
+					delete_metadata_by_mid( 'post', $new_id );
+				}
+				wp_send_json_error( null, 500 );
+			}
+			$inserted[] = $meta_id;
+		}
+		foreach ( $previous as $row ) {
+			if ( ! delete_metadata_by_mid( 'post', (int) $row->meta_id ) ) {
 				wp_send_json_error( null, 500 );
 			}
 		}
