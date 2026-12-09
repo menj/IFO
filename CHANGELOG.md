@@ -2,6 +2,9 @@
 
 ## 1.15.5 — 2026-12-09
 
+### Fixed
+- On tablets the logo sat further in than the text and cards below it; it now lines up with them.
+
 ### Added
 - IFO Options → Content: a **Run update** button that adds missing book pages and imports new or changed book files immediately, with the confirmation prompt and running indicator.
 
