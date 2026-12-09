@@ -292,6 +292,7 @@ function ifo_render_options_page() {
 				<h2 class="ifo-panel__title"><?php esc_html_e( 'Works grid', 'ifo' ); ?></h2>
 				<?php
 				ifo_text( 'features_heading', __( 'Heading', 'ifo' ) );
+				ifo_toggle( 'features_auto', __( 'Build the grid from the site', 'ifo' ), __( 'Shows the books, oldest first, with their covers, then a card for each section with its count. The hand-typed items below are used only when this is off.', 'ifo' ) );
 				ifo_toggle( 'features_numbered', __( 'Show numbers (001–006)', 'ifo' ) );
 				ifo_row_open( __( 'Items', 'ifo' ), '', __( 'Up to six. Empty titles are skipped. Links are optional.', 'ifo' ) );
 				echo '<div class="ifo-repeater">';

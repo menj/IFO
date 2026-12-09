@@ -103,6 +103,7 @@ function ifo_option_defaults() {
 		'hero_portrait'      => 'smoke',
 		// Works grid.
 		'features_heading'   => __( 'Al Faruqi’s Works & Tribute', 'ifo' ),
+		'features_auto'      => 1,
 		'features_numbered'  => 1,
 		'features'           => $items,
 		// Video.
@@ -281,7 +282,7 @@ function ifo_sanitize_options( $input ) {
 		$out[ $k ] = isset( $in[ $k ] ) ? absint( $in[ $k ] ) : 0;
 	}
 
-	$checks = array( 'show_pennant', 'features_numbered', 'disable_app_passwords', 'disable_xmlrpc', 'hide_generator', 'disable_file_edit', 'block_user_enum', 'custom_login', 'legacy_shortcodes', 'legacy_video_meta', 'redirect_news', 'strip_category_base', 'seed_on_activate', 'book_files_auto', 'schema_markup', 'hero_arabic_image' );
+	$checks = array( 'show_pennant', 'features_auto', 'features_numbered', 'disable_app_passwords', 'disable_xmlrpc', 'hide_generator', 'disable_file_edit', 'block_user_enum', 'custom_login', 'legacy_shortcodes', 'legacy_video_meta', 'redirect_news', 'strip_category_base', 'seed_on_activate', 'book_files_auto', 'schema_markup', 'hero_arabic_image' );
 	foreach ( $checks as $k ) {
 		$out[ $k ] = empty( $in[ $k ] ) ? 0 : 1;
 	}

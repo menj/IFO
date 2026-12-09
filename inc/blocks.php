@@ -312,7 +312,13 @@ function ifo_feature_kind( $url ) {
 
 /** Six numbered items (works, topics or links) on a navy band. */
 function ifo_render_features() {
-	$o     = ifo_options();
+	$o = ifo_options();
+	if ( ! empty( $o['features_auto'] ) ) {
+		$auto = ifo_render_works_auto( $o );
+		if ( '' !== $auto ) {
+			return $auto;
+		}
+	}
 	$items = array_values(
 		array_filter(
 			(array) $o['features'],
@@ -357,6 +363,103 @@ function ifo_render_features() {
 					</li>
 				<?php endforeach; ?>
 			</ol>
+		</div>
+	</section>
+	<?php
+	return ob_get_clean();
+}
+
+/**
+ * Works grid built from the site itself: the books, oldest first, then one
+ * card for each section with the number of items in it.
+ *
+ * @param array $o Options.
+ * @return string
+ */
+function ifo_render_works_auto( $o ) {
+	$books = get_posts(
+		array(
+			'post_type'   => 'ifo_book',
+			'post_parent' => 0,
+			'post_status' => 'publish',
+			'numberposts' => -1,
+		)
+	);
+	if ( ! $books ) {
+		return '';
+	}
+	$years = array();
+	foreach ( $books as $b ) {
+		$y                = (int) get_post_meta( $b->ID, 'ifo_book_year', true );
+		$years[ $b->ID ] = $y > 0 ? $y : PHP_INT_MAX;
+	}
+	usort(
+		$books,
+		static function ( $a, $b ) use ( $years ) {
+			$by_year = $years[ $a->ID ] <=> $years[ $b->ID ];
+			return 0 !== $by_year ? $by_year : $a->menu_order <=> $b->menu_order;
+		}
+	);
+
+	$sections = array(
+		'articles'     => __( 'By and about Al Faruqi', 'ifo' ),
+		'reviews'      => __( 'Reviews of books', 'ifo' ),
+		'in-the-press' => __( 'Press coverage, events and honours', 'ifo' ),
+		'obituary'     => __( 'Tributes to Isma’il and Lois Lamya’ Al Faruqi', 'ifo' ),
+	);
+
+	ob_start();
+	?>
+	<section <?php echo ifo_wrap( 'ifo-features ifo-band' ); // phpcs:ignore WordPress.Security.EscapeOutput ?>>
+		<div class="ifo-shell">
+			<?php if ( $o['features_heading'] ) : ?>
+				<h2 class="ifo-band__title"><?php echo esc_html( $o['features_heading'] ); ?></h2>
+			<?php endif; ?>
+			<h3 class="ifo-features__group"><?php esc_html_e( 'Books', 'ifo' ); ?></h3>
+			<ul class="ifo-features__grid ifo-features__grid--books">
+				<?php
+				foreach ( $books as $b ) :
+					$count = count( ifo_book_chapters( $b->ID ) );
+					$cover = get_the_post_thumbnail( $b, 'medium', array( 'loading' => 'lazy', 'alt' => '' ) );
+					$year  = (int) get_post_meta( $b->ID, 'ifo_book_year', true );
+					?>
+					<li class="ifo-features__item">
+						<a class="ifo-features__book" href="<?php echo esc_url( get_permalink( $b ) ); ?>">
+							<span class="ifo-features__cover"><?php echo $cover ? $cover : '<span class="ifo-features__blank" aria-hidden="true">' . esc_html( get_the_title( $b ) ) . '</span>'; // phpcs:ignore WordPress.Security.EscapeOutput ?></span>
+							<span class="ifo-features__title"><?php echo esc_html( get_the_title( $b ) ); ?></span>
+							<span class="ifo-features__kind">
+								<?php
+								echo esc_html(
+									trim(
+										( $year ? $year : '' )
+										/* translators: %d: number of chapters */
+										. ( $count ? ( $year ? ' · ' : '' ) . sprintf( _n( '%d chapter', '%d chapters', $count, 'ifo' ), $count ) : '' )
+									)
+								);
+								?>
+							</span>
+						</a>
+					</li>
+				<?php endforeach; ?>
+			</ul>
+			<h3 class="ifo-features__group"><?php esc_html_e( 'Writings and tribute', 'ifo' ); ?></h3>
+			<ul class="ifo-features__grid ifo-features__grid--sections">
+				<?php
+				foreach ( $sections as $slug => $desc ) :
+					$term = get_term_by( 'slug', $slug, 'category' );
+					if ( ! $term || is_wp_error( $term ) ) {
+						continue;
+					}
+					?>
+					<li class="ifo-features__item">
+						<a class="ifo-features__section" href="<?php echo esc_url( get_term_link( $term ) ); ?>">
+							<span class="ifo-features__count"><?php echo esc_html( number_format_i18n( (int) $term->count ) ); ?></span>
+							<span class="ifo-features__title"><?php echo esc_html( $term->name ); ?></span>
+							<span class="ifo-features__desc"><?php echo esc_html( $desc ); ?></span>
+						</a>
+					</li>
+				<?php endforeach; ?>
+			</ul>
 		</div>
 	</section>
 	<?php
