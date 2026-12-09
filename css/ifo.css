@@ -2009,3 +2009,55 @@ a.ifo-features__book:hover .ifo-features__title, a.ifo-features__section:hover .
 .ifo-contact__list li > span:has(a) {
 	text-align: start;
 }
+
+/* Book glossaries: Arabic, transliteration and meaning in three columns. */
+.ifo-glossary {
+	border-collapse: collapse;
+	margin: 1.25rem 0 2rem;
+	width: 100%;
+}
+
+.ifo-glossary td {
+	border-bottom: 1px solid var(--ifo-line);
+	padding: 0.7em 0.9em;
+	vertical-align: top;
+}
+
+.ifo-glossary td:first-child {
+	font-size: 1.15em;
+	text-align: right;
+	white-space: nowrap;
+	width: 14%;
+}
+
+.ifo-glossary td:nth-child(2) {
+	font-weight: 600;
+	width: 30%;
+}
+
+.ifo-glossary--letters td {
+	text-align: center;
+	width: auto;
+}
+
+@media (max-width: 599px) {
+	.ifo-glossary,
+	.ifo-glossary tbody,
+	.ifo-glossary tr,
+	.ifo-glossary td {
+		display: block;
+	}
+
+	.ifo-glossary:not(.ifo-glossary--letters) tr {
+		border-bottom: 1px solid var(--ifo-line);
+		padding: 0.6em 0;
+	}
+
+	.ifo-glossary:not(.ifo-glossary--letters) td {
+		border: 0;
+		padding: 0.15em 0;
+		text-align: start;
+		white-space: normal;
+		width: auto;
+	}
+}

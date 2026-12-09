@@ -1,0 +1,43 @@
+{
+ "book": "toward-islamic-english",
+ "title": "Toward Islamic English",
+ "_note": "Order and titles follow the book's table of contents (fourth edition, 1416/1995). pdf_page is the page of the scanned PDF where each section starts. The Arabic script and the transliteration diacritics were transcribed from the scan page by page and should be proofread against it. Not included: the cover and title pages, the publisher's notes and the back matter.",
+ "chapters": [
+  {
+   "slug": "what-is-islamic-english",
+   "title": "What Is Islamic English?",
+   "label": "A–B",
+   "pdf_page": 10
+  },
+  {
+   "slug": "the-needed-rectification-in-transliteration",
+   "title": "The Needed Rectification in Transliteration",
+   "label": "C",
+   "pdf_page": 19
+  },
+  {
+   "slug": "the-needed-rectification-in-translation",
+   "title": "The Needed Rectification in Translation",
+   "label": "D.1",
+   "pdf_page": 24
+  },
+  {
+   "slug": "list-of-islamic-words-concepts",
+   "title": "List of Islamic Words/Concepts",
+   "label": "D.2",
+   "pdf_page": 26
+  },
+  {
+   "slug": "list-of-terms-relevant-to-the-islamic-sciences",
+   "title": "List of Terms/Expressions Relevant to the Islamic Sciences",
+   "label": "D.3",
+   "pdf_page": 51
+  },
+  {
+   "slug": "list-of-islamic-devotional-and-social-terms",
+   "title": "List of Islamic Devotional and Social Terms/Expressions",
+   "label": "D.4",
+   "pdf_page": 57
+  }
+ ]
+}

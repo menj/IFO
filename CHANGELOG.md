@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.14.0 — 2026-12-09
+
+### Added
+- *Toward Islamic English* is published in full from the 1995 fourth edition: the essay (parts A–B, already on the site), C, the general rules of D, and the three word lists with their Arabic, transliteration and meanings. Misprints in the source are corrected and listed in `tools/sources/fixes.json`. The Arabic script and the diacritics were transcribed from the scan page by page and should be proofread.
+- Glossary tables (`ifo-glossary`) for book chapters, which stack on phones.
+- The *Every Muslim is a Scientist* video shows by default (see 1.13.1 notes).
+
 ## 1.13.1 — 2026-12-09
 
 ### Added
