@@ -6,7 +6,7 @@
 - Books have a **Type** field. *On Justifying the Good* (1952) and *On Arabism* (1962) are marked **Thesis** on the homepage grid, the Books shelf and the book's details (and sites that already have them show this without any edit).
 
 ### Fixed
-- On phones and small tablets the portrait now comes first, then the name and text (it used to sit below them).
+- On phones and tablets (up to 1100px wide, portrait or landscape) the portrait now comes first, then the name and text (it used to sit below them, or beside them on larger tablets).
 - On wide screens the header and the hero stretched to the window edges while the rest of the page stayed in its 1280px column, so the logo and the hero text sat far to the left of everything below. The header and hero now use the same column, centred, and the hero portrait is capped in width and fades into the background at both sides. Screens up to about 1400px look as before.
 
 ## 1.13.0 — 2026-12-09
