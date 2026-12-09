@@ -1989,3 +1989,10 @@ a.ifo-features__book:hover .ifo-features__title, a.ifo-features__section:hover .
 		padding-left: 0;
 	}
 }
+
+/* Tablets: the logo lines up with the text and cards below it. */
+@media (max-width: 1100px) {
+	.ifo-brand {
+		left: var(--ifo-gutter);
+	}
+}
