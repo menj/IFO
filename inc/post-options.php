@@ -101,12 +101,16 @@ function ifo_render_post_options( $post ) {
 	}
 	if ( 'post' === $post->post_type ) {
 		printf(
-			'<hr /><p><label for="ifo-source">%1$s</label><input type="text" id="ifo-source" class="widefat" name="ifo_source" value="%2$s" /></p><p><label for="ifo-year">%3$s</label><input type="text" id="ifo-year" class="widefat" name="ifo_year" maxlength="4" size="4" value="%4$s" /></p><p class="description">%5$s</p>',
+			'<hr /><p><label for="ifo-article-kind">%6$s</label><select id="ifo-article-kind" class="widefat" name="ifo_article_kind"><option value="">%7$s</option><option value="about"%8$s>%9$s</option></select></p><p><label for="ifo-source">%1$s</label><input type="text" id="ifo-source" class="widefat" name="ifo_source" value="%2$s" /></p><p><label for="ifo-year">%3$s</label><input type="text" id="ifo-year" class="widefat" name="ifo_year" maxlength="4" size="4" value="%4$s" /></p><p class="description">%5$s</p>',
 			esc_html__( 'Published in (journal, book or newspaper)', 'ifo' ),
 			esc_attr( (string) get_post_meta( $id, '_ifo_source', true ) ),
 			esc_html__( 'Year first published', 'ifo' ),
 			esc_attr( (string) get_post_meta( $id, '_ifo_year', true ) ),
-			esc_html__( 'Shown in the Articles list.', 'ifo' )
+			esc_html__( 'Shown in the Articles list.', 'ifo' ),
+			esc_html__( 'Article is', 'ifo' ),
+			esc_html__( 'By Isma’il al-Faruqi', 'ifo' ),
+			selected( 'about', (string) get_post_meta( $id, '_ifo_article_kind', true ), false ),
+			esc_html__( 'About al-Faruqi', 'ifo' )
 		);
 	}
 	if ( ifo_modified_types_has( $post->post_type ) ) {
@@ -164,6 +168,13 @@ add_action(
 			ifo_modified_apply( $post_id, $ifo_lm_date );
 		}
 
+		if ( isset( $_POST['ifo_article_kind'] ) ) {
+			if ( 'about' === sanitize_key( wp_unslash( $_POST['ifo_article_kind'] ) ) ) {
+				update_post_meta( $post_id, '_ifo_article_kind', 'about' );
+			} else {
+				delete_post_meta( $post_id, '_ifo_article_kind' );
+			}
+		}
 		if ( isset( $_POST['ifo_source'], $_POST['ifo_year'] ) ) {
 			$ifo_source = sanitize_text_field( wp_unslash( $_POST['ifo_source'] ) );
 			$ifo_year   = preg_replace( '/\D/', '', sanitize_text_field( wp_unslash( $_POST['ifo_year'] ) ) );

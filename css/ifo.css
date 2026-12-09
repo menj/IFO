@@ -1897,3 +1897,5 @@ a.ifo-features__card:hover .ifo-features__icon img {
 .ifo-list__photo { margin: 0 0 0.75rem; }
 .ifo-list__photo img { border-radius: 8px; display: block; height: auto; max-width: 320px; width: 100%; }
 @media (max-width: 600px) { .ifo-list__item--timeline { grid-template-columns: 1fr; } .ifo-list__rail { border: 0; text-align: left; } .ifo-list__rail::after { display: none; } }
+
+.ifo-list__section { font-family: var(--wp--preset--font-family--marcellus); font-size: clamp(1.2rem, 2vw, 1.6rem); font-weight: 400; margin: clamp(2rem, 4vw, 3rem) 0 0; padding-bottom: 0.4rem; border-bottom: 2px solid var(--ifo-gold); }

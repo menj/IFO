@@ -588,3 +588,33 @@ function ifo_render_post_author( $attributes, $content, $block ) {
 	}
 	return '<span ' . ifo_wrap( 'ifo-post-author' ) . '>' . esc_html__( 'By', 'ifo' ) . ' ' . $who . '</span>';
 }
+
+/*
+ * Articles are listed in two groups: by al-Faruqi, and about him. The two query
+ * blocks of the Articles list carry a class that says which; the field is
+ * "Article is" in Page options (`_ifo_article_kind`, "about"; empty means by).
+ */
+add_filter(
+	'query_loop_block_query_vars',
+	static function ( $query, $block ) {
+		$class = isset( $block->parsed_block['attrs']['className'] ) ? (string) $block->parsed_block['attrs']['className'] : '';
+		$by    = false !== strpos( $class, 'ifo-articles-by' );
+		$about = false !== strpos( $class, 'ifo-articles-about' );
+		if ( ! $by && ! $about ) {
+			return $query;
+		}
+		$query['category_name'] = 'articles';
+		$query['nopaging']      = true;
+		// phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query
+		$query['meta_query'] = $about
+			? array( array( 'key' => '_ifo_article_kind', 'value' => 'about' ) )
+			: array(
+				'relation' => 'OR',
+				array( 'key' => '_ifo_article_kind', 'compare' => 'NOT EXISTS' ),
+				array( 'key' => '_ifo_article_kind', 'value' => 'about', 'compare' => '!=' ),
+			);
+		return $query;
+	},
+	10,
+	2
+);

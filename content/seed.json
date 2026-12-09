@@ -453,7 +453,10 @@
    "categories": [
     "articles"
    ],
-   "tags": []
+   "tags": [],
+   "meta": {
+    "_ifo_article_kind": "about"
+   }
   },
   {
    "slug": "new-features-added",
@@ -611,7 +614,8 @@
    "meta": {
     "BS_author_type": "BS_author_is_guest",
     "BS_guest_author_name": "Ralph Braibanti",
-    "BS_guest_author_description": "Duke University"
+    "BS_guest_author_description": "Duke University",
+    "_ifo_article_kind": "about"
    }
   },
   {
