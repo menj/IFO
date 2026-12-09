@@ -247,6 +247,7 @@ function ifo_render_options_page() {
 
 		<form method="post" action="options.php" class="ifo-admin__form">
 			<?php settings_fields( 'ifo_options_group' ); ?>
+			<input type="hidden" name="ifo_options[_ifo_features_form]" value="1" />
 
 			<nav class="ifo-tabs" role="tablist" aria-label="<?php esc_attr_e( 'Option groups', 'ifo' ); ?>">
 				<?php

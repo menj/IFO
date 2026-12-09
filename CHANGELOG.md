@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.10.2 — 2026-12-09
+
+### Fixed
+- Switches that are on by default (justified text, hyphenation, guest authors, abstract box, citations, footnotes, unlisted posts, hreflang, Wikipedia previews, search addresses) were saved as off by the one-time import of the old plugins' settings, so they did nothing. Only the options form can now turn a feature off. A one-time repair puts those switches back on; check IFO Options → Typography and the other new tabs afterwards.
+
 ## 1.10.1 — 2026-12-08
 
 ### Added

@@ -192,9 +192,15 @@ function ifo_sanitize_length( $value ) {
  * @return array<string,mixed>
  */
 function ifo_feature_sanitize( $in ) {
-	$out = array();
+	$out  = array();
+	$form = ! empty( $in['_ifo_features_form'] );
 	foreach ( ifo_feature_schema() as $key => $def ) {
 		$has = array_key_exists( $key, $in );
+		// Not from the options form and not set: keep the default. Only the form can say "off" by leaving a box unticked.
+		if ( ! $has && ! $form ) {
+			$out[ $key ] = $def['default'];
+			continue;
+		}
 		$raw = $has ? $in[ $key ] : null;
 		switch ( $def['type'] ) {
 			case 'flag':
@@ -517,3 +523,26 @@ add_action(
 		);
 	}
 );
+
+/**
+ * One-time repair (1.10.2): an earlier import saved every switch that was on
+ * by default as off. Put those back to their defaults once; after that, the
+ * Typography and Reading Tools tabs decide.
+ */
+function ifo_features_repair() {
+	if ( get_option( 'ifo_features_repaired' ) || ! current_user_can( 'edit_theme_options' ) ) {
+		return;
+	}
+	update_option( 'ifo_features_repaired', 1, false );
+	$saved = get_option( 'ifo_options', array() );
+	if ( ! is_array( $saved ) || ! get_option( 'ifo_features_imported' ) ) {
+		return;
+	}
+	foreach ( ifo_feature_schema() as $key => $def ) {
+		if ( 'flag' === $def['type'] && 1 === $def['default'] && isset( $saved[ $key ] ) && empty( $saved[ $key ] ) ) {
+			$saved[ $key ] = 1;
+		}
+	}
+	update_option( 'ifo_options', $saved );
+}
+add_action( 'admin_init', 'ifo_features_repair', 20 );
