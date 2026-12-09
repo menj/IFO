@@ -908,10 +908,10 @@ a.ifo-features__card:hover .ifo-features__icon img {
 	box-sizing: border-box;
 	display: grid;
 	gap: 2.5rem clamp(1.5rem, 3vw, 3rem);
-	grid-template-columns: minmax(0, 0.85fr) minmax(0, 1fr) minmax(0, 1.55fr) minmax(0, 1fr);
+	grid-template-columns: minmax(0, 0.75fr) minmax(0, 0.8fr) minmax(0, 2.1fr) minmax(0, 0.85fr);
 	margin-inline: auto;
 	max-width: calc(var(--ifo-shell) + 2 * var(--ifo-gutter));
-	padding-inline: clamp(1.25rem, 6.8vw, 6.5rem) var(--ifo-gutter);
+	padding-inline: var(--ifo-gutter);
 }
 
 .ifo-footer__grid > *,
