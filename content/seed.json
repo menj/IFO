@@ -299,7 +299,12 @@
    "categories": [
     "obituary"
    ],
-   "tags": []
+   "tags": [],
+   "meta": {
+    "guest-author": "S. Parvez Manzoor",
+    "_ifo_source": "Muslim Journal (Chicago)",
+    "_ifo_year": "1988"
+   }
   },
   {
    "slug": "paying-tribute-to-the-faruqis",
@@ -313,7 +318,12 @@
    "categories": [
     "obituary"
    ],
-   "tags": []
+   "tags": [],
+   "meta": {
+    "guest-author": "Ghulam Nabi Fai",
+    "_ifo_source": "Preface to “Ismail Al Faruqi: An Enduring Legacy” (Muslim Students Association)",
+    "_ifo_year": "1986"
+   }
   },
   {
    "slug": "role-of-the-family-in-the-spread-of-islam",
@@ -411,7 +421,11 @@
    "categories": [
     "obituary"
    ],
-   "tags": []
+   "tags": [],
+   "meta": {
+    "_ifo_source": "Associated Press",
+    "_ifo_year": "1986"
+   }
   },
   {
    "slug": "defining-islamic-traditionalism-first-principles-in-the-islamization-of-thought",

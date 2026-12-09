@@ -514,6 +514,7 @@ add_action(
 				'title'                 => __( 'IFO Where Published', 'ifo' ),
 				'category'              => 'ifo',
 				'icon'                  => 'media-document',
+				'attributes'            => array( 'part' => array( 'type' => 'string', 'default' => '' ) ),
 				'uses_context'          => array( 'postId', 'postType' ),
 				'supports'              => array( 'html' => false ),
 				'editor_script_handles' => array( 'ifo-editor-blocks' ),
@@ -540,6 +541,11 @@ function ifo_render_post_source( $attributes, $content, $block ) {
 	}
 	$source = trim( (string) get_post_meta( $id, '_ifo_source', true ) );
 	$year   = trim( (string) get_post_meta( $id, '_ifo_year', true ) );
+	$part = isset( $attributes['part'] ) ? (string) $attributes['part'] : '';
+	if ( 'year' === $part ) {
+		// Date rail of the Obituary timeline: the year only, an empty cell when unknown so the grid keeps its shape.
+		return '<span ' . ifo_wrap( 'ifo-post-source' ) . '>' . esc_html( $year ) . '</span>';
+	}
 	if ( '' === $source && '' === $year ) {
 		return '';
 	}
@@ -613,6 +619,37 @@ add_filter(
 				array( 'key' => '_ifo_article_kind', 'compare' => 'NOT EXISTS' ),
 				array( 'key' => '_ifo_article_kind', 'value' => 'about', 'compare' => '!=' ),
 			);
+		return $query;
+	},
+	10,
+	2
+);
+
+/*
+ * The Obituary timeline runs by the year each piece was written (the "Year
+ * first published" field), newest first; pieces without a year come last.
+ */
+add_filter(
+	'query_loop_block_query_vars',
+	static function ( $query, $block ) {
+		$class = isset( $block->parsed_block['attrs']['className'] ) ? (string) $block->parsed_block['attrs']['className'] : '';
+		if ( false === strpos( $class, 'ifo-list--obituary' ) ) {
+			return $query;
+		}
+		// phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query
+		$query['meta_query'] = array(
+			'relation' => 'OR',
+			'ifo_year' => array(
+				'key'     => '_ifo_year',
+				'type'    => 'NUMERIC',
+				'compare' => 'EXISTS',
+			),
+			'ifo_none' => array(
+				'key'     => '_ifo_year',
+				'compare' => 'NOT EXISTS',
+			),
+		);
+		$query['orderby']    = array( 'ifo_year' => 'DESC', 'date' => 'DESC' );
 		return $query;
 	},
 	10,
