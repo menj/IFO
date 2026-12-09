@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.15.7 — 2026-12-09
+
+### Added
+- Linked images in posts and pages open in Lightbox2 2.12.0 (MIT, bundled in `js/vendor` and `css/vendor`); captions come from the figure caption or the alt text. Images only: the home-page video keeps its own lightbox.
+
 ## 1.15.6 — 2026-12-09
 
 Merges pull request 18 (hardening and tests by remotive-man).

@@ -7,7 +7,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'IFO_VERSION', '1.15.6' );
+define( 'IFO_VERSION', '1.15.7' );
 define( 'IFO_DIR', get_stylesheet_directory() );
 define( 'IFO_URI', get_stylesheet_directory_uri() );
 
@@ -82,6 +82,19 @@ add_action(
 	'init',
 	static function () {
 		wp_register_style( 'ifo-content', IFO_URI . '/css/content.css', array( 'ifo' ), IFO_VERSION );
+	}
+);
+
+// Lightbox2 (images only) on single posts and pages.
+add_action(
+	'wp_enqueue_scripts',
+	static function () {
+		if ( ! is_singular() ) {
+			return;
+		}
+		wp_enqueue_style( 'ifo-lightbox2', IFO_URI . '/css/vendor/lightbox2/lightbox.min.css', array(), '2.12.0' );
+		wp_enqueue_script( 'ifo-lightbox2', IFO_URI . '/js/vendor/lightbox2.min.js', array( 'jquery' ), '2.12.0', true );
+		wp_enqueue_script( 'ifo-lightbox', IFO_URI . '/js/ifo-lightbox.js', array( 'jquery', 'ifo-lightbox2' ), IFO_VERSION, true );
 	}
 );
 
