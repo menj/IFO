@@ -108,7 +108,7 @@ function ifo_option_defaults() {
 		'features'           => $items,
 		// Video.
 		'video_heading'      => __( 'Every Muslim is a Scientist', 'ifo' ),
-		'video_url'          => '',
+		'video_url'          => 'https://www.youtube.com/watch?v=cdRPVHUhdJM',
 		'video_title'        => 'Every Muslim is a Scientist | Isma’il Al Faruqi',
 		'video_text'         => __( 'This clip is from the documentary “The Book of Signs (Science in the Quran),” based on the work of Dr. Maurice Bucaille and features the insights of almarhum Dr. Isma’il Al Faruqi. Dr. Al Faruqi emphasized Islam’s harmony with science, suggesting that being a Muslim entails being a scientist. Understanding nature fulfils the terms of the Khilafah, allowing Muslims to uncover God’s Laws and glorify Him. This contrasts with the Greeks, who saw nature as hostile. Al Faruqi encouraged scientific inquiry to understand and appreciate God’s creation, highlighting Islam’s connection to science.', 'ifo' ),
 		// Search band.
@@ -164,6 +164,9 @@ function ifo_options() {
 	if ( null === $cache || doing_action( 'update_option_ifo_options' ) ) {
 		$saved = get_option( 'ifo_options', array() );
 		$cache = wp_parse_args( is_array( $saved ) ? $saved : array(), ifo_option_defaults() );
+		if ( '' === trim( (string) $cache['video_url'] ) ) {
+			$cache['video_url'] = ifo_option_defaults()['video_url'];
+		}
 		$cache['colours'] = wp_parse_args( (array) $cache['colours'], ifo_option_defaults()['colours'] );
 	}
 	return $cache;

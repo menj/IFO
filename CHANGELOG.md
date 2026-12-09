@@ -7,6 +7,7 @@
 - Books have a **Type** field. *On Justifying the Good* (1952) and *On Arabism* (1962) are marked **Thesis** on the homepage grid, the Books shelf and the book's details (and sites that already have them show this without any edit).
 
 ### Fixed
+- The *Every Muslim is a Scientist* video was missing: the YouTube link was empty, so only the text showed. The default is now https://www.youtube.com/watch?v=cdRPVHUhdJM, and an empty saved link falls back to it.
 - The hero introduction, the video text and the footer About text are justified (with hyphenation), like the rest of the running text.
 - The footer's About text was squeezed into a narrow column and the footer was inset differently from the rest of the page. It now uses the same margins and gives the About text more room.
 - On tablets the logo sat further in than the text and cards below it; it now lines up with them.
