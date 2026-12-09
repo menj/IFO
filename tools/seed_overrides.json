@@ -128,7 +128,7 @@
   {
    "slug": "toward-islamic-english",
    "title": "Toward Islamic English",
-   "year": "1986",
+   "year": "1982",
    "publisher": "International Institute of Islamic Thought",
    "excerpt": "Isma'il al-Faruqi's case for an Islamic English: carrying the names and meanings of Islam into English without the distortions of careless transliteration and translation.",
    "chapters": [
@@ -143,7 +143,8 @@
       "islamic english"
      ]
     }
-   ]
+   ],
+   "featured": "toward-islamic-english-cover.webp"
   },
   {
    "slug": "christian-ethics",
@@ -179,7 +180,8 @@
    "featured": "on-arabism-urubah-and-religion.webp",
    "file": "content/on-arabism/contents.html",
    "excerpt": "Isma'il al-Faruqi's 1962 study of Arabism and religion: Judaism and Christianity as moments of Arab consciousness, Arab nationalism, Islamism and the Arabist synthesis, in full.",
-   "chapters": []
+   "chapters": [],
+   "kind": "Thesis"
   },
   {
    "slug": "on-justifying-the-good",
@@ -190,7 +192,8 @@
    "featured": "on-justifying-the-good.webp",
    "file": "content/on-justifying-the-good/contents.html",
    "excerpt": "Isma'il al-Faruqi's 1952 Indiana University dissertation on the epistemological foundations of a contemplative value theory: the naturalistic and dislocative fallacies, the refutation of relativism and values as ideally self-existent essences, in full.",
-   "chapters": []
+   "chapters": [],
+   "kind": "Thesis"
   }
  ],
  "posts_add": [

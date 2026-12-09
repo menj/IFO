@@ -3,6 +3,7 @@
 ## 1.13.1 — 2026-12-09
 
 ### Added
+- *Toward Islamic English* has its cover (from the 1995 fourth edition) and its first-publication year is corrected to 1982 (the book's own edition page: 1982, 1986, 1988, 1995).
 - Books have a **Type** field. *On Justifying the Good* (1952) and *On Arabism* (1962) are marked **Thesis** on the homepage grid, the Books shelf and the book's details (and sites that already have them show this without any edit).
 
 ### Fixed
