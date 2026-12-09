@@ -123,7 +123,7 @@ add_action(
 	static function () {
 		$path = ifo_request_path();
 
-		// The section is called In the Press: /journal/… and /news/… (and /category/…) → /in-the-press/….
+		// The section is called In The Press: /journal/… and /news/… (and /category/…) → /in-the-press/….
 		if ( ifo_flag( 'redirect_news' ) && preg_match( '~^/(?:' . preg_quote( ifo_category_base(), '~' ) . '/)?(?:journal|news)(/.*)?$~', $path, $m ) ) {
 			$news = get_term_by( 'slug', 'in-the-press', 'category' );
 			if ( $news ) {
@@ -186,7 +186,7 @@ add_action(
 );
 
 /**
- * The category that used to be called Journal, then News, is now In the Press:
+ * The category that used to be called Journal, then News, is now In The Press:
  * rename it once. Posts keep their category, so their addresses change to
  * /in-the-press/<post>/ and the old ones redirect.
  */
@@ -205,7 +205,7 @@ function ifo_rename_press_category() {
 				$term->term_id,
 				'category',
 				array(
-					'name' => 'In the Press',
+					'name' => 'In The Press',
 					'slug' => 'in-the-press',
 				)
 			);

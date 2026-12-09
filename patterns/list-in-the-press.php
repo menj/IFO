@@ -4,7 +4,7 @@
  * Slug: ifo/list-in-the-press
  * Categories: query
  * Inserter: no
- * Description: In the Press: press coverage over the years and current events and honours, newest first, date leading.
+ * Description: In The Press: press coverage over the years and current events and honours, newest first, date leading.
  *
  * @package IFO
  */

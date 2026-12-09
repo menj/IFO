@@ -267,7 +267,7 @@ function ifo_render_hero() {
 
 /**
  * What a homepage card points to, read from the content: "Book", "Chapter ·
- * <book>", or the section of a post (Article, Review, In the Press, Obituary).
+ * <book>", or the section of a post (Article, Review, In The Press, Obituary).
  *
  * @param string $url Stored link.
  * @return string Label, or '' when the link is not to content on this site.
@@ -299,7 +299,7 @@ function ifo_feature_kind( $url ) {
 	$kinds = array(
 		'articles' => __( 'Article', 'ifo' ),
 		'reviews'  => __( 'Review', 'ifo' ),
-		'in-the-press' => __( 'In the Press', 'ifo' ),
+		'in-the-press' => __( 'In The Press', 'ifo' ),
 		'obituary' => __( 'Obituary', 'ifo' ),
 	);
 	foreach ( (array) get_the_category( $post->ID ) as $cat ) {

@@ -1,5 +1,5 @@
 {
- "_note": "Applied by make_seed.py on top of the SQL dump. Categories follow the 2024 site (the section is called In the Press). Assignments marked confirmed come from the 2024 homepage; the rest are by title and should be checked. Chapters with a \"file\" take their text from tools/content/ (block markup), e.g. text restored from the 2024 site.",
+ "_note": "Applied by make_seed.py on top of the SQL dump. Categories follow the 2024 site (the section is called In The Press). Assignments marked confirmed come from the 2024 homepage; the rest are by title and should be checked. Chapters with a \"file\" take their text from tools/content/ (block markup), e.g. text restored from the 2024 site.",
  "categories": [
   {
    "slug": "articles",
@@ -7,7 +7,7 @@
   },
   {
    "slug": "in-the-press",
-   "name": "In the Press"
+   "name": "In The Press"
   },
   {
    "slug": "obituary",

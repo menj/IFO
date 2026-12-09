@@ -55,7 +55,7 @@ Seed format: { "source", "generated", "categories": [{ "slug", "name" }], "media
   - Footer: about text, email, phone, contact person, copyright line ({year} is replaced with the current year).
   - Colours: four ready-made schemes plus eleven individual colours. They also replace the block-editor palette.
   - Security: application passwords, XML-RPC, generator tag, file editors, username discovery. All on by default.
-  - Legacy Content: clean-up of Newspaper / WPBakery shortcodes, Newspaper featured videos, Journal and News → In the Press redirect.
+  - Legacy Content: clean-up of Newspaper / WPBakery shortcodes, Newspaper featured videos, Journal and News → In The Press redirect.
   - Content: seed status, automatic import on activation, manual import.
 * Site Editor: menus in the header and footer template parts, and the order of front-page sections. Each section is a block in the "Ismail Faruqi Online" category, so it can be moved or removed.
 
@@ -102,7 +102,7 @@ The IFO Contact Form block (used on the Contact page) emails messages to the add
 
 == Redirects ==
 
-The section is called In the Press (earlier Journal, then News). The category is renamed once (the first time an administrator opens the dashboard), and /journal/…, /news/… and their /category/… forms (posts, pages and feeds) get a 301 redirect to the same address under /in-the-press/.
+The section is called In The Press (earlier Journal, then News). The category is renamed once (the first time an administrator opens the dashboard), and /journal/…, /news/… and their /category/… forms (posts, pages and feeds) get a 301 redirect to the same address under /in-the-press/.
 
 == Credits ==
 
