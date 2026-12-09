@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.15.3 — 2026-12-09
+
+### Added
+- IFO Options → Content: a spinner notice and busy buttons while an import is running.
+
 ## 1.15.2 — 2026-12-09
 
 ### Fixed

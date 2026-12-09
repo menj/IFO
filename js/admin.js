@@ -135,5 +135,25 @@
 		paintCustom();
 	} );
 
+	/* ---------- Import running indicator ---------- */
+	$( '#ifo-seed-form, #ifo-book-files-form' ).on( 'submit', function () {
+		var $form = $( this );
+		var label = ( data.i18n && data.i18n.importing ) || 'Importing… please keep this page open.';
+		$( '[form="' + this.id + '"]' ).each( function () {
+			var $b = $( this );
+			if ( $b.is( ':submit' ) ) {
+				$b.addClass( 'is-busy' ).attr( 'aria-busy', 'true' );
+			}
+		} );
+		$( '#ifo-import-status' ).remove();
+		$( '<div id="ifo-import-status" class="notice notice-info ifo-import-status" role="status"><p><span class="spinner is-active"></span> </p></div>' )
+			.find( 'p' ).append( document.createTextNode( label ) ).end()
+			.prependTo( '.ifo-admin' );
+		// Disable after the browser has read the form so the request still posts.
+		window.setTimeout( function () {
+			$( '[form="' + $form.attr( 'id' ) + '"]' ).prop( 'disabled', true );
+		}, 0 );
+	} );
+
 	paintCustom();
 }( jQuery, window.ifoAdmin || { presets: {}, i18n: {} } ) );

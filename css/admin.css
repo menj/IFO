@@ -437,3 +437,7 @@ textarea.ifo-input {
 		grid-column: 2;
 	}
 }
+
+/* Import running indicator */
+.ifo-import-status .spinner{float:none;margin:0 .5rem 0 0;vertical-align:middle}
+button.is-busy,input.is-busy{opacity:.6;cursor:progress}
