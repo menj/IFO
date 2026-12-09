@@ -88,6 +88,29 @@ add_action(
 );
 
 /**
+ * Posts that the current user may reorder, directly assigned to the term.
+ *
+ * @param WP_Term $term Term.
+ * @return WP_Post[]
+ */
+function ifo_reorder_editable_posts( $term ) {
+	$posts = get_posts(
+		array(
+			'post_type'        => 'any',
+			'post_status'      => array( 'publish', 'future', 'draft', 'pending', 'private' ),
+			'numberposts'      => -1,
+			'orderby'          => 'date',
+			'order'            => 'DESC',
+			'suppress_filters' => true,
+			'tax_query'        => array( array( 'taxonomy' => $term->taxonomy, 'terms' => $term->term_id, 'include_children' => false ) ), // phpcs:ignore WordPress.DB.SlowDBQuery
+		)
+	);
+	return array_values( array_filter( $posts, static function ( $post ) {
+		return current_user_can( 'edit_post', $post->ID );
+	} ) );
+}
+
+/**
  * The Reorder screen.
  */
 function ifo_reorder_page() {
@@ -110,17 +133,7 @@ function ifo_reorder_page() {
 
 	if ( $term && ! is_wp_error( $term ) && in_array( $term->taxonomy, $taxes, true ) ) {
 		$ranked = ifo_reorder_ranked_ids( $term->term_id );
-		$posts  = get_posts(
-			array(
-				'post_type'        => 'any',
-				'post_status'      => array( 'publish', 'future', 'draft', 'pending', 'private' ),
-				'numberposts'      => -1,
-				'orderby'          => 'date',
-				'order'            => 'DESC',
-				'suppress_filters' => true,
-				'tax_query'        => array( array( 'taxonomy' => $term->taxonomy, 'terms' => $term->term_id ) ), // phpcs:ignore WordPress.DB.SlowDBQuery
-			)
-		);
+		$posts  = ifo_reorder_editable_posts( $term );
 		$by_id  = array();
 		foreach ( $posts as $p ) {
 			$by_id[ $p->ID ] = $p;
@@ -150,17 +163,54 @@ add_action(
 		if ( ! current_user_can( 'edit_others_posts' ) ) {
 			wp_send_json_error( null, 403 );
 		}
-		global $wpdb;
-		$term_id = isset( $_POST['term'] ) ? absint( $_POST['term'] ) : 0;
+		$term_id = isset( $_POST['term'] ) && is_scalar( $_POST['term'] ) ? absint( $_POST['term'] ) : 0;
 		$term    = $term_id ? get_term( $term_id ) : null;
 		if ( ! $term || is_wp_error( $term ) || ! in_array( $term->taxonomy, ifo_reorder_taxonomies(), true ) ) {
 			wp_send_json_error( null, 400 );
 		}
-		$order = isset( $_POST['order'] ) ? array_values( array_unique( array_filter( array_map( 'absint', (array) wp_unslash( $_POST['order'] ) ) ) ) ) : array();
-		$wpdb->query( $wpdb->prepare( "DELETE FROM {$wpdb->postmeta} WHERE meta_key = '_rpwc2' AND meta_value = %d", $term_id ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+		if ( ! isset( $_POST['order'] ) || ! is_array( $_POST['order'] ) ) {
+			wp_send_json_error( null, 400 );
+		}
+		$order = wp_unslash( $_POST['order'] );
+		foreach ( $order as $id ) {
+			if ( ! is_scalar( $id ) || ! ctype_digit( (string) $id ) || ! absint( $id ) ) {
+				wp_send_json_error( null, 400 );
+			}
+		}
+		$order    = array_map( 'absint', $order );
+		$expected = array_map( 'intval', wp_list_pluck( ifo_reorder_editable_posts( $term ), 'ID' ) );
+		$sorted   = $order;
+		sort( $sorted );
+		sort( $expected );
+		if ( $sorted !== $expected ) {
+			wp_send_json_error( null, 409 );
+		}
+		global $wpdb;
+		$previous = $wpdb->get_results( $wpdb->prepare( "SELECT meta_id, post_id FROM {$wpdb->postmeta} WHERE meta_key = '_rpwc2' AND meta_value = %d ORDER BY meta_id ASC", $term_id ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+		if ( null === $previous || $wpdb->last_error ) {
+			wp_send_json_error( null, 500 );
+		}
+		foreach ( $previous as $row ) {
+			if ( ! current_user_can( 'edit_post', (int) $row->post_id ) ) {
+				wp_send_json_error( null, 403 );
+			}
+		}
+		// Stage new rows before removing old ranks. A failed insert must not
+		// wipe the current order. The metadata API invalidates object caches.
+		$inserted = array();
 		foreach ( $order as $post_id ) {
-			if ( current_user_can( 'edit_post', $post_id ) && has_term( $term_id, $term->taxonomy, $post_id ) ) {
-				add_post_meta( $post_id, '_rpwc2', $term_id );
+			$meta_id = add_post_meta( $post_id, '_rpwc2', $term_id );
+			if ( ! $meta_id ) {
+				foreach ( $inserted as $new_id ) {
+					delete_metadata_by_mid( 'post', $new_id );
+				}
+				wp_send_json_error( null, 500 );
+			}
+			$inserted[] = $meta_id;
+		}
+		foreach ( $previous as $row ) {
+			if ( ! delete_metadata_by_mid( 'post', (int) $row->meta_id ) ) {
+				wp_send_json_error( null, 500 );
 			}
 		}
 		$ranked   = ifo_ranked_terms();
@@ -174,7 +224,7 @@ add_action(
 add_action(
 	'pre_get_posts',
 	static function ( $query ) {
-		if ( is_admin() || ! $query->is_main_query() || ! $query->is_category() ) {
+		if ( is_admin() || ! $query->is_main_query() || ! ( $query->is_category() || $query->is_tax( ifo_reorder_taxonomies() ) ) ) {
 			return;
 		}
 		$term = $query->get_queried_object();
@@ -192,7 +242,7 @@ add_filter(
 		if ( ! $term_id ) {
 			return $clauses;
 		}
-		$clauses['join']   .= $wpdb->prepare( " LEFT JOIN {$wpdb->postmeta} AS ifo_rank ON ifo_rank.post_id = {$wpdb->posts}.ID AND ifo_rank.meta_key = '_rpwc2' AND ifo_rank.meta_value = %d", $term_id );
+		$clauses['join']   .= $wpdb->prepare( " LEFT JOIN (SELECT post_id, MIN(meta_id) AS meta_id FROM {$wpdb->postmeta} WHERE meta_key = '_rpwc2' AND meta_value = %d GROUP BY post_id) AS ifo_rank ON ifo_rank.post_id = {$wpdb->posts}.ID", $term_id );
 		$clauses['orderby'] = "(ifo_rank.meta_id IS NOT NULL) ASC, ifo_rank.meta_id ASC, {$wpdb->posts}.post_date DESC";
 		return $clauses;
 	},

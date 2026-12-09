@@ -84,5 +84,4 @@ add_filter(
 	2
 );
 
-// Keep the login page out of search results.
-add_action( 'login_head', 'wp_robots_no_robots' );
+// WordPress already adds its sensitive-page robots filter to the login form.

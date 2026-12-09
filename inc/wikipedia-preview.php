@@ -76,7 +76,7 @@ add_filter(
 add_action(
 	'wp_footer',
 	static function () {
-		if ( ! ifo_wiki_needed() || ! ifo_opt( 'wp_enabled' ) ) {
+		if ( ! ifo_wiki_needed() || ! ifo_opt( 'wp_enabled' ) || ! is_readable( IFO_DIR . '/js/vendor/wikipedia-preview.js' ) || ! is_readable( IFO_DIR . '/css/vendor/wikipedia-preview.css' ) ) {
 			return;
 		}
 		wp_enqueue_style( 'ifo-wikipedia-preview', IFO_URI . '/css/vendor/wikipedia-preview.css', array(), IFO_VERSION );

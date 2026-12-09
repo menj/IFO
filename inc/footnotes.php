@@ -48,7 +48,7 @@ function ifo_footnotes_process( $content, $post_id ) {
 	$combine = (bool) ifo_opt( 'fn_combine' );
 	$uses    = array();
 	$content = preg_replace_callback(
-		'~\(\((.+?)\)\)~s',
+		'~<!--.*?-->(*SKIP)(*F)|<(?:"[^"]*"|\'[^\']*\'|[^\'"<>])+>(*SKIP)(*F)|\(\((.+?)\)\)~s',
 		static function ( $m ) use ( &$notes, &$uses, $combine, $start, $post_id ) {
 			$text = trim( $m[1] );
 			if ( '' === $text ) {
@@ -75,11 +75,11 @@ function ifo_footnotes_process( $content, $post_id ) {
 			$ref_id         = sprintf( 'fnref-%d-%d-%d', $post_id, $n, $uses[ $index ] );
 			$plain          = trim( wp_strip_all_tags( $notes[ $index ] ) );
 			return sprintf(
-				'<sup class="ifo-fnref" id="%1$s"><a href="#fn-%2$d-%3$d" data-note="%4$s" aria-label="%5$s">%3$d</a></sup>',
+				'<sup class="ifo-fnref" id="%1$s"><a href="#fn-%2$d-%3$d"%4$s aria-label="%5$s">%3$d</a></sup>',
 				esc_attr( $ref_id ),
 				$post_id,
 				$n,
-				esc_attr( wp_html_excerpt( $plain, 240, '…' ) ),
+				ifo_opt( 'fn_tooltips' ) ? ' data-note="' . esc_attr( wp_html_excerpt( $plain, 240, '…' ) ) . '"' : '',
 				/* translators: %d: note number */
 				esc_attr( sprintf( __( 'Note %d', 'ifo' ), $n ) )
 			);
@@ -106,13 +106,13 @@ function ifo_footnotes_process( $content, $post_id ) {
 	return preg_replace_callback(
 		'/<!--ifo-keep-(\d+)-->/',
 		static function ( $m ) use ( $kept ) {
-			return $kept[ (int) $m[1] ];
+			return $kept[ (int) $m[1] ] ?? $m[0];
 		},
 		$content
 	);
 }
 
-if ( ifo_opt( 'fn_enabled' ) && ! ifo_plugin_still_active( 'footnotes' ) ) {
+if ( ifo_feature_opt( 'fn_enabled' ) && ! ifo_plugin_still_active( 'footnotes' ) ) {
 	add_filter(
 		'the_content',
 		static function ( $content ) {

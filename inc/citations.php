@@ -317,7 +317,7 @@ function ifo_citation_shortcode( $atts ) {
 	return ob_get_clean();
 }
 
-if ( ifo_opt( 'ci_enabled' ) && ! ifo_plugin_still_active( 'citations' ) ) {
+if ( ifo_feature_opt( 'ci_enabled' ) && ! ifo_plugin_still_active( 'citations' ) ) {
 	add_shortcode( 'cite', 'ifo_citation_shortcode' );
 	add_shortcode( 'citepress_cite', 'ifo_citation_shortcode' );
 

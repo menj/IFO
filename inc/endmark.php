@@ -72,7 +72,7 @@ add_shortcode(
 	}
 );
 
-if ( ifo_opt( 'em_enabled' ) && ! ifo_plugin_still_active( 'endmark' ) ) {
+if ( ifo_feature_opt( 'em_enabled' ) && ! ifo_plugin_still_active( 'endmark' ) ) {
 	add_filter(
 		'the_content',
 		static function ( $content ) {

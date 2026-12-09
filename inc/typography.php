@@ -99,7 +99,6 @@ function ifo_typo_exclusions() {
 add_action(
 	'wp_enqueue_scripts',
 	static function () {
-		wp_register_style( 'ifo-content', IFO_URI . '/css/content.css', array( 'ifo' ), IFO_VERSION );
 		if ( ! ifo_typo_in_scope() ) {
 			return;
 		}
@@ -120,7 +119,8 @@ add_action(
 			$rules .= '.wp-block-post-content{max-width:' . $mw . '}';
 		}
 		$sizes   = array( 2 => '2.8em', 3 => '4em', 4 => '5.4em' );
-		$props[] = '--ifo-dc-size:' . $sizes[ (int) ifo_opt( 'ty_dc_lines' ) ];
+		$lines   = (int) ifo_opt( 'ty_dc_lines', 3 );
+		$props[] = '--ifo-dc-size:' . ( $sizes[ $lines ] ?? $sizes[3] );
 		$colour  = sanitize_hex_color( (string) ifo_opt( 'ty_dc_colour' ) );
 		if ( $colour ) {
 			$props[] = '--ifo-dc-colour:' . $colour;
@@ -186,7 +186,7 @@ function ifo_typo_map_text( $html, $fn, $skip_in = array() ) {
 			continue;
 		}
 		if ( 0 === $depth && '' !== trim( $part ) ) {
-			$parts[ $i ] = $fn( $part );
+			$parts[ $i ] = $fn( $part ) ?? $part;
 		}
 	}
 	return implode( '', $parts );
@@ -288,7 +288,7 @@ function ifo_typo_process( $content ) {
 					return mb_strlen( $b ) - mb_strlen( $a );
 				}
 			);
-			$pattern = '/\b(\d+(?:[.,]\d+)?)\s(' . implode( '|', array_map( 'preg_quote', $units ) ) . ')\b/u';
+			$pattern = '/\b(\d+(?:[.,]\d+)?)\s(' . implode( '|', array_map( static function ( $unit ) { return preg_quote( $unit, '/' ); }, $units ) ) . ')\b/u';
 			$content = ifo_typo_map_text(
 				$content,
 				static function ( $t ) use ( $pattern ) {
