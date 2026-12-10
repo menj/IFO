@@ -3,7 +3,7 @@
 ## Unreleased
 
 ### Changed
-- *On Justifying the Good*: the bibliography is set in MLA style (9th edition), one work per entry in alphabetical order, the author repeated as three hyphens, with a hanging indent (`.ifo-reference-list`). Its wording is unchanged; two printed misspellings are corrected (Reinterment, Schilpp). Editor, translator and abbreviations shortened (ed., trans.); page ranges added where verified (Frankena, Meckler).
+- *On Justifying the Good*: the bibliography is set in MLA style (9th edition), one work per entry in alphabetical order, the author repeated as three hyphens, with a hanging indent (`.ifo-reference-list`). Its wording is unchanged; two printed misspellings are corrected (Reinterment, Schilpp). Editor, translator and abbreviations shortened (ed., trans.); page ranges added where verified (Frankena, Meckler); publisher and year added to 41 book entries, each checked against library catalogues and contemporary reviews. Entries whose edition could not be identified (classical and medieval texts, Mill, Nietzsche’s single titles, Scheler, *Le Thomisme*, *De Veritate*) and six journal articles are left as the typescript gives them.
 
 ## 1.20.0 — 2026-12-10
 
