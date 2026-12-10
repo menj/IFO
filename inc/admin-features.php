@@ -180,7 +180,7 @@ function ifo_render_feature_panel( $tab ) {
 	$f( 'em_post_types', __( 'Post types', 'ifo' ) );
 	$f( 'em_type', __( 'Kind', 'ifo' ) );
 	$f( 'em_symbol', __( 'Symbol', 'ifo' ) );
-	ifo_media( 'em_image_id', __( 'Image', 'ifo' ), __( 'Used when the kind is Image.', 'ifo' ), IFO_URI . '/assets/img/logo.webp' );
+	ifo_media( 'em_image_id', __( 'Image', 'ifo' ), __( 'Used when the kind is Image. Leave empty for the theme’s round portrait of Al Faruqi.', 'ifo' ), IFO_URI . '/assets/img/endmark-faruqi.webp' );
 	$f( 'em_size', __( 'Size (px)', 'ifo' ) );
 	$f( 'em_min_words', __( 'Only on texts of at least … words', 'ifo' ) );
 	$f( 'em_exclude', __( 'Leave out (post IDs)', 'ifo' ) );

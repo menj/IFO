@@ -10,6 +10,7 @@
 }
 
 .ifo-endmark__img { display: inline-block; width: 1em; height: 1em; vertical-align: -0.1em; }
+.ifo-endmark--portrait .ifo-endmark__img { width: 1.6em; height: 1.6em; border-radius: 50%; vertical-align: -0.45em; }
 
 .ifo-fnref { position: relative; font-size: 0.75em; line-height: 0; }
 .ifo-fnref a { padding: 0 0.1em; text-decoration: none; }

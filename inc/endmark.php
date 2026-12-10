@@ -15,8 +15,12 @@ defined( 'ABSPATH' ) || exit;
  * @return string
  */
 function ifo_endmark_html() {
+	$size = (int) ifo_opt( 'em_size' );
+	// No image chosen: the theme's own, a round portrait of Al Faruqi.
+	if ( 'image' === ifo_opt( 'em_type' ) && ! (int) ifo_opt( 'em_image_id' ) ) {
+		return '<span class="ifo-endmark ifo-endmark--portrait" aria-hidden="true"><img class="ifo-endmark__img" src="' . esc_url( IFO_URI . '/assets/img/endmark-faruqi.webp' ) . '" alt="" width="' . $size . '" height="' . $size . '" loading="lazy" decoding="async"></span>';
+	}
 	if ( 'image' === ifo_opt( 'em_type' ) && (int) ifo_opt( 'em_image_id' ) ) {
-		$size = (int) ifo_opt( 'em_size' );
 		$img  = wp_get_attachment_image( (int) ifo_opt( 'em_image_id' ), 'thumbnail', false, array( 'class' => 'ifo-endmark__img', 'alt' => '', 'width' => $size, 'height' => $size, 'loading' => 'lazy' ) );
 		if ( $img ) {
 			return '<span class="ifo-endmark" aria-hidden="true">' . $img . '</span>';
