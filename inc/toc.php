@@ -82,6 +82,7 @@ add_action(
 		}
 		if ( is_singular() ) {
 			wp_enqueue_style( 'ifo-toc', IFO_URI . '/css/toc.css', array( 'ifo' ), IFO_VERSION );
+			wp_enqueue_script( 'ifo-toc', IFO_URI . '/js/toc.js', array(), IFO_VERSION, array( 'strategy' => 'defer', 'in_footer' => true ) );
 		}
 	},
 	110

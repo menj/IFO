@@ -65,7 +65,15 @@ add_filter(
 				$classes[] = 'ifo-hyphen';
 			}
 		}
-		if ( ifo_typo_resolve( ifo_opt( 'ty_dc' ), '_ajc_dropcap_override' ) ) {
+		if ( ifo_opt( 'ty_serif' ) && ( is_singular( 'ifo_book' ) || ( is_singular( 'post' ) && function_exists( 'ifo_is_archive_text' ) && ifo_is_archive_text( get_queried_object_id() ) ) ) ) {
+			$classes[] = 'ifo-reading';
+		}
+		if ( ifo_typo_resolve( ifo_opt( 'ty_dc' ), '_ajc_dropcap_override' ) && 'diamond' === ifo_opt( 'ty_dc_style' ) ) {
+			$classes[] = 'ifo-dc-diamond';
+			if ( ifo_opt( 'ty_dc_mobile_off' ) ) {
+				$classes[] = 'ifo-dc-diamond--desktop';
+			}
+		} elseif ( ifo_typo_resolve( ifo_opt( 'ty_dc' ), '_ajc_dropcap_override' ) ) {
 			$classes[] = 'ifo-dropcap';
 			$classes[] = 'raised' === ifo_opt( 'ty_dc_style' ) ? 'ifo-dropcap--raised' : 'ifo-dropcap--drop';
 			if ( ifo_opt( 'ty_dc_mobile_off' ) ) {
@@ -350,5 +358,58 @@ add_shortcode(
 		}
 		wp_enqueue_style( 'ifo-typography' );
 		return '<span class="ifo-dropcap-letter">' . esc_html( mb_substr( $content, 0, 1 ) ) . '</span>' . esc_html( mb_substr( $content, 1 ) );
+	}
+);
+
+/**
+ * Diamond drop cap: the first letter of the text's first paragraph is set
+ * in an outlined diamond. When the text opens with a quotation, the
+ * diamond holds the opening quote mark and the text goes on from the
+ * first word. Texts in right-to-left scripts are left as they are.
+ */
+add_filter(
+	'the_content',
+	static function ( $content ) {
+		if ( ! is_singular() || ! in_the_loop() || ! is_main_query() || 'diamond' !== ifo_opt( 'ty_dc_style' ) || ! ifo_typo_resolve( ifo_opt( 'ty_dc' ), '_ajc_dropcap_override' ) ) {
+			return $content;
+		}
+		if ( ! preg_match( '~<p(?:\s[^>]*)?>~', $content, $m, PREG_OFFSET_CAPTURE ) ) {
+			return $content;
+		}
+		$start = $m[0][1] + strlen( $m[0][0] );
+		$rest  = substr( $content, $start, 12 );
+		if ( ! preg_match( '/^(["“‘\']?)(\p{Lu}|\p{Ll}|\p{N})/u', $rest, $c ) ) {
+			return $content;
+		}
+		if ( '' !== $c[1] ) {
+			$mark = $c[1];
+			$len  = strlen( $c[1] );
+			$cls  = ' ifo-dc--quote';
+			$mark = '“' === $mark || '"' === $mark ? '“' : $mark;
+		} else {
+			$mark = $c[2];
+			$len  = strlen( $c[2] );
+			$cls  = '';
+		}
+		$span = '<span class="ifo-dc' . $cls . '" aria-hidden="true"><span class="ifo-dc__mark">' . esc_html( $mark ) . '</span></span>'
+			. ( '' === $cls ? '<span class="screen-reader-text">' . esc_html( $mark ) . '</span>' : '' );
+		return substr( $content, 0, $start ) . $span . substr( $content, $start + $len );
+	},
+	25
+);
+
+// One-time switch to the diamond drop cap and the book face (December 2026).
+add_action(
+	'init',
+	static function () {
+		if ( get_option( 'ifo_reading_design_on' ) ) {
+			return;
+		}
+		$o = (array) get_option( 'ifo_options', array() );
+		$o['ty_dc']       = 1;
+		$o['ty_dc_style'] = 'diamond';
+		$o['ty_serif']    = 1;
+		update_option( 'ifo_options', $o );
+		update_option( 'ifo_reading_design_on', 1, false );
 	}
 );

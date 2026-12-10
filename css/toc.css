@@ -4,6 +4,8 @@
  */
 .wp-toc {
 	--wp-toc-indent: 1.4rem;
+	text-align: start !important;
+	hyphens: manual !important;
 	box-sizing: border-box;
 	display: block;
 	max-width: 34rem;
@@ -70,6 +72,8 @@
 	border-inline-start: 1px solid color-mix(in srgb, var(--ifo-gold) 40%, transparent);
 }
 
+.wp-toc :is(li, a, span) { text-align: start !important; hyphens: manual !important; }
+
 .wp-toc-list ul li {
 	margin: 0.25rem 0 0;
 	font-size: 0.92em;
@@ -99,4 +103,48 @@
 
 @media print {
 	.wp-toc { display: none; }
+}
+
+/* Current section (js/toc.js). */
+.wp-toc-list a.is-current {
+	color: var(--ifo-bronze, var(--ifo-gold));
+	font-weight: 600;
+}
+
+.wp-toc-list a.is-current::before {
+	content: "◆";
+	display: inline-block;
+	margin-inline: -1.05em 0.35em;
+	font-size: 0.6em;
+	vertical-align: 0.2em;
+	color: var(--ifo-gold);
+}
+
+/* Wide screens: the contents sit in the left margin and follow the reader. */
+@media (min-width: 1360px) {
+	.wp-toc.ifo-toc--side {
+		float: left;
+		clear: left;
+		position: sticky;
+		top: 6rem;
+		width: 15.5rem;
+		max-height: calc(100vh - 8rem);
+		overflow: auto;
+		margin: 0 0 1rem calc(-15.5rem - 3.5rem) !important;
+		padding: 0.9rem 1rem 1rem 1.25rem;
+		background: var(--wp--preset--color--base, #fff);
+		border: 1px solid color-mix(in srgb, var(--ifo-gold) 45%, transparent);
+		border-radius: 0;
+		font-size: 0.84rem;
+		font-family: var(--wp--preset--font-family--alegreya, Alegreya, Georgia, serif);
+	}
+
+	.ifo-toc--side .wp-toc-title {
+		font-size: 0.7rem;
+	}
+
+	.ifo-toc--side .wp-toc-list > li > ul {
+		border-inline-start: 0;
+		padding-inline-start: 0.75rem;
+	}
 }

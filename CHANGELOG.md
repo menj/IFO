@@ -14,6 +14,12 @@
 ### Added (translations)
 - English translations for chapters in Arabic or another language: a file beside the chapter with `.en` before the extension (`01-introduction.en.md`), one English paragraph or heading for each in the original. The importer stores it with the chapter and reports when the paragraph counts differ. Selecting text in a paragraph (or tapping it) opens a card with the original and its English and a link to the whole translation, which follows the chapter in a fold-out section (`inc/translations.php`, `js/translation.js`, `css/translation.css`). Settings under Reading Tools → Translations.
 
+### Changed (reading design)
+- Long texts (articles, reviews, book chapters) are set in Alegreya, a self-hosted book face (SIL OFL) with the marks of transliteration; their section headings are bold Alegreya in bronze. Switch: Reading Tools → Typography → “Serif type for long texts”.
+- New drop cap, now the default: the first letter, or an opening quote mark, in the eight-pointed star of the site's emblem, gold on navy.
+- On wide screens the table of contents sits in the left margin and stays in view, marking the section being read (`js/toc.js`).
+- Notes are a reference section: a large heading, two columns on wide screens, hanging superscript numbers, ragged-right type. Book notes, which had lost their numbers, are numbered again.
+
 ### Fixed
 - On Arabism is no longer labelled “Thesis”.
 

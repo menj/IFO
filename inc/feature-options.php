@@ -53,7 +53,8 @@ function ifo_feature_schema() {
 		'ty_exclude'       => array( 'type' => 'text', 'default' => '.ifo-arabic, .wp-block-ifo-abstract' ),
 		// Typography: drop cap.
 		'ty_dc'            => array( 'type' => 'flag', 'default' => 0 ),
-		'ty_dc_style'      => array( 'type' => 'key', 'default' => 'drop', 'choices' => array( 'drop', 'raised' ) ),
+		'ty_dc_style'      => array( 'type' => 'key', 'default' => 'drop', 'choices' => array( 'drop', 'raised', 'diamond' ) ),
+		'ty_serif'         => array( 'type' => 'flag', 'default' => 1 ),
 		'ty_dc_lines'      => array( 'type' => 'int', 'default' => 3, 'min' => 2, 'max' => 4 ),
 		'ty_dc_font'       => array( 'type' => 'key', 'default' => 'heading', 'choices' => array( 'heading', 'inherit', 'custom' ) ),
 		'ty_dc_custom'     => array( 'type' => 'text', 'default' => '' ),

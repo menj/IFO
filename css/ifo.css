@@ -1660,7 +1660,7 @@ a.ifo-features__card:hover .ifo-features__icon img {
 }
 
 .ifo-footnotes li {
-	padding-inline-start: 2.6rem;
+	padding-inline-start: 1.5rem;
 	position: relative;
 }
 
@@ -2126,4 +2126,63 @@ a.ifo-features__book:hover .ifo-features__title, a.ifo-features__section:hover .
 	.ifo-brand {
 		left: var(--ifo-gutter);
 	}
+}
+
+/* Notes as a reference section: large heading, two columns on wide screens. */
+.ifo-footnotes-title {
+	margin-top: clamp(3rem, 6vw, 4.5rem) !important;
+	font-size: clamp(2rem, 4vw, 2.8rem) !important;
+	color: var(--ifo-bronze) !important;
+}
+
+.ifo-footnotes {
+	font-size: 0.98rem;
+	line-height: 1.5;
+}
+
+.ifo-footnotes li {
+	margin: 0 0 0.9rem;
+	break-inside: avoid;
+}
+
+@media (min-width: 900px) {
+	.ifo-footnotes {
+		columns: 2;
+		column-gap: 2.75rem;
+	}
+}
+
+.ifo-footnotes__mark {
+	font-size: 0.72em;
+	vertical-align: 0.45em;
+	line-height: 1;
+	color: var(--ifo-contrast, currentColor);
+	width: 1.15rem !important;
+	padding-top: 0.35em;
+}
+
+/* Book notes carry no printed mark: number them, hanging, like the others. */
+.ifo-footnotes:not(:has(.ifo-footnotes__mark)) { counter-reset: ifo-fn; }
+.ifo-footnotes:not(:has(.ifo-footnotes__mark)) > li { counter-increment: ifo-fn; }
+.ifo-footnotes:not(:has(.ifo-footnotes__mark)) > li::before {
+	content: counter(ifo-fn);
+	position: absolute;
+	inset-inline-start: 0;
+	width: 1.15rem;
+	padding-top: 0.35em;
+	font-size: 0.72em;
+	line-height: 1;
+	text-align: end;
+	font-variant-numeric: tabular-nums;
+}
+
+.ifo-footnotes-title { text-transform: none !important; letter-spacing: 0 !important; }
+
+body .ifo-footnotes li,
+body .ifo-footnotes li p,
+body.ifo-reading .ifo-footnotes {
+	text-align: start !important;
+	hyphens: manual !important;
+	font-size: 1rem !important;
+	line-height: 1.5 !important;
 }

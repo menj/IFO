@@ -84,3 +84,81 @@ body.ifo-hang .wp-block-post-content p { hanging-punctuation: first; }
 @supports not (hanging-punctuation: first) {
 	body.ifo-hang .ifo-hang-quote { display: inline-block; margin-left: -0.4em; }
 }
+
+/* Star drop cap: the first letter, or an opening quote mark, in the eight-pointed
+   star of the site's emblem (two interlaced squares), gold on a pale gold ground. */
+.ifo-dc {
+	--ifo-dc-star: var(--ifo-dc-colour, var(--ifo-gold, #c5974b));
+	float: left;
+	position: relative;
+	display: grid;
+	place-items: center;
+	width: 4.3em;
+	height: 4.3em;
+	margin: 0.05em 1.05em 0.15em -0.2em;
+	color: var(--ifo-gold-light, #e3c48a);
+	isolation: isolate;
+}
+
+.ifo-dc::before,
+.ifo-dc::after {
+	content: "";
+	position: absolute;
+	inset: 0.63em;
+	z-index: -1;
+	border: 2px solid var(--ifo-dc-star);
+	background: var(--ifo-navy, var(--wp--preset--color--accent-5, #151d46));
+	box-shadow: inset 0 0 0 4px var(--ifo-navy, #151d46), inset 0 0 0 5px color-mix(in srgb, var(--ifo-dc-star) 70%, transparent);
+}
+
+.ifo-dc::after {
+	transform: rotate(45deg);
+}
+
+.ifo-dc__mark {
+	position: relative;
+	font-family: var(--ifo-dc-font, var(--wp--preset--font-family--marcellus, Georgia, serif));
+	font-size: 2.5em;
+	line-height: 1;
+	transform: translateY(0.05em);
+	text-shadow: 0 1px 0 rgb(0 0 0 / 0.35);
+}
+
+.ifo-dc--quote .ifo-dc__mark {
+	font-family: Georgia, "Times New Roman", serif;
+	font-weight: 700;
+	font-size: 2.2em;
+	color: var(--ifo-gold-light, #e3c48a);
+	transform: translateY(0.2em);
+}
+
+@media (max-width: 767px) {
+	.ifo-dc-diamond--desktop .ifo-dc { float: none; display: inline; width: auto; height: auto; margin: 0; color: inherit; }
+	.ifo-dc-diamond--desktop .ifo-dc::before { display: none; }
+	.ifo-dc-diamond--desktop .ifo-dc__mark { font: inherit; transform: none; }
+}
+
+/* Book face for long texts (articles, reviews, chapters). */
+body.ifo-reading .wp-block-post-content,
+body.ifo-reading .ifo-footnotes {
+	font-family: var(--wp--preset--font-family--alegreya, Alegreya, Georgia, serif);
+	font-size: 1.2rem;
+	line-height: 1.75;
+}
+
+body.ifo-reading .wp-block-post-content :is(h2, h3, h4),
+body.ifo-reading .ifo-footnotes-title {
+	font-family: var(--wp--preset--font-family--alegreya, Alegreya, Georgia, serif) !important;
+	font-weight: 700 !important;
+	letter-spacing: 0 !important;
+	color: var(--ifo-bronze, var(--wp--preset--color--accent-2));
+}
+
+body.ifo-reading .wp-block-post-content h2 { font-size: clamp(1.5rem, 2.4vw, 1.9rem); }
+body.ifo-reading .wp-block-post-content h3 { font-size: 1.35rem; }
+body.ifo-reading .wp-block-post-content h4 { font-size: 1.15rem; font-style: italic; }
+
+body.ifo-reading .wp-block-post-content [lang="ar"],
+body.ifo-reading .wp-block-post-content .ifo-arabic {
+	font-family: var(--wp--preset--font-family--amiri, Amiri, serif);
+}

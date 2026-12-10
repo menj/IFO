@@ -119,7 +119,8 @@ function ifo_render_feature_panel( $tab ) {
 
 		echo '<h2 class="ifo-panel__title">' . esc_html__( 'Drop cap', 'ifo' ) . '</h2>';
 		$f( 'ty_dc', __( 'Drop cap on the first paragraph', 'ifo' ), __( 'Or use <code>[dropcap]</code> by hand.', 'ifo' ) );
-		$f( 'ty_dc_style', __( 'Style', 'ifo' ), '', array( 'drop' => __( 'Dropped', 'ifo' ), 'raised' => __( 'Raised', 'ifo' ) ) );
+		$f( 'ty_dc_style', __( 'Style', 'ifo' ), '', array( 'drop' => __( 'Dropped', 'ifo' ), 'raised' => __( 'Raised', 'ifo' ), 'diamond' => __( 'In a diamond', 'ifo' ) ) );
+		$f( 'ty_serif', __( 'Serif type for long texts', 'ifo' ), __( 'Articles, reviews and book chapters are set in a book face; headings, menus and the rest of the site keep their own.', 'ifo' ) );
 		$f( 'ty_dc_lines', __( 'Lines tall', 'ifo' ) );
 		$f( 'ty_dc_font', __( 'Font', 'ifo' ), '', array( 'heading' => __( 'Heading font', 'ifo' ), 'inherit' => __( 'Body font', 'ifo' ), 'custom' => __( 'Custom', 'ifo' ) ) );
 		$f( 'ty_dc_custom', __( 'Custom font stack', 'ifo' ) );

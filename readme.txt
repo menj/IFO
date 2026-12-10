@@ -106,7 +106,7 @@ The section is called In The Press (earlier Journal, then News). The category is
 
 == Credits ==
 
-* Fonts, all SIL Open Font License, self-hosted: Montserrat (Julieta Ulanovsky), Marcellus (Brian J. Bonislawsky), Reem Kufi (Khaled Hosny, Santiago Orozco), Amiri (Khaled Hosny).
+* Fonts, all SIL Open Font License, self-hosted: Montserrat (Julieta Ulanovsky), Marcellus (Brian J. Bonislawsky), Reem Kufi (Khaled Hosny, Santiago Orozco), Amiri (Khaled Hosny), Alegreya (Juan Pablo del Peral, Huerta Tipográfica).
 * Artwork from the Ismail Faruqi Online 2024 design file.
 * WP TOC 1.1.0 (MENJ, GPL-3.0-or-later; based on work by Ikram Hawramani, MIT), bundled in `inc/vendor/wp-toc/`. Its own stylesheet is replaced by `css/toc.css`.
 * Wikipedia Preview (Wikimedia Foundation, MIT), bundled in `js/vendor/` and `css/vendor/`.
