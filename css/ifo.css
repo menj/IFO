@@ -2217,3 +2217,12 @@ body.ifo-reading .ifo-footnotes {
 }
 
 .ifo-profiles svg { width: 1.05rem; height: 1.05rem; }
+
+/* Tags: lower-case names set in small capitals. */
+.wp-block-post-terms.taxonomy-post_tag a,
+.wp-block-tag-cloud a,
+.ifo-single__tags a,
+body.tag .wp-block-query-title {
+	font-variant-caps: all-small-caps;
+	letter-spacing: 0.04em;
+}

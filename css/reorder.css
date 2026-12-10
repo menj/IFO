@@ -1,6 +1,30 @@
-/* Reorder screen. */
-.ifo-reorder #ifo-reorder-list { max-width: 720px; margin: 1em 0; padding: 0; }
-.ifo-reorder #ifo-reorder-list li { display: flex; gap: 0.75em; align-items: center; margin: 0 0 4px; padding: 10px 14px; background: #fff; border: 1px solid #c3c4c7; border-radius: 6px; }
-.ifo-reorder #ifo-reorder-list li small { margin-left: auto; color: #646970; }
-.ifo-reorder__handle { cursor: grab; color: #646970; letter-spacing: -2px; }
-.ifo-reorder .ui-sortable-helper { box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15); }
+/* Reorder screen: category tabs, a numbered card list and a sticky save bar. */
+.ifo-reorder { max-width: 760px; --ro-accent: var(--ifo-a-royal, #2f4fd8); --ro-ink: var(--ifo-a-navy, #14213d); --ro-muted: var(--ifo-a-muted, #646970); --ro-line: var(--ifo-a-line, #e2e4e7); --ro-gold: var(--ifo-a-gold, #c5974b); }
+.ifo-reorder__head h1 { font-size: 1.75rem; font-weight: 600; color: var(--ro-ink); margin: 0.5em 0 0.2em; }
+.ifo-reorder__lede { color: var(--ro-muted); margin: 0 0 1.5em; font-size: 14px; }
+.ifo-reorder__tabs { display: flex; flex-wrap: wrap; gap: 6px; border-bottom: 1px solid var(--ro-line); margin-bottom: 1.25em; }
+.ifo-reorder__tab { display: inline-flex; align-items: center; gap: 8px; padding: 10px 14px; margin-bottom: -1px; color: var(--ro-muted); text-decoration: none; border-bottom: 2px solid transparent; font-size: 14px; }
+.ifo-reorder__tab b { font-weight: 500; font-size: 11px; line-height: 1; padding: 3px 7px; border-radius: 999px; background: var(--ro-line); color: var(--ro-ink); }
+.ifo-reorder__tab:hover { color: var(--ro-ink); }
+.ifo-reorder__tab.is-active { color: var(--ro-ink); border-bottom-color: var(--ro-accent); font-weight: 600; }
+.ifo-reorder__tab.is-active b { background: var(--ro-accent); color: #fff; }
+.ifo-reorder__tab:focus { box-shadow: none; outline: 2px solid var(--ro-accent); outline-offset: -2px; }
+.ifo-reorder__empty { padding: 48px 24px; text-align: center; color: var(--ro-muted); border: 1px dashed var(--ro-line); border-radius: 10px; background: #fff; }
+.ifo-reorder__list { counter-reset: ro; list-style: none; margin: 0; padding: 0; background: #fff; border: 1px solid var(--ro-line); border-radius: 10px; overflow: hidden; }
+.ifo-reorder__list li { counter-increment: ro; display: grid; grid-template-columns: 20px 28px 1fr auto auto; align-items: center; gap: 12px; margin: 0; padding: 12px 16px; border-top: 1px solid var(--ro-line); background: #fff; }
+.ifo-reorder__list li:first-child { border-top: 0; }
+.ifo-reorder__list li::after { content: counter(ro); grid-column: 2; grid-row: 1; font-variant-numeric: tabular-nums; color: var(--ro-gold); font-weight: 600; text-align: right; }
+.ifo-reorder__list li:hover { background: #fafafa; }
+.ifo-reorder__list li:focus { outline: 2px solid var(--ro-accent); outline-offset: -2px; }
+.ifo-reorder__handle { grid-column: 1; grid-row: 1; width: 10px; height: 16px; cursor: grab; background: radial-gradient(circle, var(--ro-muted) 1.2px, transparent 1.6px) 0 0 / 5px 5px; opacity: 0.6; }
+.ifo-reorder__title { grid-column: 3; color: var(--ro-ink); font-weight: 500; }
+.ifo-reorder__meta { grid-column: 4; color: var(--ro-muted); font-size: 12px; white-space: nowrap; }
+.ifo-reorder__pill { font-style: normal; text-transform: capitalize; padding: 2px 8px; border-radius: 999px; background: #fcf0d9; color: #7a5a12; margin-right: 6px; }
+.ifo-reorder__keys { grid-column: 5; display: flex; gap: 2px; opacity: 0; transition: opacity 0.15s; }
+.ifo-reorder__list li:hover .ifo-reorder__keys, .ifo-reorder__list li:focus-within .ifo-reorder__keys { opacity: 1; }
+.ifo-reorder__keys button { border: 0; background: none; width: 26px; height: 26px; border-radius: 6px; color: var(--ro-muted); cursor: pointer; }
+.ifo-reorder__keys button:hover { background: var(--ro-line); color: var(--ro-ink); }
+.ifo-reorder .ui-sortable-helper { box-shadow: 0 10px 24px rgba(20, 33, 61, 0.18); border-radius: 8px; }
+.ifo-reorder .ui-sortable-placeholder { visibility: visible !important; background: color-mix(in srgb, var(--ro-accent) 8%, #fff); border: 1px dashed var(--ro-accent) !important; }
+.ifo-reorder__bar { position: sticky; bottom: 0; display: flex; justify-content: flex-end; align-items: center; gap: 12px; padding: 14px 0; margin-top: 8px; background: linear-gradient(transparent, #f0f0f1 30%); }
+#ifo-reorder-status { color: var(--ro-muted); font-size: 13px; }

@@ -13,11 +13,15 @@
   },
   {
    "slug": "in-the-press",
-   "name": "In The Press"
+   "name": "In the Press"
   },
   {
    "slug": "obituary",
-   "name": "Obituary"
+   "name": "Obituaries"
+  },
+  {
+   "slug": "site-news",
+   "name": "Site News"
   }
  ],
  "media": [
@@ -555,7 +559,7 @@
    "comment_status": "open",
    "content": "<!--noadsense-->\n\nWelcome to the new and revamped look of <em>Ismail Faruqi Online</em>.\n\nWho is Isma'il Faruqi? <strong>Dr. Isma'il Raji al-Faruqi</strong> (January 1, 1921 – May 27, 1986) is a renowned Palestinian-American philosopher who is widely recognized by his peers as an authority on Islam and comparative religion. He spent several years at Al-Azhar University in Cairo, taught at several universities in North America, including McGill University in Montreal. He was Professor of Religion at Temple University, where he founded and chaired the Islamic Studies program. He died in 1986.\n\nThis site is dedicated to him and we welcome you to bookmark it. It will contain his articles and books that he had written on various subjects, ranging from comparative religion to Islam. See <a href=\"http://en.wikipedia.org/wiki/Ismail_al-Faruqi\">his biography on Wikipedia</a>.",
    "categories": [
-    "in-the-press"
+    "site-news"
    ],
    "tags": [],
    "featured": "welcome-to-ismail-faruqi-online-featured.webp"
@@ -572,7 +576,10 @@
    "categories": [
     "obituary"
    ],
-   "tags": [],
+   "tags": [
+    "dialogue",
+    "interfaith relations"
+   ],
    "featured": "the-communicator-the-dialogue-at-its-best-featured.webp"
   },
   {
@@ -587,7 +594,9 @@
    "categories": [
     "obituary"
    ],
-   "tags": [],
+   "tags": [
+    "memorial"
+   ],
    "meta": {
     "guest-author": "S. Parvez Manzoor",
     "_ifo_source": "Muslim Journal (Chicago)",
@@ -607,7 +616,10 @@
    "categories": [
     "obituary"
    ],
-   "tags": [],
+   "tags": [
+    "memorial",
+    "lois lamya al faruqi"
+   ],
    "meta": {
     "guest-author": "Ghulam Nabi Fai",
     "_ifo_source": "Preface to “Ismail Al Faruqi: An Enduring Legacy” (Muslim Students Association)",
@@ -627,7 +639,10 @@
    "categories": [
     "articles"
    ],
-   "tags": [],
+   "tags": [
+    "family",
+    "dawah"
+   ],
    "featured": "role-of-the-family-in-the-spread-of-islam-featured.webp"
   },
   {
@@ -642,7 +657,10 @@
    "categories": [
     "articles"
    ],
-   "tags": [],
+   "tags": [
+    "dawah",
+    "muslims in the west"
+   ],
    "featured": "dawah-in-the-west-promise-and-trial-featured.webp"
   },
   {
@@ -657,7 +675,10 @@
    "categories": [
     "reviews"
    ],
-   "tags": [],
+   "tags": [
+    "nationalism",
+    "politics"
+   ],
    "featured": "review-of-islam-in-the-modern-national-state-by-erwin-i-j-ro-featured.webp"
   },
   {
@@ -672,7 +693,11 @@
    "categories": [
     "reviews"
    ],
-   "tags": [],
+   "tags": [
+    "zionism",
+    "judaism",
+    "politics"
+   ],
    "featured": "review-of-islam-and-the-problem-of-israel-featured.webp"
   },
   {
@@ -687,7 +712,10 @@
    "categories": [
     "reviews"
    ],
-   "tags": [],
+   "tags": [
+    "interfaith relations",
+    "comparative religion"
+   ],
    "featured": "review-of-islam-and-other-faiths-by-ismail-raji-al-faruqi-featured.webp"
   },
   {
@@ -702,7 +730,9 @@
    "categories": [
     "in-the-press"
    ],
-   "tags": [],
+   "tags": [
+    "award"
+   ],
    "featured": "ismail-faruqi-award-ceremony-featured.webp"
   },
   {
@@ -717,7 +747,9 @@
    "categories": [
     "obituary"
    ],
-   "tags": [],
+   "tags": [
+    "memorial"
+   ],
    "meta": {
     "_ifo_source": "Associated Press",
     "_ifo_year": "1986"
@@ -736,7 +768,9 @@
    "categories": [
     "articles"
    ],
-   "tags": [],
+   "tags": [
+    "islamic thought"
+   ],
    "featured": "defining-islamic-traditionalism-first-principles-in-the-isla-featured.webp"
   },
   {
@@ -751,7 +785,11 @@
    "categories": [
     "articles"
    ],
-   "tags": [],
+   "tags": [
+    "christianity",
+    "dialogue",
+    "interfaith relations"
+   ],
    "featured": "islam-and-christianity-diatribe-or-dialogue-featured.webp"
   },
   {
@@ -766,7 +804,9 @@
    "categories": [
     "articles"
    ],
-   "tags": [],
+   "tags": [
+    "islamization of knowledge"
+   ],
    "meta": {
     "_ifo_article_kind": "about"
    },
@@ -782,7 +822,7 @@
    "comment_status": "open",
    "content": "<!--noadsense-->\n\nWe have made some changes and added new features to <strong><em>Ismail Faruqi Online</em></strong> in order to enhance reader experience when visiting this website. This includes a <strong>Related Articles</strong> list in every article page and <strong>Bookmark</strong> function for readers to add their favourite articles to social bookmarking websites. We hope that you will enjoy these new additional features. If there are any more features that you would like to see added to this website in the future, do let us know in the comments box below.",
    "categories": [
-    "in-the-press"
+    "site-news"
    ],
    "tags": [],
    "featured": "new-features-added-featured.webp"
@@ -797,7 +837,7 @@
    "comment_status": "open",
    "content": "<!--noadsense-->\n\n<em>Ismail Faruqi Online</em> is back online again after being down for two days due to a technical issue with the server. We have contacted our hosting provider and they have resolved the issue. If you have difficulties accessing the site for the past few days, we apologize for the inconvenience caused.\n\nThere will be new updates and we will post more articles by Dr. al-Faruqi very soon, insha'allah.",
    "categories": [
-    "in-the-press"
+    "site-news"
    ],
    "tags": [],
    "featured": "back-online-featured.webp"
@@ -814,7 +854,10 @@
    "categories": [
     "articles"
    ],
-   "tags": [],
+   "tags": [
+    "tawhid",
+    "islamic thought"
+   ],
    "meta": {
     "BS_author_type": "BS_author_is_user"
    },
@@ -832,7 +875,9 @@
    "categories": [
     "articles"
    ],
-   "tags": [],
+   "tags": [
+    "dawah"
+   ],
    "meta": {
     "BS_author_type": "BS_author_is_user"
    },
@@ -850,7 +895,10 @@
    "categories": [
     "articles"
    ],
-   "tags": [],
+   "tags": [
+    "human rights",
+    "politics"
+   ],
    "featured": "islam-and-human-rights-featured.webp"
   },
   {
@@ -865,7 +913,10 @@
    "categories": [
     "articles"
    ],
-   "tags": [],
+   "tags": [
+    "comparative religion",
+    "interfaith relations"
+   ],
    "featured": "towards-an-islamic-theory-of-meta-religion-featured.webp"
   },
   {
@@ -880,7 +931,10 @@
    "categories": [
     "articles"
    ],
-   "tags": [],
+   "tags": [
+    "nationalism",
+    "politics"
+   ],
    "meta": {
     "BS_author_type": "BS_author_is_user"
    },
@@ -898,7 +952,9 @@
    "categories": [
     "articles"
    ],
-   "tags": [],
+   "tags": [
+    "politics"
+   ],
    "meta": {
     "_ifo_source": "The Wall Street Journal",
     "_ifo_year": "1979"
@@ -917,7 +973,10 @@
    "categories": [
     "reviews"
    ],
-   "tags": [],
+   "tags": [
+    "christianity",
+    "comparative religion"
+   ],
    "featured": "review-of-islam-a-challenge-to-religion-by-ghulam-ahmad-parw-featured.webp"
   },
   {
@@ -932,7 +991,10 @@
    "categories": [
     "articles"
    ],
-   "tags": [],
+   "tags": [
+    "islamic thought",
+    "comparative religion"
+   ],
    "meta": {
     "BS_author_type": "BS_author_is_guest",
     "BS_guest_author_name": "Ralph Braibanti",
@@ -953,7 +1015,9 @@
    "categories": [
     "in-the-press"
    ],
-   "tags": [],
+   "tags": [
+    "award"
+   ],
    "featured": "the-ismail-faruqi-award-presentation-ceremony-featured.webp"
   },
   {
@@ -968,7 +1032,11 @@
    "categories": [
     "articles"
    ],
-   "tags": [],
+   "tags": [
+    "dawah",
+    "christianity",
+    "dialogue"
+   ],
    "meta": {
     "BS_author_type": "BS_author_is_user"
    },
@@ -986,7 +1054,9 @@
    "categories": [
     "articles"
    ],
-   "tags": [],
+   "tags": [
+    "dawah"
+   ],
    "meta": {
     "BS_author_type": "BS_author_is_guest",
     "BS_guest_author_name": "Isma’il Raji al-Faruqi",
@@ -1007,7 +1077,9 @@
    "categories": [
     "in-the-press"
    ],
-   "tags": [],
+   "tags": [
+    "award"
+   ],
    "featured": "prof-john-voll-delivers-annual-ismail-faruqi-lecture-featured.webp"
   },
   {
@@ -1022,7 +1094,9 @@
    "categories": [
     "articles"
    ],
-   "tags": [],
+   "tags": [
+    "islamic civilization"
+   ],
    "meta": {
     "BS_author_type": "BS_author_is_user",
     "BS_guest_author_name": "Isma'il Raji al-Faruqi"
@@ -1042,7 +1116,11 @@
    "categories": [
     "articles"
    ],
-   "tags": [],
+   "tags": [
+    "judaism",
+    "christianity",
+    "comparative religion"
+   ],
    "featured": "islamic-and-christian-approaches-to-hebrew-scripture-featured.webp"
   },
   {
@@ -1055,7 +1133,10 @@
    "categories": [
     "articles"
    ],
-   "tags": [],
+   "tags": [
+    "christianity",
+    "ethics"
+   ],
    "meta": {
     "BS_author_type": "BS_author_is_guest",
     "BS_guest_author_name": "Stanley Brice Frost",
@@ -1073,7 +1154,10 @@
    "categories": [
     "articles"
    ],
-   "tags": [],
+   "tags": [
+    "christianity",
+    "ethics"
+   ],
    "meta": {
     "BS_author_type": "BS_author_is_guest",
     "BS_guest_author_name": "Hendrik Kraemer",

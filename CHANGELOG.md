@@ -3,6 +3,8 @@
 ## Unreleased
 
 ### Changed
+- Categories reorganised: Articles, Reviews, In the Press, Obituaries and a new Site News (the site announcements move there). Articles is the default category and Uncategorized is removed. Every tag is lower case, set in small capitals on the site, and the articles and reviews carry topic tags (`inc/taxonomy.php`, runs once on the first dashboard visit).
+- Posts → Reorder redesigned: category tabs with counts, a numbered list, arrow buttons and Alt+↑/↓ as well as dragging, and a save bar that shows unsaved changes.
 - The number of chapters is no longer shown on the front page, the Books and Theses shelves or a book's details.
 - The two Arabic studies no longer carry Kamil al-Sharif's foreword: it is removed from *Contemporary Sects in Judaism* and *Particularism in Hebrew Scripture* (files, contents and synopsis). The book update moves a chapter dropped from `book.json` to the trash, if it was published from a file.
 
