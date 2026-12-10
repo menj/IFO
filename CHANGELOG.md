@@ -2,8 +2,12 @@
 
 ## Unreleased
 
+### Added
+
+- Headings (h1–h6) set in Bebas Neue (SIL Open Font License, `assets/fonts/bebas-neue-*`), with Reem Kufi as the fallback for Arabic headings.
+
 ### Changed
-- *On Justifying the Good*: the bibliography is set in MLA style (9th edition), one work per entry in alphabetical order, the author repeated as three hyphens, with a hanging indent (`.ifo-reference-list`). Its wording is unchanged; two printed misspellings are corrected (Reinterment, Schilpp). Editor, translator and abbreviations shortened (ed., trans.); page ranges added where verified (Frankena, Meckler); publisher and year added to 41 book entries, each checked against library catalogues and contemporary reviews. Entries whose edition could not be identified (classical and medieval texts, Mill, Nietzsche’s single titles, Scheler, *Le Thomisme*, *De Veritate*) and six journal articles are left as the typescript gives them.
+- *On Justifying the Good*: the bibliography is set in MLA style (9th edition), one work per entry in alphabetical order, the author repeated as three hyphens, with a hanging indent (`.ifo-reference-list`). Its wording is unchanged; two printed misspellings are corrected (Reinterment, Schilpp). Editor, translator and abbreviations shortened (ed., trans.); page ranges added where verified (Frankena, Meckler); publisher and year added to 41 book entries, each checked against library catalogues and contemporary reviews. Entries whose edition could not be identified (classical and medieval texts, Mill, Nietzsche’s single titles, Scheler, *Le Thomisme*, *De Veritate*) and six journal articles are left as the typescript gives them. The two Scheler entries that named Philippe Müller’s study are merged into one entry under Müller.
 
 ## 1.20.0 — 2026-12-10
 

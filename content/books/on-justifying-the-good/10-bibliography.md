@@ -84,6 +84,8 @@ Moore, G. E. *Ethics*. Williams and Norgate, 1912.
 
 ‑‑‑. *Principia Ethica*. Cambridge UP, 1903.
 
+Müller, Philippe. *De la psychologie à l’anthropologie à travers l’œuvre de Max Scheler*. La Baconnière, 1946.
+
 Nietzsche, F. W. *Works*. Ed. Levy. T. N. Foulis, 1909–13. 18 vols. *Antichrist*.
 
 ‑‑‑. *Beyond Good and Evil*.
@@ -122,11 +124,7 @@ Savery. “A Defense of Hedonism.” *International Journal of Ethics*, vol. 45,
 
 Scheler, Max. *Der Formalismus in der Ethik und die Materiale Wertethik*.
 
-‑‑‑. *L’Anthropologie à Travers L’Oeuvre de Max Scheler*.
-
 ‑‑‑. *Le Saint, Le Génie, Le Héros*.
-
-‑‑‑. *Philippe Müller: De La Psychologie à L’Homme du Ressentiment*.
 
 Schilpp, ed. *The Philosophy of G. E. Moore*. Northwestern U, 1942. Articles by Frankena, Broad, Paton, Edel and Moore.
 
