@@ -20,3 +20,4 @@ Where each kind of information lives, and which copy wins. If you change somethi
 | Styles / scripts | `css/` and `js/`, enqueued from PHP | Inline output is limited to generated data |
 | Release version | `style.css` (Version) = `readme.txt` (Stable tag) = the top heading of `CHANGELOG.md` | The zip name |
 | Rules for contributors and AI assistants | `AGENTS.md` | `CLAUDE.md` includes it |
+| Rank Math focus keywords | `content/seo.json` (written into Rank Math by `inc/seo.php`) |

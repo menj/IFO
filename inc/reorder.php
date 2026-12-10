@@ -80,7 +80,9 @@ add_action(
 			array(
 				'ajax'  => admin_url( 'admin-ajax.php' ),
 				'nonce' => wp_create_nonce( 'ifo_reorder' ),
-				'saved' => __( 'Order saved.', 'ifo' ),
+				'saved'   => __( 'Order saved.', 'ifo' ),
+				'saving'  => __( 'Saving…', 'ifo' ),
+				'unsaved' => __( 'Unsaved changes', 'ifo' ),
 				'error' => __( 'The order could not be saved.', 'ifo' ),
 			)
 		);
@@ -126,38 +128,48 @@ function ifo_reorder_page() {
 	// phpcs:ignore WordPress.Security.NonceVerification
 	$term_id = isset( $_GET['term'] ) ? absint( $_GET['term'] ) : 0;
 	$term    = $term_id ? get_term( $term_id ) : null;
-	echo '<div class="wrap ifo-reorder"><h1>' . esc_html__( 'Reorder posts', 'ifo' ) . '</h1>';
-	echo '<form method="get"><input type="hidden" name="page" value="ifo-reorder" /><input type="hidden" name="post_type" value="post" />';
-	echo '<label for="ifo-reorder-term">' . esc_html__( 'Category', 'ifo' ) . '</label> <select id="ifo-reorder-term" name="term"><option value="">—</option>';
+	echo '<div class="wrap ifo-reorder"><header class="ifo-reorder__head"><h1>' . esc_html__( 'Reorder posts', 'ifo' ) . '</h1><p class="ifo-reorder__lede">' . esc_html__( 'Choose a category, then drag its posts into the order they should appear on the site.', 'ifo' ) . '</p></header>';
+	echo '<nav class="ifo-reorder__tabs" aria-label="' . esc_attr__( 'Categories', 'ifo' ) . '">';
 	foreach ( $taxes as $tax ) {
-		foreach ( get_terms( array( 'taxonomy' => $tax, 'hide_empty' => false ) ) as $t ) {
-			printf( '<option value="%d"%s>%s (%d)</option>', (int) $t->term_id, selected( $term_id, $t->term_id, false ), esc_html( $t->name ), (int) $t->count );
+		foreach ( get_terms( array( 'taxonomy' => $tax, 'hide_empty' => true ) ) as $t ) {
+			$url = add_query_arg( array( 'page' => 'ifo-reorder', 'term' => $t->term_id ), admin_url( 'edit.php' ) );
+			printf( '<a class="ifo-reorder__tab%s" href="%s"%s><span>%s</span><b>%d</b></a>', $term_id === $t->term_id ? ' is-active' : '', esc_url( $url ), $term_id === $t->term_id ? ' aria-current="page"' : '', esc_html( $t->name ), (int) $t->count );
 		}
 	}
-	echo '</select> <button class="button">' . esc_html__( 'Show', 'ifo' ) . '</button></form>';
+	echo '</nav>';
 
-	if ( $term && ! is_wp_error( $term ) && in_array( $term->taxonomy, $taxes, true ) ) {
-		$ranked = ifo_reorder_ranked_ids( $term->term_id );
-		$posts  = ifo_reorder_editable_posts( $term );
-		$by_id  = array();
-		foreach ( $posts as $p ) {
-			$by_id[ $p->ID ] = $p;
-		}
-		$list = array();
-		foreach ( $ranked as $id ) {
-			if ( isset( $by_id[ $id ] ) ) {
-				$list[] = $by_id[ $id ];
-				unset( $by_id[ $id ] );
-			}
-		}
-		$list = array_merge( array_values( $by_id ), $list ); // Unranked first, as on the site.
-		printf( '<p>%s</p><ul id="ifo-reorder-list" data-term="%d">', esc_html__( 'Drag to set the order. Posts not yet ranked are shown first.', 'ifo' ), (int) $term->term_id );
-		foreach ( $list as $p ) {
-			printf( '<li data-id="%d"><span class="ifo-reorder__handle" aria-hidden="true">⋮⋮</span> %s <small>%s</small></li>', (int) $p->ID, esc_html( get_the_title( $p ) ), esc_html( get_post_status( $p ) ) );
-		}
-		echo '</ul><p><button type="button" class="button button-primary" id="ifo-reorder-save">' . esc_html__( 'Save order', 'ifo' ) . '</button> <span id="ifo-reorder-status" role="status"></span></p>';
+	if ( ! $term || is_wp_error( $term ) || ! in_array( $term->taxonomy, $taxes, true ) ) {
+		echo '<div class="ifo-reorder__empty">' . esc_html__( 'Pick a category above to see its posts.', 'ifo' ) . '</div></div>';
+		return;
 	}
-	echo '</div>';
+	$ranked = ifo_reorder_ranked_ids( $term->term_id );
+	$posts  = ifo_reorder_editable_posts( $term );
+	$by_id  = array();
+	foreach ( $posts as $p ) {
+		$by_id[ $p->ID ] = $p;
+	}
+	$list = array();
+	foreach ( $ranked as $id ) {
+		if ( isset( $by_id[ $id ] ) ) {
+			$list[] = $by_id[ $id ];
+			unset( $by_id[ $id ] );
+		}
+	}
+	$list = array_merge( array_values( $by_id ), $list ); // Unranked first, as on the site.
+	printf( '<ol id="ifo-reorder-list" class="ifo-reorder__list" data-term="%d">', (int) $term->term_id );
+	foreach ( $list as $p ) {
+		$status = get_post_status( $p );
+		printf(
+			'<li data-id="%d" tabindex="0"><span class="ifo-reorder__handle" aria-hidden="true"></span><span class="ifo-reorder__title">%s</span><span class="ifo-reorder__meta">%s%s</span><span class="ifo-reorder__keys"><button type="button" class="ifo-reorder__up" aria-label="%s">↑</button><button type="button" class="ifo-reorder__down" aria-label="%s">↓</button></span></li>',
+			(int) $p->ID,
+			esc_html( get_the_title( $p ) ),
+			'publish' === $status ? '' : '<em class="ifo-reorder__pill">' . esc_html( $status ) . '</em> ',
+			esc_html( get_the_date( '', $p ) ),
+			esc_attr__( 'Move up', 'ifo' ),
+			esc_attr__( 'Move down', 'ifo' )
+		);
+	}
+	echo '</ol><div class="ifo-reorder__bar"><span id="ifo-reorder-status" role="status"></span><button type="button" class="button button-primary" id="ifo-reorder-save" disabled>' . esc_html__( 'Save order', 'ifo' ) . '</button></div></div>';
 }
 
 // Save: rewrite the rows in the new order, so meta IDs rise with the rank.
