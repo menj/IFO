@@ -123,7 +123,7 @@
 					author: ( d.surnames && d.surnames.length ? [ { literal: d.author } ] : [ { literal: d.siteName } ] ),
 					'container-title': d.siteName,
 					URL: d.url,
-					issued: { 'date-parts': [ [ parseInt( d.year, 10 ) ] ] },
+					issued: /^\d{4}/.test( d.year ) ? { 'date-parts': [ [ parseInt( d.year, 10 ) ] ] } : { literal: d.year },
 					accessed: { 'date-parts': [ [ now.getFullYear(), now.getMonth() + 1, now.getDate() ] ] },
 					language: d.language || 'en',
 				} ], null, 2 );

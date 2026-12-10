@@ -787,3 +787,50 @@ add_filter(
 	10,
 	2
 );
+
+/**
+ * The year a text was first published, as recorded in its Source details
+ * (`_ifo_year`), or '' when none is recorded.
+ *
+ * @param int $post_id Post ID.
+ * @return string
+ */
+function ifo_original_year( $post_id ) {
+	$year = trim( (string) get_post_meta( $post_id, '_ifo_year', true ) );
+	return preg_match( '/^\d{4}(?:[–-]\d{2,4})?$/u', $year ) ? $year : '';
+}
+
+/**
+ * Whether a post is a historical text (an article or review by or about
+ * Al Faruqi) rather than news written for this site. These show their
+ * original year, never the date they were put online.
+ *
+ * @param int $post_id Post ID.
+ * @return bool
+ */
+function ifo_is_archive_text( $post_id ) {
+	return has_category( array( 'articles', 'reviews' ), $post_id );
+}
+
+/**
+ * Date block on historical texts: the year of first publication, or nothing
+ * when it is not recorded. The date the text was put online would make an
+ * article of 1976 look as if it were written this decade.
+ */
+add_filter(
+	'render_block_core/post-date',
+	function ( $html, $block, $instance = null ) {
+		$post_id = isset( $instance->context['postId'] ) ? (int) $instance->context['postId'] : (int) get_the_ID();
+		if ( ! $post_id || ! empty( $block['attrs']['displayType'] ) || ! ifo_is_archive_text( $post_id ) ) {
+			return $html;
+		}
+		$year = ifo_original_year( $post_id );
+		if ( '' === $year ) {
+			return '';
+		}
+		$html = (string) preg_replace( '/<time[^>]*>.*?<\/time>/s', '<time datetime="' . esc_attr( substr( $year, 0, 4 ) ) . '">' . esc_html( $year ) . '</time>', $html, 1 );
+		return (string) preg_replace( '/class="/', 'title="' . esc_attr__( 'Year of first publication', 'ifo' ) . '" class="', $html, 1 );
+	},
+	10,
+	3
+);

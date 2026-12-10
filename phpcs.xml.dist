@@ -5,6 +5,7 @@
 	<file>functions.php</file>
 	<file>inc</file>
 	<file>patterns</file>
+	<exclude-pattern>inc/vendor/*</exclude-pattern>
 
 	<arg name="extensions" value="php"/>
 	<arg name="colors"/>

@@ -1,0 +1,88 @@
+<?php
+/**
+ * Table of contents on long texts, using the bundled WP TOC library
+ * (inc/vendor/wp-toc, GPL-3.0-or-later, https://github.com/menj/wp-toc).
+ *
+ * The library builds the list, the heading anchors and the schema.org data.
+ * The theme supplies the settings (Appearance → IFO Options → Reading Tools)
+ * and its own styles in css/toc.css, in place of the library's stylesheet.
+ *
+ * @package IFO
+ */
+
+defined( 'ABSPATH' ) || exit;
+
+require_once IFO_DIR . '/inc/vendor/wp-toc/wp-toc.php';
+
+// The theme's stylesheet replaces the library's.
+add_filter( 'wp_toc_load_css', '__return_false' );
+
+/**
+ * Settings for the automatic table of contents, from the theme options.
+ */
+add_filter(
+	'wp_toc_auto_insert',
+	function ( $settings, $post_id = 0 ) {
+		$settings['enabled']    = (bool) ifo_opt( 'toc_enabled' );
+		$settings['post_types'] = (array) ifo_opt( 'toc_post_types' );
+		$settings['position']   = (string) ifo_opt( 'toc_position' );
+		$tags                   = (array) ifo_opt( 'toc_tags' );
+		$settings['atts']       = array(
+			'min'         => (string) (int) ifo_opt( 'toc_min' ),
+			'tags'        => implode( ',', $tags ? $tags : array( 'h2', 'h3' ) ),
+			'title'       => (string) ifo_opt( 'toc_title' ),
+			'collapsible' => ifo_opt( 'toc_collapsible' ) ? 'true' : 'false',
+			'collapsed'   => ifo_opt( 'toc_collapsed' ) ? 'true' : 'false',
+		);
+		if ( $post_id && get_post_meta( $post_id, '_ifo_no_toc', true ) ) {
+			$settings['enabled'] = false;
+		}
+		return $settings;
+	},
+	10,
+	2
+);
+
+// Shortcode titles default to the theme's wording too.
+add_filter(
+	'wp_toc_default_atts',
+	function ( $atts ) {
+		$title = (string) ifo_opt( 'toc_title' );
+		if ( '' !== $title ) {
+			$atts['title'] = $title;
+		}
+		return $atts;
+	}
+);
+
+/**
+ * Entry titles without footnote markers: a heading such as
+ * "Arab Nationalism<sup>1</sup>" is listed as "Arab Nationalism".
+ */
+add_filter(
+	'wp_toc_items',
+	function ( $items ) {
+		foreach ( $items as &$item ) {
+			if ( isset( $item['text'] ) ) {
+				$item['text'] = (string) preg_replace( '/(?<=[\p{L}\p{P}])[\d*†‡]+$/u', '', trim( (string) $item['text'] ) );
+			}
+		}
+		return $items;
+	}
+);
+
+/**
+ * Theme stylesheet, only where a table of contents can appear.
+ */
+add_action(
+	'wp_enqueue_scripts',
+	function () {
+		if ( ! ifo_opt( 'toc_enabled' ) && ! is_singular() ) {
+			return;
+		}
+		if ( is_singular() ) {
+			wp_enqueue_style( 'ifo-toc', IFO_URI . '/css/toc.css', array( 'ifo' ), IFO_VERSION );
+		}
+	},
+	110
+);

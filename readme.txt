@@ -3,7 +3,7 @@ Contributors: menj
 Requires at least: 6.7
 Tested up to: 7.1
 Requires PHP: 8.4
-Stable tag: 1.17.0
+Stable tag: 1.18.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -108,3 +108,5 @@ The section is called In The Press (earlier Journal, then News). The category is
 
 * Fonts, all SIL Open Font License, self-hosted: Montserrat (Julieta Ulanovsky), Marcellus (Brian J. Bonislawsky), Reem Kufi (Khaled Hosny, Santiago Orozco), Amiri (Khaled Hosny).
 * Artwork from the Ismail Faruqi Online 2024 design file.
+* WP TOC 1.1.0 (MENJ, GPL-3.0-or-later; based on work by Ikram Hawramani, MIT), bundled in `inc/vendor/wp-toc/`. Its own stylesheet is replaced by `css/toc.css`.
+* Wikipedia Preview (Wikimedia Foundation, MIT), bundled in `js/vendor/` and `css/vendor/`.

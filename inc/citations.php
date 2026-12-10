@@ -177,7 +177,7 @@ function ifo_citation_data( $post, $custom = '' ) {
 		'accessedDMY'   => date_i18n( 'j F Y' ),
 		'published'     => get_the_date( '', $post ),
 		'publishedDMY'  => date_i18n( 'j F Y', strtotime( $created ) ),
-		'year'          => get_the_date( 'Y', $post ),
+		'year'          => ifo_original_year( $post->ID ) ? ifo_original_year( $post->ID ) : ( ifo_is_archive_text( $post->ID ) ? 'n.d.' : get_the_date( 'Y', $post ) ),
 		'publishedISO'  => $created,
 		'url'           => get_permalink( $post ),
 		'language'      => $locale ? $locale : 'en',
@@ -358,7 +358,12 @@ if ( ifo_feature_opt( 'ci_enabled' ) && ! ifo_plugin_still_active( 'citations' )
 			foreach ( ifo_citation_authors( $post ) as $name ) {
 				$tags[] = array( 'citation_author', $name );
 			}
-			$tags[] = array( 'citation_publication_date', get_the_date( 'Y/m/d', $post ) );
+			$original = ifo_original_year( $post->ID );
+			if ( $original ) {
+				$tags[] = array( 'citation_publication_date', $original );
+			} elseif ( ! ifo_is_archive_text( $post->ID ) ) {
+				$tags[] = array( 'citation_publication_date', get_the_date( 'Y/m/d', $post ) );
+			}
 			$tags[] = array( 'citation_journal_title', $data['siteName'] );
 			$tags[] = array( 'citation_public_url', $data['url'] );
 			$tags[] = array( 'citation_language', $data['language'] );

@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.18.0 — 2026-12-10
+
+### Added
+- Table of contents on long texts, built by the bundled WP TOC library (`inc/vendor/wp-toc/`): a linked list of the sections before the first heading of any post, page or book chapter with three or more headings, anchors on each heading, and schema.org data. Styled in the colour scheme by `css/toc.css` (the library's own stylesheet is not loaded); can be folded. Settings under Appearance → IFO Options → Reading Tools (post types, minimum headings, heading levels, position, title, folding); “No table of contents on this page” in Page options; `[wp_toc]` places it by hand. Footnote markers are left out of the entries.
+
+### Changed
+- Articles and reviews show the year they were first published (Source details → Year), not the date they were put online; where no year is recorded they show no date. The same year is used in “How to cite” and the Google Scholar `citation_publication_date` tag; undated texts are cited “n.d.” and get no Scholar date.
+
 ## 1.17.0 — 2026-12-10
 
 ### Changed

@@ -141,6 +141,16 @@ function ifo_feature_schema() {
 		'sp_enabled'       => array( 'type' => 'flag', 'default' => 1 ),
 		'sp_base'          => array( 'type' => 'slug', 'default' => 'search' ),
 
+		// Table of contents.
+		'toc_enabled'      => array( 'type' => 'flag', 'default' => 1 ),
+		'toc_post_types'   => array( 'type' => 'types', 'default' => array( 'post', 'page', 'ifo_book' ) ),
+		'toc_min'          => array( 'type' => 'int', 'default' => 3, 'min' => 2, 'max' => 20 ),
+		'toc_tags'         => array( 'type' => 'list', 'default' => array( 'h2', 'h3' ), 'choices' => array( 'h2', 'h3', 'h4', 'h5', 'h6' ) ),
+		'toc_position'     => array( 'type' => 'key', 'default' => 'before_first_heading', 'choices' => array( 'before_first_heading', 'after_first_paragraph', 'top' ) ),
+		'toc_title'        => array( 'type' => 'text', 'default' => 'Contents' ),
+		'toc_collapsible'  => array( 'type' => 'flag', 'default' => 1 ),
+		'toc_collapsed'    => array( 'type' => 'flag', 'default' => 0 ),
+
 		// Wikipedia Preview.
 		'wp_enabled'       => array( 'type' => 'flag', 'default' => 1 ),
 		'wp_detect'        => array( 'type' => 'flag', 'default' => 1 ),

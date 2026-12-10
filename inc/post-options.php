@@ -74,6 +74,7 @@ function ifo_render_post_options( $post ) {
 	);
 	echo '<p><label><input type="checkbox" name="ifo_unlisted" value="1" ' . checked( (bool) get_post_meta( $id, '_ifo_unlisted', true ), true, false ) . ' /> ' . esc_html__( 'Unlisted: keep out of lists, search, feeds and sitemaps (the link still works)', 'ifo' ) . '</label></p>';
 	echo '<p><label><input type="checkbox" name="ifo_endmark_off" value="1" ' . checked( (bool) get_post_meta( $id, '_endmark_disable', true ), true, false ) . ' /> ' . esc_html__( 'No end mark on this page', 'ifo' ) . '</label></p>';
+	echo '<p><label><input type="checkbox" name="ifo_toc_off" value="1" ' . checked( (bool) get_post_meta( $id, '_ifo_no_toc', true ), true, false ) . ' /> ' . esc_html__( 'No table of contents on this page', 'ifo' ) . '</label></p>';
 
 	$fn_own = (string) get_post_meta( $id, 'footnote_style', true );
 	echo '<p><label for="ifo-footnote-style">' . esc_html__( 'Footnote numbering', 'ifo' ) . '</label><br /><select id="ifo-footnote-style" name="ifo_footnote_style" class="widefat"><option value="">' . esc_html__( 'Site default', 'ifo' ) . '</option>';
@@ -152,7 +153,7 @@ add_action(
 			return;
 		}
 
-		foreach ( array( '_ifo_unlisted' => 'ifo_unlisted', '_endmark_disable' => 'ifo_endmark_off' ) as $meta => $field ) {
+		foreach ( array( '_ifo_unlisted' => 'ifo_unlisted', '_endmark_disable' => 'ifo_endmark_off', '_ifo_no_toc' => 'ifo_toc_off' ) as $meta => $field ) {
 			if ( ! empty( $_POST[ $field ] ) ) {
 				update_post_meta( $post_id, $meta, 1 );
 			} else {
