@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+### Content
+- *Contemporary Sects in Judaism* (Arabic): the foreword by Kamil al-Sharif, proofread against the scan, with its English translation for the pop-up and the full-translation panel.
+
 ## 1.18.0 — 2026-12-10
 
 ### Added
