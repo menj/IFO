@@ -8,6 +8,9 @@
 ### Changed
 - Articles and reviews show the year they were first published (Source details → Year), not the date they were put online; where no year is recorded they show no date. The same year is used in “How to cite” and the Google Scholar `citation_publication_date` tag; undated texts are cited “n.d.” and get no Scholar date.
 
+### Removed
+- The “This chapter in the original scan (PDF, page …)” link under chapter titles.
+
 ## 1.17.0 — 2026-12-10
 
 ### Changed

@@ -1349,15 +1349,6 @@ a.ifo-features__card:hover .ifo-features__icon img {
 	padding: 0.7rem 0;
 }
 
-.ifo-book-head__scan {
-	font-size: 0.85rem;
-	margin-top: 0.85rem !important;
-}
-
-.ifo-book-head__scan a {
-	color: var(--ifo-bronze);
-}
-
 .ifo-toc__label {
 	color: var(--ifo-bronze);
 	font-size: 0.8rem;

@@ -631,29 +631,6 @@ function ifo_book_manifest_toc( $book ) {
 	return $entries;
 }
 
-// Chapters of PDF-backed books link to their page in the original scan.
-add_filter(
-	'render_block_ifo/book-header',
-	static function ( $html, $parsed = null, $instance = null ) {
-		$post = get_post( ifo_book_context_id( $instance ) );
-		if ( ! $post || 'ifo_book' !== $post->post_type || ! $post->post_parent ) {
-			return $html;
-		}
-		$page = (int) get_post_meta( $post->ID, 'ifo_pdf_page', true );
-		$book = ifo_book_root( $post );
-		$pdf  = $book ? trim( (string) get_post_meta( $book->ID, 'ifo_book_pdf', true ) ) : '';
-		if ( ! $page || '' === $pdf ) {
-			return $html;
-		}
-		$link = '<p class="ifo-book-head__scan"><a href="' . esc_url( ifo_link( $pdf ) . '#page=' . $page ) . '" target="_blank" rel="noopener">'
-			/* translators: %d: PDF page number */
-			. esc_html( sprintf( __( 'This chapter in the original scan (PDF, page %d)', 'ifo' ), $page ) ) . '</a></p>';
-		return preg_replace( '~</header>\s*$~', $link . '</header>', $html, 1 );
-	},
-	10,
-	3
-);
-
 /**
  * Short plain-text summary of a post: its excerpt, else its opening
  * paragraphs without headings, footnote markers or notes.
