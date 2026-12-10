@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### Fixed
+
+- Book glossary tables (*Toward Islamic English*) no longer run off the page: long Arabic phrases wrap, and the columns have fixed widths.
+
 ### Added
 
 - Headings (h1–h6) set in Bebas Neue (SIL Open Font License, `assets/fonts/bebas-neue-*`), with Reem Kufi as the fallback for Arabic headings.
