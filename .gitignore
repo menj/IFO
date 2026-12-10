@@ -12,3 +12,5 @@ __pycache__/
 composer.lock
 .phpcs.xml
 phpcs.xml
+
+/preview/
