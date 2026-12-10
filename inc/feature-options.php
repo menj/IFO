@@ -104,6 +104,8 @@ function ifo_feature_schema() {
 		'fn_enabled'       => array( 'type' => 'flag', 'default' => 1 ),
 		'fn_combine'       => array( 'type' => 'flag', 'default' => 1 ),
 		'fn_tooltips'      => array( 'type' => 'flag', 'default' => 1 ),
+		'fn_style'         => array( 'type' => 'key', 'default' => 'decimal', 'choices' => array( 'decimal', 'decimal-leading-zero', 'lower-alpha', 'upper-alpha', 'lower-roman', 'upper-roman', 'symbol' ) ),
+		'fn_symbol'        => array( 'type' => 'text', 'default' => '*' ),
 
 		// Unlisted posts.
 		'ul_enabled'       => array( 'type' => 'flag', 'default' => 1 ),
@@ -141,7 +143,7 @@ function ifo_feature_schema() {
 
 		// Wikipedia Preview.
 		'wp_enabled'       => array( 'type' => 'flag', 'default' => 1 ),
-		'wp_detect'        => array( 'type' => 'flag', 'default' => 0 ),
+		'wp_detect'        => array( 'type' => 'flag', 'default' => 1 ),
 
 		// Login address.
 		'login_slug'       => array( 'type' => 'slug', 'default' => '' ),
@@ -454,6 +456,12 @@ function ifo_features_import_legacy() {
 	if ( is_array( $fn ) ) {
 		$set( 'fn_combine', empty( $fn['combine_identical_notes'] ) ? 0 : 1 );
 		$set( 'fn_tooltips', empty( $fn['pretty_tooltips'] ) ? 0 : 1 );
+		if ( ! empty( $fn['list_style_type'] ) ) {
+			$set( 'fn_style', sanitize_key( $fn['list_style_type'] ) );
+		}
+		if ( ! empty( $fn['list_style_symbol'] ) ) {
+			$set( 'fn_symbol', html_entity_decode( (string) $fn['list_style_symbol'], ENT_QUOTES, 'UTF-8' ) );
+		}
 	}
 
 	// HrefMaster.

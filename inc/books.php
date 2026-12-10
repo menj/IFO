@@ -491,8 +491,15 @@ function ifo_lang_name( $code ) {
  */
 function ifo_book_kind( $book_id ) {
 	$kind = trim( (string) get_post_meta( $book_id, 'ifo_book_kind', true ) );
-	if ( '' === $kind && in_array( get_post_field( 'post_name', $book_id ), array( 'on-justifying-the-good', 'on-arabism' ), true ) ) {
-		$kind = __( 'Thesis', 'ifo' );
+	$defaults = array(
+		'on-justifying-the-good'                      => __( 'Ph.D. thesis', 'ifo' ),
+		'the-ethics-of-reason-and-the-ethics-of-life' => __( 'Master’s thesis', 'ifo' ),
+		'on-arabism'                                  => __( 'Thesis', 'ifo' ),
+	);
+	$slug     = (string) get_post_field( 'post_name', $book_id );
+	// The two theses were saved as plain "Thesis" before their degrees were given.
+	if ( isset( $defaults[ $slug ] ) && ( '' === $kind || ( 'Thesis' === $kind && 'on-arabism' !== $slug ) ) ) {
+		$kind = $defaults[ $slug ];
 	}
 	return $kind;
 }

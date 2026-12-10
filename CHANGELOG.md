@@ -9,7 +9,13 @@
 - Hreflang is always on: every page lists itself in its language and as `x-default`, besides any translations entered in Page options. The “Hreflang links” switch is gone.
 - The theme stylesheet is printed after WordPress's global styles. Their link rule is as specific as the theme's classes, so on some WordPress versions button labels took the button's own colour and the home headings went dark on dark.
 
+### Added
+- Footnote numbering styles from Footnotes Made Easy: 1 2 3, 01 02 03, a b c, A B C, i ii iii, I II III and symbols (*, **, ***). Chosen for the site (Appearance → IFO Options → Footnotes, read from the plugin's saved settings) and for each post (Page options; the plugin's `footnote_style` field). The note list shows the same marks as the text.
+- Wikipedia Preview's editor tools, bundled from the plugin: the “Wikipedia Preview” button that marks a word, and the post panel that turns link detection on or off (`wikipediapreview_detectlinks`, registered as the plugin did).
+- Book types for the theses: *On Justifying the Good* is a Ph.D. thesis and *The Ethics of Reason and the Ethics of Life* a Master's thesis.
+
 ### Fixed
+- Wikipedia Preview: ordinary links to Wikipedia are previewed by default, as with the plugin (switched on once for sites that had saved it off); a post can turn it off. The `[wiki]` shortcode now carries the attribute the library looks for, so its previews open.
 - Articles page: the list was empty on the live site and could exhaust PHP memory. The author byline of a post with no guest author called the display-name filter, which called the byline again, without end. The author's name is now read directly.
 - Articles were not split into “by” and “about” Al Faruqi, and the Obituary timeline was not sorted by year: WordPress hands the query filter the Post Template block, not the Query block with the class. The lists now mark their query (`ifoList`) and the filter reads it from block context.
 - An article without a picture no longer squeezes its title into the picture column.

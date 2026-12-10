@@ -1664,6 +1664,22 @@ a.ifo-features__card:hover .ifo-features__icon img {
 
 .ifo-footnotes {
 	font-size: 0.88rem;
+	list-style: none;
+	padding-inline-start: 0;
+}
+
+.ifo-footnotes li {
+	padding-inline-start: 2.6rem;
+	position: relative;
+}
+
+.ifo-footnotes__mark {
+	color: var(--ifo-gold-dark, var(--ifo-gold));
+	inset-inline-start: 0;
+	position: absolute;
+	width: 2rem;
+	font-variant-numeric: tabular-nums;
+	text-align: end;
 }
 
 .ifo-footnotes li:target {

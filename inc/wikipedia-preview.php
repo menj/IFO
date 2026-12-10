@@ -3,11 +3,14 @@
  * Wikipedia Preview: a card with the opening of the Wikipedia article when a
  * reader hovers or taps a marked link. Replaces the Wikipedia Preview plugin;
  * the script and style are the Wikimedia Foundation's own, vendored under the
- * MIT licence (js/vendor/LICENSE-wikipedia-preview.txt).
+ * MIT licence (css/vendor/wikipedia-preview.LICENSE.txt).
  *
- * Mark a link with class "wikipedia-preview" and data-wp-title / data-wp-lang
- * (as the plugin did), or write [wiki title="Hajj" lang="en"]text[/wiki]. With
- * "detect links" on, ordinary links to Wikipedia are picked up too.
+ * Mark words in the editor with the plugin's own "Wikipedia Preview" button
+ * (its editor script is bundled too), which saves
+ * <span data-wikipedia-preview data-wp-title data-wp-lang>, or write
+ * [wiki title="Hajj" lang="en"]text[/wiki]. Ordinary links to Wikipedia get a
+ * card as well, as with the plugin, unless "detect links" is turned off for
+ * the post (the plugin's wikipediapreview_detectlinks field) or the site.
  *
  * Privacy: when a reader opens a card, their browser asks wikipedia.org for
  * the summary. Nothing is requested until a link is used.
@@ -36,7 +39,7 @@ add_shortcode(
 		$lang  = preg_match( '/^[a-z]{2,3}(-[a-z]{2,8})?$/', $atts['lang'] ) ? $atts['lang'] : 'en';
 		ifo_wiki_needed( true );
 		return sprintf(
-			'<a class="wikipedia-preview" href="%1$s" data-wp-title="%2$s" data-wp-lang="%3$s">%4$s</a>',
+			'<a class="wikipedia-preview wmf-wp-with-preview" href="%1$s" data-wikipedia-preview data-wp-title="%2$s" data-wp-lang="%3$s">%4$s</a>',
 			esc_url( 'https://' . $lang . '.wikipedia.org/wiki/' . rawurlencode( str_replace( ' ', '_', $title ) ) ),
 			esc_attr( $title ),
 			esc_attr( $lang ),
@@ -67,12 +70,50 @@ function ifo_wiki_needed( $set = false ) {
  * @return bool
  */
 function ifo_wiki_detect() {
-	if ( ifo_opt( 'wp_detect' ) ) {
-		return true;
-	}
 	$id = is_singular() ? get_queried_object_id() : 0;
-	return $id && (bool) get_post_meta( $id, 'wikipediapreview_detectlinks', true );
+	if ( $id && metadata_exists( 'post', $id, 'wikipediapreview_detectlinks' ) ) {
+		return (bool) get_post_meta( $id, 'wikipediapreview_detectlinks', true );
+	}
+	return (bool) ifo_opt( 'wp_detect' );
 }
+
+// The plugin's per-post "detect links" switch, edited in its editor panel.
+add_action(
+	'init',
+	static function () {
+		register_post_meta(
+			'',
+			'wikipediapreview_detectlinks',
+			array(
+				'show_in_rest'  => true,
+				'single'        => true,
+				'type'          => 'boolean',
+				'default'       => true,
+				'auth_callback' => static function ( $allowed, $meta_key, $post_id ) {
+					return current_user_can( 'edit_post', $post_id );
+				},
+			)
+		);
+	}
+);
+
+// The plugin's editor tools: the "Wikipedia Preview" format button and panel.
+add_action(
+	'enqueue_block_editor_assets',
+	static function () {
+		if ( ! ifo_opt( 'wp_enabled' ) ) {
+			return;
+		}
+		$screen = function_exists( 'get_current_screen' ) ? get_current_screen() : null;
+		if ( $screen && 'site-editor' === $screen->id ) {
+			return;
+		}
+		wp_enqueue_script( 'ifo-wikipedia-preview-lib', IFO_URI . '/js/vendor/wikipedia-preview.js', array(), IFO_VERSION, true );
+		wp_enqueue_script( 'ifo-wikipedia-preview-editor', IFO_URI . '/js/vendor/wikipedia-preview-editor.js', array( 'ifo-wikipedia-preview-lib', 'wp-block-editor', 'wp-components', 'wp-compose', 'wp-data', 'wp-edit-post', 'wp-editor', 'wp-element', 'wp-i18n', 'wp-plugins', 'wp-rich-text' ), IFO_VERSION, true );
+		wp_enqueue_style( 'ifo-wikipedia-preview', IFO_URI . '/css/vendor/wikipedia-preview.css', array(), IFO_VERSION );
+		wp_enqueue_style( 'ifo-wikipedia-preview-editor', IFO_URI . '/css/vendor/wikipedia-preview-editor.css', array(), IFO_VERSION );
+	}
+);
 
 add_filter(
 	'the_content',
@@ -100,4 +141,22 @@ add_action(
 		wp_localize_script( 'ifo-wikipedia-init', 'ifoWikipedia', array( 'detect' => ifo_wiki_detect() ) );
 	},
 	1
+);
+
+// 1.17.0: the plugin previewed ordinary Wikipedia links unless a post turned
+// that off. Saved settings from before carried "detect links" off, so it is
+// switched on once; after that the setting is the site's to change.
+add_action(
+	'init',
+	static function () {
+		if ( get_option( 'ifo_wp_detect_on' ) ) {
+			return;
+		}
+		$options = get_option( 'ifo_options', array() );
+		$options = is_array( $options ) ? $options : array();
+		$options['wp_detect'] = 1;
+		update_option( 'ifo_options', $options );
+		update_option( 'ifo_wp_detect_on', 1, false );
+	},
+	20
 );

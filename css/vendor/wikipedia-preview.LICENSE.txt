@@ -1,4 +1,4 @@
-Wikipedia Preview 1.17.1 (js/vendor/wikipedia-preview.js, css/vendor/wikipedia-preview.css)
+Wikipedia Preview 1.17.1 (js/vendor/wikipedia-preview.js, js/vendor/wikipedia-preview-editor.js, css/vendor/wikipedia-preview.css, css/vendor/wikipedia-preview-editor.css)
 https://github.com/wikimedia/wikipedia-preview
 Copyright (c) Wikimedia Foundation. Released under the MIT License:
 

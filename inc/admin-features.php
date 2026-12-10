@@ -183,6 +183,13 @@ function ifo_render_feature_panel( $tab ) {
 	$f( 'fn_enabled', __( 'Footnotes in double brackets', 'ifo' ), __( 'Text written as <code>((a note))</code> becomes a numbered footnote with a list at the end. Books keep their own <code>[^n]</code> notes.', 'ifo' ) );
 	$f( 'fn_combine', __( 'Combine repeated notes', 'ifo' ) );
 	$f( 'fn_tooltips', __( 'Show the note on hover', 'ifo' ) );
+	$f(
+		'fn_style',
+		__( 'Numbering', 'ifo' ),
+		__( 'A post can choose its own in Page options.', 'ifo' ),
+		ifo_footnote_style_names()
+	);
+	$f( 'fn_symbol', __( 'Symbol', 'ifo' ), __( 'For “Symbols” numbering: repeated for each note (*, **, ***).', 'ifo' ) );
 
 	echo '<h2 class="ifo-panel__title">' . esc_html__( 'Last updated', 'ifo' ) . '</h2>';
 	$f( 'lm_enabled', __( 'Show the modified date', 'ifo' ), __( 'A "last updated" line on posts. Or place <code>[modified]</code> anywhere.', 'ifo' ) );
