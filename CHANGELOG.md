@@ -3,7 +3,7 @@
 ## Unreleased
 
 ### Changed
-- *On Justifying the Good*: the bibliography is set in Chicago author–title style, one work per entry in alphabetical order, the author repeated as a 3-em dash, with a hanging indent (`.ifo-reference-list`). Its wording is unchanged; two printed misspellings are corrected (Reinterment, Schilpp).
+- *On Justifying the Good*: the bibliography is set in MLA style (9th edition), one work per entry in alphabetical order, the author repeated as three hyphens, with a hanging indent (`.ifo-reference-list`). Its wording is unchanged; two printed misspellings are corrected (Reinterment, Schilpp).
 
 ## 1.20.0 — 2026-12-10
 

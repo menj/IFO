@@ -96,7 +96,7 @@ p.ifo-book-note::before {
 }
 p.ifo-book-note + p.ifo-book-note::before { content: none; }
 
-/* Bibliographies: one entry per paragraph, hanging indent, Chicago style. */
+/* Bibliographies: one entry per paragraph, hanging indent, MLA style. */
 .ifo-reference-list .wp-block-post-content > p {
 	margin: 0 0 0.6em;
 	padding-left: 2em;
