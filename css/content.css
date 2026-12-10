@@ -57,3 +57,13 @@ span.ifo-modified { display: inline; margin: 0; }
 /* Reading time. */
 .ifo-reading-time-line { margin: 0 0 1.2em; color: var(--ifo-muted, #6b6455); font-size: 0.9em; }
 .ifo-reading-time__label { margin-right: 0.2em; }
+
+/* Wikipedia Preview: words that open a preview. */
+.wmf-wp-with-preview {
+	position: relative;
+	cursor: pointer;
+	text-decoration-line: underline;
+	text-decoration-style: dashed;
+	text-decoration-thickness: 1px;
+	text-underline-offset: 4px;
+}

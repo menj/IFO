@@ -190,6 +190,11 @@ function ifo_seed_media( $media, &$report ) {
 	require_once ABSPATH . 'wp-admin/includes/image.php';
 
 	$uploads = wp_upload_dir( null, false );
+	// A fresh install may have no uploads folder yet: make it.
+	if ( empty( $uploads['error'] ) && ! is_dir( $uploads['basedir'] ) && ! wp_mkdir_p( $uploads['basedir'] ) ) {
+		/* translators: %s: folder path */
+		$uploads['error'] = sprintf( __( 'The uploads folder %s could not be created.', 'ifo' ), $uploads['basedir'] );
+	}
 	if ( ! empty( $uploads['error'] ) ) {
 		$report['errors'][] = $uploads['error'];
 		return $map;
