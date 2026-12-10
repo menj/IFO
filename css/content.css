@@ -95,3 +95,12 @@ p.ifo-book-note::before {
 	text-transform: uppercase;
 }
 p.ifo-book-note + p.ifo-book-note::before { content: none; }
+
+/* Bibliographies: one entry per paragraph, hanging indent, MLA style. */
+.ifo-reference-list .wp-block-post-content > p {
+	margin: 0 0 0.6em;
+	padding-left: 2em;
+	text-indent: -2em;
+	text-align: left;
+	hyphens: none;
+}

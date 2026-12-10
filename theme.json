@@ -44,6 +44,15 @@
 					]
 				},
 				{
+					"slug": "bebas-neue",
+					"name": "Bebas Neue (headings)",
+					"fontFamily": "\"Bebas Neue\", \"Reem Kufi\", \"Arial Narrow\", sans-serif",
+					"fontFace": [
+						{ "fontFamily": "Bebas Neue", "fontStyle": "normal", "fontWeight": "400", "fontDisplay": "swap", "src": [ "file:./assets/fonts/bebas-neue-latin-400-normal.woff2" ] },
+						{ "fontFamily": "Bebas Neue", "fontStyle": "normal", "fontWeight": "400", "fontDisplay": "swap", "src": [ "file:./assets/fonts/bebas-neue-latin-ext-400-normal.woff2" ], "unicodeRange": "U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF" }
+					]
+				},
+				{
 					"slug": "marcellus",
 					"name": "Marcellus",
 					"fontFamily": "Marcellus, \"Times New Roman\", serif",
@@ -99,9 +108,9 @@
 		"elements": {
 			"heading": {
 				"color": { "text": "var:preset|color|accent-5" },
-				"typography": { "fontFamily": "var:preset|font-family|montserrat", "fontWeight": "600", "letterSpacing": "0" }
+				"typography": { "fontFamily": "var:preset|font-family|bebas-neue", "fontWeight": "400", "letterSpacing": "0.02em", "lineHeight": "1.05" }
 			},
-			"h1": { "typography": { "fontFamily": "var:preset|font-family|marcellus", "fontWeight": "400" } },
+			"h1": { "typography": { "fontFamily": "var:preset|font-family|bebas-neue", "fontWeight": "400" } },
 			"link": {
 				"color": { "text": "var:preset|color|accent-4" },
 				":hover": { "color": { "text": "var:preset|color|accent-2" } }

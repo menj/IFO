@@ -590,3 +590,14 @@ add_filter(
 	10,
 	4
 );
+
+// Reference lists (bibliography, references) get a class for their layout.
+add_filter(
+	'body_class',
+	static function ( $classes ) {
+		if ( is_singular( 'ifo_book' ) && preg_match( '/bibliograph|references/', (string) get_post_field( 'post_name', get_queried_object_id() ) ) ) {
+			$classes[] = 'ifo-reference-list';
+		}
+		return $classes;
+	}
+);
