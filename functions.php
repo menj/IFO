@@ -7,7 +7,25 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'IFO_VERSION', '1.16.1' );
+// The theme needs PHP 8.4 or later. On an older PHP it loads nothing and
+// says so in the dashboard, rather than failing part-way.
+if ( version_compare( PHP_VERSION, '8.4', '<' ) ) {
+	add_action(
+		'admin_notices',
+		static function () {
+			echo '<div class="notice notice-error"><p>' . esc_html(
+				sprintf(
+					/* translators: %s: PHP version */
+					__( 'The Ismail Faruqi Online theme needs PHP 8.4 or later; this site runs PHP %s. Ask your host to upgrade PHP.', 'ifo' ),
+					PHP_VERSION
+				)
+			) . '</p></div>';
+		}
+	);
+	return;
+}
+
+define( 'IFO_VERSION', '1.17.0' );
 define( 'IFO_DIR', get_stylesheet_directory() );
 define( 'IFO_URI', get_stylesheet_directory_uri() );
 
@@ -63,6 +81,22 @@ add_action(
 		wp_enqueue_style( 'ifo', IFO_URI . '/css/ifo.css', array(), IFO_VERSION );
 		wp_add_inline_style( 'ifo', ifo_colour_css() . ifo_asset_css() );
 	}
+);
+
+// Print the theme stylesheet after WordPress's global styles. Their link rule,
+// :root :where(a:where(:not(.wp-element-button))), is as specific as the
+// theme's own classes (buttons, headings in links), so whichever loads last
+// wins; on some WordPress versions global styles came last and turned button
+// labels the colour of the button.
+add_action(
+	'wp_enqueue_scripts',
+	static function () {
+		$styles = wp_styles();
+		if ( isset( $styles->registered['ifo'], $styles->registered['global-styles'] ) && ! in_array( 'global-styles', $styles->registered['ifo']->deps, true ) ) {
+			$styles->registered['ifo']->deps[] = 'global-styles';
+		}
+	},
+	100
 );
 
 /**

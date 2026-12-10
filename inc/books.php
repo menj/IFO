@@ -21,6 +21,7 @@ function ifo_book_fields() {
 		'ifo_book_subtitle'  => array( 'label' => __( 'Subtitle', 'ifo' ), 'help' => '', 'scope' => 'book' ),
 		'ifo_book_authors'   => array( 'label' => __( 'Author(s)', 'ifo' ), 'help' => __( 'Leave empty for Isma’il Raji Al Faruqi.', 'ifo' ), 'scope' => 'book' ),
 		'ifo_book_kind'      => array( 'label' => __( 'Type', 'ifo' ), 'help' => __( 'Say “Thesis” for a thesis or dissertation; it is marked on the book’s card and page. Leave empty for an ordinary book.', 'ifo' ), 'scope' => 'book' ),
+		'ifo_book_lang'      => array( 'label' => __( 'Language', 'ifo' ), 'help' => __( 'Language code of the edition, when it is not English, e.g. “ar” for Arabic. Shown as “Language” on the book’s card and page, and marked for search engines and screen readers.', 'ifo' ), 'scope' => 'book' ),
 		'ifo_book_year'      => array( 'label' => __( 'Year first published', 'ifo' ), 'help' => '', 'scope' => 'book' ),
 		'ifo_book_publisher' => array( 'label' => __( 'Publisher', 'ifo' ), 'help' => __( 'With place, e.g. “Islamic Council of Europe, London”.', 'ifo' ), 'scope' => 'book' ),
 		'ifo_book_isbn'      => array( 'label' => __( 'ISBN', 'ifo' ), 'help' => '', 'scope' => 'book' ),
@@ -312,6 +313,10 @@ function ifo_render_book_header( $attributes, $content, $block ) {
 	if ( '' !== $kind ) {
 		$rows[] = array( __( 'Type', 'ifo' ), $kind );
 	}
+	$book_lang = ifo_book_lang( $post->ID );
+	if ( '' !== $book_lang ) {
+		$rows[] = array( __( 'Language', 'ifo' ), ifo_lang_name( $book_lang ) );
+	}
 	foreach ( array( 'ifo_book_year' => __( 'First published', 'ifo' ), 'ifo_book_publisher' => __( 'Publisher', 'ifo' ), 'ifo_book_isbn' => __( 'ISBN', 'ifo' ) ) as $key => $label ) {
 		$v = trim( (string) get_post_meta( $post->ID, $key, true ) );
 		if ( '' !== $v ) {
@@ -335,7 +340,7 @@ function ifo_render_book_header( $attributes, $content, $block ) {
 		. ( $cover ? '<div class="ifo-book-head__cover">' . $cover . '</div>' : '' )
 		. '<div class="ifo-book-head__info"><p class="ifo-book-head__label">' . esc_html__( 'Book', 'ifo' ) . '</p>'
 		. '<h1 class="ifo-book-head__title">' . esc_html( get_the_title( $post ) ) . '</h1>'
-		. ( $subtitle ? '<p class="ifo-book-head__subtitle"><span dir="auto">' . esc_html( $subtitle ) . '</span></p>' : '' )
+		. ( $subtitle ? '<p class="ifo-book-head__subtitle"><span dir="auto"' . ( '' !== $book_lang ? ' lang="' . esc_attr( $book_lang ) . '"' : '' ) . '>' . esc_html( $subtitle ) . '</span></p>' : '' )
 		. '<dl class="ifo-book-head__meta">' . $dl . '</dl>'
 		. ( $source ? '<p class="ifo-book-head__source">' . esc_html( $source ) . '</p>' : '' )
 		. ifo_book_actions( $post->ID, $chapters )
@@ -356,7 +361,7 @@ function ifo_book_actions( $book_id, $chapters ) {
 		$buttons .= '<a class="ifo-button" href="' . esc_url( get_permalink( $chapters[0] ) ) . '">' . esc_html__( 'Begin reading', 'ifo' ) . '</a>';
 	}
 	if ( '' !== $pdf ) {
-		$buttons .= '<a class="ifo-button' . ( $chapters ? ' is-secondary' : '' ) . '" href="' . esc_url( ifo_link( $pdf ) ) . '" target="_blank" rel="noopener">' . esc_html__( 'Read the book (PDF)', 'ifo' ) . '</a>';
+		$buttons .= '<a class="ifo-button' . ( $chapters ? ' is-secondary' : '' ) . '" href="' . esc_url( ifo_link( $pdf ) ) . '"' . ( '' !== ifo_book_lang( $book_id ) ? ' hreflang="' . esc_attr( ifo_book_lang( $book_id ) ) . '"' : '' ) . ' type="application/pdf" target="_blank" rel="noopener">' . esc_html( '' !== ifo_book_lang( $book_id ) ? sprintf( /* translators: %s: language name */ __( 'Read the book in %s (PDF)', 'ifo' ), ifo_lang_name( ifo_book_lang( $book_id ) ) ) : __( 'Read the book (PDF)', 'ifo' ) ) . '</a>';
 	}
 	return $buttons ? '<p class="ifo-book-head__cta">' . $buttons . '</p>' : '';
 }
@@ -382,13 +387,13 @@ function ifo_render_book_toc( $attributes, $content, $block ) {
 		foreach ( $manifest as $e ) {
 			if ( $e['part'] && $e['part'] !== $part ) {
 				$part   = $e['part'];
-				$items .= '<li class="ifo-toc__part" dir="auto">' . esc_html( $part ) . '</li>';
+				$items .= '<li class="ifo-toc__part" dir="auto"' . ( ! empty( $e['lang'] ) ? ' lang="' . esc_attr( $e['lang'] ) . '"' : '' ) . '>' . esc_html( $part ) . '</li>';
 			}
 			$inner = ( $e['label'] ? '<span class="ifo-toc__label">' . esc_html( $e['label'] ) . '</span>' : '<span class="ifo-toc__label"></span>' )
-				. '<span class="ifo-toc__title"><span dir="auto">' . esc_html( $e['title'] ) . '</span>'
+				. '<span class="ifo-toc__title"><span dir="auto"' . ( ! empty( $e['lang'] ) ? ' lang="' . esc_attr( $e['lang'] ) . '"' : '' ) . '>' . esc_html( $e['title'] ) . '</span>'
 				/* translators: %d: PDF page */
 				. ( $e['pdf'] ? ' <span class="ifo-toc__pdf">' . esc_html( sprintf( __( 'PDF, p. %d', 'ifo' ), $e['pdf'] ) ) . '</span>' : '' ) . '</span>';
-			$items .= '<li' . ( $e['pdf'] ? ' class="is-pdf"' : '' ) . '>' . ( $e['url'] ? '<a href="' . esc_url( $e['url'] ) . '"' . ( $e['pdf'] ? ' target="_blank" rel="noopener"' : '' ) . '>' . $inner . '</a>' : '<span class="ifo-toc__nolink">' . $inner . '</span>' ) . '</li>';
+			$items .= '<li' . ( $e['pdf'] ? ' class="is-pdf"' : '' ) . '>' . ( $e['url'] ? '<a href="' . esc_url( $e['url'] ) . '"' . ( $e['pdf'] ? ( ! empty( $e['lang'] ) ? ' hreflang="' . esc_attr( $e['lang'] ) . '"' : '' ) . ' type="application/pdf" target="_blank" rel="noopener"' : '' ) . '>' . $inner . '</a>' : '<span class="ifo-toc__nolink">' . $inner . '</span>' ) . '</li>';
 		}
 		return '<nav ' . ifo_wrap( 'ifo-toc' ) . ' aria-labelledby="ifo-toc-title"><h2 id="ifo-toc-title" class="ifo-toc__heading">' . esc_html__( 'Contents', 'ifo' ) . '</h2><ol class="ifo-toc__list">' . $items . '</ol></nav>';
 	}
@@ -443,8 +448,43 @@ function ifo_render_book_nav( $attributes, $content, $block ) {
 }
 
 /**
- * What kind of work a book is, if it is not an ordinary book. Two early works
- * are theses; a Type set on the book takes precedence.
+ * Language code of a book's edition ("ar"), or '' for the site's language.
+ *
+ * @param int $book_id Book ID.
+ * @return string
+ */
+function ifo_book_lang( $book_id ) {
+	$code = strtolower( trim( (string) get_post_meta( $book_id, 'ifo_book_lang', true ) ) );
+	return preg_match( '/^[a-z]{2,3}(-[a-z0-9]{2,8})*$/', $code ) ? $code : '';
+}
+
+/**
+ * Name of a language code in English, e.g. "Arabic" for "ar".
+ *
+ * @param string $code Language code.
+ * @return string
+ */
+function ifo_lang_name( $code ) {
+	$names = array(
+		'ar' => __( 'Arabic', 'ifo' ),
+		'en' => __( 'English', 'ifo' ),
+		'fr' => __( 'French', 'ifo' ),
+		'de' => __( 'German', 'ifo' ),
+		'ms' => __( 'Malay', 'ifo' ),
+		'ur' => __( 'Urdu', 'ifo' ),
+		'fa' => __( 'Persian', 'ifo' ),
+		'tr' => __( 'Turkish', 'ifo' ),
+		'id' => __( 'Indonesian', 'ifo' ),
+	);
+	$base = strtok( $code, '-' );
+	if ( isset( $names[ $base ] ) ) {
+		return $names[ $base ];
+	}
+	return function_exists( 'locale_get_display_language' ) ? (string) locale_get_display_language( $code, 'en' ) : $code;
+}
+
+/**
+ * The type of a book ("Thesis"), or ''.
  *
  * @param int $book_id Book ID.
  * @return string
@@ -480,6 +520,7 @@ function ifo_render_book_shelf() {
 		$cover = get_the_post_thumbnail( $b, 'medium', array( 'loading' => 'lazy' ) );
 		$year  = (string) get_post_meta( $b->ID, 'ifo_book_year', true );
 		$kind  = ifo_book_kind( $b->ID );
+		$kind  = '' !== $kind ? $kind : ( '' !== ifo_book_lang( $b->ID ) ? ifo_lang_name( ifo_book_lang( $b->ID ) ) : '' );
 		$year  = '' !== $kind ? $kind . ( '' !== $year ? ' · ' . $year : '' ) : $year;
 		$count = count( ifo_book_chapters( $b->ID ) );
 		$pdf   = trim( (string) get_post_meta( $b->ID, 'ifo_book_pdf', true ) );

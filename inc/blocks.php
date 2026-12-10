@@ -711,6 +711,22 @@ function ifo_render_post_author( $attributes, $content, $block ) {
 	return '<span ' . ifo_wrap( 'ifo-post-author' ) . '>' . esc_html__( 'By', 'ifo' ) . ' ' . $who . '</span>';
 }
 
+/**
+ * Which of the theme's lists a Query Loop is: the "ifoList" key of its query
+ * (passed to the post template as block context), else the query block's
+ * class. The filter below gets the Post Template block, not the Query block.
+ *
+ * @param WP_Block $block Block being rendered.
+ * @return string e.g. "ifo-articles-by"; '' for other loops.
+ */
+function ifo_query_list_kind( $block ) {
+	$kind = isset( $block->context['query']['ifoList'] ) ? (string) $block->context['query']['ifoList'] : '';
+	if ( '' !== $kind ) {
+		return 'ifo-' . ( 'obituary' === $kind ? 'list--obituary' : $kind );
+	}
+	return isset( $block->parsed_block['attrs']['className'] ) ? (string) $block->parsed_block['attrs']['className'] : '';
+}
+
 /*
  * Articles are listed in two groups: by Al Faruqi, and about him. The two query
  * blocks of the Articles list carry a class that says which; the field is
@@ -719,7 +735,7 @@ function ifo_render_post_author( $attributes, $content, $block ) {
 add_filter(
 	'query_loop_block_query_vars',
 	static function ( $query, $block ) {
-		$class = isset( $block->parsed_block['attrs']['className'] ) ? (string) $block->parsed_block['attrs']['className'] : '';
+		$class = ifo_query_list_kind( $block );
 		$by    = false !== strpos( $class, 'ifo-articles-by' );
 		$about = false !== strpos( $class, 'ifo-articles-about' );
 		if ( ! $by && ! $about ) {
@@ -748,7 +764,7 @@ add_filter(
 add_filter(
 	'query_loop_block_query_vars',
 	static function ( $query, $block ) {
-		$class = isset( $block->parsed_block['attrs']['className'] ) ? (string) $block->parsed_block['attrs']['className'] : '';
+		$class = ifo_query_list_kind( $block );
 		if ( false === strpos( $class, 'ifo-list--obituary' ) ) {
 			return $query;
 		}

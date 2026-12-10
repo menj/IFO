@@ -10,7 +10,7 @@
  */
 
 ?>
-<!-- wp:query {"query":{"perPage":10,"pages":0,"offset":0,"postType":"post","order":"desc","orderBy":"date","author":"","search":"","exclude":[],"sticky":"","inherit":true,"taxQuery":null,"parents":[]},"className":"ifo-list ifo-list--obituary","layout":{"type":"default"}} -->
+<!-- wp:query {"query":{"perPage":10,"pages":0,"offset":0,"postType":"post","order":"desc","orderBy":"date","author":"","search":"","exclude":[],"sticky":"","inherit":true,"ifoList":"obituary","taxQuery":null,"parents":[]},"className":"ifo-list ifo-list--obituary","layout":{"type":"default"}} -->
 <div class="wp-block-query ifo-list ifo-list--obituary">
 	<!-- wp:post-template {"className":"ifo-list__items","layout":{"type":"default"}} -->
 		<!-- wp:group {"className":"ifo-list__item ifo-list__item--timeline","layout":{"type":"default"}} -->

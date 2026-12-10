@@ -14,7 +14,7 @@
 <h2 class="wp-block-heading ifo-list__section"><?php echo esc_html__( 'Articles by Isma’il Al Faruqi', 'ifo' ); ?></h2>
 <!-- /wp:heading -->
 
-<!-- wp:query {"query":{"perPage":100,"pages":0,"offset":0,"postType":"post","order":"desc","orderBy":"date","author":"","search":"","exclude":[],"sticky":"","inherit":false},"className":"ifo-list ifo-list--articles ifo-articles-by","layout":{"type":"default"}} -->
+<!-- wp:query {"query":{"perPage":100,"pages":0,"offset":0,"postType":"post","order":"desc","orderBy":"date","author":"","search":"","exclude":[],"sticky":"","inherit":false,"ifoList":"articles-by"},"className":"ifo-list ifo-list--articles ifo-articles-by","layout":{"type":"default"}} -->
 <div class="wp-block-query ifo-list ifo-list--articles ifo-articles-by">
 	<!-- wp:post-template {"className":"ifo-list__items","layout":{"type":"default"}} -->
 		<!-- wp:group {"className":"ifo-list__item ifo-list__item--article","layout":{"type":"default"}} -->
@@ -42,7 +42,7 @@
 <h2 class="wp-block-heading ifo-list__section"><?php echo esc_html__( 'Articles about Al Faruqi', 'ifo' ); ?></h2>
 <!-- /wp:heading -->
 
-<!-- wp:query {"query":{"perPage":100,"pages":0,"offset":0,"postType":"post","order":"desc","orderBy":"date","author":"","search":"","exclude":[],"sticky":"","inherit":false},"className":"ifo-list ifo-list--articles ifo-articles-about","layout":{"type":"default"}} -->
+<!-- wp:query {"query":{"perPage":100,"pages":0,"offset":0,"postType":"post","order":"desc","orderBy":"date","author":"","search":"","exclude":[],"sticky":"","inherit":false,"ifoList":"articles-about"},"className":"ifo-list ifo-list--articles ifo-articles-about","layout":{"type":"default"}} -->
 <div class="wp-block-query ifo-list ifo-list--articles ifo-articles-about">
 	<!-- wp:post-template {"className":"ifo-list__items","layout":{"type":"default"}} -->
 		<!-- wp:group {"className":"ifo-list__item ifo-list__item--article","layout":{"type":"default"}} -->

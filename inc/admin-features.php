@@ -104,7 +104,6 @@ function ifo_render_feature_panel( $tab ) {
 		$f( 'ul_enabled', __( 'Unlisted posts and pages', 'ifo' ), __( 'Tick "Unlisted" in the Page options box of a post or page: it keeps its address but leaves archives, search, menus listing pages, the sitemap and the previous/next links, and is marked noindex.', 'ifo' ) );
 
 		echo '<h2 class="ifo-panel__title">' . esc_html__( 'Language alternates', 'ifo' ) . '</h2>';
-		$f( 'hl_enabled', __( 'Hreflang links', 'ifo' ), __( 'Prints a link to each translation entered in the Page options box.', 'ifo' ) );
 		$f( 'hl_html_lang', __( 'Page language', 'ifo' ), __( 'Lets a page set its own language code (for example ar) on the html element.', 'ifo' ) );
 		$f( 'hl_post_types', __( 'Post types', 'ifo' ) );
 		return;

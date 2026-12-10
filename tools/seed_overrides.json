@@ -233,7 +233,7 @@
    "file": "content/particularism-in-hebrew-scripture/contents.html",
    "excerpt": "Isma'il Al Faruqi's analytical study of particularism in Hebrew scripture, from the patriarchal age to the return from exile, published in Arabic as Usul al-Sahyuniyyah fi al-Din al-Yahudi. English translation in preparation.",
    "chapters": [],
-   "kind": "Arabic edition"
+   "lang": "ar"
   },
   {
    "slug": "contemporary-sects-in-judaism",
@@ -246,7 +246,7 @@
    "file": "content/contemporary-sects-in-judaism/contents.html",
    "excerpt": "Isma'il Al Faruqi's study of the movements of modern Judaism: Reform, Orthodox and Conservative Judaism and Zionism, published in Arabic as al-Milal al-Mu'asirah fi al-Din al-Yahudi. English translation in preparation.",
    "chapters": [],
-   "kind": "Arabic edition"
+   "lang": "ar"
   }
  ],
  "posts_add": [

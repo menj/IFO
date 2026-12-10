@@ -18,3 +18,4 @@
 .github export-ignore
 composer.json export-ignore
 phpcs.xml.dist export-ignore
+/preview export-ignore

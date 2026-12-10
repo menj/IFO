@@ -614,6 +614,7 @@ function ifo_book_manifest_toc( $book ) {
 		return null;
 	}
 	$pdf     = trim( (string) get_post_meta( $book->ID, 'ifo_book_pdf', true ) );
+	$lang    = function_exists( 'ifo_book_lang' ) ? ifo_book_lang( $book->ID ) : '';
 	$entries = array();
 	foreach ( ifo_book_manifest_chapters( $book->post_name, $manifests[ $book->post_name ]['manifest'] ) as $ch ) {
 		$id        = ifo_seed_find( 'ifo_book', $ch['slug'], $book->ID );
@@ -624,6 +625,7 @@ function ifo_book_manifest_toc( $book ) {
 			'title' => $published ? get_the_title( $id ) : $ch['title'],
 			'url'   => $published ? get_permalink( $id ) : ( $pdf && $ch['pdf_page'] ? ifo_link( $pdf ) . '#page=' . $ch['pdf_page'] : '' ),
 			'pdf'   => ! $published && $pdf && $ch['pdf_page'] ? $ch['pdf_page'] : 0,
+			'lang'  => $published ? '' : $lang,
 		);
 	}
 	return $entries;

@@ -546,7 +546,7 @@ function ifo_seed_import( $args = array() ) {
 	// Books: the book first, then its chapters as children in order.
 	foreach ( (array) $seed['books'] as $book ) {
 		$fields = array();
-		foreach ( array( 'subtitle', 'authors', 'kind', 'year', 'publisher', 'isbn', 'source', 'pdf' ) as $f ) {
+		foreach ( array( 'subtitle', 'authors', 'kind', 'lang', 'year', 'publisher', 'isbn', 'source', 'pdf' ) as $f ) {
 			if ( ! empty( $book[ $f ] ) ) {
 				$fields[ 'ifo_book_' . $f ] = (string) $book[ $f ];
 			}

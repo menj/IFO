@@ -254,7 +254,7 @@ function ifo_schema_book_nodes( $page_id ) {
 		'name'       => wp_strip_all_tags( get_the_title( $book ) ),
 		'url'        => get_permalink( $book ),
 		'author'     => $authors,
-		'inLanguage' => $lang,
+		'inLanguage' => function_exists( 'ifo_book_lang' ) && '' !== ifo_book_lang( $book->ID ) ? ifo_book_lang( $book->ID ) : $lang,
 	);
 	$subtitle = trim( (string) get_post_meta( $book->ID, 'ifo_book_subtitle', true ) );
 	if ( '' !== $subtitle ) {

@@ -27,42 +27,42 @@ function ifo_site_lang_tag() {
 	return str_replace( '_', '-', get_locale() );
 }
 
-if ( ifo_feature_opt( 'hl_enabled' ) ) {
-	add_action(
-		'wp_head',
-		static function () {
-			if ( ! is_singular() ) {
-				return;
+// Always on: every page declares its language and its translations.
+add_action(
+	'wp_head',
+	static function () {
+		if ( ! is_singular() ) {
+			return;
+		}
+		$post = get_queried_object();
+		if ( ! $post instanceof WP_Post || ! in_array( $post->post_type, ifo_option_types( 'hl_post_types' ), true ) ) {
+			return;
+		}
+		$alternates = ifo_post_hreflang( $post->ID );
+		$self   = get_permalink( $post );
+		$lang   = (string) get_post_meta( $post->ID, '_hrefmaster_html_lang', true );
+		$lang   = '' !== $lang ? $lang : ifo_site_lang_tag();
+		$has_me = false;
+		foreach ( $alternates as $code => $url ) {
+			if ( untrailingslashit( $url ) === untrailingslashit( $self ) ) {
+				$has_me = true;
 			}
-			$post = get_queried_object();
-			if ( ! $post instanceof WP_Post || ! in_array( $post->post_type, ifo_option_types( 'hl_post_types' ), true ) ) {
-				return;
-			}
-			$alternates = ifo_post_hreflang( $post->ID );
-			if ( ! $alternates ) {
-				return;
-			}
-			$self   = get_permalink( $post );
-			$lang   = (string) get_post_meta( $post->ID, '_hrefmaster_html_lang', true );
-			$lang   = '' !== $lang ? $lang : ifo_site_lang_tag();
-			$has_me = false;
-			foreach ( $alternates as $code => $url ) {
-				if ( untrailingslashit( $url ) === untrailingslashit( $self ) ) {
-					$has_me = true;
-				}
-			}
-			// Every page must list itself too.
-			if ( ! $has_me && ! isset( $alternates[ $lang ] ) ) {
-				$alternates[ $lang ] = $self;
-			}
-			echo "\n";
-			foreach ( apply_filters( 'ifo_hreflang_alternates', $alternates, $post ) as $code => $url ) {
-				printf( '<link rel="alternate" hreflang="%1$s" href="%2$s" />' . "\n", esc_attr( $code ), esc_url( $url ) );
-			}
-		},
-		3
-	);
-}
+		}
+		// Every page must list itself too.
+		if ( ! $has_me && ! isset( $alternates[ $lang ] ) ) {
+			$alternates[ $lang ] = $self;
+		}
+		// The page without translations, or the original, is the default.
+		if ( ! isset( $alternates['x-default'] ) ) {
+			$alternates['x-default'] = isset( $alternates[ $lang ] ) ? $alternates[ $lang ] : $self;
+		}
+		echo "\n";
+		foreach ( apply_filters( 'ifo_hreflang_alternates', $alternates, $post ) as $code => $url ) {
+			printf( '<link rel="alternate" hreflang="%1$s" href="%2$s" />' . "\n", esc_attr( $code ), esc_url( $url ) );
+		}
+	},
+	3
+);
 
 if ( ifo_feature_opt( 'hl_html_lang' ) ) {
 	add_filter(

@@ -1,5 +1,21 @@
 # Changelog
 
+## 1.17.0 — 2026-12-10
+
+### Changed
+- PHP 8.4 or later is required (style.css, readme.txt, composer.json, PHPCS `testVersion`; CI lints on 8.4 and 8.5). On an older PHP the theme loads nothing and shows a notice in the dashboard instead of failing part-way.
+- Books in another language carry a **Language** field (`ifo_book_lang`, a code such as `ar`), shown as “Language: Arabic” on the book page and “Arabic · 1988” on its card, in place of “Type: Arabic edition”. Its PDF button reads “Read the book in Arabic (PDF)”.
+- Languages are declared throughout: Arabic headings, subtitles and contents entries carry `lang`, links to the Arabic PDF carry `hreflang="ar"` and `type="application/pdf"`, and the book's structured data gives `inLanguage: ar`.
+- Hreflang is always on: every page lists itself in its language and as `x-default`, besides any translations entered in Page options. The “Hreflang links” switch is gone.
+- The theme stylesheet is printed after WordPress's global styles. Their link rule is as specific as the theme's classes, so on some WordPress versions button labels took the button's own colour and the home headings went dark on dark.
+
+### Fixed
+- Articles page: the list was empty on the live site and could exhaust PHP memory. The author byline of a post with no guest author called the display-name filter, which called the byline again, without end. The author's name is now read directly.
+- Articles were not split into “by” and “about” Al Faruqi, and the Obituary timeline was not sorted by year: WordPress hands the query filter the Post Template block, not the Query block with the class. The lists now mark their query (`ifoList`) and the filter reads it from block context.
+- An article without a picture no longer squeezes its title into the picture column.
+- Wikipedia Preview never loaded: its library and stylesheet were never committed. Added from the plugin (1.17.1, MIT), and the plugin's per-post “detect links” switch is honoured.
+- A fresh install with no uploads folder could not copy the seed images; the folder is now created.
+
 ## 1.16.1 — 2026-12-10
 
 ### Added

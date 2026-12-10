@@ -67,7 +67,10 @@ function ifo_post_people( $post_id ) {
 		$people[] = array( 'name' => trim( (string) ifo_opt( 'ga_default' ) ), 'url' => '' );
 	}
 	if ( ! $people && ! get_post_meta( $post_id, '_ifo_seed', true ) ) {
-		$name = (string) get_the_author_meta( 'display_name', (int) get_post_field( 'post_author', $post_id ) );
+		// Read the user directly: get_the_author_meta() runs the display-name
+		// filter below, which calls this function again (endless recursion).
+		$user = get_userdata( (int) get_post_field( 'post_author', $post_id ) );
+		$name = $user ? (string) $user->display_name : '';
 		if ( '' !== $name ) {
 			$people[] = array( 'name' => $name, 'url' => '' );
 		}
