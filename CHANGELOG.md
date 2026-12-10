@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.20.0 — 2026-12-10
 
 ### Added
 - Rank Math SEO for every article, book and chapter: a focus keyword (from `content/seo.json`, each checked to occur in its text), an SEO title that opens with the keyword, and a meta description taken from the sentence that holds it. Written into Rank Math's fields on the first dashboard visit after each theme update; anything edited by hand in Rank Math is kept (`inc/seo.php`). Keywords are chosen to occur in the page's address as well as its text where possible; a post's own featured image gets the keyword in its alt text.
