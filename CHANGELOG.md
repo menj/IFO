@@ -23,6 +23,11 @@
 ### Added (article heading)
 - Articles and reviews open with a two-panel heading (`ifo/article-hero`, in `templates/single.html`): the featured picture, or the site's star pattern when there is none, beside a navy panel with the year of first publication ◆ journal ◆ kind, the title in Alegreya, a gold rule, the authors, “First published”, a “How to cite” button that goes to the citation, and buttons to copy the link and follow the feed. Stacks on phones; plain black on white in print. Other posts keep the ordinary title and byline.
 
+### Added (profiles and icons)
+- Profiles (Reading Tools → Profiles): Al Faruqi's records elsewhere (VIAF, ISNI, WorldCat, Wikidata, Wikipedia, Goodreads …) and the site's own accounts, one address per line. Shown as a row of icons under “About” in the footer (block `ifo/profiles`); his records are also given to search engines as the `sameAs` of his Person node.
+- Share buttons for X, Facebook, WhatsApp and Telegram in the article heading.
+- Icons from the Minimalist Social & Platform Icons Pack (GPL; two from Font Awesome Free, CC BY 4.0), in `assets/icons/social/`, printed inline in the scheme's colours.
+
 ### Fixed
 - On Arabism is no longer labelled “Thesis”.
 

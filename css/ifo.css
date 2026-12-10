@@ -2186,3 +2186,34 @@ body.ifo-reading .ifo-footnotes {
 	font-size: 1rem !important;
 	line-height: 1.5 !important;
 }
+
+/* Profile icons (inc/profiles.php). */
+.ifo-profiles {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.35rem;
+	margin: 1.25rem 0 0;
+	padding: 0;
+	list-style: none;
+}
+
+.ifo-profiles a,
+:root :where(.ifo-profiles a) {
+	display: grid;
+	place-items: center;
+	width: 2.4rem;
+	height: 2.4rem;
+	border: 1px solid color-mix(in srgb, var(--ifo-gold) 45%, transparent);
+	border-radius: 50%;
+	color: var(--ifo-gold-light, var(--ifo-gold));
+	transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.ifo-profiles a:hover,
+.ifo-profiles a:focus-visible {
+	background: var(--ifo-gold);
+	border-color: var(--ifo-gold);
+	color: var(--ifo-navy);
+}
+
+.ifo-profiles svg { width: 1.05rem; height: 1.05rem; }

@@ -110,3 +110,4 @@ The section is called In The Press (earlier Journal, then News). The category is
 * Artwork from the Ismail Faruqi Online 2024 design file.
 * WP TOC 1.1.0 (MENJ, GPL-3.0-or-later; based on work by Ikram Hawramani, MIT), bundled in `inc/vendor/wp-toc/`. Its own stylesheet is replaced by `css/toc.css`.
 * Wikipedia Preview (Wikimedia Foundation, MIT), bundled in `js/vendor/` and `css/vendor/`.
+* Minimalist Social & Platform Icons Pack (GPL), in `assets/icons/social/`. LinkedIn and Scribd icons by Font Awesome (https://fontawesome.com), CC BY 4.0.

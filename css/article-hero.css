@@ -177,6 +177,7 @@ body.ifo-has-hero .ifo-main { padding-block-start: 0; }
 }
 
 .ifo-hero__icon + .ifo-hero__icon { margin-inline-start: 0; }
+.ifo-hero__icon svg { width: 1.15rem; height: 1.15rem; }
 
 .ifo-hero__icon:hover,
 .ifo-hero__icon:focus-visible,

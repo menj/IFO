@@ -63,6 +63,7 @@ require_once IFO_DIR . '/inc/toc.php';
 require_once IFO_DIR . '/inc/print.php';
 require_once IFO_DIR . '/inc/translations.php';
 require_once IFO_DIR . '/inc/article-hero.php';
+require_once IFO_DIR . '/inc/profiles.php';
 if ( is_admin() ) {
 	require_once IFO_DIR . '/inc/admin.php';
 	require_once IFO_DIR . '/inc/admin-features.php';

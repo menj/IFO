@@ -157,6 +157,10 @@ function ifo_feature_schema() {
 		'tr_tap'           => array( 'type' => 'flag', 'default' => 1 ),
 		'tr_label'         => array( 'type' => 'text', 'default' => 'English translation of this chapter' ),
 
+		// Profiles.
+		'pf_person'        => array( 'type' => 'area', 'default' => '' ),
+		'pf_site'          => array( 'type' => 'area', 'default' => '' ),
+
 		// Wikipedia Preview.
 		'wp_enabled'       => array( 'type' => 'flag', 'default' => 1 ),
 		'wp_detect'        => array( 'type' => 'flag', 'default' => 1 ),
@@ -272,6 +276,9 @@ function ifo_feature_sanitize( $in ) {
 				break;
 			case 'slug':
 				$out[ $key ] = sanitize_title( (string) $raw );
+				break;
+			case 'area':
+				$out[ $key ] = sanitize_textarea_field( (string) $raw );
 				break;
 			default:
 				$out[ $key ] = sanitize_text_field( (string) $raw );

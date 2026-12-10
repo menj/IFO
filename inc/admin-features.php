@@ -57,6 +57,11 @@ function ifo_feature_field( $key, $label, $help = '', $names = array() ) {
 		case 'hex':
 			ifo_text( $key, $label, $help, 'text', array( 'placeholder' => '#c5974b', 'maxlength' => 7 ) );
 			return;
+		case 'area':
+			ifo_row_open( $label, 'ifo-' . $key, $help );
+			printf( '<textarea id="ifo-%1$s" name="ifo_options[%1$s]" rows="5" class="large-text code">%2$s</textarea>', esc_attr( $key ), esc_textarea( (string) $val ) );
+			ifo_row_close();
+			return;
 		case 'types':
 		case 'list':
 			$choices = 'types' === $def['type'] ? ifo_feature_post_types() : $def['choices'];
@@ -223,6 +228,10 @@ function ifo_render_feature_panel( $tab ) {
 	$f( 'toc_title', __( 'Title', 'ifo' ) );
 	$f( 'toc_collapsible', __( 'Can be folded', 'ifo' ) );
 	$f( 'toc_collapsed', __( 'Folded at first', 'ifo' ) );
+
+	echo '<h2 class="ifo-panel__title">' . esc_html__( 'Profiles', 'ifo' ) . '</h2>';
+	$f( 'pf_person', __( 'Al Faruqi elsewhere', 'ifo' ), __( 'One address per line: his records in VIAF, ISNI, WorldCat, Wikidata, Wikipedia, Goodreads and the like. Shown as icons in the footer and given to search engines as the same person.', 'ifo' ) );
+	$f( 'pf_site', __( 'The site’s accounts', 'ifo' ), __( 'One address per line: YouTube, Facebook, X and so on. Shown as icons after his records.', 'ifo' ) );
 
 	echo '<h2 class="ifo-panel__title">' . esc_html__( 'Translations', 'ifo' ) . '</h2>';
 	$f( 'tr_enabled', __( 'English translations', 'ifo' ), __( 'For chapters in Arabic or another language with a translation file beside them (<code>01-introduction.en.md</code>, one English paragraph for each original paragraph). Selecting text in a paragraph shows its English; the whole translation follows the chapter.', 'ifo' ) );

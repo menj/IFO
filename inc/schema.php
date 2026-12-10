@@ -155,7 +155,7 @@ function ifo_schema_person( $name, $url = '' ) {
 	if ( '' !== $url ) {
 		$person['url'] = esc_url_raw( $url );
 	}
-	return $person;
+	return (array) apply_filters( 'ifo_schema_person', $person );
 }
 
 /**

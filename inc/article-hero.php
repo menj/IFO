@@ -123,6 +123,20 @@ function ifo_render_article_hero( $attributes, $content, $block ) {
 			<?php endif; ?>
 			<div class="ifo-hero__actions">
 				<a class="ifo-hero__button" href="#ifo-how-to-cite" data-ifo-hero-cite><?php esc_html_e( 'How to cite', 'ifo' ); ?></a>
+				<?php
+				$ifo_url   = rawurlencode( (string) get_permalink( $id ) );
+				$ifo_title = rawurlencode( wp_strip_all_tags( get_the_title( $id ) ) );
+				foreach ( array(
+					'x'        => array( 'X', 'https://x.com/intent/post?url=' . $ifo_url . '&text=' . $ifo_title ),
+					'facebook' => array( 'Facebook', 'https://www.facebook.com/sharer/sharer.php?u=' . $ifo_url ),
+					'whatsapp' => array( 'WhatsApp', 'https://wa.me/?text=' . $ifo_title . '%20' . $ifo_url ),
+					'telegram' => array( 'Telegram', 'https://t.me/share/url?url=' . $ifo_url . '&text=' . $ifo_title ),
+				) as $ifo_slug => $ifo_share ) {
+					/* translators: %s: social network */
+					$ifo_label = sprintf( __( 'Share on %s', 'ifo' ), $ifo_share[0] );
+					printf( '<a class="ifo-hero__icon" href="%1$s" target="_blank" rel="noopener" aria-label="%2$s" title="%2$s">%3$s</a>', esc_url( $ifo_share[1] ), esc_attr( $ifo_label ), ifo_profile_icon( $ifo_slug ) ); // phpcs:ignore WordPress.Security.EscapeOutput -- theme SVG.
+				}
+				?>
 				<button type="button" class="ifo-hero__icon" data-ifo-hero-copy="<?php echo esc_url( get_permalink( $id ) ); ?>" aria-label="<?php esc_attr_e( 'Copy link', 'ifo' ); ?>" title="<?php esc_attr_e( 'Copy link', 'ifo' ); ?>">
 					<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M10 14a4 4 0 0 0 5.66 0l3-3a4 4 0 0 0-5.66-5.66l-1 1M14 10a4 4 0 0 0-5.66 0l-3 3a4 4 0 0 0 5.66 5.66l1-1"/></svg>
 				</button>
