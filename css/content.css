@@ -10,6 +10,7 @@
 }
 
 .ifo-endmark__img { display: inline-block; width: 1em; height: 1em; vertical-align: -0.1em; }
+.ifo-endmark--portrait { display: inline-block; width: 1.7em; height: 1.7em; vertical-align: -0.5em; background-color: var(--ifo-gold, #c5974b); -webkit-mask: var(--ifo-em-mark) center / contain no-repeat; mask: var(--ifo-em-mark) center / contain no-repeat; }
 
 .ifo-fnref { position: relative; font-size: 0.75em; line-height: 0; }
 .ifo-fnref a { padding: 0 0.1em; text-decoration: none; }
@@ -67,3 +68,30 @@ span.ifo-modified { display: inline; margin: 0; }
 	text-decoration-thickness: 1px;
 	text-underline-offset: 4px;
 }
+
+/* Editorial note on a book's page (edition, text, numbering): set apart from
+   the synopsis in a smaller sans face with a gold rule. */
+.wp-block-post-content p.ifo-book-note,
+p.ifo-book-note {
+	margin-block: 1.5rem 0;
+	padding: 0.25rem 0 0.25rem 1rem;
+	border-left: 2px solid var(--ifo-gold, #c5974b);
+	color: var(--ifo-muted, #5b5f73);
+	font-family: var(--wp--preset--font-family--montserrat, system-ui, sans-serif);
+	font-size: 0.85rem;
+	line-height: 1.6;
+	text-align: start;
+	hyphens: manual;
+}
+p.ifo-book-note + p.ifo-book-note { margin-top: 0.75rem; }
+p.ifo-book-note::before {
+	content: "Note on the text";
+	display: block;
+	margin-bottom: 0.25rem;
+	color: var(--ifo-midnight, #1f2547);
+	font-size: 0.7rem;
+	font-weight: 600;
+	letter-spacing: 0.12em;
+	text-transform: uppercase;
+}
+p.ifo-book-note + p.ifo-book-note::before { content: none; }

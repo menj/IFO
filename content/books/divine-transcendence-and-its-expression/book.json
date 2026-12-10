@@ -1,0 +1,25 @@
+{
+ "book": "divine-transcendence-and-its-expression",
+ "title": "Divine Transcendence and Its Expression",
+ "_note": "Isma'il Raji al Faruqi, Divine Transcendence and Its Expression (Kuala Lumpur: Muslim Youth Movement of Malaysia, 1403/1983), from a scan of the booklet. pdf_page is the page of the PDF where each chapter starts (printed page + 3). The endnotes, numbered through the booklet, are given at the end of the chapter that refers to them.",
+ "chapters": [
+  {
+   "slug": "genesis-and-early-development",
+   "title": "Genesis and Early Development of the Idea of Divine Transcendence",
+   "label": "Chapter I",
+   "pdf_page": 6
+  },
+  {
+   "slug": "divine-transcendence-in-pre-islam",
+   "title": "Divine Transcendence in Pre-Islām",
+   "label": "Chapter II",
+   "pdf_page": 9
+  },
+  {
+   "slug": "divine-transcendence-in-islam",
+   "title": "Divine Transcendence in Islām",
+   "label": "Chapter III",
+   "pdf_page": 24
+  }
+ ]
+}

@@ -92,12 +92,12 @@ function ifo_feature_schema() {
 		'ci_scholar'       => array( 'type' => 'flag', 'default' => 1 ),
 
 		// End mark.
-		'em_enabled'       => array( 'type' => 'flag', 'default' => 0 ),
+		'em_enabled'       => array( 'type' => 'flag', 'default' => 1 ),
 		'em_post_types'    => array( 'type' => 'types', 'default' => array( 'post' ) ),
-		'em_type'          => array( 'type' => 'key', 'default' => 'symbol', 'choices' => array( 'symbol', 'image' ) ),
+		'em_type'          => array( 'type' => 'key', 'default' => 'image', 'choices' => array( 'symbol', 'image' ) ),
 		'em_symbol'        => array( 'type' => 'text', 'default' => '∎' ),
 		'em_image_id'      => array( 'type' => 'int', 'default' => 0, 'min' => 0, 'max' => PHP_INT_MAX ),
-		'em_size'          => array( 'type' => 'int', 'default' => 16, 'min' => 8, 'max' => 64 ),
+		'em_size'          => array( 'type' => 'int', 'default' => 26, 'min' => 8, 'max' => 64 ),
 		'em_min_words'     => array( 'type' => 'int', 'default' => 0, 'min' => 0, 'max' => 100000 ),
 		'em_exclude'       => array( 'type' => 'ids', 'default' => '' ),
 

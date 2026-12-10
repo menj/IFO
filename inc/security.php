@@ -44,8 +44,11 @@ if ( ifo_flag( 'block_user_enum' ) ) {
 		'template_redirect',
 		static function () {
 			if ( ! is_user_logged_in() && isset( $_GET['author'] ) && is_numeric( wp_unslash( $_GET['author'] ) ) ) { // phpcs:ignore WordPress.Security.NonceVerification
-				wp_safe_redirect( home_url( '/' ), 301 );
-				exit;
+				// No redirect (redirects belong to Rank Math): answer 404.
+				global $wp_query;
+				$wp_query->set_404();
+				status_header( 404 );
+				nocache_headers();
 			}
 		},
 		1

@@ -293,8 +293,9 @@ function ifo_render_book_header( $attributes, $content, $block ) {
 	if ( ! $post || 'ifo_book' !== $post->post_type ) {
 		return '';
 	}
-	$book = ifo_book_root( $post );
-	$crumb = '<nav class="ifo-book__crumbs" aria-label="' . esc_attr__( 'Breadcrumb', 'ifo' ) . '"><a href="' . esc_url( get_post_type_archive_link( 'ifo_book' ) ) . '">' . esc_html__( 'Books', 'ifo' ) . '</a>';
+	$book   = ifo_book_root( $post );
+	$thesis = function_exists( 'ifo_is_thesis' ) && ifo_is_thesis( $book );
+	$crumb  = '<nav class="ifo-book__crumbs" aria-label="' . esc_attr__( 'Breadcrumb', 'ifo' ) . '"><a href="' . esc_url( $thesis ? home_url( '/theses/' ) : get_post_type_archive_link( 'ifo_book' ) ) . '">' . ( $thesis ? esc_html__( 'Theses', 'ifo' ) : esc_html__( 'Books', 'ifo' ) ) . '</a>';
 
 	if ( $post->post_parent ) {
 		$label  = (string) get_post_meta( $post->ID, 'ifo_chapter_label', true );
@@ -314,9 +315,8 @@ function ifo_render_book_header( $attributes, $content, $block ) {
 		$rows[] = array( __( 'Type', 'ifo' ), $kind );
 	}
 	$book_lang = ifo_book_lang( $post->ID );
-	if ( '' !== $book_lang ) {
-		$rows[] = array( __( 'Language', 'ifo' ), ifo_lang_name( $book_lang ) );
-	}
+	// Every book states its language; one without a language set is in English.
+	$rows[] = array( __( 'Language', 'ifo' ), '' !== $book_lang ? ifo_lang_name( $book_lang ) : __( 'English', 'ifo' ) );
 	foreach ( array( 'ifo_book_year' => __( 'First published', 'ifo' ), 'ifo_book_publisher' => __( 'Publisher', 'ifo' ), 'ifo_book_isbn' => __( 'ISBN', 'ifo' ) ) as $key => $label ) {
 		$v = trim( (string) get_post_meta( $post->ID, $key, true ) );
 		if ( '' !== $v ) {
@@ -522,6 +522,16 @@ function ifo_render_book_shelf() {
 			'orderby'     => array( 'menu_order' => 'ASC', 'title' => 'ASC' ),
 		)
 	);
+	// /theses/ shows the theses only; /books/ everything else.
+	$theses = function_exists( 'ifo_is_thesis_shelf' ) && ifo_is_thesis_shelf();
+	$books  = array_values(
+		array_filter(
+			$books,
+			static function ( $b ) use ( $theses ) {
+				return $theses === ( false !== stripos( ifo_book_kind( $b->ID ), 'thesis' ) );
+			}
+		)
+	);
 	if ( ! $books ) {
 		return '<p ' . ifo_wrap( 'ifo-shelf is-empty' ) . '>' . esc_html__( 'No books yet.', 'ifo' ) . '</p>';
 	}
@@ -543,3 +553,46 @@ function ifo_render_book_shelf() {
 	}
 	return '<ul ' . ifo_wrap( 'ifo-shelf' ) . '>' . $out . '</ul>';
 }
+
+/**
+ * Publication details of the published books, as the site owner gave them:
+ * the first publication of each work. They take precedence over what an
+ * earlier import saved in the book's fields, so every site shows the same.
+ *
+ * @return array<string,array<string,string>> Book slug => field => value.
+ */
+function ifo_book_publication() {
+	return array(
+		'on-arabism'                              => array( 'subtitle' => 'An Analysis of the Dominant Ideas of Arabism and of Islam as Its Highest Moment of Consciousness', 'year' => '1962', 'publisher' => 'Amsterdam: Djambatan (On Arabism, Vol. 1)' ),
+		'christian-ethics'                        => array( 'subtitle' => 'A Systematic and Historical Analysis of Its Dominant Ideas', 'year' => '1968', 'publisher' => 'Montreal and Amsterdam: McGill University Press and Djambatan' ),
+		'islam-and-the-problem-of-israel'         => array( 'year' => '1980', 'publisher' => 'London: The Islamic Council of Europe', 'isbn' => '983954134X' ),
+		'the-hijrah'                              => array( 'year' => '1981', 'publisher' => 'Kuala Lumpur: ABIM' ),
+		'al-tawhid'                               => array( 'year' => '1982', 'publisher' => 'Kuala Lumpur: IIIT' ),
+		'divine-transcendence-and-its-expression' => array( 'year' => '1983', 'publisher' => 'Kuala Lumpur: ABIM' ),
+		'toward-islamic-english'                  => array( 'year' => '1986', 'publisher' => 'Herndon, VA: IIIT' ),
+		'particularism-in-hebrew-scripture'       => array( 'year' => '1964', 'publisher' => 'Cairo: Institute of Higher Arabic Studies' ),
+		'contemporary-sects-in-judaism'           => array( 'year' => '1968', 'publisher' => 'Cairo: Institute of Higher Arabic Studies' ),
+	);
+}
+
+add_filter(
+	'get_post_metadata',
+	static function ( $value, $object_id, $meta_key, $single ) {
+		if ( ! in_array( $meta_key, array( 'ifo_book_subtitle', 'ifo_book_year', 'ifo_book_publisher', 'ifo_book_isbn' ), true ) ) {
+			return $value;
+		}
+		$post = get_post( $object_id );
+		if ( ! $post || 'ifo_book' !== $post->post_type || $post->post_parent ) {
+			return $value;
+		}
+		$map   = ifo_book_publication();
+		$field = substr( $meta_key, 9 );
+		if ( ! isset( $map[ $post->post_name ][ $field ] ) ) {
+			return $value;
+		}
+		$v = $map[ $post->post_name ][ $field ];
+		return $single ? $v : array( $v );
+	},
+	10,
+	4
+);

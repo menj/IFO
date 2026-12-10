@@ -1,0 +1,29 @@
+It is clear from the foregoing study that the Jewish religion changed and transformed itself in response to what it faced at the hands of the European Christians. It accepted the ghetto system and used it to preserve and strengthen itself, bending every institution, right, duty and feeling to the service of the corporate Jewish entity.
+
+When the Enlightenment came and the Christians embraced its principles, they saw the contradiction in their suppression of the Jews and set them free. And when the Europeans began to build their societies not on the order of families and churches but on rational foundations such as the common good, they invited the Jews to take an equal part in that building.
+
+But the Jews soon outstripped the Europeans in this new race in commerce, industry and science, and took hold of the positions of leadership at every level. At the same time, European philosophy set about demolishing the edifice of Enlightenment rationalism, and thinkers, scholars and artists went on to raise their nationalisms on extreme Romantic foundations resting on blood, soil and history. The Jews had no place in the blood, the soil or the history; so the antisemitic movements arose, and the persecution of the Jews returned to its hideous work.
+
+Zionism came to confirm the Jews’ withdrawal into themselves after the Enlightenment and the Emancipation had opened them up, and they began to fear an outbreak of antisemitic movements. Nor were they wrong: Fascism arose in Italy and Nazism in Germany, then the Second World War broke out and swept away every gain of the two movements. The result was that the Jews closed ranks in the Zionist movement, to defend themselves against certain death and in disappointed hope of European Christian civilization.
+
+As for principle, the Jews hold that the Enlightenment and the Emancipation, even though they failed in the end, proved that the Jew cannot bear their effect without its leading to his dissolution in the people among whom he lives. The more sincere the European in his enlightenment and emancipation, his universalism and secularism, the weaker the religious foundation in him, and in consequence the weaker the religious foundation among the Jews. Hence most Jews concluded that the solution to their problem would not lie in emancipation, for that is a solution which solves the problem by dissolving them.
+
+They had no other solution but Zionism, all the more since the World War and the slaughter of the Jews in it left no room for reflection or long-range planning. And it goes without saying that the Jews have no wish to go back to the safety and security of the ghetto. For in the ghetto there was enslavement and utter misery, despite the inner Jewish solidarity and the strong religious consciousness which the ghetto demanded and fully achieved.
+
+After the greatest dream of Zionism had come true with the founding of the State of Israel in 1948, the Jews began to ask themselves how far Zionism was fit to solve their problem. Either they regard the problem as settled, and this puts an end to Judaism as a national religion, since it obliges them to melt into the larger Western national body that surrounds each of their Western communities; or they emigrate to Israel and become Zionized. But Israel’s survival and well-being are not assured: the hundred million Arabs surrounding Israel will let no chance slip to destroy it, and in that event the problem of the Jews appears anew. What, then, is the solution?
+
+Since the solution requires that there be no collective persecution, there can be no return to the ghetto. And since it requires that the Jews not be dissolved in the world, there can be no return to the Enlightenment, the Emancipation and the secularism in which religion fades away.
+
+And if the State of Israel must exist, then the Jews outside Israel must either melt into their societies and abandon world Jewry, which is unacceptable, or emigrate to it and clash with the Arabs, a clash that may sweep Jewish existence as a whole from the face of history. The problem therefore remains; indeed it is at the furthest pitch of intractability it can reach.
+
+The solution, of course, requires that there be neither persecution nor dissolution for the Jews, and no aggression by the Jews against the Arabs. This is precisely what was achieved by the Covenant of Madinah, which our master Muḥammad ﷺ gave to the people of Madinah, Muslims and Jews alike, and what Islamic civilization achieved after him. In the Islamic state the Jews are “a community apart from other people,” standing on their own, carrying out their own laws and electing their own leaders, who govern them and order their affairs, seeking justice as their law and tradition understand it. Within the Islamic state they enjoy every right and gain they enjoyed in the ghetto, and more: for Islam places the executive power of the Islamic state at the command of the Jewish judiciary, so that the Jewish identity may be realized in all the members of the people through the ages.
+
+Yet this system has none of the hideous features of the ghetto. There is no persecution, collective or individual; the Jews live in peace and security so long as they are loyal to the larger order that protects them and grants them the rights of freedom and of a continuing survival that prospers and realizes Jewish values. In return for this protection they pay the *jizyah*, and today they may pay it not as a money tax but as services no different from those the Muslims render their state, including the *jihād* against the common enemy, each according to his capacities and inclinations.
+
+Islam, then, is the one system that gives the Jews what they seek:
+
+**First**: freedom and survival in peace.
+
+**Second**: the corporate entity that their religious nationhood demands.
+
+\* \* \*

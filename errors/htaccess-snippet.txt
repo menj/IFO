@@ -43,9 +43,3 @@ ErrorDocument 504 /errors/504.html
 <If "%{ENV:REDIRECT_MAINTENANCE} == '1'">
 	ErrorDocument 503 /errors/maintenance.html
 </If>
-
-# --- Legacy address seen in the logs ------------------------------------------
-# Visitors still arrive at "/ biography.html" (a space before the name).
-<IfModule mod_rewrite.c>
-	RewriteRule ^(?:%20|\s)biography\.html$ /biography/ [R=301,L]
-</IfModule>
