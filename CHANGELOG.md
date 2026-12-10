@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- End mark redrawn as an engraved-line portrait of Al Faruqi in a double seal ring, tinted with the colour scheme's accent.
+
 ### Added
 - End mark: a round portrait of Isma’il Al Faruqi (grey, with a gold ring, `assets/img/endmark-faruqi.webp`) closes articles by default, sized to the text and set on the baseline. The end mark is now on by default with the kind set to Image; a chosen image or a symbol still replaces it under Appearance → IFO Options.
 - Rank Math redirects added automatically: once Rank Math and its Redirections module are active, the theme adds its standing redirects there (once; existing sources are skipped) and turns on Auto Post Redirect (`inc/rank-math-redirects.php`).
