@@ -11,6 +11,25 @@
 	}
 	toc.classList.add( 'ifo-toc--side' );
 
+	// Wide screens: the box always starts level with the top of the text,
+	// whatever heading it was inserted before, so it sits in the same place
+	// on every page. Narrow screens keep it where it was inserted.
+	var body = toc.closest( '.wp-block-post-content, .entry-content' );
+	var mark = document.createComment( 'toc' );
+	toc.parentNode.insertBefore( mark, toc );
+	var wide = window.matchMedia( '(min-width: 1360px)' );
+	function place() {
+		if ( wide.matches && body && body.firstElementChild !== toc ) {
+			body.insertBefore( toc, body.firstChild );
+		} else if ( ! wide.matches && mark.parentNode && mark.nextSibling !== toc ) {
+			mark.parentNode.insertBefore( toc, mark.nextSibling );
+		}
+	}
+	place();
+	if ( wide.addEventListener ) {
+		wide.addEventListener( 'change', place );
+	}
+
 	var links = Array.prototype.slice.call( toc.querySelectorAll( '.wp-toc-list a[href^="#"]' ) );
 	var targets = links.map( function ( a ) {
 		return document.getElementById( decodeURIComponent( a.getAttribute( 'href' ).slice( 1 ) ) );
