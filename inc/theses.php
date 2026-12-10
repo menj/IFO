@@ -2,7 +2,7 @@
 /**
  * Theses: the two academic theses are kept as books (post type ifo_book) but
  * live at /thesis/ and /thesis/<slug>/…, with their own shelf, and are left
- * off the /books/ shelf. Old /books/<thesis>/ addresses redirect.
+ * off the /books/ shelf.
  *
  * @package IFO
  */
@@ -57,21 +57,6 @@ add_filter(
 	},
 	10,
 	2
-);
-
-// /books/<thesis>/… → /thesis/<thesis>/….
-add_action(
-	'template_redirect',
-	static function () {
-		if ( ! is_singular( 'ifo_book' ) || ! ifo_is_thesis( get_queried_object() ) ) {
-			return;
-		}
-		$path = (string) wp_parse_url( isset( $_SERVER['REQUEST_URI'] ) ? wp_unslash( $_SERVER['REQUEST_URI'] ) : '', PHP_URL_PATH ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
-		if ( 0 === strpos( $path, '/books/' ) ) {
-			wp_safe_redirect( get_permalink( get_queried_object() ), 301 );
-			exit;
-		}
-	}
 );
 
 // The shelf template's heading and description on /thesis/.
