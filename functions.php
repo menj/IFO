@@ -40,6 +40,7 @@ require_once IFO_DIR . '/inc/legacy.php';
 require_once IFO_DIR . '/inc/blocks.php';
 require_once IFO_DIR . '/inc/books.php';
 require_once IFO_DIR . '/inc/theses.php';
+require_once IFO_DIR . '/inc/rank-math-redirects.php';
 require_once IFO_DIR . '/inc/contact.php';
 require_once IFO_DIR . '/inc/permalinks.php';
 require_once IFO_DIR . '/inc/seed.php';

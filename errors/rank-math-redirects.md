@@ -1,7 +1,10 @@
 # Redirects to set up in Rank Math
 
 Every redirect on the site is made in **Rank Math → Redirections**, never in
-the theme or in `.htaccess`. These replace the ones the theme used to make.
+the theme or in `.htaccess`. The theme adds these there by itself the first
+time an administrator opens wp-admin with Rank Math and its Redirections
+module active (`inc/rank-math-redirects.php`), and turns on Auto Post
+Redirect. This list is for checking, or for adding them by hand.
 Type 301 unless shown otherwise. For a regex source, choose "Regex" as the
 comparison.
 

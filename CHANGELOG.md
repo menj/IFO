@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+### Added
+- Rank Math redirects added automatically: once Rank Math and its Redirections module are active, the theme adds its standing redirects there (once; existing sources are skipped) and turns on Auto Post Redirect (`inc/rank-math-redirects.php`).
+
 ### Removed
 - All redirects made by the theme: Journal/News → In The Press, `/category/…` → stripped base, a category's bare address, the old-slug guesser, `?s=` → pretty search address, and the two in the `.htaccess` snippet. Redirects are made in Rank Math; the list to set up is in `errors/rank-math-redirects.md`. `?author=N` now gets a 404 instead of a redirect. The “Redirect Journal and News to In The Press” option is gone.
 
