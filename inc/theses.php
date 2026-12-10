@@ -1,7 +1,7 @@
 <?php
 /**
  * Theses: the two academic theses are kept as books (post type ifo_book) but
- * live at /thesis/ and /thesis/<slug>/…, with their own shelf, and are left
+ * live at /theses/ and /theses/<slug>/…, with their own shelf, and are left
  * off the /books/ shelf.
  *
  * @package IFO
@@ -20,7 +20,7 @@ function ifo_is_thesis( $post ) {
 	return $root && false !== stripos( ifo_book_kind( $root->ID ), 'thesis' );
 }
 
-/** Whether the current request is the /thesis/ shelf. */
+/** Whether the current request is the /theses/ shelf. */
 function ifo_is_thesis_shelf() {
 	return (bool) get_query_var( 'ifo_theses' );
 }
@@ -36,22 +36,22 @@ add_filter(
 add_action(
 	'init',
 	static function () {
-		add_rewrite_rule( '^thesis/?$', 'index.php?post_type=ifo_book&ifo_theses=1', 'top' );
-		add_rewrite_rule( '^thesis/(.+?)/?$', 'index.php?ifo_book=$matches[1]', 'top' );
-		if ( '1' !== get_option( 'ifo_thesis_rules' ) ) {
+		add_rewrite_rule( '^theses/?$', 'index.php?post_type=ifo_book&ifo_theses=1', 'top' );
+		add_rewrite_rule( '^theses/(.+?)/?$', 'index.php?ifo_book=$matches[1]', 'top' );
+		if ( '2' !== get_option( 'ifo_thesis_rules' ) ) {
 			update_option( 'ifo_flush_rewrites', 1, true );
-			update_option( 'ifo_thesis_rules', '1', true );
+			update_option( 'ifo_thesis_rules', '2', true );
 		}
 	},
 	20
 );
 
-// Permalinks of theses and their chapters: /thesis/… instead of /books/….
+// Permalinks of theses and their chapters: /theses/… instead of /books/….
 add_filter(
 	'post_type_link',
 	static function ( $link, $post ) {
 		if ( 'ifo_book' === $post->post_type && ifo_is_thesis( $post ) ) {
-			$link = preg_replace( '~/books/~', '/thesis/', $link, 1 );
+			$link = preg_replace( '~/books/~', '/theses/', $link, 1 );
 		}
 		return $link;
 	},
@@ -59,7 +59,7 @@ add_filter(
 	2
 );
 
-// The shelf template's heading and description on /thesis/.
+// The shelf template's heading and description on /theses/.
 add_filter(
 	'render_block',
 	static function ( $html, $block ) {

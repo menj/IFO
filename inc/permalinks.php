@@ -33,7 +33,7 @@ function ifo_category_base() {
 	return '' !== $base ? $base : 'category';
 }
 
-// Rebuild the rewrite rules once when the theme asks (e.g. new /thesis/ rules).
+// Rebuild the rewrite rules once when the theme asks (e.g. new /theses/ rules).
 add_action(
 	'wp_loaded',
 	static function () {

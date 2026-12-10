@@ -295,7 +295,7 @@ function ifo_render_book_header( $attributes, $content, $block ) {
 	}
 	$book   = ifo_book_root( $post );
 	$thesis = function_exists( 'ifo_is_thesis' ) && ifo_is_thesis( $book );
-	$crumb  = '<nav class="ifo-book__crumbs" aria-label="' . esc_attr__( 'Breadcrumb', 'ifo' ) . '"><a href="' . esc_url( $thesis ? home_url( '/thesis/' ) : get_post_type_archive_link( 'ifo_book' ) ) . '">' . ( $thesis ? esc_html__( 'Theses', 'ifo' ) : esc_html__( 'Books', 'ifo' ) ) . '</a>';
+	$crumb  = '<nav class="ifo-book__crumbs" aria-label="' . esc_attr__( 'Breadcrumb', 'ifo' ) . '"><a href="' . esc_url( $thesis ? home_url( '/theses/' ) : get_post_type_archive_link( 'ifo_book' ) ) . '">' . ( $thesis ? esc_html__( 'Theses', 'ifo' ) : esc_html__( 'Books', 'ifo' ) ) . '</a>';
 
 	if ( $post->post_parent ) {
 		$label  = (string) get_post_meta( $post->ID, 'ifo_chapter_label', true );
@@ -522,7 +522,7 @@ function ifo_render_book_shelf() {
 			'orderby'     => array( 'menu_order' => 'ASC', 'title' => 'ASC' ),
 		)
 	);
-	// /thesis/ shows the theses only; /books/ everything else.
+	// /theses/ shows the theses only; /books/ everything else.
 	$theses = function_exists( 'ifo_is_thesis_shelf' ) && ifo_is_thesis_shelf();
 	$books  = array_values(
 		array_filter(
