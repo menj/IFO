@@ -427,31 +427,45 @@ function ifo_render_works_auto( $o ) {
 			<?php if ( $o['features_heading'] ) : ?>
 				<h2 class="ifo-band__title"><?php echo esc_html( $o['features_heading'] ); ?></h2>
 			<?php endif; ?>
-			<h3 class="ifo-features__group"><?php esc_html_e( 'Books', 'ifo' ); ?></h3>
-			<ul class="ifo-features__grid ifo-features__grid--books">
+			<?php
+			// Theses first, then the books in English, then the Arabic studies.
+			$groups = array(
+				'theses' => array( __( 'Theses', 'ifo' ), array() ),
+				'books'  => array( __( 'Books', 'ifo' ), array() ),
+				'arabic' => array( __( 'Arabic studies', 'ifo' ), array() ),
+			);
+			foreach ( $books as $b ) {
+				if ( function_exists( 'ifo_is_thesis' ) && ifo_is_thesis( $b ) ) {
+					$groups['theses'][1][] = $b;
+				} elseif ( preg_match( '/\p{Arabic}/u', implode( ' ', wp_list_pluck( get_children( array( 'post_parent' => $b->ID, 'post_type' => 'ifo_book', 'numberposts' => 1 ) ), 'post_title' ) ) ) ) {
+					$groups['arabic'][1][] = $b;
+				} else {
+					$groups['books'][1][] = $b;
+				}
+			}
+			foreach ( $groups as $key => $group ) :
+				if ( ! $group[1] ) {
+					continue;
+				}
+				?>
+			<h3 class="ifo-features__group"><?php echo esc_html( $group[0] ); ?></h3>
+			<ul class="ifo-features__grid ifo-features__grid--books ifo-features__grid--<?php echo esc_attr( $key ); ?>">
 				<?php
-				foreach ( $books as $b ) :
+				foreach ( $group[1] as $b ) :
 					$cover = get_the_post_thumbnail( $b, 'medium', array( 'loading' => 'lazy', 'alt' => '' ) );
 					$year  = (int) get_post_meta( $b->ID, 'ifo_book_year', true );
-					$kind  = ifo_book_kind( $b->ID );
+					$kind  = 'theses' === $key ? ifo_book_kind( $b->ID ) : '';
 					?>
 					<li class="ifo-features__item">
 						<a class="ifo-features__book" href="<?php echo esc_url( get_permalink( $b ) ); ?>">
 							<span class="ifo-features__cover"><?php echo $cover ? $cover : '<span class="ifo-features__blank" aria-hidden="true">' . esc_html( get_the_title( $b ) ) . '</span>'; // phpcs:ignore WordPress.Security.EscapeOutput ?></span>
 							<span class="ifo-features__title"><?php echo esc_html( get_the_title( $b ) ); ?></span>
-							<span class="ifo-features__kind">
-								<?php
-								echo esc_html(
-									trim(
-										( '' !== $kind ? $kind . ( $year ? ' · ' : '' ) : '' ) . ( $year ? $year : '' )
-									)
-								);
-								?>
-							</span>
+							<span class="ifo-features__kind"><?php echo esc_html( trim( ( '' !== $kind ? $kind . ( $year ? ' · ' : '' ) : '' ) . ( $year ? $year : '' ) ) ); ?></span>
 						</a>
 					</li>
 				<?php endforeach; ?>
 			</ul>
+			<?php endforeach; ?>
 			<h3 class="ifo-features__group"><?php esc_html_e( 'Writings and tribute', 'ifo' ); ?></h3>
 			<ul class="ifo-features__grid ifo-features__grid--sections">
 				<?php
