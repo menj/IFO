@@ -9,7 +9,7 @@
  * @package IFO
  */
 
-$ifo_memorial = get_theme_file_uri( 'assets/img/memorial.webp' );
+$ifo_memorial = get_theme_file_uri( 'assets/img/memorial.avif' );
 ?>
 <!-- wp:group {"className":"ifo-memorial","layout":{"type":"default"}} -->
 <div class="wp-block-group ifo-memorial">

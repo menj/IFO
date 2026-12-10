@@ -3,6 +3,7 @@
 ## Unreleased
 
 ### Added
+- Every article and chapter has a featured image: a chapter without one shows its book's cover, an article without one the theme's default image (`assets/img/default-featured.webp`, added to the Media Library once) (`inc/featured-fallback.php`). An image set by hand wins.
 - End mark: an engraved-line portrait of Al Faruqi in a double seal ring (`assets/img/endmark-faruqi.webp`, used as a CSS mask and tinted with the colour scheme's accent) closes articles by default, sized to the text and set on the baseline. The end mark is now on by default with the kind set to Image; a chosen image or a symbol still replaces it under Appearance → IFO Options.
 - Rank Math redirects added automatically: once Rank Math and its Redirections module are active, the theme adds its standing redirects there (once; existing sources are skipped) and turns on Auto Post Redirect (`inc/rank-math-redirects.php`).
 
@@ -11,6 +12,7 @@
 - All redirects made by the theme: Journal/News → In The Press, `/category/…` → stripped base, a category's bare address, the old-slug guesser, `?s=` → pretty search address, and the two in the `.htaccess` snippet. Redirects are made in Rank Math; the list to set up is in `errors/rank-math-redirects.md`. `?author=N` now gets a 404 instead of a redirect. The “Redirect Journal and News to In The Press” option is gone.
 
 ### Changed
+- Theme images: photographs are now AVIF (portrait, cut-out portrait, memorial, header lights) and drawn graphics lossless WEBP (girih patterns, chain, book icon). `site-icon.png` and `screenshot.jpg` stay as they are, the formats browsers and WordPress expect for a favicon and a theme screenshot. Stray screenshots at the repository root removed.
 - Documentation (`readme.txt`, `README.md`) brought up to date: theses, Rank Math redirects, book notes, end mark.
 - The two Arabic studies keep their first publication (Institute of Higher Arabic Studies, Cairo, 1964 and 1968) as their date; the synopsis says so, and the note on the text names the 1988 second edition the text follows. The note on *Contemporary Sects in Judaism* no longer calls its translation in preparation.
 - Table of contents on wide screens: the box in the left margin now always starts level with the top of the text, on every page, instead of beside whichever heading it was inserted before; it then follows the reader as before.

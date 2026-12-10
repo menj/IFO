@@ -461,7 +461,7 @@ function ifo_schema_hero_person() {
 	if ( ! empty( $o['portrait_id'] ) && wp_get_attachment_image_url( (int) $o['portrait_id'], 'full' ) ) {
 		$person['image'] = wp_get_attachment_image_url( (int) $o['portrait_id'], 'full' );
 	} else {
-		$person['image'] = IFO_URI . '/assets/img/portrait.webp';
+		$person['image'] = IFO_URI . '/assets/img/portrait.avif';
 	}
 	return $person;
 }

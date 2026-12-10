@@ -26,8 +26,8 @@ add_action(
 			}
 		}
 		$props[] = '--ifo-login-logo:url("' . esc_url_raw( IFO_URI . '/assets/img/login-logo.webp' ) . '")';
-		$props[] = '--ifo-img-lights:url("' . esc_url_raw( IFO_URI . '/assets/img/header-lights.webp' ) . '")';
-		$props[] = '--ifo-img-girih:url("' . esc_url_raw( IFO_URI . '/assets/img/girih-lines.png' ) . '")';
+		$props[] = '--ifo-img-lights:url("' . esc_url_raw( IFO_URI . '/assets/img/header-lights.avif' ) . '")';
+		$props[] = '--ifo-img-girih:url("' . esc_url_raw( IFO_URI . '/assets/img/girih-lines.webp' ) . '")';
 		wp_add_inline_style( 'ifo-login', 'body.login{' . implode( ';', $props ) . '}' );
 	}
 );
