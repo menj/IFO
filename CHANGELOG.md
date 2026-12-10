@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.15.10 — 2026-12-10
+
+### Fixed
+- *The Ethics of Reason and the Ethics of Life* and *The Hijrah* shipped with the theme but had no page on sites where automatic import was saved as off. Books whose page is missing are now created and imported once, in the background, after the update, whatever that switch says; after that the switch decides again. Chapters edited on the site are not replaced.
+
 ## 1.15.9 — 2026-12-10
 
 ### Changed
