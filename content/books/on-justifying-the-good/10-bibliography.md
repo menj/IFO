@@ -2,11 +2,11 @@ Aiken, H. D. “Evaluation and Obligation: Two Functions of Judgments in the Lan
 
 Al Ghazali. *Destruction of the Philosophers*.
 
-Aquinas, St. Thomas. *De Veritate*. Translated by the Fathers of the English Dominican Province.
+Aquinas, St. Thomas. *De Veritate*. Trans. the Fathers of the English Dominican Province.
 
-‑‑‑. *Summa Contra Gentiles*. Translated by the Fathers of the English Dominican Province.
+‑‑‑. *Summa Contra Gentiles*. Trans. the Fathers of the English Dominican Province.
 
-‑‑‑. *Summa Theologica*. Translated by the Fathers of the English Dominican Province, Q. 5–6, Part I.
+‑‑‑. *Summa Theologica*. Trans. the Fathers of the English Dominican Province, Q. 5–6, Part I.
 
 Aristotle. *Nicomachean Ethics*.
 
@@ -34,7 +34,7 @@ Farber, Marvin. *The Foundations of Phenomenology*. Chapters IX, XII.
 
 Farrell, Walter. *A Companion to the Summa*. Chapters 4–5.
 
-Frankena, W. K. “The Naturalistic Fallacy.” *Mind*, 1939.
+Frankena, W. K. “The Naturalistic Fallacy.” *Mind*, vol. 48, no. 192, 1939, pp. 464–77.
 
 Garrigou-Lagrange. *The One God, Commentary on the Summa*.
 
@@ -48,21 +48,21 @@ Gilson, Etienne. *Being and Some Philosophers*.
 
 Hallowell, J. H. “The Meaning of Majority Rule.” *Commonweal*, 23 May 1952.
 
-Hartmann, Nicolai. *Ethics*. Translated by Coit.
+Hartmann, Nicolai. *Ethics*. Trans. Coit.
 
 ‑‑‑. *Les Principes d’une Métaphysique de la Connaissance*.
 
 Jaeger, W. *Paideia*.
 
-Kant, I. *Critique of Aesthetic Judgement*. Translated by Meredith.
+Kant, I. *Critique of Aesthetic Judgement*. Trans. Meredith.
 
-‑‑‑. *Critique of Practical Reason*. Translated by Beck.
+‑‑‑. *Critique of Practical Reason*. Trans. Beck.
 
-‑‑‑. *Critique of Pure Reason*. Translated by Müller.
+‑‑‑. *Critique of Pure Reason*. Trans. Müller.
 
-‑‑‑. *Critique of Teleological Judgement*. Translated by Meredith.
+‑‑‑. *Critique of Teleological Judgement*. Trans. Meredith.
 
-‑‑‑. *Foundations of the Metaphysics of Morals*. Translated by Beck.
+‑‑‑. *Foundations of the Metaphysics of Morals*. Trans. Beck.
 
 Laird, John. *The Idea of Value*. Introduction, Chapters IV, VII, X.
 
@@ -74,7 +74,7 @@ Lewis, C. I. *Analysis of Knowledge and Valuation*.
 
 Maritain, J. *Existence and the Existent*.
 
-Meckler, L. “The Value Theory of C. I. Lewis.” *The Journal of Philosophy*, 1950.
+Meckler, L. “The Value Theory of C. I. Lewis.” *The Journal of Philosophy*, 1950, pp. 565–79.
 
 Mill, J. S. *Utilitarianism*.
 
@@ -84,7 +84,7 @@ Moore, G. E. *Ethics*.
 
 ‑‑‑. *Principia Ethica*.
 
-Nietzsche, F. W. *Works*. Edited by Levy. *Antichrist*.
+Nietzsche, F. W. *Works*. Ed. Levy. *Antichrist*.
 
 ‑‑‑. *Beyond Good and Evil*.
 
@@ -128,7 +128,7 @@ Scheler, Max. *Der Formalismus in der Ethik und die Materiale Wertethik*.
 
 ‑‑‑. *Philippe Müller: De La Psychologie à L’Homme du Ressentiment*.
 
-Schilpp, editor. *The Philosophy of G. E. Moore*. Articles by Frankena, Broad, Paton, Edel and Moore.
+Schilpp, ed. *The Philosophy of G. E. Moore*. Articles by Frankena, Broad, Paton, Edel and Moore.
 
 Schopenhauer, Arthur. *Works*: *Essays*.
 
