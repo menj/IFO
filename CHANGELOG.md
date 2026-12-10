@@ -17,6 +17,7 @@
 - Table of contents: on screens too narrow for the left-margin sidebar, the contents box now sits flush with the left edge of the text instead of centred in the column.
 
 ### Content
+- *Contemporary Sects in Judaism* (Arabic): Chapter VIII, the conclusion, proofread against the scan, with its English translation.
 - *Divine Transcendence and Its Expression* (Kuala Lumpur: Muslim Youth Movement of Malaysia, 1983) in full, from a scan of the booklet: its three chapters with their lettered and numbered sections, and the 45 endnotes at the end of the chapter that refers to them. The book page gets a synopsis, a note on the text and the cover. Repairs and corrected misprints are listed in `tools/sources/fixes.json`.
 - *Contemporary Sects in Judaism* (Arabic): the foreword by Kamil al-Sharif, proofread against the scan, with its English translation for the pop-up and the full-translation panel.
 
