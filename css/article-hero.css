@@ -46,7 +46,7 @@ body.ifo-has-hero .ifo-single > .wp-block-post-featured-image {
 .ifo-hero--plain .ifo-hero__media {
 	background:
 		linear-gradient(color-mix(in srgb, var(--wp--preset--color--accent-3, #0c112e) 55%, transparent), color-mix(in srgb, var(--wp--preset--color--accent-3, #0c112e) 55%, transparent)),
-		url("../assets/img/girih-stars.png") center / 220px repeat,
+		url("../assets/img/girih-stars.webp") center / 220px repeat,
 		radial-gradient(ellipse at 30% 40%, color-mix(in srgb, var(--ifo-glow, #2c588b) 55%, transparent), transparent 65%),
 		var(--wp--preset--color--accent-3, #0c112e);
 	background-blend-mode: normal, soft-light, normal, normal;

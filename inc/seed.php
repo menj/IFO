@@ -222,6 +222,7 @@ function ifo_seed_media( $media, &$report ) {
 				array(
 					'post_title'     => isset( $item['title'] ) ? sanitize_text_field( $item['title'] ) : $file,
 					'post_mime_type' => $type['type'],
+					'post_excerpt'   => isset( $item['caption'] ) ? sanitize_text_field( $item['caption'] ) : '',
 					'post_status'    => 'inherit',
 					'guid'           => trailingslashit( $uploads['baseurl'] ) . $file,
 				),

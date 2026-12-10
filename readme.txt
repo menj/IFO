@@ -18,14 +18,14 @@ Child theme of Twenty Twenty-Five for ismailfaruqi.com, built from the 2024 desi
 
 == Addresses ==
 
-As on the 2024 site: posts at /articles/<post>/, /in-the-press/<post>/ …; categories at /articles/, /reviews/, /in-the-press/, /obituary/ (no /category/ base; skipped while Rank Math's "Strip Category Base" is on, which does the same); books at /books/<book>/<chapter>/.
-Redirects (301): /category/<x>/ → /<x>/; /journal/… and /news/… → /in-the-press/…; any other missing address whose last part is a current or former slug → that item.
+As on the 2024 site: posts at /articles/<post>/, /in-the-press/<post>/ …; categories at /articles/, /reviews/, /in-the-press/, /obituary/ (no /category/ base: Rank Math's "Strip Category Base" removes it, and the theme turns that on); books at /books/<book>/<chapter>/; the two theses at /theses/<thesis>/<chapter>/, with their own shelf at /theses/.
+The theme makes no redirects itself. All redirects run through Rank Math: see "Redirects" below.
 
 == Books ==
 
 Books is its own section in wp-admin. A top-level item is a book (cover = featured image; author, year, publisher, ISBN and a source note in the "Book and chapter details" box). An item with a book chosen as Parent is a chapter; set its order under Page Attributes and its label (e.g. "Chapter VII") in the details box.
 A book can also carry a PDF ("PDF of the book" field), which adds a "Read the book (PDF)" button.
-Book pages show the cover, details, a "Begin reading" button and the contents; chapter pages show the book link, label, previous/next chapter and a link back to the contents. Book and Chapter structured data is added to both. /books/ lists all books.
+Book pages show the cover, details, a "Begin reading" button and the contents; chapter pages show the book link, label, previous/next chapter and a link back to the contents. Book and Chapter structured data is added to both. /books/ lists all books; the Master's and Ph.D. theses are listed at /theses/ instead. A book page shows the synopsis first, then any "Note on the text" (edition, transliteration), set apart in a smaller face. Publication year, publisher, subtitle and ISBN follow the bibliography in ifo_book_publication() (inc/books.php). Drop caps appear only in articles and chapters.
 
 == Structured data ==
 
@@ -55,7 +55,7 @@ Seed format: { "source", "generated", "categories": [{ "slug", "name" }], "media
   - Footer: about text, email, phone, contact person, copyright line ({year} is replaced with the current year).
   - Colours: four ready-made schemes plus eleven individual colours. They also replace the block-editor palette.
   - Security: application passwords, XML-RPC, generator tag, file editors, username discovery. All on by default.
-  - Legacy Content: clean-up of Newspaper / WPBakery shortcodes, Newspaper featured videos, Journal and News → In The Press redirect.
+  - Legacy Content: clean-up of Newspaper / WPBakery shortcodes, Newspaper featured videos.
   - Content: seed status, automatic import on activation, manual import.
 * Site Editor: menus in the header and footer template parts, and the order of front-page sections. Each section is a block in the "Ismail Faruqi Online" category, so it can be moved or removed.
 
@@ -102,7 +102,15 @@ The IFO Contact Form block (used on the Contact page) emails messages to the add
 
 == Redirects ==
 
-The section is called In The Press (earlier Journal, then News). The category is renamed once (the first time an administrator opens the dashboard), and /journal/…, /news/… and their /category/… forms (posts, pages and feeds) get a 301 redirect to the same address under /in-the-press/.
+All redirects are made in Rank Math (Redirections module); the theme makes none. Once Rank Math and Redirections are active, the theme adds its standing 301s there automatically, once (existing sources are skipped), and turns on Auto Post Redirect and Strip Category Base: /journal/…, /news/… and /category/journal|news/… → /in-the-press/…; the old " biography.html" address → /biography/; old theme images → the logo. The list is in errors/rank-math-redirects.md. ?author=N gets a 404.
+
+== Featured images ==
+
+Every article and chapter has a featured image. Seeded articles bring their own (photographs from Pexels, credited in the caption); a chapter without one shows its book's cover, and any other article without one the theme's default portrait image. An image set by hand always wins.
+
+== End mark ==
+
+Articles and chapters end with the theme's end mark: an engraved-line portrait of Al Faruqi in a seal ring, tinted with the colour scheme's accent. Another image or a symbol can be chosen under Appearance → IFO Options.
 
 == Credits ==
 

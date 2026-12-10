@@ -217,12 +217,12 @@ function ifo_render_header_quote() {
 /** Hero: Arabic and Latin name, introduction, button and portrait. */
 function ifo_render_hero() {
 	$o        = ifo_options();
-	$portrait = IFO_URI . '/assets/img/portrait.webp';
+	$portrait = IFO_URI . '/assets/img/portrait.avif';
 	$w        = 1600;
 	$h        = 1098;
 	$cutout   = false;
 	if ( 'cutout' === $o['hero_portrait'] ) {
-		$portrait = IFO_URI . '/assets/img/portrait-cutout.webp';
+		$portrait = IFO_URI . '/assets/img/portrait-cutout.avif';
 		$w        = 443;
 		$h        = 538;
 		$cutout   = true;
@@ -342,7 +342,7 @@ function ifo_render_features() {
 	if ( ! $items ) {
 		return '';
 	}
-	$icon = IFO_URI . '/assets/img/book-icon.png';
+	$icon = IFO_URI . '/assets/img/book-icon.webp';
 
 	ob_start();
 	?>

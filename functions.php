@@ -66,6 +66,7 @@ require_once IFO_DIR . '/inc/print.php';
 require_once IFO_DIR . '/inc/translations.php';
 require_once IFO_DIR . '/inc/article-hero.php';
 require_once IFO_DIR . '/inc/profiles.php';
+require_once IFO_DIR . '/inc/featured-fallback.php';
 if ( is_admin() ) {
 	require_once IFO_DIR . '/inc/admin.php';
 	require_once IFO_DIR . '/inc/admin-features.php';
@@ -114,7 +115,7 @@ add_action(
 function ifo_asset_css() {
 	$img = IFO_URI . '/assets/img/';
 	return sprintf(
-		'body,.editor-styles-wrapper{--ifo-img-lights:url("%1$sheader-lights.webp");--ifo-img-lights-core:url("%1$sheader-lights-core.webp");--ifo-img-girih:url("%1$sgirih-lines.png");--ifo-img-stars:url("%1$sgirih-stars.png");--ifo-img-chain:url("%1$schain.png")}',
+		'body,.editor-styles-wrapper{--ifo-img-lights:url("%1$sheader-lights.avif");--ifo-img-lights-core:url("%1$sheader-lights-core.avif");--ifo-img-girih:url("%1$sgirih-lines.webp");--ifo-img-stars:url("%1$sgirih-stars.webp");--ifo-img-chain:url("%1$schain.webp")}',
 		esc_url( $img )
 	);
 }
