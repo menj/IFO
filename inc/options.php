@@ -325,3 +325,21 @@ function ifo_sanitize_options( $input ) {
 
 	return array_merge( $out, ifo_feature_sanitize( $in ) );
 }
+
+/**
+ * One-time switch (1.15.9): build the homepage works grid from the site.
+ * Sites saved before it was on by default keep the hand-typed list; turn the
+ * automatic grid on once. After that, the switch in IFO Options decides.
+ */
+function ifo_features_auto_once() {
+	if ( get_option( 'ifo_features_auto_on' ) ) {
+		return;
+	}
+	update_option( 'ifo_features_auto_on', 1, true );
+	$saved = get_option( 'ifo_options' );
+	if ( is_array( $saved ) && empty( $saved['features_auto'] ) ) {
+		$saved['features_auto'] = 1;
+		update_option( 'ifo_options', $saved );
+	}
+}
+add_action( 'init', 'ifo_features_auto_once', 20 );

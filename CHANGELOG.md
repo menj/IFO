@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.15.9 — 2026-12-10
+
+### Changed
+- The homepage works grid is built from the site on every install: books with their covers, oldest first, then a card for each section (Articles, Reviews, In The Press, Obituary) with its count. Sites that had saved the hand-typed list are switched over once; after that, “Build the grid from the site” in Appearance → IFO Options decides.
+
 ## 1.15.8 — 2026-12-10
 
 ### Fixed
