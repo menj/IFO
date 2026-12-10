@@ -3,6 +3,8 @@
 ## Unreleased
 
 ### Changed
+- Drop caps now appear only in articles and book chapters, never on a book's description page.
+- Book pages: the editorial note on the text (edition, transliteration, numbering) is back, set apart from the synopsis as a “Note on the text” in a smaller sans face with a gold rule (`.ifo-book-note`).
 - Table of contents: on screens too narrow for the left-margin sidebar, the contents box now sits flush with the left edge of the text instead of centred in the column.
 
 ### Content

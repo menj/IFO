@@ -68,12 +68,15 @@ add_filter(
 		if ( ifo_opt( 'ty_serif' ) && ( is_singular( 'ifo_book' ) || ( is_singular( 'post' ) && function_exists( 'ifo_is_archive_text' ) && ifo_is_archive_text( get_queried_object_id() ) ) ) ) {
 			$classes[] = 'ifo-reading';
 		}
-		if ( ifo_typo_resolve( ifo_opt( 'ty_dc' ), '_ajc_dropcap_override' ) && 'diamond' === ifo_opt( 'ty_dc_style' ) ) {
+		// Drop caps belong to running text only: articles and book chapters,
+		// never a book's description page or other pages.
+		$ifo_dc_ok = ifo_dropcap_allowed();
+		if ( $ifo_dc_ok && ifo_typo_resolve( ifo_opt( 'ty_dc' ), '_ajc_dropcap_override' ) && 'diamond' === ifo_opt( 'ty_dc_style' ) ) {
 			$classes[] = 'ifo-dc-diamond';
 			if ( ifo_opt( 'ty_dc_mobile_off' ) ) {
 				$classes[] = 'ifo-dc-diamond--desktop';
 			}
-		} elseif ( ifo_typo_resolve( ifo_opt( 'ty_dc' ), '_ajc_dropcap_override' ) ) {
+		} elseif ( $ifo_dc_ok && ifo_typo_resolve( ifo_opt( 'ty_dc' ), '_ajc_dropcap_override' ) ) {
 			$classes[] = 'ifo-dropcap';
 			$classes[] = 'raised' === ifo_opt( 'ty_dc_style' ) ? 'ifo-dropcap--raised' : 'ifo-dropcap--drop';
 			if ( ifo_opt( 'ty_dc_mobile_off' ) ) {
@@ -86,6 +89,16 @@ add_filter(
 		return $classes;
 	}
 );
+
+/**
+ * Whether drop caps apply here: articles and book chapters only, never a
+ * book's description page or any other page.
+ *
+ * @return bool
+ */
+function ifo_dropcap_allowed() {
+	return is_singular( 'post' ) || ( is_singular( 'ifo_book' ) && (bool) wp_get_post_parent_id( get_queried_object_id() ) );
+}
 
 /**
  * Selectors for the exclusion setting, reduced to safe characters.
@@ -370,7 +383,7 @@ add_shortcode(
 add_filter(
 	'the_content',
 	static function ( $content ) {
-		if ( ! is_singular() || ! in_the_loop() || ! is_main_query() || 'diamond' !== ifo_opt( 'ty_dc_style' ) || ! ifo_typo_resolve( ifo_opt( 'ty_dc' ), '_ajc_dropcap_override' ) ) {
+		if ( ! ifo_dropcap_allowed() || ! in_the_loop() || ! is_main_query() || 'diamond' !== ifo_opt( 'ty_dc_style' ) || ! ifo_typo_resolve( ifo_opt( 'ty_dc' ), '_ajc_dropcap_override' ) ) {
 			return $content;
 		}
 		if ( ! preg_match( '~<p(?:\s[^>]*)?>~', $content, $m, PREG_OFFSET_CAPTURE ) ) {
