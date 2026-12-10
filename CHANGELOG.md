@@ -2,10 +2,8 @@
 
 ## Unreleased
 
-- End mark redrawn as an engraved-line portrait of Al Faruqi in a double seal ring, tinted with the colour scheme's accent.
-
 ### Added
-- End mark: a round portrait of Isma’il Al Faruqi (grey, with a gold ring, `assets/img/endmark-faruqi.webp`) closes articles by default, sized to the text and set on the baseline. The end mark is now on by default with the kind set to Image; a chosen image or a symbol still replaces it under Appearance → IFO Options.
+- End mark: an engraved-line portrait of Al Faruqi in a double seal ring (`assets/img/endmark-faruqi.webp`, used as a CSS mask and tinted with the colour scheme's accent) closes articles by default, sized to the text and set on the baseline. The end mark is now on by default with the kind set to Image; a chosen image or a symbol still replaces it under Appearance → IFO Options.
 - Rank Math redirects added automatically: once Rank Math and its Redirections module are active, the theme adds its standing redirects there (once; existing sources are skipped) and turns on Auto Post Redirect (`inc/rank-math-redirects.php`).
 
 ### Removed
@@ -13,6 +11,7 @@
 - All redirects made by the theme: Journal/News → In The Press, `/category/…` → stripped base, a category's bare address, the old-slug guesser, `?s=` → pretty search address, and the two in the `.htaccess` snippet. Redirects are made in Rank Math; the list to set up is in `errors/rank-math-redirects.md`. `?author=N` now gets a 404 instead of a redirect. The “Redirect Journal and News to In The Press” option is gone.
 
 ### Changed
+- Documentation (`readme.txt`, `README.md`) brought up to date: theses, Rank Math redirects, book notes, end mark.
 - The two Arabic studies keep their first publication (Institute of Higher Arabic Studies, Cairo, 1964 and 1968) as their date; the synopsis says so, and the note on the text names the 1988 second edition the text follows. The note on *Contemporary Sects in Judaism* no longer calls its translation in preparation.
 - Table of contents on wide screens: the box in the left margin now always starts level with the top of the text, on every page, instead of beside whichever heading it was inserted before; it then follows the reader as before.
 - Books: subtitle, first publication year, publisher and ISBN now follow the owner's bibliography (*‘Urubah and Religion* 1962, Djambatan; *Christian Ethics* 1968, McGill University Press and Djambatan; *Islam and the Problem of Israel* 1980, Islamic Council of Europe, ISBN 983954134X; *The Hijrah* 1981, ABIM; *Al Tawhid* 1982, IIIT Kuala Lumpur; *Divine Transcendence* 1983, ABIM; *Toward Islamic English* 1986, IIIT; the two Arabic studies 1964 and 1968, Institute of Higher Arabic Studies, Cairo). Set in code (`ifo_book_publication()`), so sites that imported the books earlier show them too; synopses and excerpts that named the old dates follow.

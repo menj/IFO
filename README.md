@@ -3,9 +3,11 @@
 Child theme of Twenty Twenty-Five for [ismailfaruqi.com](https://ismailfaruqi.com/), rebuilt from the 2024 design file after the earlier Newspaper 7 site was lost.
 
 - Front page sections (hero, works grid, video, search band) are server-rendered blocks; their text, images and colours are edited under **Appearance → IFO Options**.
-- Books are their own section: books with chapters at `/books/<book>/<chapter>/`, with contents, chapter navigation and structured data.
+- Books are their own section: books with chapters at `/books/<book>/<chapter>/`, with contents, chapter navigation and structured data. The Master's and Ph.D. theses are listed apart at `/theses/`.
 - Book text can be published from Markdown, plain-text or HTML files (`wp-content/uploads/ifo-books/<book>/`), ordered by each book's `book.json`; see "Book files" in `readme.txt` for the format.
 - Activating the theme imports the site content from `content/seed.json` and the images in `content/media/`. Existing items are skipped, so it is safe to run again.
+- Redirects are made only in Rank Math: the theme adds its standing list there once Rank Math's Redirections module is active (`inc/rank-math-redirects.php`, list in `errors/rank-math-redirects.md`).
+- Articles and chapters close with an end mark: an engraved portrait of Al Faruqi tinted with the colour scheme's accent.
 - Security hardening switches (application passwords, XML-RPC, file editors, username discovery) are on by default.
 
 See `readme.txt` for installation and options, and `CHANGELOG.md` for versions.
