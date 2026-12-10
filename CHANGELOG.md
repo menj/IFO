@@ -20,6 +20,9 @@
 - On wide screens the table of contents sits in the left margin and stays in view, marking the section being read (`js/toc.js`).
 - Notes are a reference section: a large heading, two columns on wide screens, hanging superscript numbers, ragged-right type. Book notes, which had lost their numbers, are numbered again.
 
+### Added (article heading)
+- Articles and reviews open with a two-panel heading (`ifo/article-hero`, in `templates/single.html`): the featured picture, or the site's star pattern when there is none, beside a navy panel with the year of first publication ◆ journal ◆ kind, the title in Alegreya, a gold rule, the authors, “First published”, a “How to cite” button that goes to the citation, and buttons to copy the link and follow the feed. Stacks on phones; plain black on white in print. Other posts keep the ordinary title and byline.
+
 ### Fixed
 - On Arabism is no longer labelled “Thesis”.
 

@@ -1,0 +1,210 @@
+/**
+ * Article heading (inc/article-hero.php): picture on one side, a navy
+ * panel with the title and details on the other. Scheme colours throughout.
+ */
+
+/* The heading replaces the ordinary title, byline and picture. */
+body.ifo-has-hero .ifo-single > .wp-block-post-title,
+body.ifo-has-hero .ifo-single > .ifo-byline,
+body.ifo-has-hero .ifo-single > .wp-block-post-featured-image {
+	display: none;
+}
+
+.ifo-hero {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+	min-height: clamp(26rem, 52vh, 36rem);
+	margin: 0 0 clamp(2.5rem, 5vw, 4rem) !important;
+	background: var(--ifo-navy, #151d46);
+	color: var(--wp--preset--color--base, #fdf5e0);
+}
+
+.ifo-hero__media {
+	position: relative;
+	overflow: hidden;
+	background:
+		radial-gradient(ellipse at 30% 40%, color-mix(in srgb, var(--ifo-glow, #2c588b) 55%, transparent), transparent 65%),
+		var(--wp--preset--color--accent-3, #0c112e);
+}
+
+.ifo-hero__img {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	filter: saturate(0.85);
+}
+
+.ifo-hero__media::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	background: linear-gradient(90deg, transparent 55%, color-mix(in srgb, var(--ifo-navy, #151d46) 85%, transparent));
+}
+
+.ifo-hero--plain .ifo-hero__media {
+	background:
+		linear-gradient(color-mix(in srgb, var(--wp--preset--color--accent-3, #0c112e) 55%, transparent), color-mix(in srgb, var(--wp--preset--color--accent-3, #0c112e) 55%, transparent)),
+		url("../assets/img/girih-stars.png") center / 220px repeat,
+		radial-gradient(ellipse at 30% 40%, color-mix(in srgb, var(--ifo-glow, #2c588b) 55%, transparent), transparent 65%),
+		var(--wp--preset--color--accent-3, #0c112e);
+	background-blend-mode: normal, soft-light, normal, normal;
+}
+
+.ifo-hero__panel {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	padding: clamp(2.5rem, 6vw, 5.5rem) clamp(1.5rem, 5vw, 5rem);
+	background:
+		radial-gradient(ellipse at 85% 110%, color-mix(in srgb, var(--ifo-gold) 14%, transparent), transparent 60%),
+		var(--ifo-navy, #151d46);
+}
+
+.ifo-hero__kicker {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.3rem 0.7rem;
+	margin: 0 0 1.4rem !important;
+	font-family: var(--wp--preset--font-family--montserrat, sans-serif);
+	font-size: 0.74rem;
+	font-weight: 700;
+	letter-spacing: 0.1em;
+	text-transform: uppercase;
+}
+
+.ifo-hero__sep {
+	font-size: 0.6em;
+	color: var(--ifo-gold);
+}
+
+.ifo-hero__title {
+	margin: 0 !important;
+	font-family: var(--wp--preset--font-family--alegreya, Alegreya, Georgia, serif) !important;
+	font-size: clamp(2.1rem, 3.6vw, 3.4rem) !important;
+	font-weight: 700 !important;
+	line-height: 1.12 !important;
+	letter-spacing: -0.005em;
+	color: var(--wp--preset--color--base, #fdf5e0) !important;
+	text-wrap: balance;
+}
+
+.ifo-hero__rule {
+	display: block;
+	width: 7.5rem;
+	height: 2px;
+	margin: 2rem 0 1.8rem;
+	background: linear-gradient(90deg, var(--ifo-gold), var(--ifo-gold-light, #e3c48a));
+}
+
+.ifo-hero__meta {
+	margin: 0 0 0.9rem !important;
+	font-family: var(--wp--preset--font-family--montserrat, sans-serif);
+	font-size: 0.8rem;
+	font-weight: 600;
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+	color: color-mix(in srgb, var(--wp--preset--color--base, #fdf5e0) 78%, transparent);
+}
+
+.ifo-hero__meta i {
+	font-family: var(--wp--preset--font-family--alegreya, Alegreya, Georgia, serif);
+	font-size: 1.15em;
+	font-weight: 400;
+	letter-spacing: 0;
+	text-transform: none;
+}
+
+.ifo-hero__label {
+	color: var(--wp--preset--color--base, #fdf5e0);
+	font-weight: 700;
+}
+
+body.ifo-has-hero .ifo-main { padding-block-start: 0; }
+
+.ifo-hero__authors {
+	color: var(--ifo-gold-light, #e3c48a) !important;
+	text-decoration: none;
+}
+
+.ifo-hero__actions {
+	display: flex;
+	align-items: center;
+	gap: 0.6rem;
+	margin-top: 1.6rem;
+}
+
+.ifo-hero__button,
+:root :where(.ifo-hero__button) {
+	display: inline-flex;
+	align-items: center;
+	padding: 0.85rem 1.4rem;
+	border: 1px solid var(--wp--preset--color--base, #fdf5e0);
+	color: var(--wp--preset--color--base, #fdf5e0);
+	font-family: var(--wp--preset--font-family--montserrat, sans-serif);
+	font-size: 0.78rem;
+	font-weight: 700;
+	letter-spacing: 0.1em;
+	text-transform: uppercase;
+	text-decoration: none;
+	transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.ifo-hero__button:hover,
+.ifo-hero__button:focus-visible {
+	background: var(--ifo-gold);
+	border-color: var(--ifo-gold);
+	color: var(--ifo-navy, #151d46);
+}
+
+.ifo-hero__icon,
+:root :where(.ifo-hero__icon) {
+	display: inline-grid;
+	place-items: center;
+	width: 2.6rem;
+	height: 2.6rem;
+	margin-inline-start: auto;
+	padding: 0;
+	border: 0;
+	background: none;
+	color: var(--wp--preset--color--base, #fdf5e0);
+	cursor: pointer;
+	opacity: 0.8;
+	transition: opacity 0.2s ease, color 0.2s ease;
+}
+
+.ifo-hero__icon + .ifo-hero__icon { margin-inline-start: 0; }
+
+.ifo-hero__icon:hover,
+.ifo-hero__icon:focus-visible,
+.ifo-hero__icon.is-done {
+	opacity: 1;
+	color: var(--ifo-gold-light, #e3c48a);
+}
+
+@media (max-width: 860px) {
+	.ifo-hero {
+		grid-template-columns: 1fr;
+		min-height: 0;
+	}
+
+	.ifo-hero__media { min-height: 14rem; }
+	.ifo-hero--plain .ifo-hero__media { min-height: 5rem; }
+	.ifo-hero__media::after { background: linear-gradient(180deg, transparent 50%, var(--ifo-navy, #151d46)); }
+}
+
+@media print {
+	.ifo-hero { display: block; min-height: 0; background: none; color: #000; }
+	.ifo-hero__media,
+	.ifo-hero__actions,
+	.ifo-hero__rule { display: none; }
+	.ifo-hero__panel { padding: 0; background: none; }
+	.ifo-hero__title,
+	.ifo-hero__label,
+	.ifo-hero__meta,
+	.ifo-hero__kicker { color: #000 !important; }
+	.ifo-hero__title { font-family: Georgia, serif !important; font-size: 22pt !important; }
+}
