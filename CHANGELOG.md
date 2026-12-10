@@ -3,6 +3,7 @@
 ## Unreleased
 
 ### Changed
+- The number of chapters is no longer shown on the front page, the Books and Theses shelves or a book's details.
 - The two Arabic studies no longer carry Kamil al-Sharif's foreword: it is removed from *Contemporary Sects in Judaism* and *Particularism in Hebrew Scripture* (files, contents and synopsis). The book update moves a chapter dropped from `book.json` to the trash, if it was published from a file.
 
 ### Content
