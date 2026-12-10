@@ -43,7 +43,7 @@ Yet these fabrications have great meaning. They show the later racist mentality 
 [^37]: “Thou shalt come, thou and the elders of Israel, unto the king of Egypt, and ye shall say unto him, The Lord God of the Hebrews hath met with us … I have surely visited you … I will bring you up out of the affliction of Egypt unto the land of the Canaanites … unto a land flowing with milk and honey.”
 [^38]: Ibid., 3:17.
 [^39]: Ibid.
-[^40]: “Thou shalt come, thou and the elders of Israel, unto the king of Egypt, and ye shall say unto him, The Lord God of the Hebrews hath met with us … I have surely visited you … I will bring you up out of the affliction of Egypt … unto the land of the Canaanites … unto a land flowing with milk and honey ….” Exodus 2:12.
+[^40]: Exodus 2:12.
 [^41]: See Bowman, R.A., “Arameans, Aramaic and the Bible,” *Journal of Near Eastern Studies*, VII, 1948, pp. 83–97; Dupont Sommer, A., *Les Araméens*, A. Maisonneuve, Paris, 1949; Kupper, J.R., *Les nomades en Mésopotamie au temps des rois de Mari*, Société d’éditions Des belles Lettres, Paris, 1957.
 [^42]: See, for example, the peoples and tribes the Torah names in 1 Samuel 27:10 and 30:29, Numbers 14:14 ff., Numbers 21:1–3 and Judges 1:16 ff.: all of them entered into the making of the Hebrew entity. The Torah says that “a mixed multitude went up also with them” (that is, with the Hebrews) (Exodus 12:38 and Numbers 11:4), and that among them were the Midianites (Numbers 10:32; Judges 1:16 and 4:11), the Amalekites of the Negev (1 Samuel 15:6), the Calebites (Joshua 14:13), and the Kenites and Edomites (Judges 1:11–15).
 [^43]: This view is ideally expressed in Bright, John, *A History of Israel*, SCM Press, London, 1960, pp. 1–8.
