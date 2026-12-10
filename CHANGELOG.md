@@ -3,6 +3,7 @@
 ## Unreleased
 
 ### Changed
+- Book pages: a Language row on every book (English where none is set); a thesis's page is headed “Thesis” and its breadcrumb leads to Theses.
 - Theses: the Master's and Ph.D. theses now live at `/thesis/` (shelf) and `/thesis/<slug>/`, with a Theses link in the header and footer menus; they are left off the `/books/` shelf, and old `/books/<thesis>/` addresses redirect there (`inc/theses.php`).
 - Drop caps now appear only in articles and book chapters, never on a book's description page.
 - Book pages: the editorial note on the text (edition, transliteration, numbering) is back, set apart from the synopsis as a “Note on the text” in a smaller sans face with a gold rule (`.ifo-book-note`).

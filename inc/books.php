@@ -293,8 +293,9 @@ function ifo_render_book_header( $attributes, $content, $block ) {
 	if ( ! $post || 'ifo_book' !== $post->post_type ) {
 		return '';
 	}
-	$book = ifo_book_root( $post );
-	$crumb = '<nav class="ifo-book__crumbs" aria-label="' . esc_attr__( 'Breadcrumb', 'ifo' ) . '"><a href="' . esc_url( get_post_type_archive_link( 'ifo_book' ) ) . '">' . esc_html__( 'Books', 'ifo' ) . '</a>';
+	$book   = ifo_book_root( $post );
+	$thesis = function_exists( 'ifo_is_thesis' ) && ifo_is_thesis( $book );
+	$crumb  = '<nav class="ifo-book__crumbs" aria-label="' . esc_attr__( 'Breadcrumb', 'ifo' ) . '"><a href="' . esc_url( $thesis ? home_url( '/thesis/' ) : get_post_type_archive_link( 'ifo_book' ) ) . '">' . ( $thesis ? esc_html__( 'Theses', 'ifo' ) : esc_html__( 'Books', 'ifo' ) ) . '</a>';
 
 	if ( $post->post_parent ) {
 		$label  = (string) get_post_meta( $post->ID, 'ifo_chapter_label', true );
@@ -314,9 +315,8 @@ function ifo_render_book_header( $attributes, $content, $block ) {
 		$rows[] = array( __( 'Type', 'ifo' ), $kind );
 	}
 	$book_lang = ifo_book_lang( $post->ID );
-	if ( '' !== $book_lang ) {
-		$rows[] = array( __( 'Language', 'ifo' ), ifo_lang_name( $book_lang ) );
-	}
+	// Every book states its language; one without a language set is in English.
+	$rows[] = array( __( 'Language', 'ifo' ), '' !== $book_lang ? ifo_lang_name( $book_lang ) : __( 'English', 'ifo' ) );
 	foreach ( array( 'ifo_book_year' => __( 'First published', 'ifo' ), 'ifo_book_publisher' => __( 'Publisher', 'ifo' ), 'ifo_book_isbn' => __( 'ISBN', 'ifo' ) ) as $key => $label ) {
 		$v = trim( (string) get_post_meta( $post->ID, $key, true ) );
 		if ( '' !== $v ) {
