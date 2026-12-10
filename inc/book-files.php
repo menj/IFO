@@ -436,12 +436,14 @@ function ifo_bf_edited( $id, $book, $slug ) {
  * @param array $args {
  *     Options.
  *
- *     @type bool $force Replace chapters edited on the site.
+ *     @type bool          $force Replace chapters edited on the site.
+ *     @type string[]|null $books Only these book slugs (all when null).
  * }
  * @return array{created:int,updated:int,unchanged:int,kept:int,waiting:int,errors:string[]}
  */
 function ifo_book_files_import( $args = array() ) {
-	$args   = wp_parse_args( $args, array( 'force' => false ) );
+	$args   = wp_parse_args( $args, array( 'force' => false, 'books' => null ) );
+	$only   = is_array( $args['books'] ) ? array_map( 'sanitize_title', $args['books'] ) : null;
 	$report = array(
 		'created'   => 0,
 		'updated'   => 0,
@@ -457,6 +459,9 @@ function ifo_book_files_import( $args = array() ) {
 	$author = ifo_seed_author();
 
 	foreach ( ifo_book_manifests() as $book => $info ) {
+		if ( null !== $only && ! in_array( $book, $only, true ) ) {
+			continue;
+		}
 		$book_id = ifo_seed_find( 'ifo_book', $book, 0 );
 		if ( ! $book_id ) {
 			/* translators: %s: book slug */
@@ -578,49 +583,8 @@ function ifo_book_files_signature() {
 	return md5( implode( "\n", $parts ) );
 }
 
-/**
- * Import changed book files when the fingerprint differs from the last run.
- * Books with files but no page yet get it from the content seed first.
- * Chapters edited on the site are never replaced.
- *
- * @return array|null The import report, or null when nothing changed.
- */
-function ifo_book_files_auto_import() {
-	if ( ! ifo_flag( 'book_files_auto' ) ) {
-		return null;
-	}
-	$signature = ifo_book_files_signature();
-	if ( get_option( 'ifo_book_files_signature' ) === $signature || get_transient( 'ifo_book_files_running' ) ) {
-		return null;
-	}
-	set_transient( 'ifo_book_files_running', 1, 10 * MINUTE_IN_SECONDS );
-	if ( function_exists( 'set_time_limit' ) ) {
-		@set_time_limit( 300 ); // phpcs:ignore WordPress.PHP.NoSilencedErrors
-	}
-
-	$missing = array();
-	foreach ( array_keys( ifo_book_manifests() ) as $book ) {
-		if ( ! ifo_seed_find( 'ifo_book', $book, 0 ) ) {
-			$missing[] = $book;
-		}
-	}
-	if ( $missing && function_exists( 'ifo_seed_import' ) ) {
-		ifo_seed_import( array( 'books' => $missing ) );
-	}
-
-	$report         = ifo_book_files_import();
-	$report['auto'] = 1;
-	update_option( 'ifo_book_files_report', $report, false );
-	// Recorded even after errors, so a book that cannot be imported is not
-	// retried every hour; it is tried again when its files change.
-	update_option( 'ifo_book_files_signature', $signature, false );
-	delete_transient( 'ifo_book_files_running' );
-	return $report;
-}
-
-add_action( 'ifo_book_files_auto', 'ifo_book_files_auto_import' );
-
-// "Run update" button: creates missing book pages, then imports changed book files now.
+// "Run update" button: creates missing book pages and imports the book files,
+// in the background with the progress indicator (see inc/book-update.php).
 add_action(
 	'admin_post_ifo_run_update',
 	static function () {
@@ -628,67 +592,9 @@ add_action(
 			wp_die( esc_html__( 'You are not allowed to import content.', 'ifo' ), 403 );
 		}
 		check_admin_referer( 'ifo_run_update' );
-		if ( function_exists( 'set_time_limit' ) ) {
-			set_time_limit( 300 ); // phpcs:ignore Squiz.PHP.DiscouragedFunctions
-		}
-		$missing = array();
-		foreach ( array_keys( ifo_book_manifests() ) as $book ) {
-			if ( ! ifo_seed_find( 'ifo_book', $book, 0 ) ) {
-				$missing[] = $book;
-			}
-		}
-		if ( $missing && function_exists( 'ifo_seed_import' ) ) {
-			ifo_seed_import( array( 'books' => $missing ) );
-		}
-		$report = ifo_book_files_import();
-		update_option( 'ifo_book_files_signature', ifo_book_files_signature(), false );
-		update_option( 'ifo_book_files_report', $report, false );
-		wp_safe_redirect( admin_url( 'themes.php?page=ifo-options&ifo-updated=1#content' ) );
+		ifo_book_update_start( 'manual' );
+		wp_safe_redirect( admin_url( 'themes.php?page=ifo-options#content' ) );
 		exit;
-	}
-);
-
-// Hourly check, so files uploaded to wp-content/uploads/ifo-books/ are picked
-// up without anyone visiting the admin.
-add_action(
-	'init',
-	static function () {
-		$scheduled = wp_next_scheduled( 'ifo_book_files_auto' );
-		if ( ifo_flag( 'book_files_auto' ) && ! $scheduled ) {
-			wp_schedule_event( time() + MINUTE_IN_SECONDS, 'hourly', 'ifo_book_files_auto' );
-		} elseif ( ! ifo_flag( 'book_files_auto' ) && $scheduled ) {
-			wp_clear_scheduled_hook( 'ifo_book_files_auto' );
-		}
-	}
-);
-
-// On admin visits (a theme update included): when the files changed, run
-// the import in the background straight away rather than at the next hour.
-add_action(
-	'admin_init',
-	static function () {
-		// admin_init also fires for logged-out requests to admin-post.php, so only
-		// signed-in theme managers trigger the check.
-		if ( wp_doing_ajax() || ! current_user_can( 'edit_theme_options' ) || ! ifo_flag( 'book_files_auto' ) || get_transient( 'ifo_book_files_running' ) ) {
-			return;
-		}
-		if ( get_option( 'ifo_book_files_signature' ) === ifo_book_files_signature() ) {
-			return;
-		}
-		if ( ! wp_next_scheduled( 'ifo_book_files_now' ) ) {
-			wp_schedule_single_event( time(), 'ifo_book_files_now' );
-			spawn_cron();
-		}
-	}
-);
-add_action( 'ifo_book_files_now', 'ifo_book_files_auto_import' );
-
-// Stop the hourly check when the theme is switched off.
-add_action(
-	'switch_theme',
-	static function () {
-		wp_clear_scheduled_hook( 'ifo_book_files_auto' );
-		wp_clear_scheduled_hook( 'ifo_book_files_now' );
 	}
 );
 
@@ -787,48 +693,4 @@ add_action(
 		echo '<meta name="description" content="' . esc_attr( $text ) . '" />' . "\n";
 	},
 	1
-);
-
-/**
- * One-time publish (1.15.10): books whose files ship with the theme but whose
- * page was never created, because automatic import was saved as off. Does what
- * the "Run update" button does, once, in the background, whatever the switch
- * says; after that the switch decides again. Chapters edited on the site are
- * not replaced.
- */
-function ifo_book_files_publish_missing() {
-	delete_transient( 'ifo_book_files_running' );
-	$missing = array();
-	foreach ( array_keys( ifo_book_manifests() ) as $book ) {
-		if ( ! ifo_seed_find( 'ifo_book', $book, 0 ) ) {
-			$missing[] = $book;
-		}
-	}
-	if ( ! $missing ) {
-		return;
-	}
-	if ( function_exists( 'set_time_limit' ) ) {
-		@set_time_limit( 300 ); // phpcs:ignore WordPress.PHP.NoSilencedErrors
-	}
-	if ( function_exists( 'ifo_seed_import' ) ) {
-		ifo_seed_import( array( 'books' => $missing ) );
-	}
-	$report = ifo_book_files_import();
-	update_option( 'ifo_book_files_signature', ifo_book_files_signature(), false );
-	update_option( 'ifo_book_files_report', $report, false );
-}
-add_action( 'ifo_book_files_publish_missing', 'ifo_book_files_publish_missing' );
-
-add_action(
-	'init',
-	static function () {
-		if ( get_option( 'ifo_books_published_1_15_10' ) ) {
-			return;
-		}
-		update_option( 'ifo_books_published_1_15_10', 1, true );
-		if ( ! wp_next_scheduled( 'ifo_book_files_publish_missing' ) ) {
-			wp_schedule_single_event( time(), 'ifo_book_files_publish_missing' );
-		}
-	},
-	30
 );

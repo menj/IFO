@@ -1,0 +1,420 @@
+<?php
+/**
+ * Book update: publishes the books that ship with the theme as soon as the
+ * theme is activated or updated, or its book files change, with a progress
+ * indicator in the admin.
+ *
+ * The update works through the books one at a time. Each step runs in the
+ * background (a WordPress cron request started at once), and the indicator's
+ * status requests also run the next step when no background request has
+ * taken it, so the update finishes even where the host blocks background
+ * requests. There is no hourly schedule.
+ *
+ * @package IFO
+ */
+
+defined( 'ABSPATH' ) || exit;
+
+/** Seconds after which a step that has not reported back is taken over. */
+const IFO_BOOK_UPDATE_STALE = 120;
+
+/**
+ * Current state of the book update.
+ *
+ * @return array{state:string,reason:string,queue:string[],total:int,done:int,current:string,started:int,beat:int,finished:int,report:array}
+ */
+function ifo_book_update_state() {
+	$s = get_option( 'ifo_book_update' );
+	return wp_parse_args(
+		is_array( $s ) ? $s : array(),
+		array(
+			'state'    => 'idle',
+			'reason'   => '',
+			'queue'    => array(),
+			'total'    => 0,
+			'done'     => 0,
+			'current'  => '',
+			'started'  => 0,
+			'beat'     => 0,
+			'finished' => 0,
+			'report'   => array(),
+		)
+	);
+}
+
+/**
+ * Save the state of the book update.
+ *
+ * @param array $s State.
+ */
+function ifo_book_update_save( $s ) {
+	update_option( 'ifo_book_update', $s, true );
+}
+
+/**
+ * Start (or restart) the book update for every book with a book.json.
+ *
+ * @param string $reason activation, update, files or manual.
+ */
+function ifo_book_update_start( $reason ) {
+	$books = array_keys( ifo_book_manifests() );
+	ifo_book_update_save(
+		array(
+			'state'    => $books ? 'running' : 'done',
+			'reason'   => $reason,
+			'queue'    => $books,
+			'total'    => count( $books ),
+			'done'     => 0,
+			'current'  => '',
+			'started'  => time(),
+			'beat'     => 0,
+			'finished' => $books ? 0 : time(),
+			'report'   => array(
+				'created'   => 0,
+				'updated'   => 0,
+				'unchanged' => 0,
+				'kept'      => 0,
+				'waiting'   => 0,
+				'books'     => 0,
+				'errors'    => array(),
+			),
+		)
+	);
+	delete_transient( 'ifo_book_update_lock' );
+	if ( $books ) {
+		ifo_book_update_kick();
+	}
+}
+
+/** Run the next step in the background, at once. */
+function ifo_book_update_kick() {
+	if ( ! wp_next_scheduled( 'ifo_book_update_step' ) ) {
+		wp_schedule_single_event( time() - 1, 'ifo_book_update_step' );
+	}
+	spawn_cron();
+}
+
+/**
+ * Import the next book in the queue. One book per call, so no request runs
+ * long; a lock keeps two requests from importing the same book.
+ *
+ * @return bool Whether a step ran.
+ */
+function ifo_book_update_step() {
+	$s = ifo_book_update_state();
+	if ( 'running' !== $s['state'] ) {
+		return false;
+	}
+	if ( get_transient( 'ifo_book_update_lock' ) ) {
+		return false;
+	}
+	set_transient( 'ifo_book_update_lock', 1, IFO_BOOK_UPDATE_STALE );
+	if ( function_exists( 'set_time_limit' ) ) {
+		@set_time_limit( 300 ); // phpcs:ignore WordPress.PHP.NoSilencedErrors
+	}
+	ignore_user_abort( true );
+
+	$book         = (string) array_shift( $s['queue'] );
+	$s['current'] = $book;
+	$s['beat']    = time();
+	ifo_book_update_save( $s );
+
+	if ( '' !== $book ) {
+		$created = false;
+		if ( ! ifo_seed_find( 'ifo_book', $book, 0 ) && function_exists( 'ifo_seed_import' ) ) {
+			ifo_seed_import( array( 'books' => array( $book ) ) );
+			$created = (bool) ifo_seed_find( 'ifo_book', $book, 0 );
+		}
+		$r = ifo_book_files_import( array( 'books' => array( $book ) ) );
+		foreach ( array( 'created', 'updated', 'unchanged', 'kept', 'waiting' ) as $k ) {
+			$s['report'][ $k ] += (int) $r[ $k ];
+		}
+		$s['report']['books'] += $created ? 1 : 0;
+		$s['report']['errors'] = array_merge( $s['report']['errors'], (array) $r['errors'] );
+	}
+
+	++$s['done'];
+	$s['beat'] = time();
+	if ( ! $s['queue'] ) {
+		$s['state']    = 'done';
+		$s['current']  = '';
+		$s['finished'] = time();
+		update_option( 'ifo_book_files_signature', ifo_book_files_signature(), false );
+		update_option( 'ifo_book_files_report', $s['report'] + array( 'time' => current_time( 'mysql' ), 'auto' => 'manual' !== $s['reason'] ? 1 : 0 ), false );
+		flush_rewrite_rules( false );
+	}
+	ifo_book_update_save( $s );
+	delete_transient( 'ifo_book_update_lock' );
+	if ( 'running' === $s['state'] ) {
+		ifo_book_update_kick();
+	}
+	return true;
+}
+add_action( 'ifo_book_update_step', 'ifo_book_update_step' );
+
+// On activation (after the content seed in inc/seed.php).
+add_action(
+	'after_switch_theme',
+	static function () {
+		ifo_book_update_start( 'activation' );
+	},
+	20
+);
+
+// On a theme update through WordPress (Dashboard → Updates, or an uploaded zip).
+add_action(
+	'upgrader_process_complete',
+	static function ( $upgrader, $extra ) {
+		if ( empty( $extra['type'] ) || 'theme' !== $extra['type'] ) {
+			return;
+		}
+		$themes = isset( $extra['themes'] ) ? (array) $extra['themes'] : array();
+		if ( isset( $extra['theme'] ) ) {
+			$themes[] = $extra['theme'];
+		}
+		// An uploaded zip replacing the theme is an "install": its folder name is in the result.
+		if ( isset( $upgrader->result['destination_name'] ) ) {
+			$themes[] = $upgrader->result['destination_name'];
+		}
+		$mine = array( get_stylesheet(), get_template() );
+		if ( array_intersect( $mine, $themes ) ) {
+			// The new files are in place but this request still runs the old code:
+			// mark the update due, and the next request starts it with the new code.
+			update_option( 'ifo_book_update_due', 'update', true );
+		}
+	},
+	10,
+	2
+);
+
+// When the theme's book files changed without an update through WordPress
+// (files copied to the server, a deploy, an upload to wp-content/uploads/ifo-books/),
+// or an update is due: start at once. The file check runs on admin requests,
+// and on the front end at most every five minutes.
+add_action(
+	'init',
+	static function () {
+		// The old hourly check is gone.
+		if ( wp_next_scheduled( 'ifo_book_files_auto' ) ) {
+			wp_clear_scheduled_hook( 'ifo_book_files_auto' );
+		}
+		if ( wp_doing_cron() || ( defined( 'REST_REQUEST' ) && REST_REQUEST ) ) {
+			return;
+		}
+
+		$s = ifo_book_update_state();
+		if ( 'running' === $s['state'] ) {
+			// A step that stopped reporting (the background request was blocked
+			// or killed) is picked up again.
+			if ( time() - max( $s['beat'], $s['started'] ) > IFO_BOOK_UPDATE_STALE ) {
+				delete_transient( 'ifo_book_update_lock' );
+				ifo_book_update_kick();
+			}
+			return;
+		}
+
+		$due = get_option( 'ifo_book_update_due' );
+		if ( $due ) {
+			delete_option( 'ifo_book_update_due' );
+			ifo_book_update_start( (string) $due );
+			return;
+		}
+
+		if ( ! is_admin() ) {
+			if ( get_transient( 'ifo_book_update_checked' ) ) {
+				return;
+			}
+			set_transient( 'ifo_book_update_checked', 1, 5 * MINUTE_IN_SECONDS );
+		}
+		if ( get_option( 'ifo_book_files_signature' ) !== ifo_book_files_signature() ) {
+			ifo_book_update_start( 'files' );
+		}
+	},
+	30
+);
+
+/**
+ * The update's state for the indicator.
+ *
+ * @return array
+ */
+function ifo_book_update_public_state() {
+	$s       = ifo_book_update_state();
+	$current = '';
+	if ( '' !== $s['current'] ) {
+		$m       = ifo_book_manifests();
+		$current = isset( $m[ $s['current'] ]['title'] ) ? $m[ $s['current'] ]['title'] : $s['current'];
+	}
+	return array(
+		'state'   => $s['state'],
+		'done'    => (int) $s['done'],
+		'total'   => (int) $s['total'],
+		'current' => html_entity_decode( wp_strip_all_tags( (string) $current ), ENT_QUOTES, 'UTF-8' ),
+		'report'  => $s['report'],
+		'message' => ifo_book_update_message( $s ),
+	);
+}
+
+/**
+ * Sentence describing the update.
+ *
+ * @param array $s State.
+ * @return string
+ */
+function ifo_book_update_message( $s ) {
+	if ( 'running' === $s['state'] ) {
+		return sprintf(
+			/* translators: 1: books done, 2: books in all */
+			__( 'Updating the books: %1$d of %2$d done. You can keep working; this runs in the background.', 'ifo' ),
+			$s['done'],
+			$s['total']
+		);
+	}
+	$r = $s['report'];
+	return sprintf(
+		/* translators: 1: books checked, 2: new book pages, 3: chapters created, 4: chapters updated, 5: chapters edited on the site and kept */
+		__( 'Books updated: %1$d checked, %2$d new book pages, %3$d chapters published, %4$d updated, %5$d edited on the site and kept.', 'ifo' ),
+		$s['total'],
+		(int) ( $r['books'] ?? 0 ),
+		(int) ( $r['created'] ?? 0 ),
+		(int) ( $r['updated'] ?? 0 ),
+		(int) ( $r['kept'] ?? 0 )
+	);
+}
+
+// Status for the indicator. Also runs the next step itself when no background
+// request has, so the update moves on while the indicator is open.
+add_action(
+	'wp_ajax_ifo_book_update',
+	static function () {
+		check_ajax_referer( 'ifo_book_update', 'nonce' );
+		if ( ! current_user_can( 'edit_theme_options' ) ) {
+			wp_send_json_error( null, 403 );
+		}
+		$s = ifo_book_update_state();
+		if ( 'running' === $s['state'] && ! get_transient( 'ifo_book_update_lock' ) && time() - max( $s['beat'], $s['started'] ) > 3 ) {
+			ifo_book_update_step();
+		}
+		wp_send_json_success( ifo_book_update_public_state() );
+	}
+);
+
+// Dismiss the finished notice.
+add_action(
+	'wp_ajax_ifo_book_update_seen',
+	static function () {
+		check_ajax_referer( 'ifo_book_update', 'nonce' );
+		if ( current_user_can( 'edit_theme_options' ) ) {
+			update_option( 'ifo_book_update_seen', ifo_book_update_state()['finished'], false );
+		}
+		wp_send_json_success();
+	}
+);
+
+/**
+ * Whether the indicator is shown: while running, and once afterwards until dismissed.
+ *
+ * @return bool
+ */
+function ifo_book_update_visible() {
+	if ( ! is_user_logged_in() || ! current_user_can( 'edit_theme_options' ) ) {
+		return false;
+	}
+	$s = ifo_book_update_state();
+	if ( 'running' === $s['state'] ) {
+		return true;
+	}
+	return 'done' === $s['state'] && $s['finished'] && (int) get_option( 'ifo_book_update_seen' ) !== (int) $s['finished'] && time() - $s['finished'] < DAY_IN_SECONDS;
+}
+
+/** Stylesheet and script of the indicator, coloured from the active scheme. */
+function ifo_book_update_assets() {
+	wp_enqueue_style( 'ifo-book-update', IFO_URI . '/css/book-update.css', array(), IFO_VERSION );
+	$c   = wp_parse_args( (array) ifo_opt( 'colours', array() ), ifo_colour_presets()['classic']['colours'] );
+	$css = sprintf(
+		'.ifo-bu,#wp-admin-bar-ifo-book-update{--ifo-bu-navy:%1$s;--ifo-bu-royal:%2$s;--ifo-bu-gold:%3$s;--ifo-bu-cream:%4$s;--ifo-bu-line:%5$s}',
+		sanitize_hex_color( $c['navy'] ),
+		sanitize_hex_color( $c['royal'] ),
+		sanitize_hex_color( $c['gold'] ),
+		sanitize_hex_color( $c['cream'] ),
+		sanitize_hex_color( $c['line'] )
+	);
+	wp_add_inline_style( 'ifo-book-update', $css );
+	wp_enqueue_script( 'ifo-book-update', IFO_URI . '/js/book-update.js', array(), IFO_VERSION, true );
+	wp_localize_script(
+		'ifo-book-update',
+		'ifoBookUpdate',
+		array(
+			'ajax'   => admin_url( 'admin-ajax.php' ),
+			'nonce'  => wp_create_nonce( 'ifo_book_update' ),
+			'state'  => ifo_book_update_public_state(),
+			'labels' => array(
+				'running' => __( 'Updating books', 'ifo' ),
+				'done'    => __( 'Books updated', 'ifo' ),
+				'now'     => __( 'Now:', 'ifo' ),
+				'errors'  => __( 'Some files could not be imported; see IFO Options → Content.', 'ifo' ),
+			),
+		)
+	);
+}
+
+add_action(
+	'admin_enqueue_scripts',
+	static function () {
+		if ( ifo_book_update_visible() ) {
+			ifo_book_update_assets();
+		}
+	}
+);
+add_action(
+	'wp_enqueue_scripts',
+	static function () {
+		if ( ifo_book_update_visible() && is_admin_bar_showing() ) {
+			ifo_book_update_assets();
+		}
+	}
+);
+
+// Notice on every admin screen.
+add_action(
+	'admin_notices',
+	static function () {
+		if ( ! ifo_book_update_visible() ) {
+			return;
+		}
+		$p       = ifo_book_update_public_state();
+		$running = 'running' === $p['state'];
+		$pct     = $p['total'] ? (int) round( 100 * $p['done'] / $p['total'] ) : 100;
+		?>
+		<div class="notice ifo-bu<?php echo $running ? ' is-running' : ' is-done is-dismissible'; ?>" role="status" aria-live="polite">
+			<div class="ifo-bu__row">
+				<span class="ifo-bu__spinner" aria-hidden="true"></span>
+				<p class="ifo-bu__text"><strong class="ifo-bu__title"><?php echo esc_html( $running ? __( 'Updating books', 'ifo' ) : __( 'Books updated', 'ifo' ) ); ?></strong> <span class="ifo-bu__message"><?php echo esc_html( $p['message'] ); ?></span></p>
+			</div>
+			<div class="ifo-bu__bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="<?php echo esc_attr( $pct ); ?>"><span style="width:<?php echo esc_attr( $pct ); ?>%"></span></div>
+			<p class="ifo-bu__current"><?php echo $running && $p['current'] ? esc_html__( 'Now:', 'ifo' ) . ' ' . esc_html( $p['current'] ) : ''; ?></p>
+		</div>
+		<?php
+	}
+);
+
+// Admin bar item, on the front end too, so the update is visible wherever you are.
+add_action(
+	'admin_bar_menu',
+	static function ( $bar ) {
+		if ( ! ifo_book_update_visible() ) {
+			return;
+		}
+		$p       = ifo_book_update_public_state();
+		$running = 'running' === $p['state'];
+		$bar->add_node(
+			array(
+				'id'    => 'ifo-book-update',
+				'title' => '<span class="ifo-bu__spinner" aria-hidden="true"></span><span class="ifo-bu__label">' . esc_html( $running ? sprintf( '%s %d/%d', __( 'Updating books', 'ifo' ), $p['done'], $p['total'] ) : __( 'Books updated', 'ifo' ) ) . '</span>',
+				'href'  => admin_url( 'themes.php?page=ifo-options#content' ),
+				'meta'  => array( 'class' => $running ? 'is-running' : 'is-done' ),
+			)
+		);
+	},
+	100
+);

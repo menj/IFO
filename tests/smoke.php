@@ -43,5 +43,8 @@ update_post_meta( $chapter, '_ifo_unlisted', 1 );
 ifo_test( $chapter === ifo_seed_find( 'ifo_book', 'test-chapter', $root ), 'Internal imports can find unlisted chapters' );
 wp_delete_post( $chapter, true );
 wp_delete_post( $root, true );
+ifo_test( function_exists( 'ifo_book_update_start' ) && ! wp_next_scheduled( 'ifo_book_files_auto' ), 'Book update loads, with no hourly import' );
+$state = ifo_book_update_public_state();
+ifo_test( isset( $state['state'], $state['done'], $state['total'], $state['message'] ), 'Book update reports its progress' );
 update_option( 'ifo_options', $original );
 WP_CLI::success( 'IFO regression checks passed.' );

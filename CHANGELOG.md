@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.16.0 — 2026-12-10
+
+### Changed
+- Books are published as soon as the theme is activated or updated, or its book files change (a deploy, or files uploaded to `wp-content/uploads/ifo-books/`). The hourly check is gone and its schedule is removed. The update works through the books one at a time in the background; if the host blocks background requests, the indicator's own status requests carry it on.
+- The “Import automatically” switch is gone: importing always follows activation, updates and file changes. The 1.15.10 one-time publish is folded into this.
+
+### Added
+- Progress indicator while books are updated: a notice with a progress bar and the book being imported on every admin screen, and an “Updating books 3/8” item in the admin bar (front end too). When it finishes, the notice reports the new book pages and chapters published, until dismissed. Coloured from the active scheme; `js/book-update.js`, `css/book-update.css`.
+
 ## 1.15.10 — 2026-12-10
 
 ### Fixed

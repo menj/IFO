@@ -1,0 +1,117 @@
+/**
+ * Book update indicator: admin notice and admin bar item.
+ * Colours come from the active scheme (inline custom properties, inc/book-update.php).
+ */
+
+.ifo-bu {
+	--ifo-bu-navy: #151d46;
+	--ifo-bu-royal: #252f61;
+	--ifo-bu-gold: #c5974b;
+	--ifo-bu-cream: #fdf5e0;
+	--ifo-bu-line: #e4e2e8;
+	background: #fff;
+	border: 1px solid var(--ifo-bu-line);
+	border-left: 4px solid var(--ifo-bu-gold);
+	border-radius: 6px;
+	padding: 12px 16px 10px;
+}
+
+.ifo-bu__row {
+	align-items: center;
+	display: flex;
+	gap: 12px;
+}
+
+.ifo-bu__text {
+	color: var(--ifo-bu-navy);
+	margin: 0;
+	padding: 0;
+}
+
+.ifo-bu__title {
+	color: var(--ifo-bu-royal);
+	margin-right: 4px;
+}
+
+.ifo-bu__bar {
+	background: var(--ifo-bu-cream);
+	border-radius: 999px;
+	height: 6px;
+	margin: 10px 0 4px;
+	overflow: hidden;
+}
+
+.ifo-bu__bar span {
+	background: var(--ifo-bu-gold);
+	border-radius: inherit;
+	display: block;
+	height: 100%;
+	transition: width 0.4s ease;
+}
+
+.ifo-bu__current {
+	color: #646a80;
+	font-size: 12px;
+	margin: 0;
+	min-height: 1em;
+	padding: 0;
+}
+
+.ifo-bu.is-done .ifo-bu__bar {
+	display: none;
+}
+
+.ifo-bu__spinner {
+	border: 2px solid var(--ifo-bu-line);
+	border-radius: 50%;
+	border-top-color: var(--ifo-bu-gold);
+	display: inline-block;
+	flex: none;
+	height: 16px;
+	vertical-align: middle;
+	width: 16px;
+}
+
+.is-running .ifo-bu__spinner {
+	animation: ifo-bu-spin 0.8s linear infinite;
+}
+
+.is-done .ifo-bu__spinner {
+	background: var(--ifo-bu-gold);
+	border-color: var(--ifo-bu-gold);
+}
+
+/* Admin bar item. */
+#wpadminbar #wp-admin-bar-ifo-book-update > .ab-item {
+	align-items: center;
+	display: flex;
+	gap: 6px;
+}
+
+#wpadminbar #wp-admin-bar-ifo-book-update .ifo-bu__spinner {
+	border-color: rgba(255, 255, 255, 0.25);
+	border-top-color: var(--ifo-bu-gold);
+	height: 12px;
+	width: 12px;
+}
+
+#wpadminbar #wp-admin-bar-ifo-book-update.is-done .ifo-bu__spinner {
+	background: var(--ifo-bu-gold);
+	border-color: var(--ifo-bu-gold);
+}
+
+@keyframes ifo-bu-spin {
+	to {
+		transform: rotate(360deg);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.is-running .ifo-bu__spinner {
+		animation-duration: 2.4s;
+	}
+
+	.ifo-bu__bar span {
+		transition: none;
+	}
+}

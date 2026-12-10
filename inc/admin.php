@@ -593,7 +593,6 @@ function ifo_render_book_files_panel() {
 		</table>
 		<?php
 	endforeach;
-	ifo_toggle( 'book_files_auto', __( 'Import automatically', 'ifo' ), __( 'Checks the book folders every hour and on admin visits, and imports new or changed files in the background, including after a theme update. A book whose page is missing gets it from the site content first. Chapters edited on the site are never replaced.', 'ifo' ) );
 	ifo_row_open( __( 'Import book files', 'ifo' ), '', __( 'Creates chapters whose file is new and updates those whose file changed. Unchanged files are skipped. Chapters edited on the site are left alone unless you tick the box.', 'ifo' ) );
 	?>
 	<label class="ifo-check"><input type="checkbox" name="ifo_book_files_force" value="1" form="ifo-book-files-form" /> <?php esc_html_e( 'Also replace chapters edited on the site', 'ifo' ); ?></label>

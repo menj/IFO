@@ -600,9 +600,8 @@ add_action(
 		if ( ifo_flag( 'seed_on_activate' ) && current_user_can( 'edit_theme_options' ) ) {
 			ifo_seed_remove_starter_content();
 			$report = ifo_seed_import();
-			// Chapter text from book files (see inc/book-files.php).
-			$files               = ifo_book_files_import();
-			$report['chapters']  = $files['created'];
+			// Chapter text from book files follows in the background, with a
+			// progress indicator (see inc/book-update.php).
 			set_transient( 'ifo_seed_notice', $report, 10 * MINUTE_IN_SECONDS );
 		}
 		flush_rewrite_rules( false );
