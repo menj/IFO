@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.20.0 — 2026-12-10
 
 ### Added
 - Rank Math SEO for every article, book and chapter: a focus keyword (from `content/seo.json`, each checked to occur in its text), an SEO title that opens with the keyword, and a meta description taken from the sentence that holds it. Written into Rank Math's fields on the first dashboard visit after each theme update; anything edited by hand in Rank Math is kept (`inc/seo.php`). Keywords are chosen to occur in the page's address as well as its text where possible; a post's own featured image gets the keyword in its alt text.
@@ -10,13 +10,14 @@
 - `IFO_VERSION` in `functions.php` still read 1.18.0.
 
 ### Changed
+- The front page groups Al Faruqi's works into Theses, Books and Arabic studies; only theses carry a label.
 - Categories reorganised: Articles, Reviews, In the Press, Obituaries and a new Site News (the site announcements move there). Articles is the default category and Uncategorized is removed. Every tag is lower case, set in small capitals on the site, and the articles and reviews carry topic tags (`inc/taxonomy.php`, runs once on the first dashboard visit).
 - Posts → Reorder redesigned: category tabs with counts, a numbered list, arrow buttons and Alt+↑/↓ as well as dragging, and a save bar that shows unsaved changes.
 - The number of chapters is no longer shown on the front page, the Books and Theses shelves or a book's details.
 - The two Arabic studies no longer carry Kamil al-Sharif's foreword: it is removed from *Contemporary Sects in Judaism* and *Particularism in Hebrew Scripture* (files, contents and synopsis). The book update moves a chapter dropped from `book.json` to the trash, if it was published from a file.
 
 ### Content
-- *Particularism in Hebrew Scripture* (Arabic): sections 1 to 6, proofread against the scan, with their English translations.
+- *Particularism in Hebrew Scripture* (Arabic): sections 1 to 7, proofread against the scan, with their English translations.
 
 ## 1.19.0 — 2026-12-10
 
