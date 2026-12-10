@@ -70,7 +70,7 @@
    "slug": "islam-and-the-problem-of-israel",
    "title": "Islam and the Problem of Israel",
    "year": "1980",
-   "publisher": "Islamic Council of Europe, London",
+   "publisher": "London: The Islamic Council of Europe",
    "featured": "islam-and-the-problem-of-israel.webp",
    "file": "content/islam-and-the-problem-of-israel/contents.html",
    "excerpt": "Isma'il al-Faruqi's study of Zionism and the Palestine question, from Jewish history in the Christian West to Zionism as religion and as politics, and the Islamic answer to it, in full.",
@@ -128,13 +128,14 @@
      "date": "2024-05-28 12:00:00",
      "featured": "zionism-as-politics.webp"
     }
-   ]
+   ],
+   "isbn": "983954134X"
   },
   {
    "slug": "toward-islamic-english",
    "title": "Toward Islamic English",
-   "year": "1982",
-   "publisher": "International Institute of Islamic Thought",
+   "year": "1986",
+   "publisher": "Herndon, VA: IIIT",
    "excerpt": "Isma'il al-Faruqi's case for an Islamic English: carrying the names and meanings of Islam into English without the distortions of careless transliteration and translation.",
    "chapters": [
     {
@@ -154,13 +155,13 @@
   {
    "slug": "christian-ethics",
    "title": "Christian Ethics",
-   "subtitle": "A Historical and Systematic Analysis of Its Dominant Ideas",
-   "year": "1967",
-   "publisher": "McGill University Press, Montreal; Djambatan, Amsterdam",
+   "subtitle": "A Systematic and Historical Analysis of Its Dominant Ideas",
+   "year": "1968",
+   "publisher": "Montreal and Amsterdam: McGill University Press and Djambatan",
    "pdf": "/wp-content/pdf/books/christian-ethics-historical-and-systematic-analysis-of-its-dominant-ideas.pdf",
    "featured": "christian-ethics-cover.webp",
    "file": "content/christian-ethics/contents.html",
-   "excerpt": "Isma'il al-Faruqi's 1967 study of the dominant ideas of Christian ethics: the Jewish background, the ethic of Jesus and its Christian transvaluation, in full.",
+   "excerpt": "Isma'il al-Faruqi's 1968 study of the dominant ideas of Christian ethics: the Jewish background, the ethic of Jesus and its Christian transvaluation, in full.",
    "chapters": []
   },
   {
@@ -168,7 +169,7 @@
    "title": "Al Tawhid",
    "subtitle": "Its Implications for Thought and Life",
    "year": "1982",
-   "publisher": "International Institute of Islamic Thought",
+   "publisher": "Kuala Lumpur: IIIT",
    "pdf": "/wp-content/pdf/books/al-tawhid-its-implications-for-thought-and-life.pdf",
    "featured": "al-tawhid-its-implications-for-thought-and-life.webp",
    "file": "content/al-tawhid/contents.html",
@@ -178,9 +179,9 @@
   {
    "slug": "on-arabism",
    "title": "On Arabism: ‘Urubah and Religion",
-   "subtitle": "A Study of the Fundamental Ideas of Arabism and of Islam as Its Highest Moment of Consciousness",
+   "subtitle": "An Analysis of the Dominant Ideas of Arabism and of Islam as Its Highest Moment of Consciousness",
    "year": "1962",
-   "publisher": "Djambatan, Amsterdam",
+   "publisher": "Amsterdam: Djambatan (On Arabism, Vol. 1)",
    "pdf": "/wp-content/pdf/books/on-arabism-urubah-and-religion.pdf",
    "featured": "on-arabism-urubah-and-religion.webp",
    "file": "content/on-arabism/contents.html",
@@ -216,18 +217,18 @@
    "slug": "the-hijrah",
    "title": "The Hijrah",
    "subtitle": "The Necessity of Its Iqāmat or Vergegenwärtigung",
-   "year": "1985",
-   "publisher": "National Hijra Council, Islamabad",
+   "year": "1981",
+   "publisher": "Kuala Lumpur: ABIM",
    "featured": "the-hijrah.webp",
    "file": "content/the-hijrah/contents.html",
-   "excerpt": "Isma'il Al Faruqi's 1985 essay on the Hijrah as a call to re-enact the Prophet's founding of the Islamic state: da‘wah to Muslims and to non-Muslims, the Muslim emigrant in the West, and the Hijrah as the first world order under law, in full.",
+   "excerpt": "Isma'il Al Faruqi's 1981 essay on the Hijrah as a call to re-enact the Prophet's founding of the Islamic state: da‘wah to Muslims and to non-Muslims, the Muslim emigrant in the West, and the Hijrah as the first world order under law, in full.",
    "chapters": []
   },
   {
    "slug": "divine-transcendence-and-its-expression",
    "title": "Divine Transcendence and Its Expression",
    "year": "1983",
-   "publisher": "Muslim Youth Movement of Malaysia (ABIM), Kuala Lumpur",
+   "publisher": "Kuala Lumpur: ABIM",
    "featured": "divine-transcendence-and-its-expression.webp",
    "file": "content/divine-transcendence-and-its-expression/contents.html",
    "excerpt": "Isma'il Al Faruqi's 1983 study of divine transcendence in the religions of the Near East, from Egypt and Mesopotamia to the Hebrews and the Christians, and of its expression in Islām: in theology, in the arabesque and in the literary sublime of the Qur'ān, in full.",
@@ -237,8 +238,8 @@
    "slug": "particularism-in-hebrew-scripture",
    "title": "An Analytical Study of the Growth of Particularism in Hebrew Scripture",
    "subtitle": "أصول الصهيونية فى الدين اليهودى",
-   "year": "1988",
-   "publisher": "Maktabat Wahbah, Cairo (2nd ed., 1408 AH)",
+   "year": "1964",
+   "publisher": "Cairo: Institute of Higher Arabic Studies",
    "pdf": "theme:content/books/particularism-in-hebrew-scripture/usul-al-sahyuniyyah-fi-al-din-al-yahudi.pdf",
    "featured": "particularism-in-hebrew-scripture.webp",
    "file": "content/particularism-in-hebrew-scripture/contents.html",
@@ -250,8 +251,8 @@
    "slug": "contemporary-sects-in-judaism",
    "title": "Contemporary Sects in Judaism",
    "subtitle": "الملل المعاصرة فى الدين اليهودى",
-   "year": "1988",
-   "publisher": "Maktabat Wahbah, Cairo (2nd ed., 1408 AH)",
+   "year": "1968",
+   "publisher": "Cairo: Institute of Higher Arabic Studies",
    "pdf": "theme:content/books/contemporary-sects-in-judaism/al-milal-al-muasirah-fi-al-din-al-yahudi.pdf",
    "featured": "contemporary-sects-in-judaism.webp",
    "file": "content/contemporary-sects-in-judaism/contents.html",
@@ -275,7 +276,7 @@
    "slug": "foreword-to-christian-ethics",
    "title": "Foreword to Christian Ethics",
    "date": "2026-12-08 12:00:00",
-   "excerpt": "Stanley Brice Frost's foreword to Al Faruqi's Christian Ethics (1967): how a Palestinian scholar came to McGill's Faculty of Divinity, and how Christian readers should approach a Muslim's critique of their ethics.",
+   "excerpt": "Stanley Brice Frost's foreword to Al Faruqi's Christian Ethics (1968): how a Palestinian scholar came to McGill's Faculty of Divinity, and how Christian readers should approach a Muslim's critique of their ethics.",
    "categories": [
     "articles"
    ],
@@ -290,7 +291,7 @@
    "slug": "preface-to-christian-ethics",
    "title": "Preface to Christian Ethics",
    "date": "2026-12-08 12:00:00",
-   "excerpt": "Hendrik Kraemer's preface to Al Faruqi's Christian Ethics (1967), written shortly before his death: why he recommended the book's publication, and what Christian readers should take from a Muslim's critique.",
+   "excerpt": "Hendrik Kraemer's preface to Al Faruqi's Christian Ethics (1968), written shortly before his death: why he recommended the book's publication, and what Christian readers should take from a Muslim's critique.",
    "categories": [
     "articles"
    ],
