@@ -1,125 +1,155 @@
-Aiken, H. D. — “Evaluation and Obligation: Two Functions of Judgments in the Language of Conduct”, *The Journal of Philosophy*, 1950.
+Aiken, H. D. “Evaluation and Obligation: Two Functions of Judgments in the Language of Conduct.” *The Journal of Philosophy* (1950).
 
-Al Ghazali — *Destruction of the Philosophers.*
+Al Ghazali. *Destruction of the Philosophers*.
 
-Aquinas, St. Thomas — *De Veritate*, Tr. by the Fathers of the English Dominican Province.  
-*Summa Contra Gentiles*, Tr. by the Fathers of the English Dominican Province.  
-*Summa Theologica*, Tr. by the Fathers of the English Dominican Province, Q. 5-6, Part I.
+Aquinas, St. Thomas. *De Veritate*. Translated by the Fathers of the English Dominican Province.
 
-Aristotle — *Nicomachean Ethics.*
+———. *Summa Contra Gentiles*. Translated by the Fathers of the English Dominican Province.
 
-Averroes — *Destruction of the Destruction.*
+———. *Summa Theologica*. Translated by the Fathers of the English Dominican Province, Q. 5–6, Part I.
 
-Avicenna — *An-Najat.*  
-*Ash-Shifa’.*
+Aristotle. *Nicomachean Ethics*.
 
-Blake, R. — “The Reinternment of Hedonism”, *International Journal of Ethics*, Vol. 39, 1928-29.  
-“Why Not Hedonism?”, *International Journal of Ethics*, Vol. 37, 1926-27.
+Averroes. *Destruction of the Destruction*.
 
-Brown, G. M. — “C. I. Lewis’ Esthetics”, *The Journal of Philosophy*, 1950.
+Avicenna. *An-Najat*.
 
-Coffey — *Ontology.*
+———. *Ash-Shifa’*.
 
-Dewey, John — *The Quest of Certainty*, Chapter X.
+Blake, R. “The Reinterment of Hedonism.” *International Journal of Ethics* 39 (1928–29).
 
-Everett, Walter G. — *Moral Values*, Chapters II, IV.
+———. “Why Not Hedonism?” *International Journal of Ethics* 37 (1926–27).
 
-Ewing, A. C. — *The Definition of Good.*
+Brown, G. M. “C. I. Lewis’ Esthetics.” *The Journal of Philosophy* (1950).
 
-Farber, Marvin — *The Foundations of Phenomenology*, Chapters IX, XII.
+Coffey. *Ontology*.
 
-Farrell, Walter — *A Companion to the Summa*, Chapters 4-5.
+Dewey, John. *The Quest of Certainty*. Chapter X.
 
-Frankena, W. K. — “The Naturalistic Fallacy”, *Mind*, 1939.
+Everett, Walter G. *Moral Values*. Chapters II, IV.
 
-Garrigou-Lagrange — *The One God, Commentary on the Summa.*
+Ewing, A. C. *The Definition of Good*.
 
-Gilby, Thomas — *Barbara Celarent: A Description of Scholastic Dialectic*, Chapter X.
+Farber, Marvin. *The Foundations of Phenomenology*. Chapters IX, XII.
 
-Gilson, Etienne — *Being and Some Philosophers.*  
-*Le Thomisme*, 3ᵉ Partie.  
-*St. Thomas d’Aquin*, Chapters I, III.
+Farrell, Walter. *A Companion to the Summa*. Chapters 4–5.
 
-Hartmann, Nicolai — *Ethics*, Coit tr.  
-*Les Principes d’une Métaphysique de la Connaissance.*
+Frankena, W. K. “The Naturalistic Fallacy.” *Mind* (1939).
 
-Jaeger, W. — *Paideia.*
+Garrigou-Lagrange. *The One God, Commentary on the Summa*.
 
-Kant, I. — *Critique of Aesthetic Judgement*, Meredith tr.  
-*Critique of Practical Reason*, Beck tr.  
-*Critique of Pure Reason*, Müller tr.  
-*Critique of Teleological Judgement*, Meredith tr.  
-*Foundations of the Metaphysics of Morals*, Beck tr.
+Gilby, Thomas. *Barbara Celarent: A Description of Scholastic Dialectic*. Chapter X.
 
-Laird, John — *The Idea of Value*, Introduction, Chapters IV, VII, X.
+Gilson, Etienne. *Being and Some Philosophers*.
 
-Lepley, Ray — *Value, A Co-operative Enquiry.*  
-*Verifiability of Value*, Chapters I, II, VII.
+———. *Le Thomisme*. 3ᵉ Partie.
 
-Lewis, C. I. — *Analysis of Knowledge and Valuation.*
+———. *St. Thomas d’Aquin*. Chapters I, III.
 
-Maritain, J. — *Existence and the Existent.*
+Hallowell, J. H. “The Meaning of Majority Rule.” *Commonweal* (May 23, 1952).
 
-Meckler, L. — “The Value Theory of C. I. Lewis”, *The Journal of Philosophy*, 1950.
+Hartmann, Nicolai. *Ethics*. Translated by Coit.
 
-Mill, J. S. — *Utilitarianism.*
+———. *Les Principes d’une Métaphysique de la Connaissance*.
 
-Moore, G. E. — *Ethics.*  
-*Philosophical Studies.*  
-*Principia Ethica.*
+Jaeger, W. *Paideia*.
 
-Nietzsche, F. W. — *Works*, Levy ed., *Antichrist.*  
-*Beyond Good and Evil.*  
-*Genealogy of Morals.*  
-*The Joyful Wisdom.*  
-*The Will to Power.*  
-*Thus Spake Zarathustra.*
+Kant, I. *Critique of Aesthetic Judgement*. Translated by Meredith.
 
-Parker — *Human Values*, Chapters II, X.
+———. *Critique of Practical Reason*. Translated by Beck.
 
-Perry, R. B. — *General Theory of Value.*
+———. *Critique of Pure Reason*. Translated by Müller.
 
-Plato — *Dialogues*: *Gorgias.*  
-*Lysis.*  
-*Meno.*  
-*Phaedo.*  
-*Philebus.*  
-*Republic.*
+———. *Critique of Teleological Judgement*. Translated by Meredith.
 
-Rashdall, Hastings — *The Theory of Good and Evil*, Chapter IV.
+———. *Foundations of the Metaphysics of Morals*. Translated by Beck.
 
-Renard, Henri — *The Philosophy of Being*, Sections II, III, IV.
+Laird, John. *The Idea of Value*. Introduction, Chapters IV, VII, X.
 
-Ross, W. D. — *The Right and the Good.*
+Lepley, Ray. *Value, A Co-operative Enquiry*.
 
-Savery — “A Defense of Hedonism”, *International Journal of Ethics*, Vol. 45, 1934-35.
+———. *Verifiability of Value*. Chapters I, II, VII.
 
-Scheler, Max — *Der Formalismus in der Ethik und die Materiale Wertethik.*  
-*L’Anthropologie à Travers L’Oeuvre de Max Scheler.*  
-*Le Saint, Le Génie, Le Héros.*  
-*Philippe Müller: De La Psychologie à L’Homme du Ressentiment.*
+Lewis, C. I. *Analysis of Knowledge and Valuation*.
 
-Schillp (Editor) — *The Philosophy of G. E. Moore*, Articles by Frankena, Broad, Paton, Edel and Moore.
+Maritain, J. *Existence and the Existent*.
 
-Schopenhauer, Arthur — *Works*: *Essays.*  
-*The Basis of Morality.*  
-*The World as Will and Idea.*
+Meckler, L. “The Value Theory of C. I. Lewis.” *The Journal of Philosophy* (1950).
 
-Sharp, Frank C. — *Ethics*, Chapters XIX, XX, XXI.
+Mill, J. S. *Utilitarianism*.
 
-Urban, Wilbur M. — *Valuation: Its Nature and Laws*, Chapters II, XIV.
+Moore, G. E. *Ethics*.
 
-Veatch, H. B. — *Intentional Logic.*
+———. *Philosophical Studies*.
 
-Welch, E. P. — *The Philosophy of Edmund Husserl.*
+———. *Principia Ethica*.
 
-White, M. G. — “Value and Obligation in Dewey and Lewis”, *Philosophical Review*, 1949.
+Nietzsche, F. W. *Works*. Edited by Levy, *Antichrist*.
 
-Whitehead, A. N. — *Process and Reality.*
+———. *Beyond Good and Evil*.
 
-Wild, John — *Introduction to Realistic Philosophy*, Chapters II, III, VIII, IX, XII.  
-“The Resurrection of Hedonism”, *International Journal of Ethics*, Vol. 38, 1927-28.
+———. *Genealogy of Morals*.
 
-Hallowell, J. H. — “The Meaning of Majority Rule”, *Commonweal*, May 23, 1952.
+———. *The Joyful Wisdom*.
 
-Simon, Yves — *Philosophy of Democratic Government.*
+———. *The Will to Power*.
+
+———. *Thus Spake Zarathustra*.
+
+Parker. *Human Values*. Chapters II, X.
+
+Perry, R. B. *General Theory of Value*.
+
+Plato. *Dialogues*: *Gorgias*.
+
+———. *Lysis*.
+
+———. *Meno*.
+
+———. *Phaedo*.
+
+———. *Philebus*.
+
+———. *Republic*.
+
+Rashdall, Hastings. *The Theory of Good and Evil*. Chapter IV.
+
+Renard, Henri. *The Philosophy of Being*. Sections II, III, IV.
+
+Ross, W. D. *The Right and the Good*.
+
+Savery. “A Defense of Hedonism.” *International Journal of Ethics* 45 (1934–35).
+
+Scheler, Max. *Der Formalismus in der Ethik und die Materiale Wertethik*.
+
+———. *L’Anthropologie à Travers L’Oeuvre de Max Scheler*.
+
+———. *Le Saint, Le Génie, Le Héros*.
+
+———. *Philippe Müller: De La Psychologie à L’Homme du Ressentiment*.
+
+Schilpp, ed. *The Philosophy of G. E. Moore*. Articles by Frankena, Broad, Paton, Edel and Moore.
+
+Schopenhauer, Arthur. *Works*: *Essays*.
+
+———. *The Basis of Morality*.
+
+———. *The World as Will and Idea*.
+
+Sharp, Frank C. *Ethics*. Chapters XIX, XX, XXI.
+
+Simon, Yves. *Philosophy of Democratic Government*.
+
+Urban, Wilbur M. *Valuation: Its Nature and Laws*. Chapters II, XIV.
+
+Veatch, H. B. *Intentional Logic*.
+
+Welch, E. P. *The Philosophy of Edmund Husserl*.
+
+White, M. G. “Value and Obligation in Dewey and Lewis.” *Philosophical Review* (1949).
+
+Whitehead, A. N. *Process and Reality*.
+
+Wild, John. *Introduction to Realistic Philosophy*. Chapters II, III, VIII, IX, XII.
+
+———. “The Resurrection of Hedonism.” *International Journal of Ethics* 38 (1927–28).
