@@ -355,6 +355,10 @@ function ifo_schema_item_list( $page_id ) {
 				'orderby'     => array( 'menu_order' => 'ASC', 'title' => 'ASC' ),
 			)
 		);
+		if ( function_exists( 'ifo_is_thesis_shelf' ) ) {
+			$theses = ifo_is_thesis_shelf();
+			$listed = array_values( array_filter( $listed, static fn( $b ) => $theses === ( false !== stripos( ifo_book_kind( $b->ID ), 'thesis' ) ) ) );
+		}
 		$total  = count( $listed );
 		$start  = 0;
 	}

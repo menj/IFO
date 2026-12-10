@@ -522,6 +522,16 @@ function ifo_render_book_shelf() {
 			'orderby'     => array( 'menu_order' => 'ASC', 'title' => 'ASC' ),
 		)
 	);
+	// /thesis/ shows the theses only; /books/ everything else.
+	$theses = function_exists( 'ifo_is_thesis_shelf' ) && ifo_is_thesis_shelf();
+	$books  = array_values(
+		array_filter(
+			$books,
+			static function ( $b ) use ( $theses ) {
+				return $theses === ( false !== stripos( ifo_book_kind( $b->ID ), 'thesis' ) );
+			}
+		)
+	);
 	if ( ! $books ) {
 		return '<p ' . ifo_wrap( 'ifo-shelf is-empty' ) . '>' . esc_html__( 'No books yet.', 'ifo' ) . '</p>';
 	}
