@@ -45,28 +45,6 @@ add_action(
 	20
 );
 
-add_action(
-	'template_redirect',
-	static function () {
-		$base = ifo_search_base();
-		if ( '' === $base || ! is_search() || is_feed() || is_paged() ) {
-			return;
-		}
-		// phpcs:ignore WordPress.Security.NonceVerification
-		if ( ! isset( $_GET['s'] ) || ! is_string( $_GET['s'] ) ) {
-			return;
-		}
-		$term = trim( sanitize_text_field( wp_unslash( $_GET['s'] ) ) ); // phpcs:ignore WordPress.Security.NonceVerification
-		if ( '' === $term ) {
-			return;
-		}
-		$extra = array_diff_key( wp_unslash( $_GET ), array( 's' => 1 ) ); // phpcs:ignore WordPress.Security.NonceVerification,WordPress.Security.ValidatedSanitizedInput
-		$url   = add_query_arg( array_map( 'sanitize_text_field', array_filter( $extra, 'is_string' ) ), home_url( '/' . $base . '/' . rawurlencode( $term ) . '/' ) );
-		wp_safe_redirect( $url, 301 );
-		exit;
-	}
-);
-
 // Structured data: tell search engines the pretty address.
 add_filter(
 	'ifo_search_url_template',

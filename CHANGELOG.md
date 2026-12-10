@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+### Removed
+- All redirects made by the theme: Journal/News → In The Press, `/category/…` → stripped base, a category's bare address, the old-slug guesser, `?s=` → pretty search address, and the two in the `.htaccess` snippet. Redirects are made in Rank Math; the list to set up is in `errors/rank-math-redirects.md`. `?author=N` now gets a 404 instead of a redirect. The “Redirect Journal and News to In The Press” option is gone.
+
 ### Changed
 - Book pages: a Language row on every book (English where none is set); a thesis's page is headed “Thesis” and its breadcrumb leads to Theses.
 - Theses: the Master's and Ph.D. theses now live at `/thesis/` (shelf) and `/thesis/<slug>/`, with a Theses link in the header and footer menus; they are left off the `/books/` shelf (`inc/theses.php`).
