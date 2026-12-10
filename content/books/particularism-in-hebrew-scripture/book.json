@@ -1,0 +1,70 @@
+{
+ "book": "particularism-in-hebrew-scripture",
+ "title": "An Analytical Study of the Growth of Particularism in Hebrew Scripture",
+ "_note": "Isma'il Raji al-Faruqi, أصول الصهيونية فى الدين اليهودى (Usul al-Sahyuniyyah fi al-Din al-Yahudi), 2nd ed. (Cairo: Maktabat Wahbah, 1408 A.H./1988 A.C.), from a scan of the Arabic edition. The English translation is in preparation: no chapter files yet, so each entry links to its page in the Arabic PDF. Titles are the Arabic headings as printed in the book's contents (p. 99); pdf_page is the printed page + 1. Add a chapter's English text as NN-<slug>.md when it is ready and update its title.",
+ "chapters": [
+  {
+   "slug": "introduction",
+   "title": "المقدمة",
+   "label": "",
+   "pdf_page": 4
+  },
+  {
+   "part": "الصهيونية والدين اليهودى .. دراسة تحليلية لنشأة الانفرادية فى التوراة"
+  },
+  {
+   "slug": "section-1",
+   "title": "ماهى الصهيونية ، وما هو الدين اليهودى ؟",
+   "label": "1",
+   "pdf_page": 8
+  },
+  {
+   "slug": "section-2",
+   "title": "أين الصهيونية فى أوائل العصر البطريكى ؟",
+   "label": "2",
+   "pdf_page": 16
+  },
+  {
+   "slug": "section-3",
+   "title": "أين الصهيونية فى العصر البطريكى ؟",
+   "label": "3",
+   "pdf_page": 20
+  },
+  {
+   "slug": "section-4",
+   "title": "هل من نزعة مغايرة للصهيونية فى العصر البطريكى ؟",
+   "label": "4",
+   "pdf_page": 31
+  },
+  {
+   "slug": "section-5",
+   "title": "ما هى حقائق عصر الخروج ، وكيف تمثلتها الصهيونية ؟",
+   "label": "5",
+   "pdf_page": 36
+  },
+  {
+   "slug": "section-6",
+   "title": "كيف نشأت المملكة الداوودية ، وما أثرها على الدين اليهودى ؟",
+   "label": "6",
+   "pdf_page": 45
+  },
+  {
+   "slug": "section-7",
+   "title": "كيف تطور الدين اليهودى فى عصر ما قبل المنفى ؟",
+   "label": "7",
+   "pdf_page": 56
+  },
+  {
+   "slug": "section-8",
+   "title": "ما هى الحصيلة الدينية لعصر المنفى ( ٥٨٧ – ٥٣٨ ق.م ) ؟",
+   "label": "8",
+   "pdf_page": 70
+  },
+  {
+   "slug": "section-9",
+   "title": "كيف تطور الدين اليهودى بعد العودة ؟",
+   "label": "9",
+   "pdf_page": 78
+  }
+ ]
+}

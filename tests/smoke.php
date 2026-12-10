@@ -46,5 +46,11 @@ wp_delete_post( $root, true );
 ifo_test( function_exists( 'ifo_book_update_start' ) && ! wp_next_scheduled( 'ifo_book_files_auto' ), 'Book update loads, with no hourly import' );
 $state = ifo_book_update_public_state();
 ifo_test( isset( $state['state'], $state['done'], $state['total'], $state['message'] ), 'Book update reports its progress' );
+ifo_test( get_theme_file_uri( 'content/books/x/y.pdf' ) === ifo_link( 'theme:content/books/x/y.pdf' ), 'theme: links point into the theme' );
+$manifests = ifo_book_manifests();
+ifo_test( isset( $manifests['particularism-in-hebrew-scripture'], $manifests['contemporary-sects-in-judaism'] ), 'The Arabic editions have book manifests' );
+foreach ( array( 'particularism-in-hebrew-scripture/usul-al-sahyuniyyah-fi-al-din-al-yahudi.pdf', 'contemporary-sects-in-judaism/al-milal-al-muasirah-fi-al-din-al-yahudi.pdf' ) as $f ) {
+	ifo_test( file_exists( get_theme_file_path( 'content/books/' . $f ) ), 'Bundled PDF exists: ' . $f );
+}
 update_option( 'ifo_options', $original );
 WP_CLI::success( 'IFO regression checks passed.' );

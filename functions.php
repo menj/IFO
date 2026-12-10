@@ -7,7 +7,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'IFO_VERSION', '1.16.0' );
+define( 'IFO_VERSION', '1.16.1' );
 define( 'IFO_DIR', get_stylesheet_directory() );
 define( 'IFO_URI', get_stylesheet_directory_uri() );
 

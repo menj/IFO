@@ -221,6 +221,32 @@
    "file": "content/the-hijrah/contents.html",
    "excerpt": "Isma'il Al Faruqi's 1985 essay on the Hijrah as a call to re-enact the Prophet's founding of the Islamic state: da‘wah to Muslims and to non-Muslims, the Muslim emigrant in the West, and the Hijrah as the first world order under law, in full.",
    "chapters": []
+  },
+  {
+   "slug": "particularism-in-hebrew-scripture",
+   "title": "An Analytical Study of the Growth of Particularism in Hebrew Scripture",
+   "subtitle": "أصول الصهيونية فى الدين اليهودى",
+   "year": "1988",
+   "publisher": "Maktabat Wahbah, Cairo (2nd ed., 1408 AH)",
+   "pdf": "theme:content/books/particularism-in-hebrew-scripture/usul-al-sahyuniyyah-fi-al-din-al-yahudi.pdf",
+   "featured": "particularism-in-hebrew-scripture.webp",
+   "file": "content/particularism-in-hebrew-scripture/contents.html",
+   "excerpt": "Isma'il Al Faruqi's analytical study of particularism in Hebrew scripture, from the patriarchal age to the return from exile, published in Arabic as Usul al-Sahyuniyyah fi al-Din al-Yahudi. English translation in preparation.",
+   "chapters": [],
+   "kind": "Arabic edition"
+  },
+  {
+   "slug": "contemporary-sects-in-judaism",
+   "title": "Contemporary Sects in Judaism",
+   "subtitle": "الملل المعاصرة فى الدين اليهودى",
+   "year": "1988",
+   "publisher": "Maktabat Wahbah, Cairo (2nd ed., 1408 AH)",
+   "pdf": "theme:content/books/contemporary-sects-in-judaism/al-milal-al-muasirah-fi-al-din-al-yahudi.pdf",
+   "featured": "contemporary-sects-in-judaism.webp",
+   "file": "content/contemporary-sects-in-judaism/contents.html",
+   "excerpt": "Isma'il Al Faruqi's study of the movements of modern Judaism: Reform, Orthodox and Conservative Judaism and Zionism, published in Arabic as al-Milal al-Mu'asirah fi al-Din al-Yahudi. English translation in preparation.",
+   "chapters": [],
+   "kind": "Arabic edition"
   }
  ],
  "posts_add": [

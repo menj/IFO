@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.16.1 — 2026-12-10
+
+### Added
+- Two books by Isma'il Al Faruqi in their Arabic editions (Maktabat Wahbah, Cairo, 2nd ed., 1988), English translations in preparation: *An Analytical Study of the Growth of Particularism in Hebrew Scripture* (أصول الصهيونية فى الدين اليهودى) and *Contemporary Sects in Judaism* (الملل المعاصرة فى الدين اليهودى). Each has a book page with its cover, an introduction, the PDF of the Arabic text and a contents list under the printed Arabic headings, each entry opening the PDF at its page. They are published by the book update on activation or deploy.
+- `theme:` links: a stored link such as `theme:content/books/<book>/<file>.pdf` points to a file shipped with the theme, wherever the theme is installed. Used for the PDFs of the two Arabic books.
+
+### Changed
+- Contents titles, part headings and book subtitles set their own text direction, so Arabic headings read right to left on English pages.
+
 ## 1.16.0 — 2026-12-10
 
 ### Changed

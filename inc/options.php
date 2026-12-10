@@ -243,11 +243,18 @@ function ifo_sanitize_link( $url ) {
 /**
  * Resolve a stored link for output (relative paths become absolute).
  *
+ * "theme:path/to/file.pdf" names a file shipped with the theme, such as a
+ * book's PDF under content/books/, whatever folder the theme is installed in.
+ *
  * @param string $url Stored value.
  * @return string
  */
 function ifo_link( $url ) {
 	$url = (string) $url;
+	if ( 0 === strpos( $url, 'theme:' ) ) {
+		$path = ltrim( str_replace( '..', '', substr( $url, 6 ) ), '/' );
+		return '' !== $path ? get_theme_file_uri( $path ) : '';
+	}
 	if ( '' !== $url && '/' === $url[0] && ( ! isset( $url[1] ) || '/' !== $url[1] ) ) {
 		return home_url( $url );
 	}

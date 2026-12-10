@@ -3,7 +3,7 @@ Contributors: menj
 Requires at least: 6.7
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.16.0
+Stable tag: 1.16.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -78,7 +78,7 @@ Each book folder needs a book.json listing its parts and chapters in order:
   { "slug": "the-jewish-background-jewish-ethic", "title": "The Jewish Background: Jewish Ethic", "label": "Chapter I", "pdf_page": 63 },
   …
 ] }
-"part" entries start a part heading in the contents ("" ends it). "pdf_page" is the page of the book's PDF where the chapter starts. "file" is optional.
+"part" entries start a part heading in the contents ("" ends it). "pdf_page" is the page of the book's PDF where the chapter starts. "file" is optional. A chapter with no file yet is listed in the contents and links to its page in the PDF; it is published as soon as its file appears. A book's PDF can ship with the theme: set its "PDF of the book" to theme:content/books/<book>/<file>.pdf.
 
 File names: NN-<slug>.md, .txt or .html, where NN is the chapter's position in book.json counting chapters only (01, 02, 03 …), e.g. 02-introduction.md, 03-the-jewish-background-jewish-ethic.md. A "file" entry in book.json overrides the name.
 

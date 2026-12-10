@@ -25,7 +25,7 @@ function ifo_book_fields() {
 		'ifo_book_publisher' => array( 'label' => __( 'Publisher', 'ifo' ), 'help' => __( 'With place, e.g. “Islamic Council of Europe, London”.', 'ifo' ), 'scope' => 'book' ),
 		'ifo_book_isbn'      => array( 'label' => __( 'ISBN', 'ifo' ), 'help' => '', 'scope' => 'book' ),
 		'ifo_book_source'    => array( 'label' => __( 'Source note', 'ifo' ), 'help' => __( 'Edition used and permission, shown under the book details.', 'ifo' ), 'scope' => 'book' ),
-		'ifo_book_pdf'       => array( 'label' => __( 'PDF of the book', 'ifo' ), 'help' => __( 'Full URL or a path on this site, e.g. /wp-content/pdf/books/title.pdf. Adds a “Read the book (PDF)” button.', 'ifo' ), 'scope' => 'book' ),
+		'ifo_book_pdf'       => array( 'label' => __( 'PDF of the book', 'ifo' ), 'help' => __( 'Full URL, a path on this site (e.g. /wp-content/pdf/books/title.pdf) or a file shipped with the theme (e.g. theme:content/books/slug/title.pdf). Adds a “Read the book (PDF)” button.', 'ifo' ), 'scope' => 'book' ),
 	);
 }
 
@@ -335,7 +335,7 @@ function ifo_render_book_header( $attributes, $content, $block ) {
 		. ( $cover ? '<div class="ifo-book-head__cover">' . $cover . '</div>' : '' )
 		. '<div class="ifo-book-head__info"><p class="ifo-book-head__label">' . esc_html__( 'Book', 'ifo' ) . '</p>'
 		. '<h1 class="ifo-book-head__title">' . esc_html( get_the_title( $post ) ) . '</h1>'
-		. ( $subtitle ? '<p class="ifo-book-head__subtitle">' . esc_html( $subtitle ) . '</p>' : '' )
+		. ( $subtitle ? '<p class="ifo-book-head__subtitle"><span dir="auto">' . esc_html( $subtitle ) . '</span></p>' : '' )
 		. '<dl class="ifo-book-head__meta">' . $dl . '</dl>'
 		. ( $source ? '<p class="ifo-book-head__source">' . esc_html( $source ) . '</p>' : '' )
 		. ifo_book_actions( $post->ID, $chapters )
@@ -382,10 +382,10 @@ function ifo_render_book_toc( $attributes, $content, $block ) {
 		foreach ( $manifest as $e ) {
 			if ( $e['part'] && $e['part'] !== $part ) {
 				$part   = $e['part'];
-				$items .= '<li class="ifo-toc__part">' . esc_html( $part ) . '</li>';
+				$items .= '<li class="ifo-toc__part" dir="auto">' . esc_html( $part ) . '</li>';
 			}
 			$inner = ( $e['label'] ? '<span class="ifo-toc__label">' . esc_html( $e['label'] ) . '</span>' : '<span class="ifo-toc__label"></span>' )
-				. '<span class="ifo-toc__title">' . esc_html( $e['title'] )
+				. '<span class="ifo-toc__title"><span dir="auto">' . esc_html( $e['title'] ) . '</span>'
 				/* translators: %d: PDF page */
 				. ( $e['pdf'] ? ' <span class="ifo-toc__pdf">' . esc_html( sprintf( __( 'PDF, p. %d', 'ifo' ), $e['pdf'] ) ) . '</span>' : '' ) . '</span>';
 			$items .= '<li' . ( $e['pdf'] ? ' class="is-pdf"' : '' ) . '>' . ( $e['url'] ? '<a href="' . esc_url( $e['url'] ) . '"' . ( $e['pdf'] ? ' target="_blank" rel="noopener"' : '' ) . '>' . $inner . '</a>' : '<span class="ifo-toc__nolink">' . $inner . '</span>' ) . '</li>';
