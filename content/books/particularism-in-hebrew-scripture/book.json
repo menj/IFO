@@ -7,58 +7,67 @@
    "part": "الصهيونية والدين اليهودى .. دراسة تحليلية لنشأة الانفرادية فى التوراة"
   },
   {
-   "slug": "section-1",
+   "slug": "الصهيونية",
    "title": "ماهى الصهيونية ، وما هو الدين اليهودى ؟",
    "label": "1",
-   "pdf_page": 8
+   "pdf_page": 8,
+   "file": "01-section-1"
   },
   {
-   "slug": "section-2",
+   "slug": "أوائل-العصر-البطريكى",
    "title": "أين الصهيونية فى أوائل العصر البطريكى ؟",
    "label": "2",
-   "pdf_page": 16
+   "pdf_page": 16,
+   "file": "02-section-2"
   },
   {
-   "slug": "section-3",
+   "slug": "العصر-البطريكى",
    "title": "أين الصهيونية فى العصر البطريكى ؟",
    "label": "3",
-   "pdf_page": 20
+   "pdf_page": 20,
+   "file": "03-section-3"
   },
   {
-   "slug": "section-4",
+   "slug": "الحنيفية",
    "title": "هل من نزعة مغايرة للصهيونية فى العصر البطريكى ؟",
    "label": "4",
-   "pdf_page": 31
+   "pdf_page": 31,
+   "file": "04-section-4"
   },
   {
-   "slug": "section-5",
+   "slug": "الخروج",
    "title": "ما هى حقائق عصر الخروج ، وكيف تمثلتها الصهيونية ؟",
    "label": "5",
-   "pdf_page": 36
+   "pdf_page": 36,
+   "file": "05-section-5"
   },
   {
-   "slug": "section-6",
+   "slug": "داوود",
    "title": "كيف نشأت المملكة الداوودية ، وما أثرها على الدين اليهودى ؟",
    "label": "6",
-   "pdf_page": 45
+   "pdf_page": 45,
+   "file": "06-section-6"
   },
   {
-   "slug": "section-7",
+   "slug": "الدين-اليهودى-قبل-المنفى",
    "title": "كيف تطور الدين اليهودى فى عصر ما قبل المنفى ؟",
    "label": "7",
-   "pdf_page": 56
+   "pdf_page": 56,
+   "file": "07-section-7"
   },
   {
-   "slug": "section-8",
+   "slug": "المنفى",
    "title": "ما هى الحصيلة الدينية لعصر المنفى ( ٥٨٧ – ٥٣٨ ق.م ) ؟",
    "label": "8",
-   "pdf_page": 70
+   "pdf_page": 70,
+   "file": "08-section-8"
   },
   {
-   "slug": "section-9",
+   "slug": "الدين-اليهودى-بعد-العودة",
    "title": "كيف تطور الدين اليهودى بعد العودة ؟",
    "label": "9",
-   "pdf_page": 78
+   "pdf_page": 78,
+   "file": "09-section-9"
   }
  ]
 }

@@ -3,7 +3,8 @@
 ## Unreleased
 
 ### Added
-- Rank Math SEO for every article, book and chapter: a focus keyword (from `content/seo.json`, each checked to occur in its text), an SEO title that opens with the keyword, and a meta description taken from the sentence that holds it. Written into Rank Math's fields on the first dashboard visit after each theme update; anything edited by hand in Rank Math is kept (`inc/seo.php`).
+- Rank Math SEO for every article, book and chapter: a focus keyword (from `content/seo.json`, each checked to occur in its text), an SEO title that opens with the keyword, and a meta description taken from the sentence that holds it. Written into Rank Math's fields on the first dashboard visit after each theme update; anything edited by hand in Rank Math is kept (`inc/seo.php`). Keywords are chosen to occur in the page's address as well as its text where possible; a post's own featured image gets the keyword in its alt text.
+- The Arabic chapters of *Particularism in Hebrew Scripture* and *Contemporary Sects in Judaism* have Arabic addresses that carry their keywords (for example `/books/particularism-in-hebrew-scripture/الصهيونية/`); the old `section-N` and `chapter-N` addresses redirect there through Rank Math. The files keep their names (`book.json` gives each a `file`).
 
 ### Fixed
 - `IFO_VERSION` in `functions.php` still read 1.18.0.

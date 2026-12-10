@@ -2,7 +2,7 @@
  "posts": {
   "welcome-to-ismail-faruqi-online": "ismail faruqi online",
   "the-communicator-the-dialogue-at-its-best": "dialogue",
-  "the-scholars-pen-is-mightier-than-the-assasins-blade": "faruqi",
+  "the-scholars-pen-is-mightier-than-the-assasins-blade": "scholar",
   "paying-tribute-to-the-faruqis": "faruqi",
   "role-of-the-family-in-the-spread-of-islam": "family",
   "dawah-in-the-west-promise-and-trial": "da'wah in the west",
@@ -14,8 +14,8 @@
   "defining-islamic-traditionalism-first-principles-in-the-islamization-of-thought": "islamic traditionalism",
   "islam-and-christianity-diatribe-or-dialogue": "islam and christianity",
   "dr-ismail-al-faruqis-approach-to-islamization-of-knowledge": "islamization of knowledge",
-  "new-features-added": "ismail faruqi online",
-  "back-online": "ismail faruqi online",
+  "new-features-added": "features",
+  "back-online": "online",
   "synopsis-of-al-tawhid-its-implications-for-thought-and-life": "al tawhid",
   "why-islam": "why islam",
   "islam-and-human-rights": "human rights",
@@ -39,10 +39,10 @@
    "introduction-to-the-second-edition": "tawhid",
    "preface": "tawhid",
    "the-essence-of-religious-experience": "religious experience",
-   "the-quintessence-of-islam": "tawhid",
+   "the-quintessence-of-islam": "islam",
    "the-principle-of-history": "history",
    "the-principle-of-knowledge": "knowledge",
-   "the-principle-of-metaphysics": "nature",
+   "the-principle-of-metaphysics": "metaphysic",
    "the-principle-of-ethics": "ethics",
    "the-principle-of-social-order": "social order",
    "the-principle-of-the-ummah": "ummah",
@@ -56,8 +56,8 @@
   },
   "christian-ethics": {
    "": "christian ethics",
-   "acknowledgements": "christianity",
-   "introduction": "christian ethics",
+   "acknowledgements": "acknowledg",
+   "introduction": "introduction",
    "the-jewish-background-jewish-ethic": "jewish ethic",
    "the-ethical-breakthrough-of-jesus": "jesus",
    "dialectic-of-the-new-ethic": "new ethic",
@@ -69,14 +69,14 @@
   },
   "contemporary-sects-in-judaism": {
    "": "اليهودية",
-   "chapter-1": "الدين اليهودى",
-   "chapter-2": "القرون الوسطى",
-   "chapter-3": "التنوير",
-   "chapter-4": "الاصلاحية",
-   "chapter-5": "الأرثوذكسية",
-   "chapter-6": "المحافظة",
-   "chapter-7": "الصهيونية",
-   "chapter-8": "اليهودية"
+   "الدين-اليهودى": "الدين اليهودى",
+   "القرون-الوسطى": "القرون الوسطى",
+   "التنوير": "التنوير",
+   "الاصلاحية": "الاصلاحية",
+   "الأرثوذكسية": "الأرثوذكسية",
+   "المحافظة": "المحافظة",
+   "الصهيونية": "الصهيونية",
+   "اليهودية": "اليهودية"
   },
   "divine-transcendence-and-its-expression": {
    "": "divine transcendence",
@@ -85,8 +85,8 @@
    "divine-transcendence-in-islam": "transcendence"
   },
   "islam-and-the-problem-of-israel": {
-   "": "zionism",
-   "the-three-cornered-nature-of-the-problem": "israel",
+   "": "islam",
+   "the-three-cornered-nature-of-the-problem": "problem",
    "apercu-of-jewish-history-in-the-christian-west-prior-to-the-emancipation": "jews",
    "the-emancipation-and-its-aftermath": "emancipation",
    "the-romantic-relapse-of-europe": "romantic",
@@ -98,8 +98,8 @@
    "islam-and-zionism": "zionism"
   },
   "on-arabism": {
-   "": "urubah",
-   "acknowledgement": "manuscript",
+   "": "arabism",
+   "acknowledgement": "acknowledg",
    "preface": "urubah",
    "the-arabs-in-history": "arabs",
    "judaism-as-first-moment-of-arab-consciousness": "judaism",
@@ -109,7 +109,7 @@
    "the-arabist-synthesis": "arabist"
   },
   "on-justifying-the-good": {
-   "": "value",
+   "": "good",
    "abstract": "value",
    "preface": "value",
    "the-naturalistic-fallacy-and-the-dislocative-fallacy": "naturalistic fallacy",
@@ -123,21 +123,21 @@
   },
   "particularism-in-hebrew-scripture": {
    "": "الصهيونية",
-   "section-1": "الصهيونية",
-   "section-2": "العصر البطريكى",
-   "section-3": "العصر البطريكى",
-   "section-4": "الحنيفية",
-   "section-5": "الخروج",
-   "section-6": "داوود",
-   "section-7": "الدين اليهودى",
-   "section-8": "المنفى",
-   "section-9": "الدين اليهودى"
+   "الصهيونية": "الصهيونية",
+   "أوائل-العصر-البطريكى": "العصر البطريكى",
+   "العصر-البطريكى": "العصر البطريكى",
+   "الحنيفية": "الحنيفية",
+   "الخروج": "الخروج",
+   "داوود": "داوود",
+   "الدين-اليهودى-قبل-المنفى": "الدين اليهودى",
+   "المنفى": "المنفى",
+   "الدين-اليهودى-بعد-العودة": "الدين اليهودى"
   },
   "the-ethics-of-reason-and-the-ethics-of-life": {
-   "": "ethics",
+   "": "ethics of reason",
    "list-of-abbreviations": "kant",
-   "the-ethics-of-reason": "kant",
-   "the-ethics-of-life": "nietzsche"
+   "the-ethics-of-reason": "ethics of reason",
+   "the-ethics-of-life": "ethics of life"
   },
   "the-hijrah": {
    "": "hijrah",

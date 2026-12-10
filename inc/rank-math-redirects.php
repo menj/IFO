@@ -12,7 +12,7 @@
 defined( 'ABSPATH' ) || exit;
 
 /** Bump when the list changes, so the new entries are added. */
-const IFO_RM_REDIRECTS_VERSION = '1';
+const IFO_RM_REDIRECTS_VERSION = '2';
 
 /**
  * The redirects: regex source (matched by Rank Math against the path without
@@ -27,6 +27,24 @@ function ifo_rm_redirect_list() {
 		'^category/(?:journal|news)(/.*)?$'   => '/in-the-press$1',
 		'^(?:%20|\s)biography\.html$'         => '/biography/',
 		'^wp-content/themes/ifo/images/(?:logo2?|avatar|[a-z_]+_titi?le)\.jpg$' => '/errors/logo.webp',
+		// The Arabic chapters' addresses carry their focus keywords (2026-12).
+		'^books/particularism-in-hebrew-scripture/section-1/?$' => '/books/particularism-in-hebrew-scripture/%D8%A7%D9%84%D8%B5%D9%87%D9%8A%D9%88%D9%86%D9%8A%D8%A9/',
+		'^books/particularism-in-hebrew-scripture/section-2/?$' => '/books/particularism-in-hebrew-scripture/%D8%A3%D9%88%D8%A7%D8%A6%D9%84-%D8%A7%D9%84%D8%B9%D8%B5%D8%B1-%D8%A7%D9%84%D8%A8%D8%B7%D8%B1%D9%8A%D9%83%D9%89/',
+		'^books/particularism-in-hebrew-scripture/section-3/?$' => '/books/particularism-in-hebrew-scripture/%D8%A7%D9%84%D8%B9%D8%B5%D8%B1-%D8%A7%D9%84%D8%A8%D8%B7%D8%B1%D9%8A%D9%83%D9%89/',
+		'^books/particularism-in-hebrew-scripture/section-4/?$' => '/books/particularism-in-hebrew-scripture/%D8%A7%D9%84%D8%AD%D9%86%D9%8A%D9%81%D9%8A%D8%A9/',
+		'^books/particularism-in-hebrew-scripture/section-5/?$' => '/books/particularism-in-hebrew-scripture/%D8%A7%D9%84%D8%AE%D8%B1%D9%88%D8%AC/',
+		'^books/particularism-in-hebrew-scripture/section-6/?$' => '/books/particularism-in-hebrew-scripture/%D8%AF%D8%A7%D9%88%D9%88%D8%AF/',
+		'^books/particularism-in-hebrew-scripture/section-7/?$' => '/books/particularism-in-hebrew-scripture/%D8%A7%D9%84%D8%AF%D9%8A%D9%86-%D8%A7%D9%84%D9%8A%D9%87%D9%88%D8%AF%D9%89-%D9%82%D8%A8%D9%84-%D8%A7%D9%84%D9%85%D9%86%D9%81%D9%89/',
+		'^books/particularism-in-hebrew-scripture/section-8/?$' => '/books/particularism-in-hebrew-scripture/%D8%A7%D9%84%D9%85%D9%86%D9%81%D9%89/',
+		'^books/particularism-in-hebrew-scripture/section-9/?$' => '/books/particularism-in-hebrew-scripture/%D8%A7%D9%84%D8%AF%D9%8A%D9%86-%D8%A7%D9%84%D9%8A%D9%87%D9%88%D8%AF%D9%89-%D8%A8%D8%B9%D8%AF-%D8%A7%D9%84%D8%B9%D9%88%D8%AF%D8%A9/',
+		'^books/contemporary-sects-in-judaism/chapter-1/?$' => '/books/contemporary-sects-in-judaism/%D8%A7%D9%84%D8%AF%D9%8A%D9%86-%D8%A7%D9%84%D9%8A%D9%87%D9%88%D8%AF%D9%89/',
+		'^books/contemporary-sects-in-judaism/chapter-2/?$' => '/books/contemporary-sects-in-judaism/%D8%A7%D9%84%D9%82%D8%B1%D9%88%D9%86-%D8%A7%D9%84%D9%88%D8%B3%D8%B7%D9%89/',
+		'^books/contemporary-sects-in-judaism/chapter-3/?$' => '/books/contemporary-sects-in-judaism/%D8%A7%D9%84%D8%AA%D9%86%D9%88%D9%8A%D8%B1/',
+		'^books/contemporary-sects-in-judaism/chapter-4/?$' => '/books/contemporary-sects-in-judaism/%D8%A7%D9%84%D8%A7%D8%B5%D9%84%D8%A7%D8%AD%D9%8A%D8%A9/',
+		'^books/contemporary-sects-in-judaism/chapter-5/?$' => '/books/contemporary-sects-in-judaism/%D8%A7%D9%84%D8%A3%D8%B1%D8%AB%D9%88%D8%B0%D9%83%D8%B3%D9%8A%D8%A9/',
+		'^books/contemporary-sects-in-judaism/chapter-6/?$' => '/books/contemporary-sects-in-judaism/%D8%A7%D9%84%D9%85%D8%AD%D8%A7%D9%81%D8%B8%D8%A9/',
+		'^books/contemporary-sects-in-judaism/chapter-7/?$' => '/books/contemporary-sects-in-judaism/%D8%A7%D9%84%D8%B5%D9%87%D9%8A%D9%88%D9%86%D9%8A%D8%A9/',
+		'^books/contemporary-sects-in-judaism/chapter-8/?$' => '/books/contemporary-sects-in-judaism/%D8%A7%D9%84%D9%8A%D9%87%D9%88%D8%AF%D9%8A%D8%A9/',
 	);
 	return $list;
 }

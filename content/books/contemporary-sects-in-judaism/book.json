@@ -4,52 +4,60 @@
  "_note": "Isma'il Raji al-Faruqi, الملل المعاصرة فى الدين اليهودى (al-Milal al-Mu'asirah fi al-Din al-Yahudi), 2nd ed. (Cairo: Maktabat Wahbah, 1408 A.H./1988 A.C.), from a scan of the Arabic edition. The English translation is in preparation: no chapter files yet, so each entry links to its page in the Arabic PDF. Titles are the Arabic headings as printed in the book's contents (pp. 123-125); pdf_page is the printed page + 1. Add a chapter's English text as NN-<slug>.md when it is ready and update its title.",
  "chapters": [
   {
-   "slug": "chapter-1",
+   "slug": "الدين-اليهودى",
    "title": "تبلور الدين اليهودى",
    "label": "Chapter I",
-   "pdf_page": 8
+   "pdf_page": 8,
+   "file": "01-chapter-1"
   },
   {
-   "slug": "chapter-2",
+   "slug": "القرون-الوسطى",
    "title": "الدين اليهودى فى القرون الوسطى",
    "label": "Chapter II",
-   "pdf_page": 22
+   "pdf_page": 22,
+   "file": "02-chapter-2"
   },
   {
-   "slug": "chapter-3",
+   "slug": "التنوير",
    "title": "عصر التنوير والتحرير",
    "label": "Chapter III",
-   "pdf_page": 31
+   "pdf_page": 31,
+   "file": "03-chapter-3"
   },
   {
-   "slug": "chapter-4",
+   "slug": "الاصلاحية",
    "title": "الملة الاصلاحية",
    "label": "Chapter IV",
-   "pdf_page": 43
+   "pdf_page": 43,
+   "file": "04-chapter-4"
   },
   {
-   "slug": "chapter-5",
+   "slug": "الأرثوذكسية",
    "title": "الملة الأرثوذكسية",
    "label": "Chapter V",
-   "pdf_page": 60
+   "pdf_page": 60,
+   "file": "05-chapter-5"
   },
   {
-   "slug": "chapter-6",
+   "slug": "المحافظة",
    "title": "الملة المحافظة",
    "label": "Chapter VI",
-   "pdf_page": 82
+   "pdf_page": 82,
+   "file": "06-chapter-6"
   },
   {
-   "slug": "chapter-7",
+   "slug": "الصهيونية",
    "title": "الصهيونية أو حركة الانتقال من القومية الدينية الى الدين القومى",
    "label": "Chapter VII",
-   "pdf_page": 100
+   "pdf_page": 100,
+   "file": "07-chapter-7"
   },
   {
-   "slug": "chapter-8",
+   "slug": "اليهودية",
    "title": "خلاصة البحث",
    "label": "Chapter VIII",
-   "pdf_page": 120
+   "pdf_page": 120,
+   "file": "08-chapter-8"
   }
  ]
 }

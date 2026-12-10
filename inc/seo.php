@@ -76,7 +76,36 @@ function ifo_seo_apply( $id, $kw ) {
 		}
 	}
 	update_post_meta( $id, '_ifo_seo_auto', $want );
+
+	// Featured image alt text with the keyword, when the image is this post's own.
+	$thumb = (int) get_post_meta( $id, '_thumbnail_id', true );
+	if ( $thumb ) {
+		global $wpdb;
+		$users = (int) $wpdb->get_var( $wpdb->prepare( "SELECT COUNT(*) FROM {$wpdb->postmeta} WHERE meta_key = '_thumbnail_id' AND meta_value = %d", $thumb ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+		$alt   = (string) get_post_meta( $thumb, '_wp_attachment_image_alt', true );
+		if ( 1 === $users && false === mb_stripos( $alt, $kw ) ) {
+			update_post_meta( $thumb, '_wp_attachment_image_alt', trim( $alt ? $alt . ' — ' . $kw : $title . ' — ' . $kw ) );
+		}
+	}
 }
+
+// On a post's own page, its featured image carries the keyword in its alt text.
+add_filter(
+	'wp_get_attachment_image_attributes',
+	static function ( $attr, $attachment ) {
+		if ( ! is_singular() ) {
+			return $attr;
+		}
+		$id = get_queried_object_id();
+		$kw = (string) get_post_meta( $id, 'rank_math_focus_keyword', true );
+		if ( $kw && (int) get_post_thumbnail_id( $id ) === (int) $attachment->ID && false === mb_stripos( (string) ( $attr['alt'] ?? '' ), $kw ) ) {
+			$attr['alt'] = trim( ( $attr['alt'] ?? '' ) ? $attr['alt'] . ' — ' . $kw : get_the_title( $id ) . ' — ' . $kw );
+		}
+		return $attr;
+	},
+	10,
+	2
+);
 
 add_action(
 	'admin_init',
@@ -133,8 +162,8 @@ add_action(
 			$file = IFO_DIR . '/content/seo.json';
 			$data = is_readable( $file ) ? (array) json_decode( (string) file_get_contents( $file ), true ) : array(); // phpcs:ignore WordPress.WP.AlternativeFunctions
 		}
-		$book = get_post_field( 'post_name', $post->post_parent );
-		$kw   = $data['books'][ $book ][ $post->post_name ] ?? '';
+		$book = urldecode( get_post_field( 'post_name', $post->post_parent ) );
+		$kw   = $data['books'][ $book ][ urldecode( $post->post_name ) ] ?? '';
 		if ( $kw && ! get_post_meta( $id, 'rank_math_focus_keyword', true ) ) {
 			ifo_seo_apply( $id, $kw );
 		}
