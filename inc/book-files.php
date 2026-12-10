@@ -788,3 +788,47 @@ add_action(
 	},
 	1
 );
+
+/**
+ * One-time publish (1.15.10): books whose files ship with the theme but whose
+ * page was never created, because automatic import was saved as off. Does what
+ * the "Run update" button does, once, in the background, whatever the switch
+ * says; after that the switch decides again. Chapters edited on the site are
+ * not replaced.
+ */
+function ifo_book_files_publish_missing() {
+	delete_transient( 'ifo_book_files_running' );
+	$missing = array();
+	foreach ( array_keys( ifo_book_manifests() ) as $book ) {
+		if ( ! ifo_seed_find( 'ifo_book', $book, 0 ) ) {
+			$missing[] = $book;
+		}
+	}
+	if ( ! $missing ) {
+		return;
+	}
+	if ( function_exists( 'set_time_limit' ) ) {
+		@set_time_limit( 300 ); // phpcs:ignore WordPress.PHP.NoSilencedErrors
+	}
+	if ( function_exists( 'ifo_seed_import' ) ) {
+		ifo_seed_import( array( 'books' => $missing ) );
+	}
+	$report = ifo_book_files_import();
+	update_option( 'ifo_book_files_signature', ifo_book_files_signature(), false );
+	update_option( 'ifo_book_files_report', $report, false );
+}
+add_action( 'ifo_book_files_publish_missing', 'ifo_book_files_publish_missing' );
+
+add_action(
+	'init',
+	static function () {
+		if ( get_option( 'ifo_books_published_1_15_10' ) ) {
+			return;
+		}
+		update_option( 'ifo_books_published_1_15_10', 1, true );
+		if ( ! wp_next_scheduled( 'ifo_book_files_publish_missing' ) ) {
+			wp_schedule_single_event( time(), 'ifo_book_files_publish_missing' );
+		}
+	},
+	30
+);
