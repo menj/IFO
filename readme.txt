@@ -104,6 +104,10 @@ The IFO Contact Form block (used on the Contact page) emails messages to the add
 
 All redirects are made in Rank Math (Redirections module); the theme makes none. Once Rank Math and Redirections are active, the theme adds its standing 301s there automatically, once (existing sources are skipped), and turns on Auto Post Redirect and Strip Category Base: /journal/…, /news/… and /category/journal|news/… → /in-the-press/…; the old " biography.html" address → /biography/; old theme images → the logo. The list is in errors/rank-math-redirects.md. ?author=N gets a 404.
 
+== Featured images ==
+
+Every article and chapter has a featured image. Seeded articles bring their own (photographs from Pexels, credited in the caption); a chapter without one shows its book's cover, and any other article without one the theme's default portrait image. An image set by hand always wins.
+
 == End mark ==
 
 Articles and chapters end with the theme's end mark: an engraved-line portrait of Al Faruqi in a seal ring, tinted with the colour scheme's accent. Another image or a symbol can be chosen under Appearance → IFO Options.

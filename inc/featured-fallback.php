@@ -88,3 +88,46 @@ function ifo_featured_fallback( $value, $object_id, $meta_key, $single ) {
 	return $single ? $id : array( $id );
 }
 add_filter( 'get_post_metadata', 'ifo_featured_fallback', 10, 4 );
+
+/**
+ * Sites that imported the articles before they had images: give each seeded
+ * article its image from the seed, once, unless one was set by hand.
+ */
+add_action(
+	'admin_init',
+	static function () {
+		if ( '1' === get_option( 'ifo_featured_backfill' ) || ! current_user_can( 'manage_options' ) || ! function_exists( 'ifo_seed_data' ) ) {
+			return;
+		}
+		$seed = ifo_seed_data();
+		if ( is_wp_error( $seed ) || empty( $seed['posts'] ) ) {
+			return;
+		}
+		$need = array();
+		$todo = array();
+		remove_filter( 'get_post_metadata', 'ifo_featured_fallback', 10 );
+		foreach ( $seed['posts'] as $item ) {
+			if ( empty( $item['featured'] ) || empty( $item['slug'] ) ) {
+				continue;
+			}
+			$id = ifo_seed_find( 'post', $item['slug'] );
+			if ( $id && ! get_post_meta( $id, '_thumbnail_id', true ) ) {
+				$todo[ $id ]               = $item['featured'];
+				$need[ $item['featured'] ] = true;
+			}
+		}
+		add_filter( 'get_post_metadata', 'ifo_featured_fallback', 10, 4 );
+		if ( $todo ) {
+			$media  = array_filter( (array) $seed['media'], static fn( $m ) => isset( $m['file'], $need[ $m['file'] ] ) );
+			$report = array( 'errors' => array(), 'media' => 0 );
+			require_once ABSPATH . 'wp-admin/includes/image.php';
+			$map = ifo_seed_media( $media, $report );
+			foreach ( $todo as $id => $file ) {
+				if ( isset( $map[ $file ] ) ) {
+					set_post_thumbnail( $id, $map[ $file ]['id'] );
+				}
+			}
+		}
+		update_option( 'ifo_featured_backfill', '1', false );
+	}
+);
