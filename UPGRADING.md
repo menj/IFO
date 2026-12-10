@@ -37,4 +37,4 @@ Each one-off upgrade step records that it has run in an option. Delete that opti
 | `ifo_featured_backfill` | Give imported articles their featured images |
 | `ifo_default_featured` | Re-add the default featured image |
 | `ifo_rm_redirects` | Re-add the Rank Math redirects |
-| `ifo_thesis_rules`, `ifo_taxonomy_v2` | Rebuild the address rules for `/theses/` |
+| `ifo_thesis_rules`, `ifo_taxonomy_v2`, `ifo_rm_seo` | Rebuild the address rules for `/theses/` |

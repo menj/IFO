@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+### Added
+- Rank Math SEO for every article, book and chapter: a focus keyword (from `content/seo.json`, each checked to occur in its text), an SEO title that opens with the keyword, and a meta description taken from the sentence that holds it. Written into Rank Math's fields on the first dashboard visit after each theme update; anything edited by hand in Rank Math is kept (`inc/seo.php`).
+
+### Fixed
+- `IFO_VERSION` in `functions.php` still read 1.18.0.
+
 ### Changed
 - Categories reorganised: Articles, Reviews, In the Press, Obituaries and a new Site News (the site announcements move there). Articles is the default category and Uncategorized is removed. Every tag is lower case, set in small capitals on the site, and the articles and reviews carry topic tags (`inc/taxonomy.php`, runs once on the first dashboard visit).
 - Posts → Reorder redesigned: category tabs with counts, a numbered list, arrow buttons and Alt+↑/↓ as well as dragging, and a save bar that shows unsaved changes.
