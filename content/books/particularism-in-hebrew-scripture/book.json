@@ -4,12 +4,6 @@
  "_note": "Isma'il Raji al-Faruqi, أصول الصهيونية فى الدين اليهودى (Usul al-Sahyuniyyah fi al-Din al-Yahudi), 2nd ed. (Cairo: Maktabat Wahbah, 1408 A.H./1988 A.C.), from a scan of the Arabic edition. The English translation is in preparation: no chapter files yet, so each entry links to its page in the Arabic PDF. Titles are the Arabic headings as printed in the book's contents (p. 99); pdf_page is the printed page + 1. Add a chapter's English text as NN-<slug>.md when it is ready and update its title.",
  "chapters": [
   {
-   "slug": "introduction",
-   "title": "المقدمة",
-   "label": "",
-   "pdf_page": 4
-  },
-  {
    "part": "الصهيونية والدين اليهودى .. دراسة تحليلية لنشأة الانفرادية فى التوراة"
   },
   {

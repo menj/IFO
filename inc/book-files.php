@@ -568,6 +568,15 @@ function ifo_book_files_import( $args = array() ) {
 				++$report['created'];
 			}
 		}
+
+		// A chapter dropped from book.json goes to the trash, if it was
+		// published from a file (never one made by hand).
+		$keep = wp_list_pluck( ifo_book_manifest_chapters( $book, $info['manifest'] ), 'slug' );
+		foreach ( get_posts( array( 'post_type' => 'ifo_book', 'post_parent' => $book_id, 'post_status' => 'any', 'numberposts' => -1, 'fields' => 'ids' ) ) as $old ) {
+			if ( ! in_array( get_post_field( 'post_name', $old ), $keep, true ) && get_post_meta( $old, '_ifo_source_hash', true ) ) {
+				wp_trash_post( $old );
+			}
+		}
 	}
 
 	add_action( 'publish_post', '_publish_post_hook', 5, 1 );

@@ -323,10 +323,6 @@ function ifo_render_book_header( $attributes, $content, $block ) {
 			$rows[] = array( $label, $v );
 		}
 	}
-	if ( $chapters ) {
-		/* translators: %d: number of chapters */
-		$rows[] = array( __( 'Online', 'ifo' ), sprintf( _n( '%d chapter', '%d chapters', count( $chapters ), 'ifo' ), count( $chapters ) ) );
-	}
 	$dl = '';
 	foreach ( $rows as $r ) {
 		$dl .= '<div><dt>' . esc_html( $r[0] ) . '</dt><dd>' . esc_html( $r[1] ) . '</dd></div>';
@@ -542,13 +538,11 @@ function ifo_render_book_shelf() {
 		$kind  = ifo_book_kind( $b->ID );
 		$kind  = '' !== $kind ? $kind : ( '' !== ifo_book_lang( $b->ID ) ? ifo_lang_name( ifo_book_lang( $b->ID ) ) : '' );
 		$year  = '' !== $kind ? $kind . ( '' !== $year ? ' · ' . $year : '' ) : $year;
-		$count = count( ifo_book_chapters( $b->ID ) );
 		$pdf   = trim( (string) get_post_meta( $b->ID, 'ifo_book_pdf', true ) );
 		$out  .= '<li class="ifo-shelf__item"><a href="' . esc_url( get_permalink( $b ) ) . '">'
 			. '<span class="ifo-shelf__cover">' . ( $cover ? $cover : '<span class="ifo-shelf__blank" aria-hidden="true">' . esc_html( get_the_title( $b ) ) . '</span>' ) . '</span>'
 			. '<span class="ifo-shelf__title">' . esc_html( get_the_title( $b ) ) . '</span>'
-			/* translators: %d: number of chapters */
-			. '<span class="ifo-shelf__meta">' . esc_html( trim( $year . ( $count ? ( $year ? ' · ' : '' ) . sprintf( _n( '%d chapter', '%d chapters', $count, 'ifo' ), $count ) : '' ) . ( '' !== $pdf ? ( $year || $count ? ' · ' : '' ) . __( 'PDF', 'ifo' ) : '' ) ) ) . '</span>'
+			. '<span class="ifo-shelf__meta">' . esc_html( trim( $year . ( '' !== $pdf ? ( $year ? ' · ' : '' ) . __( 'PDF', 'ifo' ) : '' ) ) ) . '</span>'
 			. '</a></li>';
 	}
 	return '<ul ' . ifo_wrap( 'ifo-shelf' ) . '>' . $out . '</ul>';
