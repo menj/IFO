@@ -1,0 +1,22 @@
+# Single source of truth
+
+Where each kind of information lives, and which copy wins. If you change something, change it at its source. Every other copy is generated from that source or follows it.
+
+| What | Source of truth | Derived / follows |
+|---|---|---|
+| Book text (chapters) | `content/books/<book>/NN-<slug>.md` (`.txt`, `.html`); English translations of the Arabic studies in `NN-<slug>.en.md` | The `ifo_book` chapter posts. The book update (`inc/book-update.php`) republishes them whenever the files change. |
+| Book contents, labels, parts, PDF pages | `content/books/<book>/book.json` | The chapter order and labels on the site |
+| Book publication details (subtitle, year, publisher, ISBN) | `ifo_book_publication()` in `inc/books.php` | It overrides the post meta of the same name; `content/seed.json` and `tools/seed_overrides.json` are kept matching |
+| Book synopsis and "Note on the text" | `tools/content/<book>/contents.html` | The `books[].content` field in `content/seed.json` |
+| Articles, reviews, notices, pages | `tools/seed_overrides.json` + `tools/content/` → `content/seed.json` (built by `tools/make_seed.py`) | Imported posts. Once a post is imported, edits made in WordPress win: the import skips items that already exist. |
+| Images that ship with the content | `content/media/` + `tools/media.json` (alt text, caption/credit, source page, old names) | The `media` list in `content/seed.json`, and Media Library attachments |
+| Featured images | the `featured` field of each item in `content/seed.json` | Set on import, and once on existing sites (`ifo_featured_backfill`). Chapters fall back to the book cover and articles to `assets/img/default-featured.webp` (`inc/featured-fallback.php`). An image set by hand wins. |
+| Repairs to source texts | `tools/sources/fixes.json` (OCR repairs; printed misspellings under keys ending “(printed misspellings)”) | — |
+| Theme settings | the `ifo_options` option, edited under Appearance → IFO Options (tabs) | Colour-scheme custom properties printed inline |
+| Feature defaults | `inc/feature-options.php` | — |
+| Redirects | Rank Math → Redirections. The theme makes none. The standing list is in `inc/rank-math-redirects.php` (added once, `ifo_rm_redirects`) and is documented in `errors/rank-math-redirects.md` | — |
+| Category base stripping | Rank Math's “Strip Category Base” | `ifo_strip_category_base()` reads it |
+| Theses (`/theses/`) | `ifo_book_kind()` (inc/books.php): a kind containing “thesis” | `inc/theses.php` (addresses, shelf, nav) |
+| Styles / scripts | `css/` and `js/`, enqueued from PHP | Inline output is limited to generated data |
+| Release version | `style.css` (Version) = `readme.txt` (Stable tag) = the top heading of `CHANGELOG.md` | The zip name |
+| Rules for contributors and AI assistants | `AGENTS.md` | `CLAUDE.md` includes it |

@@ -10,7 +10,7 @@ Child theme of Twenty Twenty-Five for [ismailfaruqi.com](https://ismailfaruqi.co
 - Articles and chapters close with an end mark: an engraved portrait of Al Faruqi tinted with the colour scheme's accent.
 - Security hardening switches (application passwords, XML-RPC, file editors, username discovery) are on by default.
 
-See `readme.txt` for installation and options, and `CHANGELOG.md` for versions.
+See `readme.txt` for installation and options, `CHANGELOG.md` for versions, `UPGRADING.md` for updating a site, and `SSOT.md` for where each kind of information lives.
 
 ## Packaging
 
