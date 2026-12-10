@@ -10,6 +10,7 @@
 	display: block;
 	max-width: 34rem;
 	margin: 0 0 2.25rem;
+	margin-inline: 0 auto !important; /* flush with the text column's left edge, never centred */
 	padding: 1.1rem 1.4rem 1.2rem;
 	background: color-mix(in srgb, var(--ifo-gold) 5%, transparent);
 	border: 1px solid color-mix(in srgb, var(--ifo-gold) 35%, transparent);

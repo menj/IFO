@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+### Changed
+- Table of contents: on screens too narrow for the left-margin sidebar, the contents box now sits flush with the left edge of the text instead of centred in the column.
+
 ### Content
 - *Contemporary Sects in Judaism* (Arabic): the foreword by Kamil al-Sharif, proofread against the scan, with its English translation for the pop-up and the full-translation panel.
 
