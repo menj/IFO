@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.19.0 — 2026-12-10
 
 ### Added
 - Every article and chapter has a featured image: a chapter without one shows its book's cover, an article without one the theme's default image (`assets/img/default-featured.webp`, added to the Media Library once) (`inc/featured-fallback.php`). An image set by hand wins.
