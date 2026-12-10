@@ -151,6 +151,11 @@ function ifo_feature_schema() {
 		'toc_collapsible'  => array( 'type' => 'flag', 'default' => 1 ),
 		'toc_collapsed'    => array( 'type' => 'flag', 'default' => 0 ),
 
+		// Translations of chapters in other languages.
+		'tr_enabled'       => array( 'type' => 'flag', 'default' => 1 ),
+		'tr_tap'           => array( 'type' => 'flag', 'default' => 1 ),
+		'tr_label'         => array( 'type' => 'text', 'default' => 'English translation of this chapter' ),
+
 		// Wikipedia Preview.
 		'wp_enabled'       => array( 'type' => 'flag', 'default' => 1 ),
 		'wp_detect'        => array( 'type' => 'flag', 'default' => 1 ),

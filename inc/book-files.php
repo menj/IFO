@@ -97,6 +97,22 @@ function ifo_book_chapter_file( $book, $base ) {
 }
 
 /**
+ * The English translation that goes with a chapter file: the same name with
+ * `.en` before the extension (01-introduction.md → 01-introduction.en.md).
+ *
+ * @param string $path Chapter file.
+ * @return string Its text, or '' when there is none.
+ */
+function ifo_bf_translation_raw( $path ) {
+	$tr = (string) preg_replace( '/(\.[a-z]+)$/i', '.en$1', (string) $path );
+	if ( $tr === $path || ! is_file( $tr ) || ! is_readable( $tr ) ) {
+		return '';
+	}
+	$raw = file_get_contents( $tr ); // phpcs:ignore WordPress.WP.AlternativeFunctions
+	return is_string( $raw ) ? trim( $raw ) : '';
+}
+
+/**
  * The manifest's chapters with their resolved files, in order.
  *
  * Each entry: slug, title, label, part, pdf_page, file, order.
@@ -362,7 +378,7 @@ function ifo_book_files_status() {
 			$id    = $book_id ? ifo_seed_find( 'ifo_book', $ch['slug'], $book_id ) : 0;
 			$state = 'missing';
 			if ( $ch['file'] ) {
-				$hash  = sha1( IFO_BOOK_CONVERTER . '|' . (string) file_get_contents( $ch['file'] ) ); // phpcs:ignore WordPress.WP.AlternativeFunctions
+				$hash  = sha1( IFO_BOOK_CONVERTER . '|' . (string) file_get_contents( $ch['file'] ) . ifo_bf_translation_raw( $ch['file'] ) ); // phpcs:ignore WordPress.WP.AlternativeFunctions
 				$state = 'new';
 				if ( $id ) {
 					$state = get_post_meta( $id, '_ifo_source_hash', true ) === $hash ? 'current' : 'changed';
@@ -478,7 +494,8 @@ function ifo_book_files_import( $args = array() ) {
 				$report['errors'][] = $ch['title'] . ': ' . __( 'The chapter file is empty or could not be read.', 'ifo' );
 				continue;
 			}
-			$hash = sha1( IFO_BOOK_CONVERTER . '|' . $raw );
+			$tr_raw = ifo_bf_translation_raw( $ch['file'] );
+			$hash   = sha1( IFO_BOOK_CONVERTER . '|' . $raw . $tr_raw );
 			$id   = ifo_seed_find( 'ifo_book', $ch['slug'], $book_id );
 
 			if ( $id && ! $args['force'] && get_post_meta( $id, '_ifo_source_hash', true ) === $hash ) {
@@ -527,6 +544,18 @@ function ifo_book_files_import( $args = array() ) {
 			update_post_meta( $saved, 'ifo_part', $ch['part'] );
 			update_post_meta( $saved, 'ifo_pdf_page', $ch['pdf_page'] );
 			update_post_meta( $saved, '_ifo_source_hash', $hash );
+			if ( '' !== $tr_raw ) {
+				$tr_html = ifo_bf_convert_text( $tr_raw, true, $ch['slug'] . '-en' );
+				update_post_meta( $saved, '_ifo_translation_en', wp_slash( null === $source || false === $trusted || 0 !== strpos( (string) $source, $trusted . DIRECTORY_SEPARATOR ) ? wp_kses_post( $tr_html ) : $tr_html ) );
+				$n_src = substr_count( $content, '<!-- wp:paragraph' ) + substr_count( $content, '<!-- wp:heading' );
+				$n_tr  = substr_count( $tr_html, '<!-- wp:paragraph' ) + substr_count( $tr_html, '<!-- wp:heading' );
+				if ( $n_src !== $n_tr ) {
+					/* translators: 1: chapter title, 2: paragraphs in the chapter, 3: paragraphs in the translation */
+					$report['errors'][] = sprintf( __( '%1$s: the English translation has %3$d paragraphs and headings, the chapter %2$d; the pop-up translations will not line up until they match.', 'ifo' ), $ch['title'], $n_src, $n_tr );
+				}
+			} else {
+				delete_post_meta( $saved, '_ifo_translation_en' );
+			}
 			update_post_meta( $saved, '_ifo_source_file', str_replace( WP_CONTENT_DIR, 'wp-content', $ch['file'] ) );
 			update_post_meta( $saved, '_wpas_done_all', 1 );
 			clean_post_cache( $saved );

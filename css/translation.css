@@ -1,0 +1,128 @@
+/**
+ * Pop-up English translation (js/translation.js) and the folded full
+ * translation after the chapter. Colours from the colour scheme.
+ */
+.ifo-tr-unit {
+	cursor: help;
+	border-radius: 3px;
+	transition: background-color 0.15s ease;
+}
+
+.ifo-tr-unit:hover,
+.ifo-tr-unit.is-active {
+	background: color-mix(in srgb, var(--ifo-gold) 10%, transparent);
+}
+
+.ifo-tr-unit::selection,
+.ifo-tr-unit *::selection {
+	background: color-mix(in srgb, var(--ifo-gold) 35%, transparent);
+}
+
+.ifo-tr-card {
+	position: absolute;
+	z-index: 1000;
+	box-sizing: border-box;
+	width: min(24rem, calc(100vw - 24px));
+	max-height: 70vh;
+	overflow: auto;
+	padding: 1.1rem 1.25rem 1rem;
+	background: var(--wp--preset--color--base, #fff);
+	color: var(--wp--preset--color--contrast, #111);
+	border: 1px solid color-mix(in srgb, var(--ifo-gold) 45%, transparent);
+	border-top: 3px solid var(--ifo-gold);
+	border-radius: 6px;
+	box-shadow: 0 12px 32px -12px rgb(0 0 0 / 0.35);
+	font-size: 0.9rem;
+	line-height: 1.5;
+	animation: ifo-tr-in 0.14s ease-out;
+}
+
+@keyframes ifo-tr-in {
+	from { opacity: 0; transform: translateY(4px); }
+	to { opacity: 1; transform: none; }
+}
+
+.ifo-tr-card__close {
+	position: absolute;
+	top: 0.35rem;
+	inset-inline-end: 0.5rem;
+	padding: 0.1rem 0.35rem;
+	border: 0;
+	background: none;
+	color: inherit;
+	font-size: 1.25rem;
+	line-height: 1;
+	opacity: 0.55;
+	cursor: pointer;
+}
+
+.ifo-tr-card__close:hover,
+.ifo-tr-card__close:focus-visible { opacity: 1; }
+
+.ifo-tr-card__part + .ifo-tr-card__part {
+	margin-top: 0.85rem;
+	padding-top: 0.85rem;
+	border-top: 1px solid color-mix(in srgb, currentColor 12%, transparent);
+}
+
+.ifo-tr-card__lang {
+	margin: 0 0 0.35rem !important;
+	font-family: var(--wp--preset--font-family--marcellus, inherit);
+	font-size: 0.72rem;
+	letter-spacing: 0.14em;
+	text-transform: uppercase;
+	color: var(--ifo-gold);
+}
+
+.ifo-tr-card__text {
+	margin: 0 !important;
+	text-align: start !important;
+	hyphens: manual;
+}
+
+.ifo-tr-card__text[lang="ar"] {
+	font-family: var(--wp--preset--font-family--amiri, "Amiri", serif);
+	font-size: 1.1rem;
+	line-height: 1.8;
+}
+
+.ifo-tr-card__more,
+:root :where(.ifo-tr-card__more) {
+	display: inline-block;
+	margin-top: 0.9rem;
+	font-size: 0.78rem;
+	font-weight: 600;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	color: var(--ifo-gold);
+	text-decoration: none;
+}
+
+.ifo-tr-card__more:hover { text-decoration: underline; }
+
+/* The whole translation after the chapter. */
+.ifo-tr-full {
+	margin: 3rem 0 0;
+	padding-top: 1.25rem;
+	border-top: 1px solid color-mix(in srgb, var(--ifo-gold) 45%, transparent);
+}
+
+.ifo-tr-full > summary {
+	cursor: pointer;
+	font-family: var(--wp--preset--font-family--marcellus, inherit);
+	font-size: 1.05rem;
+	color: var(--ifo-gold);
+}
+
+.ifo-tr-full__text { margin-top: 1.25rem; }
+
+.ifo-tr-full__text .is-target {
+	background: color-mix(in srgb, var(--ifo-gold) 18%, transparent);
+	transition: background-color 0.6s ease;
+}
+
+@media print {
+	.ifo-tr-card { display: none; }
+	.ifo-tr-full { display: block; }
+	.ifo-tr-full > summary { list-style: none; color: #000; }
+}

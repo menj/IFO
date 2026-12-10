@@ -223,6 +223,11 @@ function ifo_render_feature_panel( $tab ) {
 	$f( 'toc_collapsible', __( 'Can be folded', 'ifo' ) );
 	$f( 'toc_collapsed', __( 'Folded at first', 'ifo' ) );
 
+	echo '<h2 class="ifo-panel__title">' . esc_html__( 'Translations', 'ifo' ) . '</h2>';
+	$f( 'tr_enabled', __( 'English translations', 'ifo' ), __( 'For chapters in Arabic or another language with a translation file beside them (<code>01-introduction.en.md</code>, one English paragraph for each original paragraph). Selecting text in a paragraph shows its English; the whole translation follows the chapter.', 'ifo' ) );
+	$f( 'tr_tap', __( 'Also open on tap or click', 'ifo' ), __( 'Without it, only selecting text opens the translation.', 'ifo' ) );
+	$f( 'tr_label', __( 'Heading of the full translation', 'ifo' ) );
+
 	echo '<h2 class="ifo-panel__title">' . esc_html__( 'Search addresses', 'ifo' ) . '</h2>';
 	$f( 'sp_enabled', __( 'Readable search addresses', 'ifo' ), __( 'Searches go to <code>/search/word/</code> instead of <code>/?s=word</code>. Needs pretty permalinks.', 'ifo' ) );
 	$f( 'sp_base', __( 'Word in the address', 'ifo' ) );

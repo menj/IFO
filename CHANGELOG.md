@@ -11,6 +11,9 @@
 ### Added (print)
 - Print version (`css/print.css`, loaded for print only): the text alone on A4 in a serif face, justified, with a heading line naming the site, the page's address and the date of printing, page numbers, headings kept with their paragraphs, the notes in small type and “How to cite” as a plain reference. Menus, header, footer, buttons, the contents box and chapter navigation are left out.
 
+### Added (translations)
+- English translations for chapters in Arabic or another language: a file beside the chapter with `.en` before the extension (`01-introduction.en.md`), one English paragraph or heading for each in the original. The importer stores it with the chapter and reports when the paragraph counts differ. Selecting text in a paragraph (or tapping it) opens a card with the original and its English and a link to the whole translation, which follows the chapter in a fold-out section (`inc/translations.php`, `js/translation.js`, `css/translation.css`). Settings under Reading Tools → Translations.
+
 ### Fixed
 - On Arabism is no longer labelled “Thesis”.
 
