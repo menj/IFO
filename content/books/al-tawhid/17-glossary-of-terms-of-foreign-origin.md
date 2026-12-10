@@ -72,7 +72,7 @@ Buyū; al: sales transactions.
 
 Chef-doeuvre: masterpiece.
 
-Conditio sine qua non: a necessary condition.
+Conditio *sine qua non*: a necessary condition.
 
 Coup de grace: a finishing stroke.
 
@@ -90,7 +90,7 @@ Dār al Islam; the house of Islam, the truly Islamic state.
 
 Dār al Salām: the house of peace.
 
-Das Volk: the people.
+Das *Volk*: the people.
 
 Dawlah, al: the state.
 
@@ -162,7 +162,7 @@ Hajj, al: the annual pilgrimage to Makkah for the purpose of performing specific
 
 Ḥarām, al: the prohibited.
 
-Heilsgeschichte: salvation.
+*Heilsgeschichte*: salvation.
 
 Hidāyah, al: guidance to what is right and true.
 
