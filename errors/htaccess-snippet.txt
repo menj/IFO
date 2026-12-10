@@ -49,3 +49,9 @@ ErrorDocument 504 /errors/504.html
 <IfModule mod_rewrite.c>
 	RewriteRule ^(?:%20|\s)biography\.html$ /biography/ [R=301,L]
 </IfModule>
+
+# Images of the old theme, still hot-linked from other sites (Nov–Dec 2026 logs).
+# They now go to the current logo instead of running WordPress for a 404.
+<IfModule mod_rewrite.c>
+	RewriteRule ^wp-content/themes/ifo/images/(?:logo2?|avatar|[a-z_]+_titi?le)\.jpg$ /errors/logo.webp [R=301,L]
+</IfModule>
