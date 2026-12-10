@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased
+
+### Changed
+- The two Arabic studies no longer carry Kamil al-Sharif's foreword: it is removed from *Contemporary Sects in Judaism* and *Particularism in Hebrew Scripture* (files, contents and synopsis). The book update moves a chapter dropped from `book.json` to the trash, if it was published from a file.
+
+### Content
+- *Particularism in Hebrew Scripture* (Arabic): section 1, proofread against the scan, with its English translation.
+
 ## 1.19.0 — 2026-12-10
 
 ### Added
