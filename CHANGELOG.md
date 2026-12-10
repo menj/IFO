@@ -8,6 +8,12 @@
 ### Changed
 - Articles and reviews show the year they were first published (Source details → Year), not the date they were put online; where no year is recorded they show no date. The same year is used in “How to cite” and the Google Scholar `citation_publication_date` tag; undated texts are cited “n.d.” and get no Scholar date.
 
+### Added (print)
+- Print version (`css/print.css`, loaded for print only): the text alone on A4 in a serif face, justified, with a heading line naming the site, the page's address and the date of printing, page numbers, headings kept with their paragraphs, the notes in small type and “How to cite” as a plain reference. Menus, header, footer, buttons, the contents box and chapter navigation are left out.
+
+### Fixed
+- On Arabism is no longer labelled “Thesis”.
+
 ### Removed
 - The “This chapter in the original scan (PDF, page …)” link under chapter titles.
 

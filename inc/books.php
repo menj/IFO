@@ -494,12 +494,15 @@ function ifo_book_kind( $book_id ) {
 	$defaults = array(
 		'on-justifying-the-good'                      => __( 'Ph.D. thesis', 'ifo' ),
 		'the-ethics-of-reason-and-the-ethics-of-life' => __( 'Master’s thesis', 'ifo' ),
-		'on-arabism'                                  => __( 'Thesis', 'ifo' ),
 	);
 	$slug     = (string) get_post_field( 'post_name', $book_id );
 	// The two theses were saved as plain "Thesis" before their degrees were given.
-	if ( isset( $defaults[ $slug ] ) && ( '' === $kind || ( 'Thesis' === $kind && 'on-arabism' !== $slug ) ) ) {
+	if ( isset( $defaults[ $slug ] ) && ( '' === $kind || 'Thesis' === $kind ) ) {
 		$kind = $defaults[ $slug ];
+	}
+	// On Arabism is not a thesis; an earlier release labelled it one.
+	if ( 'on-arabism' === $slug && 'Thesis' === $kind ) {
+		$kind = '';
 	}
 	return $kind;
 }

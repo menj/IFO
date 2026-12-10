@@ -1,0 +1,287 @@
+/**
+ * Print version: the text as a clean, paginated document.
+ * Loaded with media="print"; the screen design is untouched.
+ */
+
+@page {
+	size: A4;
+	margin: 22mm 20mm 24mm;
+
+	@bottom-center {
+		content: counter(page);
+		font: 9pt Georgia, "Times New Roman", serif;
+		color: #555;
+	}
+}
+
+@page :first {
+	@bottom-center { content: none; }
+}
+
+html,
+body {
+	background: #fff !important;
+	color: #000 !important;
+	margin: 0 !important;
+	padding: 0 !important;
+}
+
+body {
+	font: 11pt/1.55 Georgia, "Times New Roman", "Amiri", serif !important;
+	-webkit-print-color-adjust: economy;
+	print-color-adjust: economy;
+}
+
+/* Everything that is not the text. */
+#wpadminbar,
+header.wp-block-template-part,
+footer.wp-block-template-part,
+.ifo-header,
+.ifo-footer,
+.wp-block-navigation,
+.ifo-chapnav,
+.ifo-book__crumbs,
+.wp-toc,
+.ifo-bu,
+.ifo-cite__tools,
+.wp-block-post-navigation-link,
+.post-navigation-link-previous,
+.post-navigation-link-next,
+.wp-block-comments,
+.wp-block-post-comments-form,
+.wp-block-buttons,
+.wp-block-button,
+.wp-block-search,
+.wikipediapreview,
+.ifo-related,
+.ifo-share,
+.skip-link,
+.screen-reader-text,
+video,
+iframe,
+audio {
+	display: none !important;
+}
+
+/* One column across the page. */
+.wp-site-blocks,
+main,
+.ifo-main,
+.ifo-single,
+.entry-content,
+.wp-block-post-content,
+.wp-block-group {
+	max-width: none !important;
+	width: auto !important;
+	margin-inline: 0 !important;
+	padding: 0 !important;
+	background: none !important;
+	border: 0 !important;
+	box-shadow: none !important;
+}
+
+.entry-content > *,
+.wp-block-post-content > * {
+	max-width: none !important;
+	margin-inline: 0 !important;
+}
+
+/* Heading line: site, address and date of printing. */
+.ifo-print-head {
+	display: block !important;
+	margin: 0 0 9mm;
+	padding-bottom: 2.5mm;
+	border-bottom: 0.5pt solid #000;
+	font: 8.5pt/1.4 Georgia, serif;
+	color: #333;
+}
+
+.ifo-print-head strong {
+	font-weight: 700;
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+}
+
+.ifo-print-head span { float: right; }
+
+/* Titles. */
+h1,
+.wp-block-post-title,
+.ifo-book-head__title {
+	font: 400 22pt/1.2 Georgia, "Times New Roman", serif !important;
+	color: #000 !important;
+	margin: 0 0 3mm !important;
+	text-align: left !important;
+}
+
+.ifo-book-head__label,
+.ifo-book-head__book {
+	display: block;
+	font: italic 10.5pt Georgia, serif !important;
+	color: #333 !important;
+	margin: 0 0 1mm !important;
+	letter-spacing: 0 !important;
+	text-transform: none !important;
+}
+
+.ifo-book-head,
+.ifo-byline {
+	margin: 0 0 8mm !important;
+	padding: 0 0 4mm !important;
+	border-bottom: 0.5pt solid #999 !important;
+}
+
+.ifo-byline,
+.ifo-byline * {
+	font: 10pt Georgia, serif !important;
+	color: #333 !important;
+}
+
+.ifo-book-head::after,
+.ifo-book-head__rule { display: none !important; }
+
+h2,
+h3,
+h4,
+h5,
+h6 {
+	font-family: Georgia, "Times New Roman", serif !important;
+	color: #000 !important;
+	font-weight: 700 !important;
+	text-transform: none !important;
+	letter-spacing: 0 !important;
+	break-after: avoid;
+	page-break-after: avoid;
+	break-inside: avoid;
+	margin: 7mm 0 2.5mm !important;
+}
+
+h2 { font-size: 14pt !important; }
+h3 { font-size: 12pt !important; }
+h4,
+h5,
+h6 { font-size: 11pt !important; font-style: italic; }
+
+/* Body text. */
+p,
+li,
+dd {
+	font-size: 11pt !important;
+	line-height: 1.55 !important;
+	color: #000 !important;
+	text-align: justify;
+	hyphens: auto;
+	orphans: 3;
+	widows: 3;
+}
+
+p { margin: 0 0 3mm !important; }
+
+blockquote,
+.wp-block-quote {
+	margin: 4mm 8mm !important;
+	padding: 0 !important;
+	border: 0 !important;
+	font-size: 10.5pt !important;
+	break-inside: avoid;
+}
+
+blockquote p { font-size: 10.5pt !important; }
+
+[lang="ar"],
+.ifo-arabic {
+	font-family: "Amiri", "Traditional Arabic", serif !important;
+	text-align: right;
+}
+
+a,
+a:visited {
+	color: #000 !important;
+	text-decoration: none !important;
+	border: 0 !important;
+}
+
+sup a,
+.ifo-fnref { color: #000 !important; }
+
+img,
+figure {
+	max-width: 100% !important;
+	break-inside: avoid;
+}
+
+.wp-block-post-featured-image img {
+	max-height: 70mm;
+	width: auto !important;
+	object-fit: contain;
+}
+
+figcaption {
+	font: italic 9pt Georgia, serif !important;
+	color: #333 !important;
+}
+
+table {
+	border-collapse: collapse;
+	font-size: 10pt;
+	break-inside: avoid;
+}
+
+th,
+td {
+	border: 0.5pt solid #777;
+	padding: 1.5mm 2mm;
+}
+
+/* Abstract. */
+.wp-block-ifo-abstract,
+.ifo-abstract {
+	background: none !important;
+	border: 0 !important;
+	border-left: 1pt solid #000 !important;
+	border-radius: 0 !important;
+	box-shadow: none !important;
+	margin: 0 0 7mm !important;
+	padding: 0 0 0 4mm !important;
+	font-size: 10pt !important;
+}
+
+/* Notes. */
+.ifo-footnotes-title,
+.ifo-notes-title {
+	font-size: 12pt !important;
+	margin-top: 9mm !important;
+	padding-top: 3mm !important;
+	border-top: 0.5pt solid #000 !important;
+}
+
+.ifo-footnotes li,
+.ifo-footnotes li p,
+.footnotes li {
+	font-size: 9pt !important;
+	line-height: 1.4 !important;
+	text-align: left;
+	break-inside: avoid;
+}
+
+.ifo-footnotes__mark { color: #000 !important; }
+
+.ifo-footnotes a[href^="#"],
+.ifo-fnback,
+.footnote-backref { display: none !important; }
+
+/* How to cite: kept, as a plain reference. */
+.ifo-cite {
+	background: none !important;
+	border: 0 !important;
+	border-top: 0.5pt solid #999 !important;
+	border-radius: 0 !important;
+	margin-top: 9mm !important;
+	padding: 3mm 0 0 !important;
+	font-size: 9.5pt !important;
+	break-inside: avoid;
+}
+
+/* Book page: details stay; the PDF button is a screen control. */
+.ifo-book-cover img { max-height: 90mm; width: auto !important; }
+.ifo-endmark { color: #000 !important; }

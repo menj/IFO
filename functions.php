@@ -60,6 +60,7 @@ require_once IFO_DIR . '/inc/login-url.php';
 require_once IFO_DIR . '/inc/reorder.php';
 require_once IFO_DIR . '/inc/wikipedia-preview.php';
 require_once IFO_DIR . '/inc/toc.php';
+require_once IFO_DIR . '/inc/print.php';
 if ( is_admin() ) {
 	require_once IFO_DIR . '/inc/admin.php';
 	require_once IFO_DIR . '/inc/admin-features.php';
