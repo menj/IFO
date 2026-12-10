@@ -148,6 +148,24 @@ add_action(
 		if ( ! $segments ) {
 			return;
 		}
+		// /<category>/ (or /<category>/page/N/) when the category base is not
+		// stripped: the menu links to /articles/, /reviews/ and so on, so send
+		// these to the category's real address instead of a 404.
+		$cat_path = preg_match( '~^/([^/]+)(?:/page/([0-9]+))?/?$~', $path, $cm ) ? $cm : null;
+		if ( $cat_path ) {
+			$term = get_term_by( 'slug', sanitize_title( $cat_path[1] ), 'category' );
+			if ( $term ) {
+				$target = get_category_link( $term );
+				if ( ! empty( $cat_path[2] ) && (int) $cat_path[2] > 1 ) {
+					$target = trailingslashit( $target ) . 'page/' . (int) $cat_path[2] . '/';
+				}
+				if ( $target && untrailingslashit( (string) wp_parse_url( $target, PHP_URL_PATH ) ) !== untrailingslashit( $path ) ) {
+					wp_safe_redirect( ifo_with_query( $target ), 302, 'IFO' );
+					exit;
+				}
+			}
+		}
+
 		$slug = sanitize_title( end( $segments ) );
 		if ( '' === $slug || preg_match( '/^(page|feed|embed|amp)$/', $slug ) ) {
 			return;

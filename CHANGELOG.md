@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.15.8 — 2026-12-10
+
+### Fixed
+- Lightbox2's files were never committed (the `vendor/` rule in `.gitignore` caught `css/vendor` and `js/vendor`), so every page requested a missing stylesheet and script. The files are now bundled, with the MIT licence; `.gitignore` ignores only the root `vendor/`.
+- The menu links Articles, Reviews, In The Press and Obituary gave “Page not found” when the category base is not stripped (switch off, or Rank Math handling it). A bare `/<category>/` address, and its `/page/N/`, now redirects to the category.
+- `style.css` gave the version as 1.15.1; it now matches the release.
+
 ## 1.15.7 — 2026-12-09
 
 ### Added
