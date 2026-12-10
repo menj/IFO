@@ -3,7 +3,7 @@
  * Redirects belong to Rank Math. The theme makes none itself; instead, once
  * Rank Math and its Redirections module are active, it adds the site's
  * standing redirects there (once per list version) and turns on Rank Math's
- * Auto Post Redirect. They can then be edited in Rank Math → Redirections.
+ * Auto Post Redirect and Strip Category Base. They can then be edited in Rank Math → Redirections.
  * The same list is in errors/rank-math-redirects.md.
  *
  * @package IFO
@@ -28,9 +28,6 @@ function ifo_rm_redirect_list() {
 		'^(?:%20|\s)biography\.html$'         => '/biography/',
 		'^wp-content/themes/ifo/images/(?:logo2?|avatar|[a-z_]+_titi?le)\.jpg$' => '/errors/logo.webp',
 	);
-	if ( function_exists( 'ifo_strip_category_base' ) && ifo_strip_category_base() ) {
-		$list['^category/(.+)$'] = '/$1';
-	}
 	return $list;
 }
 
@@ -71,6 +68,8 @@ add_action(
 			$general = get_option( 'rank-math-options-general', array() );
 			if ( is_array( $general ) ) {
 				$general['redirections_post_redirect'] = 'on';
+				// Categories at /articles/, /in-the-press/ …: Rank Math strips the base.
+				$general['strip_category_base'] = 'on';
 				update_option( 'rank-math-options-general', $general );
 			}
 			update_option( 'ifo_rm_redirects', IFO_RM_REDIRECTS_VERSION, false );

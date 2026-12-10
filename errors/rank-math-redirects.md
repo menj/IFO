@@ -4,7 +4,9 @@ Every redirect on the site is made in **Rank Math → Redirections**, never in
 the theme or in `.htaccess`. The theme adds these there by itself the first
 time an administrator opens wp-admin with Rank Math and its Redirections
 module active (`inc/rank-math-redirects.php`), and turns on Auto Post
-Redirect. This list is for checking, or for adding them by hand.
+Redirect and, under General Settings → Links, Strip Category Base (category
+addresses without `/category/` are Rank Math's alone; Rank Math also
+redirects the old `/category/…` forms). This list is for checking, or for adding them by hand.
 Type 301 unless shown otherwise. For a regex source, choose "Regex" as the
 comparison.
 
@@ -13,7 +15,6 @@ comparison.
 | `^journal(/.*)?$` | Regex | `/in-the-press$1` | theme (`inc/permalinks.php`) |
 | `^news(/.*)?$` | Regex | `/in-the-press$1` | theme |
 | `^category/(?:journal\|news)(/.*)?$` | Regex | `/in-the-press$1` | theme |
-| `^category/(.+)$` | Regex | `/$1` | theme (only while the category base is stripped) |
 | `^(?:%20\|\s)biography\.html$` | Regex | `/biography/` | `.htaccess` snippet |
 | `^wp-content/themes/ifo/images/(?:logo2?\|avatar\|[a-z_]+_titi?le)\.jpg$` | Regex | `/errors/logo.webp` | `.htaccess` snippet |
 
