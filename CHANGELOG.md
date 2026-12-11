@@ -1,6 +1,10 @@
 # Changelog
 
-## Unreleased
+## 1.21.0 — 2026-12-11
+
+### Fixed
+
+- Book glossary tables (*Toward Islamic English*) no longer run off the page: long Arabic phrases wrap, and the columns have fixed widths.
 
 ### Added
 

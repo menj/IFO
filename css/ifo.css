@@ -2023,6 +2023,7 @@ a.ifo-features__book:hover .ifo-features__title, a.ifo-features__section:hover .
 .ifo-glossary {
 	border-collapse: collapse;
 	margin: 1.25rem 0 2rem;
+	table-layout: fixed;
 	width: 100%;
 }
 
@@ -2035,13 +2036,14 @@ a.ifo-features__book:hover .ifo-features__title, a.ifo-features__section:hover .
 .ifo-glossary td:first-child {
 	font-size: 1.15em;
 	text-align: right;
-	white-space: nowrap;
-	width: 14%;
+	white-space: normal;
+	width: 24%;
 }
 
 .ifo-glossary td:nth-child(2) {
 	font-weight: 600;
-	width: 30%;
+	overflow-wrap: anywhere;
+	width: 28%;
 }
 
 .ifo-glossary--letters td {
