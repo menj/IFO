@@ -1936,7 +1936,7 @@ a.ifo-features__card:hover .ifo-features__icon img {
 
 
 /* Works grid built from the site: books with covers, then the sections. */
-.ifo-features__group { color: var(--ifo-gold-light); font-size: 0.8rem; font-weight: 600; letter-spacing: 0.16em; margin: clamp(1.5rem, 3vw, 2.25rem) 0 0; text-align: center; text-transform: uppercase; }
+.ifo-features__group { color: var(--ifo-gold-light); font-size: clamp(1.6rem, 3vw, 2.2rem); font-weight: 400; letter-spacing: 0.06em; line-height: 1.1; margin: clamp(1.5rem, 3vw, 2.25rem) 0 0; text-align: center; text-transform: uppercase; }
 .ifo-features__group + .ifo-features__grid { margin-top: 1rem; }
 .ifo-features__grid--books { grid-template-columns: repeat(6, minmax(0, 1fr)); }
 .ifo-features__grid--sections { grid-template-columns: repeat(4, minmax(0, 1fr)); }

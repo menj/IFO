@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.22.2 — 2026-12-11
+
+### Changed
+
+- Front page: the Theses, Books and Writings and tribute headings are set much larger.
+
 ## 1.22.1 — 2026-12-11
 
 ### Changed
