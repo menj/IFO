@@ -3,7 +3,7 @@ Contributors: menj
 Requires at least: 6.7
 Tested up to: 7.1
 Requires PHP: 8.4
-Stable tag: 1.22.1
+Stable tag: 1.22.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -91,7 +91,7 @@ The importer does not change the wording: no spelling, hyphen or punctuation cor
 
 Importing is automatic and immediate: when the theme is activated or updated, or its book files change (a deploy, or files uploaded to wp-content/uploads/ifo-books/), the books are imported in the background, one at a time. There is no hourly schedule. While it runs, a notice with a progress bar shows on every admin screen and an item in the admin bar counts the books; when it finishes, the notice reports what was published. A book whose page is missing gets it from the site content seed first. The Run update and Import book files buttons start it by hand. A chapter is created when its file appears, updated when the file changes, and skipped when unchanged (a hash of the file is stored). A chapter edited on the site is not overwritten unless "Also replace chapters edited on the site" is ticked. Chapters are never deleted. The Content tab shows each chapter's state.
 
-Until its file is present, a chapter is listed in the book's contents with a link to its page in the PDF ("PDF, p. 63"). Each imported chapter of a book with a PDF links to its page in the original scan. Books and chapters carry Book/Chapter structured data, and a meta description from the opening paragraphs when no SEO plugin is active.
+Until its file is present, a chapter is listed in the book's contents with a link to its page in the PDF ("PDF, p. 63"). Each imported chapter of a book with a PDF links to its page in the original scan. Books and chapters carry Book/Chapter structured data, and a meta description from the opening paragraphs when no SEO plugin is active. Without an SEO plugin the other pages get one too (inc/meta.php), with a canonical link on the home page and archives.
 
 == Built-in features (replace plugins) ==
 Guest authors, abstract box, typography (justify, drop cap), citations, end mark, `((footnotes))`, unlisted posts, hreflang, private login address, Reorder (Posts → Reorder), Wikipedia previews, reading time, readable search addresses, a "last updated" line with a lock for the modified date, and a `[contact-form-7]` compatibility shortcode are part of the theme. Options: Appearance → IFO Options (Authors & Posts, Typography, Reading Tools, Security). Per-page settings: the "Page options" box. Settings of the old plugins are imported once; after that the plugins can be deactivated. Wikipedia previews contact wikipedia.org only when a reader opens a card.
