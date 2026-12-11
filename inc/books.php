@@ -560,7 +560,7 @@ function ifo_book_publication() {
 		'on-arabism'                              => array( 'subtitle' => 'An Analysis of the Dominant Ideas of Arabism and of Islam as Its Highest Moment of Consciousness', 'year' => '1962', 'publisher' => 'Amsterdam: Djambatan (On Arabism, Vol. 1)' ),
 		'christian-ethics'                        => array( 'subtitle' => 'A Systematic and Historical Analysis of Its Dominant Ideas', 'year' => '1968', 'publisher' => 'Montreal and Amsterdam: McGill University Press and Djambatan' ),
 		'islam-and-the-problem-of-israel'         => array( 'year' => '1980', 'publisher' => 'London: The Islamic Council of Europe', 'isbn' => '983954134X' ),
-		'the-hijrah'                              => array( 'year' => '1981', 'publisher' => 'Kuala Lumpur: ABIM' ),
+		'the-hijrah'                              => array( 'subtitle' => '', 'year' => '1981', 'publisher' => 'Kuala Lumpur: ABIM' ),
 		'al-tawhid'                               => array( 'year' => '1982', 'publisher' => 'Kuala Lumpur: IIIT' ),
 		'divine-transcendence-and-its-expression' => array( 'year' => '1983', 'publisher' => 'Kuala Lumpur: ABIM' ),
 		'toward-islamic-english'                  => array( 'year' => '1986', 'publisher' => 'Herndon, VA: IIIT' ),
@@ -589,6 +589,39 @@ add_filter(
 	},
 	10,
 	4
+);
+
+/**
+ * Full titles of books whose title an earlier import split into title and
+ * subtitle. Set once on existing sites; new imports take them from the seed.
+ *
+ * @return array<string,string> Book slug => full title.
+ */
+function ifo_book_full_titles() {
+	return array(
+		'the-hijrah' => 'The Hijrah: The Necessity of Its Iqāmat or Vergegenwärtigung',
+	);
+}
+
+add_action(
+	'init',
+	static function () {
+		$done = (array) get_option( 'ifo_book_full_titles', array() );
+		foreach ( ifo_book_full_titles() as $slug => $title ) {
+			if ( isset( $done[ $slug ] ) && $done[ $slug ] === $title ) {
+				continue;
+			}
+			$book = get_page_by_path( $slug, OBJECT, 'ifo_book' );
+			if ( $book && $book->post_title !== $title ) {
+				wp_update_post( array( 'ID' => $book->ID, 'post_title' => $title ) );
+			}
+			if ( $book ) {
+				$done[ $slug ] = $title;
+			}
+		}
+		update_option( 'ifo_book_full_titles', $done, false );
+	},
+	30
 );
 
 // Reference lists (bibliography, references) get a class for their layout.

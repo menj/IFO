@@ -8,6 +8,7 @@
 
 ### Changed
 
+- *The Hijrah* takes its full title, *The Hijrah: The Necessity of Its Iqāmat or Vergegenwärtigung*, everywhere (front page, shelf, book page, browser title); the second part is no longer shown as a subtitle. Existing sites are retitled once.
 - Articles page: article titles are `h3` under the "Articles by" and "Articles about" `h2` headings, so the heading outline nests properly.
 - Front page: the Theses, Books and Writings and tribute headings are set much larger.
 
