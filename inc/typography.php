@@ -97,7 +97,14 @@ add_filter(
  * @return bool
  */
 function ifo_dropcap_allowed() {
-	return is_singular( 'post' ) || ( is_singular( 'ifo_book' ) && (bool) wp_get_post_parent_id( get_queried_object_id() ) );
+	if ( is_singular( 'post' ) ) {
+		return true;
+	}
+	if ( ! is_singular( 'ifo_book' ) || ! wp_get_post_parent_id( get_queried_object_id() ) ) {
+		return false;
+	}
+	// Reference matter (bibliography, references, index, glossaries, lists) opens with an entry, not prose.
+	return ! preg_match( '/bibliograph|references|index|glossary|list-of|contents|abbreviations/', (string) get_post_field( 'post_name', get_queried_object_id() ) );
 }
 
 /**

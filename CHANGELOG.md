@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.22.3 — 2026-12-11
+
+### Fixed
+
+- No drop cap on reference chapters (bibliographies, references, indexes, glossaries and lists), which open with an entry rather than prose. Prefaces, abstracts and chapters keep theirs.
+
 ## 1.22.2 — 2026-12-11
 
 ### Added
