@@ -428,17 +428,14 @@ function ifo_render_works_auto( $o ) {
 				<h2 class="ifo-band__title"><?php echo esc_html( $o['features_heading'] ); ?></h2>
 			<?php endif; ?>
 			<?php
-			// Theses first, then the books in English, then the Arabic studies.
+			// Theses first, then the books, the Arabic ones among them.
 			$groups = array(
 				'theses' => array( __( 'Theses', 'ifo' ), array() ),
 				'books'  => array( __( 'Books', 'ifo' ), array() ),
-				'arabic' => array( __( 'Arabic studies', 'ifo' ), array() ),
 			);
 			foreach ( $books as $b ) {
 				if ( function_exists( 'ifo_is_thesis' ) && ifo_is_thesis( $b ) ) {
 					$groups['theses'][1][] = $b;
-				} elseif ( preg_match( '/\p{Arabic}/u', implode( ' ', wp_list_pluck( get_children( array( 'post_parent' => $b->ID, 'post_type' => 'ifo_book', 'numberposts' => 1 ) ), 'post_title' ) ) ) ) {
-					$groups['arabic'][1][] = $b;
 				} else {
 					$groups['books'][1][] = $b;
 				}
