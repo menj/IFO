@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.22.1 — 2026-12-11
+
+### Changed
+
+- The front page no longer sets the Arabic books apart under "Arabic studies": they are listed with the other books.
+
 ## 1.22.0 — 2026-12-11
 
 ### Added

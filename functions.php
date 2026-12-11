@@ -25,7 +25,7 @@ if ( version_compare( PHP_VERSION, '8.4', '<' ) ) {
 	return;
 }
 
-define( 'IFO_VERSION', '1.22.0' );
+define( 'IFO_VERSION', '1.22.1' );
 define( 'IFO_DIR', get_stylesheet_directory() );
 define( 'IFO_URI', get_stylesheet_directory_uri() );
 
