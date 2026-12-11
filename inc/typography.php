@@ -398,6 +398,10 @@ add_filter(
 		}
 		$start = $m[0][1] + strlen( $m[0][0] );
 		$rest  = substr( $content, $start, 12 );
+		// An enumerated opening, a) i) (1) A. IV. 2., is a list item, not prose: no drop cap.
+		if ( preg_match( '/^\s*[(\[]?(?:[a-z]|[A-Z]|[ivxlcdm]+|[IVXLCDM]+|\d+)[).\]]\s/u', wp_strip_all_tags( substr( $content, $start, 80 ) ) ) ) {
+			return $content;
+		}
 		if ( ! preg_match( '/^(["“‘\']?)(\p{Lu}|\p{Ll}|\p{N})/u', $rest, $c ) ) {
 			return $content;
 		}
