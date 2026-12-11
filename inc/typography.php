@@ -97,7 +97,14 @@ add_filter(
  * @return bool
  */
 function ifo_dropcap_allowed() {
-	return is_singular( 'post' ) || ( is_singular( 'ifo_book' ) && (bool) wp_get_post_parent_id( get_queried_object_id() ) );
+	if ( is_singular( 'post' ) ) {
+		return true;
+	}
+	if ( ! is_singular( 'ifo_book' ) || ! wp_get_post_parent_id( get_queried_object_id() ) ) {
+		return false;
+	}
+	// Reference matter (bibliography, references, index, glossaries, lists) opens with an entry, not prose.
+	return ! preg_match( '/bibliograph|references|index|glossary|list-of|contents|abbreviations/', (string) get_post_field( 'post_name', get_queried_object_id() ) );
 }
 
 /**
@@ -391,6 +398,10 @@ add_filter(
 		}
 		$start = $m[0][1] + strlen( $m[0][0] );
 		$rest  = substr( $content, $start, 12 );
+		// An enumerated opening, a) i) (1) A. IV. 2., is a list item, not prose: no drop cap.
+		if ( preg_match( '/^\s*[(\[]?(?:[a-z]|[A-Z]|[ivxlcdm]+|[IVXLCDM]+|\d+)[).\]]\s/u', wp_strip_all_tags( substr( $content, $start, 80 ) ) ) ) {
+			return $content;
+		}
 		if ( ! preg_match( '/^(["“‘\']?)(\p{Lu}|\p{Ll}|\p{N})/u', $rest, $c ) ) {
 			return $content;
 		}

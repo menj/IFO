@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.22.3 — 2026-12-11
+
+### Fixed
+
+- No drop cap on reference chapters (bibliographies, references, indexes, glossaries and lists), which open with an entry rather than prose. Prefaces, abstracts and chapters keep theirs.
+- No drop cap when the opening paragraph starts with an enumerator, such as a) i) (1) A. IV. or 2. (as in *Toward Islamic English*, D.3); books and articles alike.
+
 ## 1.22.2 — 2026-12-11
 
 ### Added
