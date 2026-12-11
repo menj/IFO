@@ -4,6 +4,7 @@
 
 ### Changed
 
+- Articles page: article titles are `h3` under the "Articles by" and "Articles about" `h2` headings, so the heading outline nests properly.
 - Front page: the Theses, Books and Writings and tribute headings are set much larger.
 
 ## 1.22.1 — 2026-12-11
