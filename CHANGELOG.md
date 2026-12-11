@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.22.0 — 2026-12-11
+
+### Added
+
+- *Particularism in Hebrew Scripture* (Arabic): sections 8 and 9, on the Exile and the return, proofread against the scan, with their English translations. The book is now complete.
+
 ## 1.21.0 — 2026-12-11
 
 ### Fixed
