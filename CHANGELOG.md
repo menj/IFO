@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+### Added
+
+- *Particularism in Hebrew Scripture* (Arabic): section 8, on the Exile, proofread against the scan, with its English translation.
+
 ## 1.21.0 — 2026-12-11
 
 ### Fixed
