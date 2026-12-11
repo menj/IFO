@@ -457,6 +457,10 @@ function ifo_render_works_auto( $o ) {
 						<a class="ifo-features__book" href="<?php echo esc_url( get_permalink( $b ) ); ?>">
 							<span class="ifo-features__cover"><?php echo $cover ? $cover : '<span class="ifo-features__blank" aria-hidden="true">' . esc_html( get_the_title( $b ) ) . '</span>'; // phpcs:ignore WordPress.Security.EscapeOutput ?></span>
 							<span class="ifo-features__title"><?php echo esc_html( get_the_title( $b ) ); ?></span>
+							<?php $subtitle = 'theses' === $key ? '' : trim( (string) get_post_meta( $b->ID, 'ifo_book_subtitle', true ) ); ?>
+							<?php if ( '' !== $subtitle ) : ?>
+								<span class="ifo-features__subtitle" dir="auto"<?php echo preg_match( "/\\p{Arabic}/u", $subtitle ) ? " lang=\"ar\"" : ""; ?>><?php echo esc_html( $subtitle ); ?></span>
+							<?php endif; ?>
 							<span class="ifo-features__kind"><?php echo esc_html( trim( ( '' !== $kind ? $kind . ( $year ? ' · ' : '' ) : '' ) . ( $year ? $year : '' ) ) ); ?></span>
 						</a>
 					</li>

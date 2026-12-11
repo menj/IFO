@@ -69,6 +69,7 @@ require_once IFO_DIR . '/inc/profiles.php';
 require_once IFO_DIR . '/inc/featured-fallback.php';
 require_once IFO_DIR . '/inc/taxonomy.php';
 require_once IFO_DIR . '/inc/seo.php';
+require_once IFO_DIR . '/inc/meta.php';
 if ( is_admin() ) {
 	require_once IFO_DIR . '/inc/admin.php';
 	require_once IFO_DIR . '/inc/admin-features.php';

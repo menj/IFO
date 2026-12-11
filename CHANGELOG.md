@@ -2,6 +2,11 @@
 
 ## 1.22.2 — 2026-12-11
 
+### Added
+
+- Without an SEO plugin, every page now has a meta description (from the post's Rank Math description, excerpt or text; the category's description; the site's tagline) and archives and the home page a canonical link, following Google's SEO Starter Guide. With Rank Math active it does nothing. The home page title names the site's subject when there is no tagline.
+- Front page: each book shows its subtitle under its title (*The Hijrah: The Necessity of Its Iqāmat or Vergegenwärtigung*, and so on).
+
 ### Changed
 
 - Articles page: article titles are `h3` under the "Articles by" and "Articles about" `h2` headings, so the heading outline nests properly.
