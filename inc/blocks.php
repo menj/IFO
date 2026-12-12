@@ -24,6 +24,8 @@ function ifo_block_list() {
 		'search-band'  => array( 'title' => __( 'IFO Search Band', 'ifo' ), 'icon' => 'search', 'render' => 'ifo_render_search_band', 'section' => true ),
 		'contact'      => array( 'title' => __( 'IFO Footer Contact', 'ifo' ), 'icon' => 'email', 'render' => 'ifo_render_contact', 'section' => false ),
 		'logo'         => array( 'title' => __( 'IFO Round Logo', 'ifo' ), 'icon' => 'marker', 'render' => 'ifo_render_logo', 'section' => false ),
+		'breadcrumbs'  => array( 'title' => __( 'IFO Breadcrumbs', 'ifo' ), 'icon' => 'arrow-right-alt2', 'render' => 'ifo_render_breadcrumbs', 'section' => false ),
+		'site-map'     => array( 'title' => __( 'IFO Site Map', 'ifo' ), 'icon' => 'networking', 'render' => 'ifo_render_site_map', 'section' => false ),
 		'copyright'    => array( 'title' => __( 'IFO Copyright', 'ifo' ), 'icon' => 'editor-code', 'render' => 'ifo_render_copyright', 'section' => false ),
 	);
 }
@@ -239,8 +241,8 @@ function ifo_render_hero() {
 	ob_start();
 	?>
 	<section <?php echo ifo_wrap( 'ifo-hero' ); // phpcs:ignore WordPress.Security.EscapeOutput ?>>
-		<div class="ifo-hero__portrait<?php echo $cutout ? ' ifo-hero__portrait--cutout' : ''; ?>" aria-hidden="true">
-			<img src="<?php echo esc_url( $portrait ); ?>" width="<?php echo (int) $w; ?>" height="<?php echo (int) $h; ?>" alt="" fetchpriority="high" decoding="async" />
+		<div class="ifo-hero__portrait<?php echo $cutout ? ' ifo-hero__portrait--cutout' : ''; ?>">
+			<img src="<?php echo esc_url( $portrait ); ?>" width="<?php echo (int) $w; ?>" height="<?php echo (int) $h; ?>" alt="<?php echo esc_attr( sprintf( /* translators: %s: name */ __( 'Portrait of %s', 'ifo' ), $o['hero_name'] ) ); ?>" fetchpriority="high" decoding="async" />
 		</div>
 		<div class="ifo-hero__inner">
 			<div class="ifo-hero__text">

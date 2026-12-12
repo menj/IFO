@@ -2228,3 +2228,50 @@ body.tag .wp-block-query-title {
 	font-variant-caps: all-small-caps;
 	letter-spacing: 0.04em;
 }
+
+/* Breadcrumbs (header) and the site map page */
+.ifo-crumbs {
+	color: color-mix(in srgb, var(--ifo-ink) 60%, var(--ifo-cream));
+	font-size: 0.8rem;
+	letter-spacing: 0.04em;
+	margin: 0 auto;
+	max-width: var(--wp--style--global--content-size, 760px);
+	padding: 0.75rem var(--wp--preset--spacing--40, 1rem) 0;
+}
+
+.ifo-crumbs ol {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.25rem 0.5rem;
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+
+.ifo-crumbs li + li::before {
+	content: "›";
+	margin-inline-end: 0.5rem;
+}
+
+.ifo-crumbs a {
+	color: var(--ifo-bronze);
+	text-decoration: none;
+}
+
+.ifo-crumbs a:hover {
+	text-decoration: underline;
+}
+
+.ifo-sitemap h2 {
+	margin-block: 1.75rem 0.5rem;
+}
+
+.ifo-sitemap ul {
+	margin-block: 0.25rem;
+}
+
+@media print {
+	.ifo-crumbs {
+		display: none;
+	}
+}

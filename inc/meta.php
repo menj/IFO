@@ -16,7 +16,12 @@ function ifo_meta_has_seo_plugin() {
 	return defined( 'RANK_MATH_VERSION' ) || defined( 'WPSEO_VERSION' ) || defined( 'AIOSEO_VERSION' ) || defined( 'SEOPRESS_VERSION' );
 }
 
-/** Plain text cut to about 155 characters at a word boundary. */
+/**
+ * Plain text cut to about 155 characters at a word boundary.
+ *
+ * @param string $text Text.
+ * @return string
+ */
 function ifo_meta_trim( $text ) {
 	$text = trim( preg_replace( '/\s+/u', ' ', wp_strip_all_tags( strip_shortcodes( (string) $text ) ) ) );
 	if ( mb_strlen( $text ) <= 155 ) {
@@ -24,7 +29,7 @@ function ifo_meta_trim( $text ) {
 	}
 	$cut = mb_substr( $text, 0, 155 );
 	$sp  = mb_strrpos( $cut, ' ' );
-	return rtrim( false !== $sp ? mb_substr( $cut, 0, $sp ) : $cut, " ,;:–—" ) . '…';
+	return rtrim( false !== $sp ? mb_substr( $cut, 0, $sp ) : $cut, ' ,;:–—' ) . '…';
 }
 
 /** The description for the current request. */
@@ -48,10 +53,69 @@ function ifo_meta_description() {
 		$term = get_queried_object();
 		return '' !== trim( (string) $term->description ) ? $term->description : sprintf( /* translators: %s: term name */ __( '%s by and about Isma’il Raji Al Faruqi.', 'ifo' ), $term->name );
 	}
+	if ( is_author() ) {
+		$author = get_queried_object();
+		$bio    = $author instanceof WP_User ? (string) get_the_author_meta( 'description', $author->ID ) : '';
+		return '' !== trim( $bio ) ? $bio : sprintf( /* translators: %s: author name */ __( 'Writings by %s on Ismail Faruqi Online.', 'ifo' ), $author instanceof WP_User ? $author->display_name : '' );
+	}
+	if ( is_date() ) {
+		return sprintf( /* translators: %s: period, e.g. "March 2005" */ __( 'Articles, reviews and news from %s.', 'ifo' ), wp_strip_all_tags( get_the_archive_title() ) );
+	}
 	if ( is_post_type_archive( 'ifo_book' ) ) {
 		return __( 'The books and theses of Isma’il Raji Al Faruqi, published in full, chapter by chapter.', 'ifo' );
 	}
 	return '';
+}
+
+/**
+ * The description the theme gives the current page: one of its own on every
+ * page type, and a different one on each page of a paged list.
+ *
+ * @return string
+ */
+function ifo_meta_final_description() {
+	if ( is_404() || is_search() ) {
+		return '';
+	}
+	$has_own = is_singular() && ! is_front_page() && '' === trim( (string) get_post_meta( get_queried_object_id(), 'rank_math_description', true ) );
+	$d       = $has_own && function_exists( 'ifo_text_summary' ) ? ifo_text_summary( get_queried_object() ) : ifo_meta_trim( ifo_meta_description() );
+	$paged   = (int) get_query_var( 'paged' );
+	if ( '' !== $d && $paged > 1 && ! is_singular() ) {
+		/* translators: 1: description, 2: page number */
+		$d = sprintf( __( '%1$s (page %2$d)', 'ifo' ), $d, $paged );
+	}
+	return $d;
+}
+
+/**
+ * The canonical address of a page WordPress prints no canonical link for.
+ *
+ * @return string
+ */
+function ifo_meta_canonical() {
+	$url = '';
+	if ( is_front_page() ) {
+		$url = home_url( '/' );
+	} elseif ( is_home() && (int) get_option( 'page_for_posts' ) ) {
+		$url = get_permalink( (int) get_option( 'page_for_posts' ) );
+	} elseif ( is_category() || is_tag() || is_tax() ) {
+		$url = get_term_link( get_queried_object() );
+	} elseif ( is_post_type_archive() ) {
+		$url = get_post_type_archive_link( get_query_var( 'post_type' ) ? get_query_var( 'post_type' ) : 'ifo_book' );
+	} elseif ( is_author() ) {
+		$url = get_author_posts_url( get_queried_object_id() );
+	} elseif ( is_day() ) {
+		$url = get_day_link( get_query_var( 'year' ), get_query_var( 'monthnum' ), get_query_var( 'day' ) );
+	} elseif ( is_month() ) {
+		$url = get_month_link( get_query_var( 'year' ), get_query_var( 'monthnum' ) );
+	} elseif ( is_year() ) {
+		$url = get_year_link( get_query_var( 'year' ) );
+	}
+	if ( ! $url || is_wp_error( $url ) ) {
+		return '';
+	}
+	$paged = (int) get_query_var( 'paged' );
+	return $paged > 1 ? trailingslashit( $url ) . user_trailingslashit( 'page/' . $paged, 'paged' ) : $url;
 }
 
 add_action(
@@ -61,25 +125,14 @@ add_action(
 		if ( ifo_meta_has_seo_plugin() || is_404() || is_search() || is_singular( 'ifo_book' ) ) {
 			return;
 		}
-		$d = function_exists( 'ifo_text_summary' ) && is_singular() && ! is_front_page() && '' === trim( (string) get_post_meta( get_queried_object_id(), 'rank_math_description', true ) ) ? ifo_text_summary( get_queried_object() ) : ifo_meta_trim( ifo_meta_description() );
+		$d = ifo_meta_final_description();
 		if ( '' !== $d ) {
 			echo '<meta name="description" content="' . esc_attr( $d ) . '" />' . "\n";
 		}
 		// WordPress prints a canonical link on singular pages itself.
 		if ( ! is_singular() ) {
-			$url = '';
-			if ( is_front_page() ) {
-				$url = home_url( '/' );
-			} elseif ( is_category() || is_tag() || is_tax() ) {
-				$url = get_term_link( get_queried_object() );
-			} elseif ( is_post_type_archive() ) {
-				$url = get_post_type_archive_link( get_query_var( 'post_type' ) ?: 'ifo_book' );
-			}
-			if ( $url && ! is_wp_error( $url ) ) {
-				$paged = (int) get_query_var( 'paged' );
-				if ( $paged > 1 ) {
-					$url = trailingslashit( $url ) . user_trailingslashit( 'page/' . $paged, 'paged' );
-				}
+			$url = ifo_meta_canonical();
+			if ( '' !== $url ) {
 				echo '<link rel="canonical" href="' . esc_url( $url ) . '" />' . "\n";
 			}
 		}
