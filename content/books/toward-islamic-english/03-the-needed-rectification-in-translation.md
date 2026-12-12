@@ -2,15 +2,15 @@
 
 ## 1. General Rules
 
-a. The titles of the *suwar* (s. *sūrah*, a subdivision of the Qur’ānic text) of al Qur’ān al Karīm were not given as indices of the subject matters treated in each chapter, but as identifying logical symbols to help in locating the *sūrah* in question. Hence, they ought to be treated as proper names and not be translated.
+a. The titles of the *suwar* (s. *sūrah*, a subdivision of the Qur’anic text) of al Qur’an al Karīm were not given as indices of the subject matters treated in each chapter, but as identifying logical symbols to help in locating the *sūrah* in question. Hence, they ought to be treated as proper names and not be translated.
 
 b. The words of the *adhān* should always be given in Arabic rather than in translation.
 
-c. The divine names and/or attributes should always be given in their original Arabic form — as they occur in al Qur’ān al Karīm.
+c. The divine names and/or attributes should always be given in their original Arabic form — as they occur in al Qur’an al Karīm.
 
-d. Most of the words in the list that follows are Qur’ānic. Each expresses a meaning that is not possible to render in one English word. This meaning has been paraphrased in an accompanying defining phrase or sentence.
+d. Most of the words in the list that follows are Qur’anic. Each expresses a meaning that is not possible to render in one English word. This meaning has been paraphrased in an accompanying defining phrase or sentence.
 
-e. The rule against translation does not apply to the Qur’ānic term mentioned in the first two columns alone. It extends to their conjugations in case they are verbs, as well as to their derivatives (plurals, feminine forms, foliations or *mushtaqqāt* provided these carry the same Qur’ānic meanings.
+e. The rule against translation does not apply to the Qur’anic term mentioned in the first two columns alone. It extends to their conjugations in case they are verbs, as well as to their derivatives (plurals, feminine forms, foliations or *mushtaqqāt* provided these carry the same Qur’anic meanings.
 
 f. In order to make certain that the reader or audience understand the precise Islamic meaning of the term or expression in question, authors should include a brief explanation or definition in parenthesis following the first occurrence of any untranslatable word or phrase. Thereafter, in the same work, it can be treated like any other English word, without special lettering or underlining.
 
@@ -18,7 +18,7 @@ g. No list given in this essay is exhaustive. They are all preliminary, and furt
 
 The following lists are meant to initiate and institutionalize such development for the Muslim users of the English language. The traditional Islamic sciences are not the only disciplines to be affected. Considering that every branch of knowledge should be Islamized so as to mirror a consciousness determined by the principles and values of Islam, there is a crying need for Islamic scholarship to establish those key concepts, categories, technical vocabularies expressing Islam as it relates to every mental, ethical or esthetic activity. Islam’s comprehensive guidance for the physical, economic, social, political, and spiritual spheres of life requires such carefully established lists as tools of its relevance. Fulfilling this requirement is an integral part of the general program of the Islamization of knowledge—the task *par excellence* of the fifteenth century of the Hijrah.
 
-h. The reckoning of time is an extremely important aspect of human consciousness. The Islamic day is punctuated by times of *ṣalāh* which also identify the portions of time separating them. These have no equivalent in English and must be used in their Arabic form. They are: AL FAJR, AL DUHA, AL ZUHR or AL ZAHIRAH, AL ‘ASR, AL MAGHRIB or AL GHURUB, and AL ‘ISHA.
+h. The reckoning of time is an extremely important aspect of human consciousness. The Islamic day is punctuated by times of *ṣalah* which also identify the portions of time separating them. These have no equivalent in English and must be used in their Arabic form. They are: AL FAJR, AL ḌUḤĀ, AL ẒUHR or AL ẒAHĪRAH, AL ‘AṢR, AL MAGHRIB or AL GHURŪB, and AL ‘ISHĀ.
 
 i. The Islamic reckoning of the months is not merely a piece of arithmetic, but follows the course of nature in the movement of the moon. Hence, the lunar months must be called by their Arabic names and their progress observed as the source of dating. The names are proper names which should never be translated.
 
