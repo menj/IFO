@@ -6,7 +6,7 @@
 
 - Google's SEO Starter Guide applied to every page. Rank Math keeps the say wherever it is active: the theme fills a field only when Rank Math has nothing for it, and adds what Rank Math does not offer.
 - Breadcrumb list under the header on every page (not the home page, the 404 page, or books and chapters, which draw their own). Uses Rank Math's breadcrumbs when that module is on. New block *IFO Breadcrumbs*.
-- HTML site map at `/site-map/` (page created once; new block *IFO Site Map*): books and chapters, theses, articles by subject, pages. Linked from the footer and the 404 page, next to the core XML sitemap.
+- HTML site map at `/sitemap/` (page created once; new block *IFO Site Map*): books and chapters, theses, articles by subject, pages. Linked from the footer and the 404 page, next to the core XML sitemap.
 - robots.txt keeps crawlers out of search-result pages; search results and the 404 page carry `noindex` (Rank Math's own settings win when it is active).
 - A description on every kind of page: author and date archives are covered, and each page of a paged list has its own. With Rank Math active, the theme's description is used only where Rank Math's is empty.
 - Canonical links on author, date and posts-page archives and on every page of a paged list.

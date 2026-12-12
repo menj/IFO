@@ -25,7 +25,7 @@ function ifo_block_list() {
 		'contact'      => array( 'title' => __( 'IFO Footer Contact', 'ifo' ), 'icon' => 'email', 'render' => 'ifo_render_contact', 'section' => false ),
 		'logo'         => array( 'title' => __( 'IFO Round Logo', 'ifo' ), 'icon' => 'marker', 'render' => 'ifo_render_logo', 'section' => false ),
 		'breadcrumbs'  => array( 'title' => __( 'IFO Breadcrumbs', 'ifo' ), 'icon' => 'arrow-right-alt2', 'render' => 'ifo_render_breadcrumbs', 'section' => false ),
-		'site-map'     => array( 'title' => __( 'IFO Site Map', 'ifo' ), 'icon' => 'networking', 'render' => 'ifo_render_site_map', 'section' => false ),
+		'site-map'    => array( 'title' => __( 'IFO Site Map', 'ifo' ), 'icon' => 'networking', 'render' => 'ifo_render_site_map', 'section' => false ),
 		'copyright'    => array( 'title' => __( 'IFO Copyright', 'ifo' ), 'icon' => 'editor-code', 'render' => 'ifo_render_copyright', 'section' => false ),
 	);
 }

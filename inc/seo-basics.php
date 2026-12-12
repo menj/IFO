@@ -279,7 +279,7 @@ foreach ( array( 'save_post', 'deleted_post', 'edited_term', 'created_term', 'de
 	);
 }
 
-// Create the Site Map page once, unless the owner already has a page at /site-map/.
+// Create the Site Map page once, unless the owner already has a page at /sitemap/.
 add_action(
 	'admin_init',
 	static function () {
@@ -287,7 +287,7 @@ add_action(
 			return;
 		}
 		update_option( 'ifo_site_map_page', 1, false );
-		if ( get_page_by_path( 'site-map' ) ) {
+		if ( get_page_by_path( 'sitemap' ) ) {
 			return;
 		}
 		wp_insert_post(
@@ -295,7 +295,7 @@ add_action(
 				'post_type'    => 'page',
 				'post_status'  => 'publish',
 				'post_title'   => __( 'Site Map', 'ifo' ),
-				'post_name'    => 'site-map',
+				'post_name'    => 'sitemap',
 				'post_content' => '<!-- wp:ifo/site-map /-->',
 			)
 		);
