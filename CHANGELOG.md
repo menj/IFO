@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.22.4 — 2026-12-12
+
+### Fixed
+
+- *Toward Islamic English*, chapters C–D.4: transliteration marks checked against the scanned pages and set as printed (for example `QUR’AN`, `SHARI‘AH`, `Muhammad` where the scan prints no mark, and `AL ḌUḤĀ`, `AL ẒUHR`, `AL ‘AṢR` where it does). The source itself is inconsistent, so each occurrence follows its own page.
+- *Toward Islamic English*, chapter C: the printed misspelling *tabwīn* is corrected to *tanwīn* and listed in `tools/sources/fixes.json`.
+
 ## 1.22.3 — 2026-12-11
 
 ### Fixed
