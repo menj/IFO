@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.23.1 — 2026-12-13
+
+### Changed
+
+- The site map page is redesigned to match the theme: section pills at the top, Marcellus headings with a gold rule and entry counts, each book and thesis as a card with its numbered chapters, and articles and pages in tidy multi-column lists.
+
 ## 1.23.0 — 2026-12-12
 
 ### Added
