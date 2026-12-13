@@ -198,36 +198,29 @@ function ifo_render_breadcrumbs() {
  * ----------------------------------------------------------------------- */
 
 /**
- * A list of links to posts.
+ * One block of the map: a titled bar, then a list of links.
  *
- * @param WP_Post[] $posts   Posts.
- * @param string    $class   List class.
+ * @param string    $id       Anchor ('' for none).
+ * @param string    $kicker   Small label above the title.
+ * @param string    $title    Title.
+ * @param string    $url      Title link, or ''.
+ * @param WP_Post[] $posts    Entries.
+ * @param bool      $numbered Number the entries (chapters).
  * @return string
  */
-function ifo_site_map_list( $posts, $class = '' ) {
-	$out = '';
+function ifo_site_map_block( $id, $kicker, $title, $url, $posts, $numbered = false ) {
+	$items = '';
 	foreach ( $posts as $p ) {
-		$out .= '<li><a href="' . esc_url( get_permalink( $p ) ) . '">' . esc_html( wp_strip_all_tags( get_the_title( $p ) ) ) . '</a></li>';
+		$items .= '<li><a href="' . esc_url( get_permalink( $p ) ) . '">' . esc_html( wp_strip_all_tags( get_the_title( $p ) ) ) . '</a></li>';
 	}
-	return '' === $out ? '' : '<ul class="ifo-sitemap__list ' . esc_attr( $class ) . '">' . $out . '</ul>';
+	$name  = '' !== $url ? '<a href="' . esc_url( $url ) . '">' . esc_html( $title ) . '</a>' : esc_html( $title );
+	$class = 'ifo-sitemap__list' . ( $numbered ? ' ifo-sitemap__list--numbered' : '' ) . ( count( $posts ) > 14 ? ' ifo-sitemap__list--split' : '' );
+	return '<section class="ifo-sitemap__block"' . ( '' !== $id ? ' id="' . esc_attr( $id ) . '"' : '' ) . '>'
+		. '<header class="ifo-sitemap__bar"><p class="ifo-sitemap__kicker">' . esc_html( $kicker ) . '</p><h2 class="ifo-sitemap__title">' . $name . '</h2><span class="ifo-sitemap__count">' . count( $posts ) . '</span></header>'
+		. '<ul class="' . esc_attr( $class ) . '">' . $items . '</ul></section>';
 }
 
-/**
- * One section: a heading with its count, then the content.
- *
- * @param string $id      Anchor.
- * @param string $title   Heading.
- * @param string $url     Heading link, or ''.
- * @param int    $count   Number of entries.
- * @param string $content Section body.
- * @return string
- */
-function ifo_site_map_section( $id, $title, $url, $count, $content ) {
-	$name = '' !== $url ? '<a href="' . esc_url( $url ) . '">' . esc_html( $title ) . '</a>' : esc_html( $title );
-	return '<section class="ifo-sitemap__section" id="' . esc_attr( $id ) . '"><h2 class="ifo-sitemap__heading">' . $name . '<span class="ifo-sitemap__count">' . (int) $count . '</span></h2>' . $content . '</section>';
-}
-
-/** The site map: books and their chapters, theses, then articles by subject, then pages. */
+/** The site map: a block for each book, thesis, subject and the pages. */
 function ifo_site_map_html() {
 	$args  = array(
 		'post_status'            => 'publish',
@@ -245,55 +238,47 @@ function ifo_site_map_html() {
 			$kids[ $chapter->post_parent ][] = $chapter;
 		}
 	}
-	$shelves = array(
-		'books'  => array( __( 'Books', 'ifo' ), (string) get_post_type_archive_link( 'ifo_book' ), array() ),
-		'theses' => array( __( 'Theses', 'ifo' ), home_url( '/theses/' ), array() ),
-	);
-	foreach ( $roots as $root ) {
-		$shelves[ function_exists( 'ifo_is_thesis' ) && ifo_is_thesis( $root ) ? 'theses' : 'books' ][2][] = $root;
-	}
-	$sections = array();
-	foreach ( $shelves as $key => $shelf ) {
-		if ( ! $shelf[2] ) {
-			continue;
-		}
-		$cards = '';
-		foreach ( $shelf[2] as $root ) {
-			$chapters = $kids[ $root->ID ] ?? array();
-			$cards   .= '<article class="ifo-sitemap__card"><h3 class="ifo-sitemap__card-title"><a href="' . esc_url( get_permalink( $root ) ) . '">' . esc_html( wp_strip_all_tags( get_the_title( $root ) ) ) . '</a></h3>';
-			if ( $chapters ) {
-				$cards .= '<p class="ifo-sitemap__card-meta">' . esc_html( sprintf( /* translators: %d: chapters */ _n( '%d chapter', '%d chapters', count( $chapters ), 'ifo' ), count( $chapters ) ) ) . '</p>' . ifo_site_map_list( $chapters, 'ifo-sitemap__chapters' );
+	$jump   = array();
+	$blocks = '';
+	foreach ( array( 'books' => __( 'Books', 'ifo' ), 'theses' => __( 'Theses', 'ifo' ) ) as $kind => $label ) {
+		$first = true;
+		foreach ( $roots as $root ) {
+			$is_thesis = function_exists( 'ifo_is_thesis' ) && ifo_is_thesis( $root );
+			if ( ( 'theses' === $kind ) !== $is_thesis ) {
+				continue;
 			}
-			$cards .= '</article>';
+			$blocks .= ifo_site_map_block( $first ? $kind : '', 'theses' === $kind ? __( 'Thesis', 'ifo' ) : __( 'Book', 'ifo' ), wp_strip_all_tags( get_the_title( $root ) ), get_permalink( $root ), $kids[ $root->ID ] ?? array(), true );
+			if ( $first ) {
+				$jump[ $kind ] = $label;
+			}
+			$first = false;
 		}
-		$sections[] = array( $key, $shelf[0], $shelf[1], count( $shelf[2] ), '<div class="ifo-sitemap__cards">' . $cards . '</div>' );
 	}
 	foreach ( get_categories( array( 'parent' => 0, 'hide_empty' => true ) ) as $cat ) {
 		$posts = get_posts( $args + array( 'post_type' => 'post', 'cat' => $cat->term_id, 'orderby' => 'title', 'order' => 'ASC' ) );
 		if ( $posts ) {
-			$sections[] = array( 'cat-' . $cat->slug, $cat->name, get_category_link( $cat ), count( $posts ), ifo_site_map_list( $posts, 'ifo-sitemap__columns' ) );
+			$blocks              .= ifo_site_map_block( 'cat-' . $cat->slug, __( 'Writings', 'ifo' ), $cat->name, get_category_link( $cat ), $posts );
+			$jump[ 'cat-' . $cat->slug ] = $cat->name;
 		}
 	}
 	$pages = get_pages( array( 'sort_column' => 'post_title' ) );
 	if ( $pages ) {
-		$sections[] = array( 'pages', __( 'Pages', 'ifo' ), '', count( $pages ), ifo_site_map_list( $pages, 'ifo-sitemap__columns' ) );
+		$blocks        .= ifo_site_map_block( 'pages', __( 'About', 'ifo' ), __( 'Pages', 'ifo' ), '', $pages );
+		$jump['pages'] = __( 'Pages', 'ifo' );
 	}
-
-	$jump = '';
-	$body = '';
-	foreach ( $sections as $sec ) {
-		$jump .= '<li><a href="#' . esc_attr( $sec[0] ) . '">' . esc_html( $sec[1] ) . '</a></li>';
-		$body .= ifo_site_map_section( $sec[0], $sec[1], $sec[2], $sec[3], $sec[4] );
+	$pills = '';
+	foreach ( $jump as $id => $label ) {
+		$pills .= '<li><a href="#' . esc_attr( $id ) . '">' . esc_html( $label ) . '</a></li>';
 	}
-	return '<nav class="ifo-sitemap__jump" aria-label="' . esc_attr__( 'Site map sections', 'ifo' ) . '"><ul>' . $jump . '</ul></nav>' . $body;
+	return '<nav class="ifo-sitemap__jump" aria-label="' . esc_attr__( 'Site map sections', 'ifo' ) . '"><ul>' . $pills . '</ul></nav><div class="ifo-sitemap__blocks">' . $blocks . '</div>';
 }
 
 /** The Site Map block. */
 function ifo_render_site_map() {
-	$html = get_transient( 'ifo_site_map_2' );
+	$html = get_transient( 'ifo_site_map_3' );
 	if ( false === $html ) {
 		$html = ifo_site_map_html();
-		set_transient( 'ifo_site_map_2', $html, DAY_IN_SECONDS );
+		set_transient( 'ifo_site_map_3', $html, DAY_IN_SECONDS );
 	}
 	return '<div ' . ifo_wrap( 'ifo-sitemap' ) . '>' . $html . '</div>'; // phpcs:ignore WordPress.Security.EscapeOutput
 }
@@ -303,7 +288,7 @@ foreach ( array( 'save_post', 'deleted_post', 'edited_term', 'created_term', 'de
 	add_action(
 		$ifo_hook,
 		static function () {
-			delete_transient( 'ifo_site_map_2' );
+			delete_transient( 'ifo_site_map_3' );
 		}
 	);
 }

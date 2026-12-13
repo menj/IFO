@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.23.2 — 2026-12-13
+
+### Changed
+
+- Site map redesigned again, in the style of a portal site map: a masonry of blocks (one for each book, thesis, subject and the pages), each with a navy bar in the header's colours, a gold kicker, an entry count and a ruled link list with gold chevrons or chapter numbers.
+
 ## 1.23.1 — 2026-12-13
 
 ### Changed
