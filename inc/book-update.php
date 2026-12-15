@@ -197,48 +197,65 @@ add_action(
 	2
 );
 
-// When the theme's book files changed without an update through WordPress
-// (files copied to the server, a deploy, an upload to wp-content/uploads/ifo-books/),
-// or an update is due: start at once. The file check runs on admin requests,
-// and on the front end at most every five minutes.
+/**
+ * Detect changed book files and recover a stalled update. Run only in the
+ * administrator dashboard or a separate cron request, never in a visitor's
+ * document request.
+ */
+function ifo_book_update_check() {
+	// Remove the obsolete recurring importer.
+	if ( wp_next_scheduled( 'ifo_book_files_auto' ) ) {
+		wp_clear_scheduled_hook( 'ifo_book_files_auto' );
+	}
+	$s = ifo_book_update_state();
+	if ( 'running' === $s['state'] ) {
+		if ( time() - max( $s['beat'], $s['started'] ) > IFO_BOOK_UPDATE_STALE ) {
+			delete_transient( 'ifo_book_update_lock' );
+			ifo_book_update_kick();
+		}
+		return;
+	}
+
+	$due = get_option( 'ifo_book_update_due' );
+	if ( $due ) {
+		delete_option( 'ifo_book_update_due' );
+		ifo_book_update_start( (string) $due );
+		return;
+	}
+
+	if ( get_option( 'ifo_book_files_signature' ) !== ifo_book_files_signature() ) {
+		ifo_book_update_start( 'files' );
+	}
+}
+add_action( 'ifo_book_update_check', 'ifo_book_update_check' );
+
+/**
+ * Coalesce visitor-triggered checks into a single background event. The
+ * normal WordPress cron runner (or the host's real cron) executes it.
+ * Keep the five-minute throttle, but do not scan or import on this request.
+ */
+function ifo_book_update_schedule_check() {
+	if ( get_transient( 'ifo_book_update_checked' ) ) {
+		return;
+	}
+	set_transient( 'ifo_book_update_checked', 1, 5 * MINUTE_IN_SECONDS );
+	if ( ! wp_next_scheduled( 'ifo_book_update_check' ) ) {
+		wp_schedule_single_event( time(), 'ifo_book_update_check' );
+	}
+}
+
 add_action(
 	'init',
 	static function () {
-		// The old hourly check is gone.
-		if ( wp_next_scheduled( 'ifo_book_files_auto' ) ) {
-			wp_clear_scheduled_hook( 'ifo_book_files_auto' );
+		if ( wp_doing_cron() || wp_doing_ajax() || ( defined( 'REST_REQUEST' ) && REST_REQUEST ) || ( defined( 'WP_CLI' ) && WP_CLI ) ) {
+			return;
 		}
-		if ( wp_doing_cron() || ( defined( 'REST_REQUEST' ) && REST_REQUEST ) ) {
+		if ( is_admin() ) {
+			ifo_book_update_check();
 			return;
 		}
 
-		$s = ifo_book_update_state();
-		if ( 'running' === $s['state'] ) {
-			// A step that stopped reporting (the background request was blocked
-			// or killed) is picked up again.
-			if ( time() - max( $s['beat'], $s['started'] ) > IFO_BOOK_UPDATE_STALE ) {
-				delete_transient( 'ifo_book_update_lock' );
-				ifo_book_update_kick();
-			}
-			return;
-		}
-
-		$due = get_option( 'ifo_book_update_due' );
-		if ( $due ) {
-			delete_option( 'ifo_book_update_due' );
-			ifo_book_update_start( (string) $due );
-			return;
-		}
-
-		if ( ! is_admin() ) {
-			if ( get_transient( 'ifo_book_update_checked' ) ) {
-				return;
-			}
-			set_transient( 'ifo_book_update_checked', 1, 5 * MINUTE_IN_SECONDS );
-		}
-		if ( get_option( 'ifo_book_files_signature' ) !== ifo_book_files_signature() ) {
-			ifo_book_update_start( 'files' );
-		}
+		ifo_book_update_schedule_check();
 	},
 	30
 );
@@ -337,7 +354,7 @@ function ifo_book_update_visible() {
 	if ( 'running' === $s['state'] ) {
 		return true;
 	}
-	return 'done' === $s['state'] && ifo_book_files_signature() === $s['revision'] && $s['finished'] && (int) get_option( 'ifo_book_update_seen' ) !== (int) $s['finished'] && time() - $s['finished'] < DAY_IN_SECONDS;
+	return 'done' === $s['state'] && $s['finished'] && (int) get_option( 'ifo_book_update_seen' ) !== (int) $s['finished'] && time() - $s['finished'] < DAY_IN_SECONDS && ifo_book_files_signature() === $s['revision'];
 }
 
 /** Stylesheet and script of the indicator, coloured from the active scheme. */

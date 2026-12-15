@@ -3,7 +3,7 @@ Contributors: menj
 Requires at least: 6.7
 Tested up to: 7.1
 Requires PHP: 8.4
-Stable tag: 1.26.3
+Stable tag: 1.26.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -137,3 +137,7 @@ The hero buttons use original Bebas Regular when installed on the visitor's syst
 == Agentic Resource Discovery ==
 
 The public site publishes an ARD v0.91 manifest at `/.well-known/ard.json`, with an explicit `<link rel="ard">` pointing to `/?ifo_ard=1` for hosts that reserve the well-known directory or use plain permalinks. Both routes return the same application/json document. The actual resource is an inline read-only catalogue of selected public pages, books, theses and posts (titles and URLs only). It does not advertise an MCP server, an agent, a search registry or a write API. Protected, unlisted and explicitly noindex records are excluded. Disable Agentic Resource Discovery under Appearance → IFO Options → Structured data; it also respects WordPress's site visibility setting. No robots, existing redirects or server configuration are changed. If a host blocks `/.well-known/ard.json` before WordPress, the explicit link remains the supported discovery route. CI validates HTTP responses and the actual manifest using the upstream ARD v0.91 validator pinned by Lighthouse (03063a3c15a16ddf26e9772211b73fec1883590a). An ARD pass is not a promise of AI search ranking or citations.
+
+== Document latency ==
+
+Book-file change detection and stalled-update recovery are queued as a throttled, on-demand single cron event for public requests; administrators retain immediate dashboard and manual checks. The host must run WordPress cron events. Configure HTTP compression, HTTP/2 and appropriate anonymous page caching at the server level; the theme does not change .htaccess or use PHP output compression. See docs/performance.md for the exact cPanel and curl verification steps.
