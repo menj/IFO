@@ -65,7 +65,9 @@ jobs:
         with:
           fetch-depth: 0
       - name: Validate canonical content
-        run: python3 tools/json_chapters.py --check content/books
+        run: |
+          python3 tools/json_chapters.py --check content/books
+          python3 tools/validate_bibliography.py
       - name: Verify migration preserves source text
         if: github.event_name == 'pull_request'
         env:

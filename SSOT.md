@@ -25,3 +25,5 @@ Where each kind of information lives, and which copy wins. If you change somethi
 All deployable seeded textual content is JSON. Editorial inputs in `tools/` are never imported directly. Manifest-managed chapters take priority over historical copies in `content/seed.json`; the latter remain for comparing existing imported posts. The chapter importer never silently falls back from an unmigrated custom upload override to bundled text.
 
 The restored header quotation and biography timeline use `content/biography.json` as the canonical editorial record. Preserve historical wording, include source references for dated events, and keep the saved biography intact. Historical source discrepancies are recorded in the JSON editorial note.
+
+The bibliography's editorial HTML is `tools/content/pages/bibliography.html`, referenced by `tools/seed_overrides.json` and bundled in `content/seed.json`. Source rows, the historical page, category coverage and discrepancies are retained in `tools/sources/bibliography/`. `inc/bibliography.php` upgrades only the exact previous seed; manually edited pages remain authoritative unless a bibliography-only update is approved.
