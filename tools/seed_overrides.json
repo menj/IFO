@@ -305,6 +305,10 @@
   "contact-ismail-faruqi-online": {
    "file": "content/pages/contact-ismail-faruqi-online.html",
    "title": "Contact Ismail Faruqi Online"
+  },
+  "bibliography": {
+   "file": "content/pages/bibliography.html",
+   "refresh_modified": true
   }
  }
 }

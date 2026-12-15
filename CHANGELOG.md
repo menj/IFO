@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.26.5 — 2026-12-15
+
+### Changed
+- Reconcile the historical bibliography with all 137 supplied citation rows, grouped into 130 records across 13 publication categories. Retain editions and translations, separate editorial roles and related responses, add available internal text links, and document uncertain or conflicting details. Preserve the original source and reconciliation record in tools/sources/bibliography.
+- Update the known unchanged bibliography in place on the first administrator visit. Keep locally edited pages intact unless a separate bibliography-only action is explicitly confirmed. Preserve the previous content privately and use a fingerprint to prevent replacing changes made after review.
+- Validate category coverage, reproducibility and the guarded page update in CI. No other seeded pages or scholarly texts are changed.
+
 ## 1.26.4 — 2026-12-15
 
 ### Changed

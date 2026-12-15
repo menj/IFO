@@ -90,6 +90,7 @@ for slug,r in ov.get('pages_replace',{}).items():
     if not pg: print('WARN pages_replace: no page', slug); continue
     pg[0]['content']=open(os.path.join(here,r['file']),encoding='utf-8').read()
     if 'title' in r: pg[0]['title']=r['title']
+    if r.get('refresh_modified'): pg[0].pop('modified',None)
 missing=[e['slug'] for e in items['post'] if not e.get('categories')]
 if missing: print('WARN uncategorised:', missing)
 seed={'$schema':'ifo-seed/1','source':'ismailfa_site SQL dump (latest post %s)'%max(x['date'] for x in items['post'])[:10],

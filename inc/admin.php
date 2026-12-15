@@ -465,6 +465,13 @@ function ifo_render_options_page() {
 			<?php wp_nonce_field( 'ifo_seed_import' ); ?>
 		</form>
 
+		<form id="ifo-bibliography-form" method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
+			<input type="hidden" name="action" value="ifo_apply_bibliography" />
+			<?php wp_nonce_field( 'ifo_apply_bibliography' ); ?>
+			<?php $bibliography = ifo_bibliography_page(); ?>
+			<input type="hidden" name="ifo_bibliography_hash" value="<?php echo esc_attr( $bibliography ? ifo_bibliography_fingerprint( $bibliography->post_content ) : '' ); ?>" />
+		</form>
+
 		<form id="ifo-update-form" method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
 			<input type="hidden" name="action" value="ifo_run_update" />
 			<?php wp_nonce_field( 'ifo_run_update' ); ?>
@@ -591,6 +598,29 @@ function ifo_render_content_dashboard() {
 				<?php ifo_toggle( 'seed_on_activate', __( 'Import on theme activation', 'ifo' ), __( 'Creates missing seed items. Save changes to apply this setting.', 'ifo' ) ); ?>
 				<label class="ifo-check"><input type="checkbox" name="ifo_seed_overwrite" value="1" form="ifo-seed-form" /> <?php esc_html_e( 'Replace existing seed pages and posts', 'ifo' ); ?></label>
 				<p><button type="submit" class="button button-secondary" form="ifo-seed-form" <?php disabled( $running ); ?>><?php esc_html_e( 'Import site seed', 'ifo' ); ?></button></p>
+			</section>
+			<section class="ifo-content__card">
+				<h3><?php esc_html_e( 'Bibliography', 'ifo' ); ?></h3>
+				<?php
+				$bib_status = ifo_bibliography_status();
+				$bib_page   = ifo_bibliography_page();
+				$bib_labels = array(
+					'current'     => __( 'The categorised bibliography is installed.', 'ifo' ),
+					'previous'    => __( 'The historical seed is still installed. The new edition can be applied to this page only.', 'ifo' ),
+					'local'       => __( 'The live page differs from the known seed. Local edits have been preserved; review the page before replacing it.', 'ifo' ),
+					'missing'     => __( 'The page is missing. Import the site seed without the replace-existing option to create it.', 'ifo' ),
+					'unavailable' => __( 'The bundled bibliography is unavailable.', 'ifo' ),
+				);
+				?>
+				<p><?php echo esc_html( $bib_labels[ $bib_status ] ); ?></p>
+				<p class="description"><?php esc_html_e( 'The new edition separates publication types, retains editions and reprints, and links to texts available on IFO. Only the bibliography page content is changed; the previous content is backed up privately.', 'ifo' ); ?></p>
+				<?php if ( $bib_page && current_user_can( 'edit_post', $bib_page->ID ) ) : ?>
+					<p><a href="<?php echo esc_url( get_edit_post_link( $bib_page->ID, 'raw' ) ); ?>"><?php esc_html_e( 'Review existing bibliography', 'ifo' ); ?></a></p>
+					<?php if ( in_array( $bib_status, array( 'previous', 'local' ), true ) ) : ?>
+						<label class="ifo-check"><input type="checkbox" name="ifo_bibliography_confirm" value="1" form="ifo-bibliography-form" required /> <?php esc_html_e( 'Replace only the bibliography after reviewing the existing page.', 'ifo' ); ?></label>
+						<p><button type="submit" class="button button-secondary" form="ifo-bibliography-form"><?php esc_html_e( 'Apply categorised bibliography', 'ifo' ); ?></button></p>
+					<?php endif; ?>
+				<?php endif; ?>
 			</section>
 			<section class="ifo-content__card">
 				<h3><?php esc_html_e( 'Book synchronization', 'ifo' ); ?></h3>

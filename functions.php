@@ -25,7 +25,7 @@ if ( version_compare( PHP_VERSION, '8.4', '<' ) ) {
 	return;
 }
 
-define( 'IFO_VERSION', '1.26.4' );
+define( 'IFO_VERSION', '1.26.5' );
 define( 'IFO_CONTENT_SCHEMA_VERSION', '2' );
 define( 'IFO_DIR', get_stylesheet_directory() );
 define( 'IFO_URI', get_stylesheet_directory_uri() );
@@ -47,6 +47,7 @@ require_once IFO_DIR . '/inc/rank-math-redirects.php';
 require_once IFO_DIR . '/inc/contact.php';
 require_once IFO_DIR . '/inc/permalinks.php';
 require_once IFO_DIR . '/inc/seed.php';
+require_once IFO_DIR . '/inc/bibliography.php';
 require_once IFO_DIR . '/inc/book-files.php';
 require_once IFO_DIR . '/inc/book-update.php';
 require_once IFO_DIR . '/inc/schema.php';
