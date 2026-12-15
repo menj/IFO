@@ -304,6 +304,17 @@ body,
 	text-align: right;
 }
 
+.ifo-header-quote figcaption a {
+	color: inherit;
+	text-decoration: underline;
+	text-underline-offset: 0.15em;
+}
+
+.ifo-header-quote figcaption a:focus-visible {
+	outline: 2px solid var(--ifo-gold-light);
+	outline-offset: 3px;
+}
+
 /* Main menu pill */
 .ifo-header .ifo-nav {
 	--navigation-layout-justification-setting: flex-end;
