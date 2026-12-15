@@ -680,7 +680,7 @@ function ifo_render_book_files_panel( $books ) {
 				</details>
 			<?php endforeach; ?>
 		</div>
-		<p id="ifo-book-empty" class="ifo-note" <?php if ( $books ) : ?>hidden<?php endif; ?>><?php esc_html_e( 'No matching books or chapters.', 'ifo' ); ?></p>
+		<p id="ifo-book-empty" class="ifo-note" <?php echo $books ? 'hidden' : ''; ?>><?php esc_html_e( 'No matching books or chapters.', 'ifo' ); ?></p>
 	</section>
 	<?php
 }
