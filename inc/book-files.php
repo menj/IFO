@@ -204,11 +204,11 @@ function ifo_bf_source_matches( $id, $source ) {
  */
 function ifo_bf_store_source( $id, $path, $source ) {
 	$hash = ifo_bf_source_hash( $source );
-	if ( $hash !== get_post_meta( $id, '_ifo_source_hash', true ) ) {
+	if ( get_post_meta( $id, '_ifo_source_hash', true ) !== $hash ) {
 		update_post_meta( $id, '_ifo_source_hash', $hash );
 	}
 	$file = str_replace( WP_CONTENT_DIR, 'wp-content', $path );
-	if ( $file !== get_post_meta( $id, '_ifo_source_file', true ) ) {
+	if ( get_post_meta( $id, '_ifo_source_file', true ) !== $file ) {
 		update_post_meta( $id, '_ifo_source_file', $file );
 	}
 }

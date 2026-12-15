@@ -662,8 +662,14 @@ function ifo_render_book_files_panel( $books ) {
 							<tbody>
 								<?php foreach ( $book['chapters'] as $chapter ) : ?>
 									<tr data-state="<?php echo esc_attr( $chapter['state'] ); ?>" data-search="<?php echo esc_attr( $chapter['label'] . ' ' . $chapter['title'] . ' ' . $chapter['slug'] . ' ' . basename( $chapter['file'] ) ); ?>">
-										<td class="ifo-content__chapter-label"><?php echo esc_html( $chapter['label'] ?: '—' ); ?></td>
-										<td><?php if ( $chapter['id'] && get_edit_post_link( $chapter['id'] ) ) : ?><a href="<?php echo esc_url( get_edit_post_link( $chapter['id'] ) ); ?>"><?php echo esc_html( $chapter['title'] ); ?></a><?php else : ?><?php echo esc_html( $chapter['title'] ); ?><?php endif; ?></td>
+										<td class="ifo-content__chapter-label"><?php echo esc_html( '' !== $chapter['label'] ? $chapter['label'] : '—' ); ?></td>
+										<td>
+											<?php if ( $chapter['id'] && get_edit_post_link( $chapter['id'] ) ) : ?>
+												<a href="<?php echo esc_url( get_edit_post_link( $chapter['id'] ) ); ?>"><?php echo esc_html( $chapter['title'] ); ?></a>
+											<?php else : ?>
+												<?php echo esc_html( $chapter['title'] ); ?>
+											<?php endif; ?>
+										</td>
 										<td class="ifo-content__source"><code><?php echo esc_html( $chapter['file'] ? basename( $chapter['file'] ) : '—' ); ?></code></td>
 										<td><span class="ifo-state is-<?php echo esc_attr( $chapter['state'] ); ?>"><?php echo esc_html( $labels[ $chapter['state'] ] ?? $chapter['state'] ); ?></span></td>
 									</tr>
@@ -674,7 +680,7 @@ function ifo_render_book_files_panel( $books ) {
 				</details>
 			<?php endforeach; ?>
 		</div>
-		<p id="ifo-book-empty" class="ifo-note" <?php if ( $books ) { echo 'hidden'; } ?>><?php esc_html_e( 'No matching books or chapters.', 'ifo' ); ?></p>
+		<p id="ifo-book-empty" class="ifo-note" <?php if ( $books ) : ?>hidden<?php endif; ?>><?php esc_html_e( 'No matching books or chapters.', 'ifo' ); ?></p>
 	</section>
 	<?php
 }
@@ -700,7 +706,7 @@ function ifo_render_content_logs( $running ) {
 			<?php foreach ( $reports as $key => $config ) : ?>
 				<?php
 				$report = get_option( $config['option'] );
-				$current = is_array( $report ) && 'all' === ( $report['scope'] ?? '' ) && $config['revision'] === ( $report['revision'] ?? '' );
+				$current = is_array( $report ) && 'all' === ( $report['scope'] ?? '' ) && ( $report['revision'] ?? '' ) === $config['revision'];
 				?>
 				<article class="ifo-content__card">
 					<h4><?php echo esc_html( $config['label'] ); ?></h4>
@@ -711,10 +717,16 @@ function ifo_render_content_logs( $running ) {
 					<?php else : ?>
 						<p class="description"><?php echo esc_html( $report['time'] ?? '' ); ?></p>
 						<div class="ifo-content__seed-stats">
-							<?php foreach ( $config['fields'] as $field => $label ) { ifo_content_metric( (int) ( $report[ $field ] ?? 0 ), $label ); } ?>
+							<?php
+							foreach ( $config['fields'] as $field => $label ) {
+								ifo_content_metric( (int) ( $report[ $field ] ?? 0 ), $label );
+							}
+							?>
 						</div>
 						<?php if ( ! empty( $report['errors'] ) ) : ?>
-							<details class="ifo-content__technical" open><summary><?php echo esc_html( sprintf( /* translators: %d: number of reported problems */ __( '%d reported problems', 'ifo' ), count( $report['errors'] ) ) ); ?></summary><ul class="ifo-errors"><?php foreach ( $report['errors'] as $error ) { ?><li><?php echo esc_html( $error ); ?></li><?php } ?></ul></details>
+							<details class="ifo-content__technical" open><summary><?php echo esc_html( sprintf( /* translators: %d: number of reported problems */ __( '%d reported problems', 'ifo' ), count( $report['errors'] ) ) ); ?></summary><ul class="ifo-errors"><?php foreach ( $report['errors'] as $error ) : ?>
+								<li><?php echo esc_html( $error ); ?></li>
+							<?php endforeach; ?></ul></details>
 						<?php endif; ?>
 					<?php endif; ?>
 				</article>

@@ -337,7 +337,7 @@ function ifo_book_update_visible() {
 	if ( 'running' === $s['state'] ) {
 		return true;
 	}
-	return 'done' === $s['state'] && $s['revision'] === ifo_book_files_signature() && $s['finished'] && (int) get_option( 'ifo_book_update_seen' ) !== (int) $s['finished'] && time() - $s['finished'] < DAY_IN_SECONDS;
+	return 'done' === $s['state'] && ifo_book_files_signature() === $s['revision'] && $s['finished'] && (int) get_option( 'ifo_book_update_seen' ) !== (int) $s['finished'] && time() - $s['finished'] < DAY_IN_SECONDS;
 }
 
 /** Stylesheet and script of the indicator, coloured from the active scheme. */
