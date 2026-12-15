@@ -100,6 +100,8 @@ function ifo_option_defaults() {
 		'hero_text'          => __( 'Isma’il Raji al Faruqi (January 1, 1921 – May 27, 1986) was a prominent Palestinian-American philosopher, author, and educator who made significant contributions to Islamic and interfaith studies. He authored over 100 articles and 25 books, including the influential “Christian Ethics: A Historical and Systematic Analysis of Its Dominant Ideas,” and established the International Institute of Islamic Thought. al Faruqi’s impact on academic discourse and interfaith dialogue was considerable, both during his lifetime and beyond.', 'ifo' ),
 		'hero_button_label'  => __( 'Read al Faruqi’s Biography', 'ifo' ),
 		'hero_button_url'    => '/biography/',
+		'hero_donate_label'  => __( 'Donate', 'ifo' ),
+		'hero_donate_url'    => 'https://www.paypal.com/paypalme/menj',
 		'portrait_id'        => 0,
 		'hero_arabic_image'  => 1,
 		'hero_portrait'      => 'smoke',
@@ -254,6 +256,26 @@ function ifo_sanitize_link( $url ) {
 }
 
 /**
+ * Accept an HTTPS donation destination or an absolute path on this site.
+ *
+ * @param mixed $url Raw URL.
+ * @return string
+ */
+function ifo_sanitize_donation_url( $url ) {
+	if ( ! is_string( $url ) ) {
+		return '';
+	}
+	$url = trim( $url );
+	if ( str_starts_with( $url, '/' ) && ! str_starts_with( $url, '//' ) && ! str_contains( $url, '\\' ) ) {
+		return ifo_sanitize_link( $url );
+	}
+	if ( 'https' !== wp_parse_url( $url, PHP_URL_SCHEME ) || ! wp_parse_url( $url, PHP_URL_HOST ) ) {
+		return '';
+	}
+	return esc_url_raw( $url, array( 'https' ) );
+}
+
+/**
  * Resolve a stored link for output (relative paths become absolute).
  *
  * "theme:path/to/file.pdf" names a file shipped with the theme, such as a
@@ -289,7 +311,7 @@ function ifo_sanitize_options( $input ) {
 	}
 	$out = array();
 
-	$text = array( 'header_quote_cite', 'hero_arabic', 'hero_name', 'hero_button_label', 'features_heading', 'video_heading', 'video_title', 'search_heading', 'search_placeholder', 'footer_about_title', 'footer_contact', 'footer_phone' );
+	$text = array( 'header_quote_cite', 'hero_arabic', 'hero_name', 'hero_button_label', 'hero_donate_label', 'features_heading', 'video_heading', 'video_title', 'search_heading', 'search_placeholder', 'footer_about_title', 'footer_contact', 'footer_phone' );
 	foreach ( $text as $k ) {
 		$out[ $k ] = isset( $in[ $k ] ) ? sanitize_text_field( $in[ $k ] ) : $d[ $k ];
 	}
@@ -308,6 +330,7 @@ function ifo_sanitize_options( $input ) {
 	$out['footer_copyright'] = isset( $in['footer_copyright'] ) ? wp_kses( is_string( $in['footer_copyright'] ) ? $in['footer_copyright'] : '', $allowed ) : $d['footer_copyright'];
 
 	$out['hero_button_url'] = isset( $in['hero_button_url'] ) ? ifo_sanitize_link( is_string( $in['hero_button_url'] ) ? $in['hero_button_url'] : '' ) : $d['hero_button_url'];
+	$out['hero_donate_url'] = isset( $in['hero_donate_url'] ) ? ifo_sanitize_donation_url( $in['hero_donate_url'] ) : $d['hero_donate_url'];
 	$out['video_url']       = isset( $in['video_url'] ) ? esc_url_raw( trim( is_string( $in['video_url'] ) ? $in['video_url'] : '' ), array( 'http', 'https' ) ) : '';
 	$out['footer_email']    = isset( $in['footer_email'] ) ? sanitize_email( $in['footer_email'] ) : '';
 	$out['contact_email']   = isset( $in['contact_email'] ) ? sanitize_email( $in['contact_email'] ) : '';

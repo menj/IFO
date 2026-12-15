@@ -3,7 +3,7 @@ Contributors: menj
 Requires at least: 6.7
 Tested up to: 7.1
 Requires PHP: 8.4
-Stable tag: 1.26.1
+Stable tag: 1.26.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -127,3 +127,7 @@ Articles and chapters end with the theme's end mark: an engraved-line portrait o
 == Biography and historical quotation ==
 
 The header defaults to Stanley Brice Frost’s exact sentence from his 1967 foreword to Christian Ethics. The quotation uses the bundled Alegreya italic font, balanced lines, existing palette accents and a distinct Montserrat attribution. Its attribution links to the published foreword where available. On upgrade only the previous stock quotation is replaced; custom text is retained. The Biography timeline switch under Appearance → IFO Options → General controls a chronological, sourced list rendered after the biography. Its canonical JSON record is content/biography.json. The saved biography, timestamps and URLs are not changed.
+
+== Hero actions ==
+
+The Biography and Donate buttons sit in a left-aligned responsive row below the hero introduction. The Donate button uses the selected scheme's gold accent and defaults to the owner-specified PayPal.Me destination. Both label and link are editable in Appearance → IFO Options → Front page. Clear the donation label or link to hide it. Payment links must use HTTPS or a local site path.

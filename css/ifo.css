@@ -530,8 +530,51 @@ body,
 }
 
 .ifo-hero__cta {
-	margin-top: clamp(1.75rem, 5.5vw, 5rem) !important;
-	padding-left: clamp(0rem, 4vw, 4rem);
+	align-items: center;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.75rem;
+	justify-content: flex-start;
+	margin-block-start: clamp(1.25rem, 2vw, 2rem) !important;
+	margin-inline: 0;
+	padding: 0;
+}
+
+.ifo-hero__cta .ifo-button {
+	align-items: center;
+	box-sizing: border-box;
+	display: inline-flex;
+	gap: 0.5em;
+	justify-content: center;
+	max-width: 100%;
+	min-height: 44px;
+	padding: 0.75em 1.15em;
+	text-align: center;
+}
+
+.ifo-hero__cta .ifo-icon {
+	flex: 0 0 auto;
+	height: 1.2em;
+	width: 1.2em;
+}
+
+/* The supporting action uses the active palette, with dark text on gold. */
+.ifo-hero__cta .ifo-button--donate {
+	background: var(--ifo-gold);
+	color: var(--ifo-midnight);
+}
+
+.ifo-hero__cta .ifo-button--donate:hover,
+.ifo-hero__cta .ifo-button--donate:focus-visible {
+	background: var(--ifo-gold-light);
+	color: var(--ifo-midnight);
+}
+
+@media (max-width: 480px) {
+	.ifo-hero__cta .ifo-button {
+		max-width: 100%;
+		overflow-wrap: anywhere;
+	}
 }
 
 /* ==========================================================================
@@ -1847,10 +1890,6 @@ a.ifo-features__card:hover .ifo-features__icon img {
 		max-width: 46em;
 	}
 
-	.ifo-hero__cta {
-		margin-top: 1.5rem !important;
-		padding-left: 0;
-	}
 
 	/* On small screens the portrait comes first, then the name and text. */
 	.ifo-hero__portrait {
@@ -2040,10 +2079,6 @@ a.ifo-features__book:hover .ifo-features__title, a.ifo-features__section:hover .
 		max-width: 46em;
 	}
 
-	.ifo-hero__cta {
-		margin-top: 1.5rem !important;
-		padding-left: 0;
-	}
 }
 
 /* Tablets: the logo lines up with the text and cards below it. */
