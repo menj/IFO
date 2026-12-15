@@ -57,6 +57,22 @@ update_option( 'ifo_options', array_merge( (array) $original, array( 'hero_butto
 ifo_test( 'Read al Faruqi’s Biography' === ifo_opt( 'hero_button_label' ), 'Legacy biography label is descriptive' );
 update_option( 'ifo_options', array_merge( (array) $original, array( 'hero_button_label' => 'Read More', 'hero_button_url' => '/custom/' ) ) );
 ifo_test( 'Read More' === ifo_opt( 'hero_button_label' ), 'Custom CTA destination is respected' );
+$cta_font = ifo_hero_cta_font_css();
+ifo_test( false !== strpos( $cta_font, 'local("Bebas Regular")' ) && false !== strpos( $cta_font, 'font-display:swap' ), 'CTA font supports original Bebas and non-blocking display' );
+$paypal = 'https://www.paypal.com/paypalme/menj';
+ifo_test( $paypal === ifo_option_defaults()['hero_donate_url'], 'Donate defaults to the owner-specified PayPal link' );
+ifo_test( $paypal === ifo_sanitize_donation_url( $paypal ), 'HTTPS donation link is accepted' );
+ifo_test( '/support/' === ifo_sanitize_donation_url( '/support/' ), 'Local support page is accepted' );
+foreach ( array( '', 'javascript:alert(1)', 'http://example.test/pay', '//example.test/pay', '/\\example.test', array() ) as $invalid ) {
+	ifo_test( '' === ifo_sanitize_donation_url( $invalid ), 'Invalid or empty donation destination is rejected' );
+}
+update_option( 'ifo_options', array_merge( (array) $original, array( 'hero_button_label' => 'Biography', 'hero_button_url' => '/biography/', 'hero_donate_label' => 'Donate', 'hero_donate_url' => $paypal ) ) );
+$hero = do_blocks( '<!-- wp:ifo/hero /-->' );
+ifo_test( false !== strpos( $hero, 'class="ifo-hero__cta"' ) && false !== strpos( $hero, 'href="' . $paypal . '"' ), 'Hero renders both actions with the correct PayPal destination' );
+update_option( 'ifo_options', array_merge( (array) $original, array( 'hero_donate_url' => '' ) ) );
+ifo_test( false === strpos( do_blocks( '<!-- wp:ifo/hero /-->' ), 'ifo-button--donate' ), 'Empty donation link hides Donate' );
+update_option( 'ifo_options', array_merge( (array) $original, array( 'hero_button_label' => '', 'hero_donate_label' => 'Donate', 'hero_donate_url' => $paypal ) ) );
+ifo_test( false !== strpos( do_blocks( '<!-- wp:ifo/hero /-->' ), 'href="' . $paypal . '"' ), 'Donate remains available when the biography action is disabled' );
 $portrait = ifo_render_responsive_portrait( array( 'portrait_id' => 0, 'hero_name' => 'Isma’il Raji al Faruqi' ), false );
 ifo_test( false !== strpos( $portrait, 'loading="eager"' ), 'Portrait is not lazy loaded' );
 ifo_test( false !== strpos( $portrait, 'width="1600"' ), 'Portrait retains intrinsic dimensions' );
