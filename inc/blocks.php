@@ -211,7 +211,7 @@ function ifo_render_header_quote() {
 		'<figure %1$s><blockquote><p>%2$s</p></blockquote>%3$s</figure>',
 		ifo_wrap( 'ifo-header-quote' ),
 		nl2br( esc_html( $quote ) ),
-		$cite ? '<figcaption>' . esc_html( $cite ) . '</figcaption>' : ''
+		$cite ? '<figcaption>' . ifo_biography_quote_citation( $quote, (string) $cite ) . '</figcaption>' : ''
 	);
 }
 

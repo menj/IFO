@@ -86,10 +86,12 @@ function ifo_option_defaults() {
 		array( 'title' => __( 'Paying tribute to the Faruqis', 'ifo' ), 'url' => '/obituary/paying-tribute-to-the-faruqis/' ),
 	);
 
+	$biography_quote = ifo_biography_data()['quote'] ?? array();
 	$defaults = array(
 		// General.
-		'header_quote'       => '…for truth wants to be known. It exerts pressure on the knower to share his vision of it with his peers.',
-		'header_quote_cite'  => 'Isma’il R. al Faruqi',
+		'header_quote'       => $biography_quote['text'] ?? '',
+		'header_quote_cite'  => $biography_quote['attribution'] ?? '',
+		'bio_timeline'       => 1,
 		'logo_id'            => 0,
 		'show_pennant'       => 1,
 		// Hero.
@@ -314,7 +316,7 @@ function ifo_sanitize_options( $input ) {
 		$out[ $k ] = isset( $in[ $k ] ) ? absint( $in[ $k ] ) : 0;
 	}
 
-	$checks = array( 'show_pennant', 'features_auto', 'features_numbered', 'disable_app_passwords', 'disable_xmlrpc', 'hide_generator', 'disable_file_edit', 'block_user_enum', 'custom_login', 'legacy_shortcodes', 'legacy_video_meta', 'seed_on_activate', 'book_files_auto', 'schema_markup', 'hero_arabic_image', 'perf_responsive', 'perf_min_css', 'perf_home_css', 'perf_preload_hero', 'perf_preload_font' );
+	$checks = array( 'bio_timeline', 'show_pennant', 'features_auto', 'features_numbered', 'disable_app_passwords', 'disable_xmlrpc', 'hide_generator', 'disable_file_edit', 'block_user_enum', 'custom_login', 'legacy_shortcodes', 'legacy_video_meta', 'seed_on_activate', 'book_files_auto', 'schema_markup', 'hero_arabic_image', 'perf_responsive', 'perf_min_css', 'perf_home_css', 'perf_preload_hero', 'perf_preload_font' );
 	foreach ( $checks as $k ) {
 		$out[ $k ] = empty( $in[ $k ] ) ? 0 : 1;
 	}

@@ -3,7 +3,7 @@ Contributors: menj
 Requires at least: 6.7
 Tested up to: 7.1
 Requires PHP: 8.4
-Stable tag: 1.25.0
+Stable tag: 1.26.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -123,3 +123,7 @@ Articles and chapters end with the theme's end mark: an engraved-line portrait o
 * WP TOC 1.1.0 (MENJ, GPL-3.0-or-later; based on work by Ikram Hawramani, MIT), bundled in `inc/vendor/wp-toc/`. Its own stylesheet is replaced by `css/toc.css`.
 * Wikipedia Preview (Wikimedia Foundation, MIT), bundled in `js/vendor/` and `css/vendor/`.
 * Minimalist Social & Platform Icons Pack (GPL), in `assets/icons/social/`. LinkedIn and Scribd icons by Font Awesome (https://fontawesome.com), CC BY 4.0.
+
+== Biography and historical quotation ==
+
+The header defaults to Stanley Brice Frost’s exact sentence from his 1967 foreword to Christian Ethics. The quotation uses the bundled Alegreya italic font, balanced lines, existing palette accents and a distinct Montserrat attribution. Its attribution links to the published foreword where available. On upgrade only the previous stock quotation is replaced; custom text is retained. The Biography timeline switch under Appearance → IFO Options → General controls a chronological, sourced list rendered after the biography. Its canonical JSON record is content/biography.json. The saved biography, timestamps and URLs are not changed.

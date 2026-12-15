@@ -123,6 +123,16 @@ jobs:
             sleep 1
           done
           curl --fail --silent --show-error http://127.0.0.1:8080/ > "$RUNNER_TEMP/ifo-home.html"
+          ! grep -q 'id="ifo-biography-timeline-title"' "$RUNNER_TEMP/ifo-home.html"
+          BIO_ID="$(wp post create --post_type=page --post_status=publish --post_title=Biography --post_name=biography --post_content='Original biography prose' --porcelain --path="$WP_DIR")"
+          curl --fail --silent --show-error "http://127.0.0.1:8080/?page_id=$BIO_ID" > "$RUNNER_TEMP/ifo-biography.html"
+          grep -q 'Original biography prose' "$RUNNER_TEMP/ifo-biography.html"
+          test "$(grep -o 'id="ifo-biography-timeline-title"' "$RUNNER_TEMP/ifo-biography.html" | wc -l)" -eq 1
+          grep -q 'ifo-biography-css' "$RUNNER_TEMP/ifo-biography.html"
+          wp option patch insert ifo_options bio_timeline 0 --format=json --path="$WP_DIR"
+          curl --fail --silent --show-error "http://127.0.0.1:8080/?page_id=$BIO_ID" > "$RUNNER_TEMP/ifo-biography-disabled.html"
+          ! grep -q 'id="ifo-biography-timeline-title"' "$RUNNER_TEMP/ifo-biography-disabled.html"
+          ! grep -q 'ifo-biography-css' "$RUNNER_TEMP/ifo-biography-disabled.html"
           curl --fail --silent --show-error http://127.0.0.1:8080/wp-login.php > "$RUNNER_TEMP/ifo-login.html"
           grep -q 'loginform' "$RUNNER_TEMP/ifo-login.html"
           wp option patch insert ifo_options login_slug ci-login --path="$WP_DIR"

@@ -1,5 +1,21 @@
 # Changelog
 
+## 1.26.1 — 2026-12-15
+
+### Changed
+- Refine the header quotation with the existing self-hosted Alegreya italic, balanced right-aligned lines, palette-aware quotation marks and a separate, legible Montserrat attribution. Retain the current colours, text, link behaviour and compact mobile header.
+- Regenerate both production stylesheets and retain the plain site-tagline fallback.
+
+## 1.26.0 — 2026-12-15
+
+### Added
+- Restore Stanley Brice Frost’s exact quotation from the 1967 foreword to Christian Ethics as the default header quote, with linked attribution and a one-time migration of the previous stock text.
+- Add a sourced, responsive biography timeline covering 1921–1986, with links to the two theses and Christian Ethics when published. The canonical content lives in `content/biography.json`; the existing biography is not rewritten.
+- Add a General settings toggle for the timeline and regression tests for the default quote, migration, citations and biography-only rendering.
+
+### Preserved
+- Current colour schemes, typography, homepage layout and scholarly texts.
+
 ## 1.25.0 — 2026-12-15
 
 ### Changed

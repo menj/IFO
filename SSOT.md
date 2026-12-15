@@ -23,3 +23,5 @@ Where each kind of information lives, and which copy wins. If you change somethi
 | Rank Math focus keywords | `content/seo.json` (written into Rank Math by `inc/seo.php`) |
 
 All deployable seeded textual content is JSON. Editorial inputs in `tools/` are never imported directly. Manifest-managed chapters take priority over historical copies in `content/seed.json`; the latter remain for comparing existing imported posts. The chapter importer never silently falls back from an unmigrated custom upload override to bundled text.
+
+The restored header quotation and biography timeline use `content/biography.json` as the canonical editorial record. Preserve historical wording, include source references for dated events, and keep the saved biography intact. Historical source discrepancies are recorded in the JSON editorial note.
