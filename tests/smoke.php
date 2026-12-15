@@ -57,6 +57,8 @@ update_option( 'ifo_options', array_merge( (array) $original, array( 'hero_butto
 ifo_test( 'Read al Faruqi’s Biography' === ifo_opt( 'hero_button_label' ), 'Legacy biography label is descriptive' );
 update_option( 'ifo_options', array_merge( (array) $original, array( 'hero_button_label' => 'Read More', 'hero_button_url' => '/custom/' ) ) );
 ifo_test( 'Read More' === ifo_opt( 'hero_button_label' ), 'Custom CTA destination is respected' );
+$cta_font = ifo_hero_cta_font_css();
+ifo_test( false !== strpos( $cta_font, 'local("Bebas Regular")' ) && false !== strpos( $cta_font, 'font-display:swap' ), 'CTA font supports original Bebas and non-blocking display' );
 $paypal = 'https://www.paypal.com/paypalme/menj';
 ifo_test( $paypal === ifo_option_defaults()['hero_donate_url'], 'Donate defaults to the owner-specified PayPal link' );
 ifo_test( $paypal === ifo_sanitize_donation_url( $paypal ), 'HTTPS donation link is accepted' );

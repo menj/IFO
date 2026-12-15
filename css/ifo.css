@@ -544,24 +544,43 @@ body,
 	align-items: center;
 	box-sizing: border-box;
 	display: inline-flex;
+	font-family: "IFO Bebas", var(--wp--preset--font-family--bebas-neue, "Bebas Neue", "Arial Narrow", sans-serif);
+	font-size: clamp(1.05rem, 1.25vw, 1.25rem);
+	font-weight: 400;
 	gap: 0.5em;
 	justify-content: center;
+	letter-spacing: 0.045em;
+	line-height: 1.2;
 	max-width: 100%;
 	min-height: 44px;
-	padding: 0.75em 1.15em;
+	padding: 0.65em 1.15em;
 	text-align: center;
+	text-transform: uppercase;
+	transform: none;
+	transition: background-color 180ms ease, color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
 }
 
 .ifo-hero__cta .ifo-icon {
 	flex: 0 0 auto;
-	height: 1.2em;
-	width: 1.2em;
+	height: 1.05em;
+	width: 1.05em;
 }
 
-/* The supporting action uses the active palette, with dark text on gold. */
+.ifo-hero__cta .ifo-icon--arrow {
+	transition: transform 180ms ease;
+}
+
+/* Keep supporting actions in the selected scheme. Dark text on gold is legible. */
 .ifo-hero__cta .ifo-button--donate {
 	background: var(--ifo-gold);
 	color: var(--ifo-midnight);
+}
+
+.ifo-hero__cta .ifo-button:hover,
+.ifo-hero__cta .ifo-button:focus-visible {
+	background: var(--ifo-navy);
+	box-shadow: inset 0 0 0 1px var(--ifo-gold), 0 4px 12px color-mix(in srgb, var(--ifo-midnight) 18%, transparent);
+	color: #fff;
 }
 
 .ifo-hero__cta .ifo-button--donate:hover,
@@ -570,9 +589,40 @@ body,
 	color: var(--ifo-midnight);
 }
 
+@media (hover: hover) and (pointer: fine) {
+	.ifo-hero__cta .ifo-button:hover {
+		transform: translateY(-2px);
+	}
+
+	.ifo-hero__cta .ifo-button:hover .ifo-icon--arrow {
+		transform: translateX(3px);
+	}
+}
+
+.ifo-hero__cta .ifo-button:focus-visible {
+	outline: 2px solid var(--ifo-royal);
+	outline-offset: 3px;
+}
+
+.ifo-hero__cta .ifo-button:active {
+	box-shadow: inset 0 0 0 1px var(--ifo-bronze);
+	transform: translateY(1px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.ifo-hero__cta .ifo-button,
+	.ifo-hero__cta .ifo-button:hover,
+	.ifo-hero__cta .ifo-button:focus-visible,
+	.ifo-hero__cta .ifo-button:active,
+	.ifo-hero__cta .ifo-icon--arrow,
+	.ifo-hero__cta .ifo-button:hover .ifo-icon--arrow {
+		transform: none;
+		transition: none;
+	}
+}
+
 @media (max-width: 480px) {
 	.ifo-hero__cta .ifo-button {
-		max-width: 100%;
 		overflow-wrap: anywhere;
 	}
 }

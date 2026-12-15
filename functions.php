@@ -94,7 +94,7 @@ add_action(
 	'enqueue_block_assets',
 	static function () {
 		wp_enqueue_style( 'ifo', IFO_URI . '/css/' . ifo_stylesheet_filename(), array(), IFO_VERSION );
-		wp_add_inline_style( 'ifo', ifo_colour_css() . ifo_asset_css() );
+		wp_add_inline_style( 'ifo', ifo_colour_css() . ifo_asset_css() . ifo_hero_cta_font_css() );
 	}
 );
 
@@ -125,6 +125,26 @@ function ifo_asset_css() {
 		'body,.editor-styles-wrapper{--ifo-img-lights:url("%1$sheader-lights.avif");--ifo-img-lights-core:url("%1$sheader-lights-core.avif");--ifo-img-girih:url("%1$sgirih-lines.webp");--ifo-img-stars:url("%1$sgirih-stars.webp");--ifo-img-chain:url("%1$schain.webp")}',
 		esc_url( $img )
 	);
+}
+
+/**
+ * Use the owner's original Bebas Regular locally or from their uploads.
+ * The original is not redistributed by the theme. Bebas Neue is bundled
+ * under the OFL and provides a reliable fallback for other visitors.
+ *
+ * @return string CSS font-face declaration.
+ */
+function ifo_hero_cta_font_css() {
+	$src      = 'local("Bebas Regular"),local("Bebas-Regular"),local("Bebas")';
+	$uploads  = wp_get_upload_dir();
+	$relative = 'ifo-fonts/Bebas-Regular.otf';
+	if ( empty( $uploads['error'] ) && ! empty( $uploads['basedir'] ) && ! empty( $uploads['baseurl'] ) && is_readable( trailingslashit( $uploads['basedir'] ) . $relative ) ) {
+		$url = esc_url_raw( trailingslashit( $uploads['baseurl'] ) . $relative, array( 'http', 'https' ) );
+		if ( $url ) {
+			$src .= ',url(' . wp_json_encode( $url, JSON_UNESCAPED_SLASHES ) . ') format("opentype")';
+		}
+	}
+	return '@font-face{font-family:"IFO Bebas";font-style:normal;font-weight:400;font-display:swap;src:' . $src . '}';
 }
 
 // Shared reading-tool stylesheet must exist even when the typography plugin is active.
