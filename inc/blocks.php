@@ -121,6 +121,9 @@ function ifo_icon( $name ) {
 		'home'   => '<path d="M4 11 12 4l8 7v8.5a.5.5 0 0 1-.5.5H15v-6H9v6H4.5a.5.5 0 0 1-.5-.5z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>',
 		'mail'   => '<rect x="3.5" y="6" width="17" height="12" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="m4 7 8 6 8-6" fill="none" stroke="currentColor" stroke-width="1.6"/>',
 		'phone'  => '<path d="M7.5 4h2.6l1.4 4-2 1.3a10 10 0 0 0 5.2 5.2l1.3-2 4 1.4v2.6A1.5 1.5 0 0 1 18.5 18 14.5 14.5 0 0 1 6 5.5 1.5 1.5 0 0 1 7.5 4z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>',
+		'book'   => '<path d="M12 6C9 4 5.5 3.5 2.5 5v14c3-1.5 6.5-1 9.5 1 3-2 6.5-2.5 9.5-1V5C18.5 3.5 15 4 12 6zm0 0v14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>',
+		'heart'  => '<path d="M20.8 5.9a5 5 0 0 0-7.1 0L12 7.6l-1.7-1.7a5 5 0 0 0-7.1 7.1L12 21l8.8-8a5 5 0 0 0 0-7.1z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>',
+		'arrow'  => '<path d="M4 12h15m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>',
 		'user'   => '<circle cx="12" cy="8.5" r="3.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M5 19.5a7 7 0 0 1 14 0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>',
 	);
 	if ( ! isset( $paths[ $name ] ) ) {
@@ -215,12 +218,15 @@ function ifo_render_header_quote() {
 	);
 }
 
-/** Hero: Arabic and Latin name, introduction, button and portrait. */
+/** Hero: Arabic and Latin name, introduction, actions and portrait. */
 function ifo_render_hero() {
 	$o        = ifo_options();
 	$cutout   = 'cutout' === $o['hero_portrait'] && empty( $o['portrait_id'] );
 	$portrait = ifo_render_responsive_portrait( $o, $cutout );
 	$heading = is_front_page() ? 'h1' : 'h2';
+	$primary_url = $o['hero_button_label'] ? esc_url( ifo_link( $o['hero_button_url'] ) ) : '';
+	$donate_url  = $o['hero_donate_label'] ? ifo_sanitize_donation_url( $o['hero_donate_url'] ) : '';
+	$donate_url  = $donate_url ? esc_url( ifo_link( $donate_url ) ) : '';
 
 	ob_start();
 	?>
@@ -241,8 +247,23 @@ function ifo_render_hero() {
 				<?php if ( $o['hero_text'] ) : ?>
 					<p class="ifo-hero__intro"><?php echo nl2br( esc_html( $o['hero_text'] ) ); ?></p>
 				<?php endif; ?>
-				<?php if ( $o['hero_button_label'] && $o['hero_button_url'] ) : ?>
-					<p class="ifo-hero__cta"><a class="ifo-button" href="<?php echo esc_url( ifo_link( $o['hero_button_url'] ) ); ?>"><?php echo esc_html( $o['hero_button_label'] ); ?></a></p>
+				<?php if ( $primary_url || $donate_url ) : ?>
+					<div class="ifo-hero__cta">
+						<?php if ( $primary_url ) : ?>
+							<a class="ifo-button" href="<?php echo esc_url( $primary_url ); ?>">
+								<?php echo ifo_icon( 'book' ); // phpcs:ignore WordPress.Security.EscapeOutput -- Static SVG markup. ?>
+								<span><?php echo esc_html( $o['hero_button_label'] ); ?></span>
+								<?php echo ifo_icon( 'arrow' ); // phpcs:ignore WordPress.Security.EscapeOutput -- Static SVG markup. ?>
+							</a>
+						<?php endif; ?>
+						<?php if ( $donate_url ) : ?>
+							<a class="ifo-button ifo-button--donate" href="<?php echo esc_url( $donate_url ); ?>">
+								<?php echo ifo_icon( 'heart' ); // phpcs:ignore WordPress.Security.EscapeOutput -- Static SVG markup. ?>
+								<span><?php echo esc_html( $o['hero_donate_label'] ); ?></span>
+								<?php echo ifo_icon( 'arrow' ); // phpcs:ignore WordPress.Security.EscapeOutput -- Static SVG markup. ?>
+							</a>
+						<?php endif; ?>
+					</div>
 				<?php endif; ?>
 			</div>
 		</div>

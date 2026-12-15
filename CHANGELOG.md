@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.26.2 — 2026-12-15
+
+### Changed
+- Align the homepage hero actions with the introduction, reduce the excessive vertical gap and wrap actions on narrow screens. Preserve the portrait, colours, text and page layout.
+- Add a gold Donate button with the owner-specified PayPal.Me link, editable label and destination, hide-on-empty behaviour, and accessible decorative icons. Validate secure destinations and add regression checks.
+- Use Bebas Regular for hero CTA typography when locally installed or supplied in the site's uploads directory, with the bundled Bebas Neue fallback. Add distinct hover, focus and pressed states, arrow motion and reduced-motion support without JavaScript.
+- Regenerate both production stylesheets.
+
 ## 1.26.1 — 2026-12-15
 
 ### Changed
