@@ -112,6 +112,15 @@ jobs:
           wp theme activate ifo --path="$WP_DIR"
           wp option update permalink_structure '' --path="$WP_DIR"
           wp eval-file "$GITHUB_WORKSPACE/tests/smoke.php" --user=ciadmin --path="$WP_DIR"
+      - name: Prepare pinned ARD validator
+        run: |
+          ARD_DIR="$RUNNER_TEMP/ard-spec"
+          ARD_PIN=03063a3c15a16ddf26e9772211b73fec1883590a
+          mkdir -p "$ARD_DIR/conformance/bin" "$ARD_DIR/spec/schemas"
+          curl --fail --silent --show-error --retry 3 "https://raw.githubusercontent.com/ards-project/ard-spec/$ARD_PIN/conformance/bin/conformance-test" -o "$ARD_DIR/conformance/bin/conformance-test"
+          curl --fail --silent --show-error --retry 3 "https://raw.githubusercontent.com/ards-project/ard-spec/$ARD_PIN/spec/schemas/ard-entry.schema.json" -o "$ARD_DIR/spec/schemas/ard-entry.schema.json"
+          python3 -m venv "$RUNNER_TEMP/ard-venv"
+          "$RUNNER_TEMP/ard-venv/bin/pip" install jsonschema==4.25.1
       - name: HTTP frontend and login smoke test
         run: |
           WP_DIR="$RUNNER_TEMP/ifo-wp"
@@ -127,6 +136,24 @@ jobs:
           BIO_ID="$(wp post create --post_type=page --post_status=publish --post_title=Biography --post_name=biography --post_content='Original biography prose' --porcelain --path="$WP_DIR")"
           curl --fail --silent --show-error "http://127.0.0.1:8080/?page_id=$BIO_ID" > "$RUNNER_TEMP/ifo-biography.html"
           grep -q 'Original biography prose' "$RUNNER_TEMP/ifo-biography.html"
+          grep -q 'rel="ard"' "$RUNNER_TEMP/ifo-home.html"
+          curl --fail --silent --show-error -D "$RUNNER_TEMP/ard-headers.txt" 'http://127.0.0.1:8080/?ifo_ard=1' -o "$RUNNER_TEMP/ard.json"
+          grep -qi '^Content-Type: application/json' "$RUNNER_TEMP/ard-headers.txt"
+          curl --fail --silent --show-error http://127.0.0.1:8080/.well-known/ard.json -o "$RUNNER_TEMP/ard-well-known.json"
+          cmp "$RUNNER_TEMP/ard.json" "$RUNNER_TEMP/ard-well-known.json"
+          "$RUNNER_TEMP/ard-venv/bin/python" "$RUNNER_TEMP/ard-spec/conformance/bin/conformance-test" manifest "$RUNNER_TEMP/ard.json" | tee "$RUNNER_TEMP/ard-validation.log"
+          grep -q 'Manifest validates against ArdManifest' "$RUNNER_TEMP/ard-validation.log"
+          grep -q '0 critical specification errors and 0 warnings' "$RUNNER_TEMP/ard-validation.log"
+          test "$(curl --silent --output /dev/null --write-out '%{http_code}' -X POST 'http://127.0.0.1:8080/?ifo_ard=1')" = 405
+          test "$(curl --silent --output /dev/null --write-out '%{http_code}' -I 'http://127.0.0.1:8080/?ifo_ard=1')" = 200
+          wp option patch insert ifo_options ard_manifest 0 --format=json --path="$WP_DIR"
+          test "$(curl --silent --output /dev/null --write-out '%{http_code}' 'http://127.0.0.1:8080/?ifo_ard=1')" = 404
+          curl --fail --silent --show-error http://127.0.0.1:8080/ > "$RUNNER_TEMP/ard-disabled-home.html"
+          ! grep -q 'rel="ard"' "$RUNNER_TEMP/ard-disabled-home.html"
+          wp option patch update ifo_options ard_manifest 1 --format=json --path="$WP_DIR"
+          wp option update blog_public 0 --path="$WP_DIR"
+          test "$(curl --silent --output /dev/null --write-out '%{http_code}' 'http://127.0.0.1:8080/?ifo_ard=1')" = 404
+          wp option update blog_public 1 --path="$WP_DIR"
           test "$(grep -o 'id="ifo-biography-timeline-title"' "$RUNNER_TEMP/ifo-biography.html" | wc -l)" -eq 1
           grep -q 'ifo-biography-css' "$RUNNER_TEMP/ifo-biography.html"
           wp option patch insert ifo_options bio_timeline 0 --format=json --path="$WP_DIR"

@@ -3,7 +3,7 @@ Contributors: menj
 Requires at least: 6.7
 Tested up to: 7.1
 Requires PHP: 8.4
-Stable tag: 1.26.2
+Stable tag: 1.26.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -133,3 +133,7 @@ The header defaults to Stanley Brice Frost’s exact sentence from his 1967 fore
 The Biography and Donate buttons sit in a left-aligned responsive row below the hero introduction. The Donate button uses the selected scheme's gold accent and defaults to the owner-specified PayPal.Me destination. Both label and link are editable in Appearance → IFO Options → Front page. Clear the donation label or link to hide it. Payment links must use HTTPS or a local site path.
 
 The hero buttons use original Bebas Regular when installed on the visitor's system or supplied by the site owner as `ifo-fonts/Bebas-Regular.otf` inside the WordPress uploads base directory (normally `wp-content/uploads/`). The theme detects the file without issuing requests for missing assets. Otherwise the bundled, OFL-licensed Bebas Neue is used. The uploaded original Bebas v1.100 is not redistributed by this theme; see https://bebasfont.com/ for the designer's terms and confirm web-serving rights before hosting it. Only the hero actions use this font selection. Both buttons have distinct hover and keyboard focus colours, a subtle lift and arrow movement, pressed feedback, and reduced-motion support.
+
+== Agentic Resource Discovery ==
+
+The public site publishes an ARD v0.91 manifest at `/.well-known/ard.json`, with an explicit `<link rel="ard">` pointing to `/?ifo_ard=1` for hosts that reserve the well-known directory or use plain permalinks. Both routes return the same application/json document. The actual resource is an inline read-only catalogue of selected public pages, books, theses and posts (titles and URLs only). It does not advertise an MCP server, an agent, a search registry or a write API. Protected, unlisted and explicitly noindex records are excluded. Disable Agentic Resource Discovery under Appearance → IFO Options → Structured data; it also respects WordPress's site visibility setting. No robots, existing redirects or server configuration are changed. If a host blocks `/.well-known/ard.json` before WordPress, the explicit link remains the supported discovery route. CI validates HTTP responses and the actual manifest using the upstream ARD v0.91 validator pinned by Lighthouse (03063a3c15a16ddf26e9772211b73fec1883590a). An ARD pass is not a promise of AI search ranking or citations.

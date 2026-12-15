@@ -112,5 +112,29 @@ foreach ( $bio['events'] as $event ) {
 $timeline = ifo_render_biography_timeline();
 ifo_test( false !== strpos( $timeline, 'Life and Intellectual Journey' ) && false !== strpos( $timeline, 'Sources and further reading' ), 'Timeline renders source references' );
 ifo_test( 16 === substr_count( $timeline, 'class="ifo-biography-timeline__event"' ), 'All milestones render' );
+// ARD catalogue never advertises non-public records.
+$original_public = get_option( 'blog_public' );
+update_option( 'blog_public', 1 );
+update_option( 'ifo_options', array_merge( (array) $original, array( 'ard_manifest' => 1 ) ) );
+$ard_posts = array();
+foreach ( array( 'Public ARD Test' => 'publish', 'Draft ARD Test' => 'draft', 'Private ARD Test' => 'private', 'Protected ARD Test' => 'publish', 'Unlisted ARD Test' => 'publish', 'Noindex ARD Test' => 'publish' ) as $title => $status ) {
+	$ard_posts[ $title ] = wp_insert_post( array( 'post_type' => 'post', 'post_status' => $status, 'post_title' => $title, 'post_content' => 'Not part of the catalogue' ) );
+}
+wp_update_post( array( 'ID' => $ard_posts['Protected ARD Test'], 'post_password' => 'test-only' ) );
+update_post_meta( $ard_posts['Unlisted ARD Test'], '_ifo_unlisted', 1 );
+update_post_meta( $ard_posts['Noindex ARD Test'], 'rank_math_robots', array( 'noindex' ) );
+$manifest = ifo_ard_manifest();
+ifo_test( 1 === count( $manifest['entries'] ) && 'application/json' === $manifest['entries'][0]['type'], 'ARD describes a real JSON resource catalogue' );
+$ard_titles = wp_list_pluck( $manifest['entries'][0]['data']['resources'], 'title' );
+ifo_test( in_array( 'Public ARD Test', $ard_titles, true ), 'Public post appears in ARD' );
+foreach ( array( 'Draft ARD Test', 'Private ARD Test', 'Protected ARD Test', 'Unlisted ARD Test', 'Noindex ARD Test' ) as $title ) {
+	ifo_test( ! in_array( $title, $ard_titles, true ), 'Excluded from ARD: ' . $title );
+}
+foreach ( $ard_posts as $id ) {
+	wp_delete_post( $id, true );
+}
+update_option( 'blog_public', 0 );
+ifo_test( ! ifo_ard_enabled() && array( 'entries' => array() ) === ifo_ard_manifest(), 'Private site does not expose a resource catalogue' );
+update_option( 'blog_public', $original_public );
 update_option( 'ifo_options', $original );
 WP_CLI::success( 'IFO regression checks passed.' );

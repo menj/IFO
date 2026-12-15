@@ -430,6 +430,7 @@ function ifo_render_options_page() {
 				<h2 class="ifo-panel__title"><?php esc_html_e( 'Schema.org markup', 'ifo' ); ?></h2>
 				<?php
 				ifo_toggle( 'schema_markup', __( 'Describe pages for search engines', 'ifo' ), __( 'Adds schema.org data (JSON-LD) to every page: the site, the page, its breadcrumb trail, articles, books and chapters, archive lists, the homepage video and the person in the hero. While Rank Math’s Schema module is on, Rank Math describes the site, pages, articles and breadcrumbs, and the theme adds only what Rank Math does not: books, chapters, lists, videos and the hero person.', 'ifo' ) );
+				ifo_toggle( 'ard_manifest', __( 'Agentic Resource Discovery (ARD)', 'ifo' ), __( 'Publishes a read-only JSON catalogue of public scholarly resources at /.well-known/ard.json and an explicit discovery link. Respects the WordPress search visibility setting; does not expose tools or private content.', 'ifo' ) );
 				$ifo_modes = array(
 					'theme'     => __( 'No SEO plugin with its own schema is active: the theme prints the full description of every page.', 'ifo' ),
 					'rank_math' => __( 'Rank Math’s Schema module is active: the theme adds its books, chapters, lists, videos and hero person to Rank Math’s graph and leaves everything else to Rank Math. Set the Schema Type of the Books post type to “None” in Rank Math → Titles & Meta → Books, so books and chapters are not also described as articles.', 'ifo' ),
