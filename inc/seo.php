@@ -2,7 +2,7 @@
 /**
  * Rank Math focus keywords, SEO titles and meta descriptions.
  *
- * content/seo.json gives a focus keyword for every article, book and chapter
+ * The content/seo.json file gives a focus keyword for every article, book and chapter
  * (each checked to occur in its text). On the first dashboard visit after a
  * theme update, every listed post gets, in Rank Math's own fields:
  * - rank_math_focus_keyword: the keyword;
@@ -39,7 +39,7 @@ function ifo_seo_description( $post, $kw ) {
 	if ( $at - $start > 100 ) {
 		$start = $at - 40;
 	}
-	$out = trim( mb_substr( $text, $start ), " .،" );
+	$out = trim( mb_substr( $text, $start ), ' .،' );
 	if ( mb_strlen( $out ) > 155 ) {
 		$out = mb_substr( $out, 0, 152 );
 		$out = mb_substr( $out, 0, (int) mb_strrpos( $out, ' ' ) ) . '…';

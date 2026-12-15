@@ -1,6 +1,6 @@
 <?php
 /**
- * Profiles: links to Al Faruqi's records elsewhere (library authority files,
+ * Profiles: links to al Faruqi's records elsewhere (library authority files,
  * Wikidata, Wikipedia, Goodreads …) and to the site's own accounts, shown
  * as a row of icons and, for his records, given to search engines as the
  * `sameAs` of his structured data.
@@ -130,7 +130,7 @@ function ifo_profile_icon( $slug ) {
 }
 
 /**
- * Row of profile icons: Al Faruqi's records first, then the site's accounts.
+ * Row of profile icons: al Faruqi's records first, then the site's accounts.
  *
  * @return string
  */
@@ -178,7 +178,7 @@ add_filter(
 );
 
 /**
- * Al Faruqi's records as `sameAs` wherever his Person node is built.
+ * Add al Faruqi's records as `sameAs` wherever his Person node is built.
  *
  * @param array $person Person node.
  * @return array

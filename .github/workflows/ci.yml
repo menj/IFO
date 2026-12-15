@@ -55,6 +55,7 @@ jobs:
         with:
           node-version: '22'
       - run: find js -name '*.js' -print0 | xargs -0 -n1 node --check
+      - run: node --check tools/minify-css.js && node tools/minify-css.js --check
 
   wordpress:
     name: WordPress smoke test (PHP 8.4)

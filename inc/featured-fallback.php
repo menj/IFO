@@ -41,7 +41,7 @@ add_action(
 		$id = wp_insert_attachment(
 			array(
 				'post_mime_type' => 'image/webp',
-				'post_title'     => 'Isma’il Al Faruqi',
+				'post_title'     => 'Isma’il al Faruqi',
 				'post_status'    => 'inherit',
 			),
 			$dest
@@ -51,19 +51,25 @@ add_action(
 		}
 		require_once ABSPATH . 'wp-admin/includes/image.php';
 		wp_update_attachment_metadata( $id, wp_generate_attachment_metadata( $id, $dest ) );
-		update_post_meta( $id, '_wp_attachment_image_alt', 'Isma’il Al Faruqi' );
+		update_post_meta( $id, '_wp_attachment_image_alt', 'Isma’il al Faruqi' );
 		update_option( 'ifo_default_featured', $id, false );
 	}
 );
 
 /**
  * Supply the fallback where `_thumbnail_id` is empty.
+ *
+ * @param mixed  $value     Existing metadata filter value.
+ * @param int    $object_id Post ID.
+ * @param string $meta_key  Metadata key.
+ * @param bool   $single    Whether a single value was requested.
+ * @return mixed
  */
 function ifo_featured_fallback( $value, $object_id, $meta_key, $single ) {
 	if ( '_thumbnail_id' !== $meta_key && '' !== $meta_key ) {
 		return $value;
 	}
-	if ( '' === $meta_key || is_admin() && ! wp_doing_ajax() ) {
+	if ( '' === $meta_key || ( is_admin() && ! wp_doing_ajax() ) ) {
 		return $value; // Full meta reads and the editor see the real value.
 	}
 	$type = get_post_type( $object_id );
