@@ -80,5 +80,21 @@ foreach ( ifo_book_manifests() as $slug => $info ) {
 	}
 }
 ifo_test( $count >= 70, 'Bundled book chapter files resolve as JSON' );
+$bio = ifo_biography_data();
+ifo_test( 16 === count( $bio['events'] ), 'All 16 biography milestones are present' );
+ifo_test( 'He became a man of two worlds, intelligently at ease in both and at peace with neither.' === $bio['quote']['text'], 'Frost quotation matches the foreword' );
+ifo_test( $bio['quote']['text'] === ifo_option_defaults()['header_quote'], 'Canonical quotation is the header default' );
+$old_quote = array( 'header_quote' => '…for truth wants to be known. It exerts pressure on the knower to share his vision of it with his peers.', 'header_quote_cite' => 'Isma’il R. al Faruqi' );
+ifo_test( $bio['quote']['text'] === ifo_biography_quote_upgrade( $old_quote )['header_quote'], 'Old default quote migrates' );
+$custom_quote = array( 'header_quote' => 'Custom quote', 'header_quote_cite' => 'Custom citation' );
+ifo_test( $custom_quote === ifo_biography_quote_upgrade( $custom_quote ), 'Custom quote remains untouched' );
+foreach ( $bio['events'] as $event ) {
+	foreach ( $event['sources'] as $source ) {
+		ifo_test( isset( $bio['sources'][ $source ] ), 'Biography milestone has a defined reference' );
+	}
+}
+$timeline = ifo_render_biography_timeline();
+ifo_test( false !== strpos( $timeline, 'Life and Intellectual Journey' ) && false !== strpos( $timeline, 'Sources and further reading' ), 'Timeline renders source references' );
+ifo_test( 16 === substr_count( $timeline, 'class="ifo-biography-timeline__event"' ), 'All milestones render' );
 update_option( 'ifo_options', $original );
 WP_CLI::success( 'IFO regression checks passed.' );

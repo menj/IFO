@@ -25,11 +25,12 @@ if ( version_compare( PHP_VERSION, '8.4', '<' ) ) {
 	return;
 }
 
-define( 'IFO_VERSION', '1.25.0' );
+define( 'IFO_VERSION', '1.26.0' );
 define( 'IFO_CONTENT_SCHEMA_VERSION', '2' );
 define( 'IFO_DIR', get_stylesheet_directory() );
 define( 'IFO_URI', get_stylesheet_directory_uri() );
 
+require_once IFO_DIR . '/inc/biography.php';
 require_once IFO_DIR . '/inc/options.php';
 // Register feature defaults and plugin detection before loading dependent modules.
 require_once IFO_DIR . '/inc/feature-options.php';

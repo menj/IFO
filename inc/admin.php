@@ -269,7 +269,8 @@ function ifo_render_options_page() {
 				ifo_media( 'logo_id', __( 'Emblem', 'ifo' ), __( 'Round logo used in the header pennant, the footer and this screen. A square image with a transparent background works best.', 'ifo' ), IFO_URI . '/assets/img/logo.webp' );
 				ifo_toggle( 'show_pennant', __( 'Pennant behind the emblem', 'ifo' ), __( 'The navy, gold-edged banner that hangs from the top of the header.', 'ifo' ) );
 				ifo_textarea( 'header_quote', __( 'Header quote', 'ifo' ), __( 'Short quote shown at the top right of every page. Leave empty to show the site tagline from Settings → General instead.', 'ifo' ), 3 );
-				ifo_text( 'header_quote_cite', __( 'Quote source', 'ifo' ), __( 'Optional, e.g. the book and page.', 'ifo' ) );
+				ifo_text( 'header_quote_cite', __( 'Quote source', 'ifo' ), __( 'The restored Frost quotation automatically links to its foreword when published. Custom quotations remain editable.', 'ifo' ) );
+				ifo_toggle( 'bio_timeline', __( 'Biography timeline', 'ifo' ), __( 'Show the sourced chronological timeline after the existing biography. Its text and references are stored in content/biography.json; the saved page is not overwritten.', 'ifo' ) );
 				?>
 				<p class="ifo-note"><?php echo wp_kses( sprintf( /* translators: %s: Site Editor URL */ __( 'Menu links live in the header and footer template parts. Edit them in the <a href="%s">Site Editor</a> under Patterns → Template Parts.', 'ifo' ), esc_url( admin_url( 'site-editor.php?postType=wp_template_part' ) ) ), array( 'a' => array( 'href' => true ) ) ); ?></p>
 			</section>

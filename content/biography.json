@@ -1,0 +1,221 @@
+{
+  "quote": {
+    "text": "He became a man of two worlds, intelligently at ease in both and at peace with neither.",
+    "attribution": "Stanley Brice Frost · Christian Ethics (1967), pp. v–vi",
+    "source": {
+      "type": "post",
+      "slug": "foreword-to-christian-ethics"
+    },
+    "historical_note": "The February 2010 website header used the paraphrase “A man of two worlds: West and East, intelligently at ease in both but at peace with neither.” This release restores the exact sentence in Frost's foreword (McGill University Press, 1967, pp. v–vi)."
+  },
+  "title": "Life and Intellectual Journey",
+  "intro": "Key milestones in the life, education and scholarly career of Isma’il Raji al Faruqi.",
+  "sources": {
+    "archive": {
+      "label": "Ismail Faruqi Online, archived biography (19 February 2010)",
+      "url": "https://web.archive.org/web/20100219135936/http://www.ismailfaruqi.com/biography/"
+    },
+    "anb": {
+      "label": "Dina Ripsman Eylon, American National Biography (2000)",
+      "url": "https://doi.org/10.1093/anb/9780198606697.article.0801848"
+    },
+    "brief": {
+      "label": "Brief Biography of Isma’il Raji al Faruqi, IIIT",
+      "url": "https://www.jstor.org/content/oa_chapter_monograph/j.ctvkc66zz.4"
+    },
+    "iiit": {
+      "label": "IIIT, al Faruqi Memorial Reception and Lecture (2022)",
+      "url": "https://iiit.org/en/iiit-al-faruqi-memorial-reception-and-lecture-2022-annual-meeting-of-the-american-academy-of-religion/"
+    },
+    "institute": {
+      "label": "International Institute of Islamic Thought, institutional history",
+      "url": "https://iiit.org/en/about-us/"
+    },
+    "ma": {
+      "label": "The Ethics of Reason and the Ethics of Life (Indiana University, 1949)",
+      "type": "ifo_book",
+      "slug": "the-ethics-of-reason-and-the-ethics-of-life"
+    },
+    "phd": {
+      "label": "On Justifying the Good (Indiana University, 1952)",
+      "type": "ifo_book",
+      "slug": "on-justifying-the-good"
+    },
+    "christian": {
+      "label": "Christian Ethics (McGill University Press, 1967)",
+      "type": "ifo_book",
+      "slug": "christian-ethics"
+    },
+    "frost": {
+      "label": "Stanley Brice Frost, Foreword to Christian Ethics (1967), pp. v–vi",
+      "type": "post",
+      "slug": "foreword-to-christian-ethics"
+    }
+  },
+  "events": [
+    {
+      "date": "1 January 1921",
+      "title": "Born in Jaffa, Palestine",
+      "description": "Born into the family of ‘Abd al Huda al Faruqi, an Islamic judge. His early religious education took place at home and in the local mosque.",
+      "sources": [
+        "archive",
+        "anb"
+      ]
+    },
+    {
+      "date": "1936",
+      "title": "Formal schooling in Jaffa",
+      "description": "Began attending the French Dominican Collège des Frères (St Joseph).",
+      "sources": [
+        "archive"
+      ]
+    },
+    {
+      "date": "1942",
+      "title": "Registrar of Cooperative Societies",
+      "description": "Entered public service under the British Mandate administration in Jerusalem.",
+      "sources": [
+        "archive",
+        "anb"
+      ]
+    },
+    {
+      "date": "1945",
+      "title": "District Governor of Galilee",
+      "description": "Was appointed district governor of Galilee by the British Mandate government.",
+      "sources": [
+        "archive",
+        "anb"
+      ]
+    },
+    {
+      "date": "1948",
+      "title": "Exile and a new academic direction",
+      "description": "Left Palestine after the establishment of Israel and continued his intellectual journey through Lebanon and the United States.",
+      "sources": [
+        "archive",
+        "anb",
+        "brief"
+      ]
+    },
+    {
+      "date": "1949",
+      "title": "M.A. in Philosophy, Indiana University",
+      "description": "Completed his master’s degree with a study of Kantian and Nietzschean ethics.",
+      "sources": [
+        "archive",
+        "anb",
+        "ma"
+      ],
+      "related": {
+        "type": "ifo_book",
+        "slug": "the-ethics-of-reason-and-the-ethics-of-life",
+        "label": "Read The Ethics of Reason and the Ethics of Life"
+      }
+    },
+    {
+      "date": "March 1951",
+      "title": "M.A. in Philosophy, Harvard University",
+      "description": "Received a second master’s degree in philosophy before returning to Indiana University.",
+      "sources": [
+        "archive",
+        "brief",
+        "anb"
+      ]
+    },
+    {
+      "date": "September 1952",
+      "title": "Ph.D. in Philosophy, Indiana University",
+      "description": "Completed his doctoral research in the epistemology and metaphysics of value.",
+      "sources": [
+        "brief",
+        "anb",
+        "phd"
+      ],
+      "related": {
+        "type": "ifo_book",
+        "slug": "on-justifying-the-good",
+        "label": "Read On Justifying the Good"
+      }
+    },
+    {
+      "date": "1954–1958",
+      "title": "Islamic studies in Cairo",
+      "description": "Pursued Islamic learning at al Azhar University.",
+      "sources": [
+        "iiit"
+      ]
+    },
+    {
+      "date": "Late 1950s–early 1960s",
+      "title": "McGill and Karachi",
+      "description": "Studied Christianity at McGill’s Faculty of Divinity and taught at its Institute of Islamic Studies. He also taught at the Central Institute of Islamic Research in Karachi.",
+      "sources": [
+        "archive",
+        "brief",
+        "frost"
+      ]
+    },
+    {
+      "date": "1964–1968",
+      "title": "Syracuse University",
+      "description": "Served as Associate Professor of Religion and developed an Islamic studies programme.",
+      "sources": [
+        "archive",
+        "brief"
+      ]
+    },
+    {
+      "date": "1967",
+      "title": "Publication of Christian Ethics",
+      "description": "McGill University Press published his historical and systematic study of Christian ethics, with a foreword by Stanley Brice Frost.",
+      "sources": [
+        "christian",
+        "frost"
+      ],
+      "related": {
+        "type": "ifo_book",
+        "slug": "christian-ethics",
+        "label": "Read Christian Ethics"
+      }
+    },
+    {
+      "date": "1968–1986",
+      "title": "Temple University",
+      "description": "Joined the Department of Religion in 1968, established its Islamic Studies programme and remained there until his death.",
+      "sources": [
+        "archive",
+        "brief",
+        "iiit"
+      ]
+    },
+    {
+      "date": "1973",
+      "title": "American Academy of Religion",
+      "description": "Initiated the Academy’s section for the academic study of Islam.",
+      "sources": [
+        "iiit"
+      ]
+    },
+    {
+      "date": "1981",
+      "title": "International Institute of Islamic Thought",
+      "description": "Co-founded IIIT, which was established in 1981.",
+      "sources": [
+        "iiit",
+        "institute"
+      ]
+    },
+    {
+      "date": "May 1986",
+      "title": "Death and enduring legacy",
+      "description": "His life and that of his wife, Lois Lamya’ al Faruqi, ended in May 1986. Their published works continue to inform scholarship in Islamic studies and comparative religion.",
+      "sources": [
+        "archive",
+        "anb",
+        "iiit"
+      ]
+    }
+  ],
+  "editorial_note": "The archived biography associates Justifying the Good with the Harvard degree. The Indiana University dissertation and the IIIT biographical account establish it as the 1952 doctoral work. The timeline therefore does not attach that title to the Harvard M.A. The date of the final event is given at month precision; the existing biography is retained without changes."
+}
