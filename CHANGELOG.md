@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.26.4 — 2026-12-15
+
+### Changed
+- Move visitor-triggered book-file checks and stalled-update recovery into a throttled, on-demand WordPress cron event instead of scanning the catalogue during the document request. Retain immediate admin and manual checks and the existing import safeguards.
+- Avoid checking the catalogue fingerprint for already dismissed or expired update notices. Add regression tests for scheduling, coalescing and unchanged import state.
+- Document server-level compression, HTTP/2 and TTFB validation; do not alter hosting configuration, response caching, crawler policies or scholarly content.
+
 ## 1.26.3 — 2026-12-15
 
 ### Added

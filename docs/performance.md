@@ -1,6 +1,6 @@
 # Performance deployment and verification
 
-This release targets the mobile PageSpeed findings from 15 December 2026. Version 1.24.0 is based on 1.23.2.
+Initial asset-delivery improvements shipped in 1.24.0. Version 1.26.4 addresses the subsequent document-latency finding from 15 December 2026 (629 ms server response, no text compression, estimated 68 KiB savings). These are single-report observations, not sitewide performance measurements.
 
 ## Deploy safely
 
@@ -30,11 +30,22 @@ See apache-performance.conf.example for a conservative static asset policy. Have
 
 Check actual response headers and negotiated protocol using curl with HTTP/2 support. Verify gzip/Brotli on HTML and CSS, appropriate cache headers on theme assets, and no public caching of authenticated, contact, preview, error or maintenance responses. Use server-level page caching with invalidation and exclusions, not unconditional caching of PHP output. Profile TTFB, PHP OPcache and database performance separately.
 
+### Document response checklist (v1.26.4)
+
+- In cPanel → Software → Optimize Website, select **Compress the specified MIME types**, use `text/html text/plain text/css text/javascript application/javascript application/json application/ld+json application/xml text/xml image/svg+xml`, then save. The interface requires mod_deflate. On LiteSpeed, nginx or another reverse proxy, have the host enable equivalent negotiated gzip/Brotli at the serving layer. Prefer the host's existing compression configuration over stacking competing filters.
+- Test the final HTML document and representative CSS, JS and ARD JSON with GET (not HEAD alone). Use a curl build supporting the negotiated algorithms and HTTP/2:
+
+      curl --http2 --compressed -sS -D - -o /dev/null -w 'HTTP %{http_version} | status %{http_code} | TTFB %{time_starttransfer}s | transferred %{size_download} bytes\n' https://ismailfaruqi.com/
+
+  Expect status 200, a suitable `Content-Encoding` (e.g. gzip or br), correct `Vary: Accept-Encoding` handling, and HTTP/2 or HTTP/3 if supported. Repeat without `--compressed` to compare an identity response. The Chrome document-latency insight expects server response at or below 600 ms; curl TTFB additionally includes connection setup, so compare repeated measurements from the same location. Lighthouse is the final acceptance test.
+- Ask the host to check PHP OPcache, database/object-cache performance and anonymous full-page cache HIT/MISS behaviour. Exclude signed contact forms, authenticated users, previews, search, errors, maintenance, REST and ARD responses as appropriate. Use explicit content-change invalidation; do not cache every PHP response or introduce PHP output-buffer compression in the theme.
+- The theme now queues book-file detection and stalled-update recovery through an on-demand, throttled WordPress single cron event rather than scanning the catalogue on public document requests. Administrators can still check immediately by opening the dashboard or using Run update. On hosts with DISABLE_WP_CRON, ensure a real server cron runs WordPress due events (e.g. `wp cron event run --due-now` in the site directory). Full-page caches may also prevent visitor-triggered cron scheduling; dashboard checks/manual sync remain available. This is not a claim of measured latency savings.
+
 ## Tracking and ARD
 
 Compare the two Google tag IDs in the report with Site Kit, analytics and tag-manager settings. Confirm pageviews are counted once, consent and AdSense continue to work, and no required scripts are removed. The theme cannot safely deduplicate tags inserted by independent plugins without knowing their configuration.
 
-ARD describes genuine agentic services, not ordinary pages. Check the live response to /.well-known/ard.json, /robots.txt and any rel="ard" or legacy discovery links. If no agentic service is offered, remove erroneous discovery signals and return an honest 404 rather than inventing an MCP endpoint or empty marketing manifest. If a real service exists, validate its manifest against https://agenticresourcediscovery.org/spec/ and rerun the Lighthouse audit.
+Since v1.26.3, IFO advertises a genuine read-only JSON resource catalogue, not an MCP server or autonomous agent. Check both /.well-known/ard.json and /?ifo_ard=1, the rel="ard" discovery link and the upstream ARD v0.91 validator. Respect site visibility and keep protected/unlisted resources excluded. Disable ARD in IFO Options if the resource catalogue is not wanted.
 
 ## Acceptance checklist
 
