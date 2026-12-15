@@ -7,7 +7,7 @@ Child theme of Twenty Twenty-Five for [ismailfaruqi.com](https://ismailfaruqi.co
 - Book text can be published from Markdown, plain-text or HTML files (`wp-content/uploads/ifo-books/<book>/`), ordered by each book's `book.json`; see "Book files" in `readme.txt` for the format.
 - Activating the theme imports the site content from `content/seed.json` and the images in `content/media/`. Existing items are skipped, so it is safe to run again.
 - Redirects are made only in Rank Math: the theme adds its standing list there once Rank Math's Redirections module is active (`inc/rank-math-redirects.php`, list in `errors/rank-math-redirects.md`).
-- Articles and chapters close with an end mark: an engraved portrait of Al Faruqi tinted with the colour scheme's accent.
+- Articles and chapters close with an end mark: an engraved portrait of al Faruqi tinted with the colour scheme's accent.
 - Security hardening switches (application passwords, XML-RPC, file editors, username discovery) are on by default.
 
 See `readme.txt` for installation and options, `CHANGELOG.md` for versions, `UPGRADING.md` for updating a site, and `SSOT.md` for where each kind of information lives.
@@ -48,9 +48,9 @@ Then point an entry in `tools/seed_overrides.json` at the file (`books[].chapter
 
 `tools/on_arabism/` does it for *On Arabism: ‘Urubah and Religion* (`content/books/on-arabism/`, raw output in `tools/sources/on-arabism/`); the scan shows two book pages to a PDF page and the notes are printed at the end of each chapter. Three printed notes have no marker in the text, and Chapter Four prints notes 53–57 twice, so its later notes are numbered five higher on the site than in print. See `tools/on_arabism/README.md`.
 
-`tools/justifying_good/` does it for *On Justifying the Good* (`content/books/on-justifying-the-good/`, raw output in `tools/sources/on-justifying-the-good/`), Al Faruqi's 1952 dissertation: a typescript with footnotes numbered page by page, read with Tesseract and checked word by word against the PDF's own text layer. The two-column bibliography is transcribed by hand in `tools/justifying_good/hand/`. See `tools/justifying_good/README.md`.
+`tools/justifying_good/` does it for *On Justifying the Good* (`content/books/on-justifying-the-good/`, raw output in `tools/sources/on-justifying-the-good/`), al Faruqi's 1952 dissertation: a typescript with footnotes numbered page by page, read with Tesseract and checked word by word against the PDF's own text layer. The two-column bibliography is transcribed by hand in `tools/justifying_good/hand/`. See `tools/justifying_good/README.md`.
 
-`tools/ethics_of_reason/` does it for *The Ethics of Reason and the Ethics of Life* (`content/books/the-ethics-of-reason-and-the-ethics-of-life/`, raw output in `tools/sources/the-ethics-of-reason-and-the-ethics-of-life/`), Al Faruqi's 1949 M.A. thesis. The PDF is a retyping of the typescript with its own text, read with `pdfplumber`; the many misreadings in that retyping are repaired in `fixes1.py` to `fixes10.py`. See `tools/ethics_of_reason/README.md`.
+`tools/ethics_of_reason/` does it for *The Ethics of Reason and the Ethics of Life* (`content/books/the-ethics-of-reason-and-the-ethics-of-life/`, raw output in `tools/sources/the-ethics-of-reason-and-the-ethics-of-life/`), al Faruqi's 1949 M.A. thesis. The PDF is a retyping of the typescript with its own text, read with `pdfplumber`; the many misreadings in that retyping are repaired in `fixes1.py` to `fixes10.py`. See `tools/ethics_of_reason/README.md`.
 
 `tools/problem_of_israel/` does it for *Islam and the Problem of Israel* (`content/books/islam-and-the-problem-of-israel/`, raw output in `tools/sources/islam-and-the-problem-of-israel/`): the Internet Archive's own OCR of a printed book, checked against a second reading with Tesseract and against the text of Chapters I–VIII from the old site. See `tools/problem_of_israel/README.md`.
 

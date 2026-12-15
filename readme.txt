@@ -3,7 +3,7 @@ Contributors: menj
 Requires at least: 6.7
 Tested up to: 7.1
 Requires PHP: 8.4
-Stable tag: 1.23.2
+Stable tag: 1.24.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -15,6 +15,10 @@ Child theme of Twenty Twenty-Five for ismailfaruqi.com, built from the 2024 desi
 2. Upload ifo-1.20.0.zip under Appearance → Themes → Add New → Upload Theme, then activate it.
 3. Activation imports the site content from content/seed.json (see below) and, if permalinks are plain, sets the 2024 structure /%category%/%postname%/.
 4. Go to Appearance → IFO Options to set the front-page text, images and colours, and add the YouTube link for the video section.
+
+== Performance ==
+
+Appearance → IFO Options → Performance controls responsive images, minified styles, the stock homepage stylesheet and resource preloading. Small variants of the bundled images are generated once after an administrator visits the dashboard. Regenerate missing sizes for existing media via WP-CLI. See docs/performance.md for server configuration and staging verification.
 
 == Addresses ==
 
@@ -110,7 +114,7 @@ Every article and chapter has a featured image. Seeded articles bring their own 
 
 == End mark ==
 
-Articles and chapters end with the theme's end mark: an engraved-line portrait of Al Faruqi in a seal ring, tinted with the colour scheme's accent. Another image or a symbol can be chosen under Appearance → IFO Options.
+Articles and chapters end with the theme's end mark: an engraved-line portrait of al Faruqi in a seal ring, tinted with the colour scheme's accent. Another image or a symbol can be chosen under Appearance → IFO Options.
 
 == Credits ==
 

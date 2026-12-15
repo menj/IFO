@@ -25,13 +25,14 @@ if ( version_compare( PHP_VERSION, '8.4', '<' ) ) {
 	return;
 }
 
-define( 'IFO_VERSION', '1.23.2' );
+define( 'IFO_VERSION', '1.24.0' );
 define( 'IFO_DIR', get_stylesheet_directory() );
 define( 'IFO_URI', get_stylesheet_directory_uri() );
 
 require_once IFO_DIR . '/inc/options.php';
 // Register feature defaults and plugin detection before loading dependent modules.
 require_once IFO_DIR . '/inc/feature-options.php';
+require_once IFO_DIR . '/inc/performance.php';
 require_once IFO_DIR . '/inc/citations.php';
 require_once IFO_DIR . '/inc/colours.php';
 require_once IFO_DIR . '/inc/security.php';
@@ -90,7 +91,7 @@ add_action(
 add_action(
 	'enqueue_block_assets',
 	static function () {
-		wp_enqueue_style( 'ifo', IFO_URI . '/css/ifo.css', array(), IFO_VERSION );
+		wp_enqueue_style( 'ifo', IFO_URI . '/css/' . ifo_stylesheet_filename(), array(), IFO_VERSION );
 		wp_add_inline_style( 'ifo', ifo_colour_css() . ifo_asset_css() );
 	}
 );

@@ -357,7 +357,7 @@ function ifo_schema_item_list( $page_id ) {
 		);
 		if ( function_exists( 'ifo_is_thesis_shelf' ) ) {
 			$theses = ifo_is_thesis_shelf();
-			$listed = array_values( array_filter( $listed, static fn( $b ) => $theses === ( false !== stripos( ifo_book_kind( $b->ID ), 'thesis' ) ) ) );
+			$listed = array_values( array_filter( $listed, static fn( $b ) => ( false !== stripos( ifo_book_kind( $b->ID ), 'thesis' ) ) === $theses ) );
 		}
 		$total  = count( $listed );
 		$start  = 0;
@@ -451,7 +451,7 @@ function ifo_schema_hero_person() {
 		return null;
 	}
 	$o      = ifo_options();
-	$person = ifo_schema_person( '' !== trim( (string) $o['hero_name'] ) ? $o['hero_name'] : 'Isma’il Raji Al Faruqi' );
+	$person = ifo_schema_person( '' !== trim( (string) $o['hero_name'] ) ? $o['hero_name'] : 'Isma’il Raji al Faruqi' );
 	if ( '' !== trim( (string) $o['hero_arabic'] ) ) {
 		$person['alternateName'] = $o['hero_arabic'];
 	}

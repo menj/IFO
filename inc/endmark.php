@@ -16,7 +16,7 @@ defined( 'ABSPATH' ) || exit;
  */
 function ifo_endmark_html() {
 	$size = (int) ifo_opt( 'em_size' );
-	// No image chosen: the theme's own, an engraved seal of Al Faruqi, tinted in the scheme's accent colour.
+	// No image chosen: the theme's own, an engraved seal of al Faruqi, tinted in the scheme's accent colour.
 	if ( 'image' === ifo_opt( 'em_type' ) && ! (int) ifo_opt( 'em_image_id' ) ) {
 		return '<span class="ifo-endmark ifo-endmark--portrait" aria-hidden="true" style="--ifo-em-mark:url(' . esc_url( IFO_URI . '/assets/img/endmark-faruqi.webp' ) . ')"></span>';
 	}
