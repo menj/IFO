@@ -20,7 +20,7 @@
 		$tab.attr( { 'aria-selected': 'true', tabindex: '0' } );
 		$panels.attr( 'hidden', true );
 		$( '#ifo-panel-' + slug ).removeAttr( 'hidden' );
-		$( '.ifo-admin__actions' ).toggleClass( 'is-content-tab', 'content' === slug );
+		$( '.ifo-admin, .ifo-admin__actions' ).toggleClass( 'is-content-tab', 'content' === slug );
 		if ( focus ) {
 			$tab.trigger( 'focus' );
 		}
@@ -58,6 +58,64 @@
 	if ( start ) {
 		activate( start, false );
 	}
+
+	/* ---------- Content catalogue ---------- */
+	var $catalogue = $( '#ifo-book-list' );
+	var $search = $( '#ifo-book-search' );
+	var $status = $( '#ifo-book-status' );
+	var filterWasActive = false;
+	function filterBooks() {
+		var query = String( $search.val() || '' ).trim().toLowerCase();
+		var status = String( $status.val() || '' );
+		var active = Boolean( query || status );
+		var visible = 0;
+		$catalogue.find( '.ifo-content__book' ).each( function () {
+			var $book = $( this );
+			if ( active && ! filterWasActive ) {
+				$book.data( 'wasOpen', this.open );
+			}
+			var bookMatch = String( $book.attr( 'data-book' ) || '' ).toLowerCase().indexOf( query ) !== -1;
+			var count = 0;
+			$book.find( 'tbody tr' ).each( function () {
+				var $row = $( this );
+				var rowMatch = String( $row.attr( 'data-search' ) || '' ).toLowerCase().indexOf( query ) !== -1;
+				var show = ( bookMatch || rowMatch ) && ( ! status || $row.attr( 'data-state' ) === status );
+				this.hidden = ! show;
+				if ( show ) { count++; }
+			} );
+			this.hidden = ! count;
+			if ( count ) { visible++; }
+			if ( active ) {
+				this.open = Boolean( count );
+			} else if ( filterWasActive ) {
+				this.open = Boolean( $book.data( 'wasOpen' ) );
+			}
+		} );
+		filterWasActive = active;
+		$( '#ifo-book-empty' ).prop( 'hidden', Boolean( visible ) );
+		$( '#ifo-book-results' ).text( visible + ' / ' + $catalogue.find( '.ifo-content__book' ).length );
+	}
+	$search.on( 'input', filterBooks );
+	$status.on( 'change', filterBooks );
+	$( '#ifo-book-show-source' ).on( 'change', function () {
+		$catalogue.toggleClass( 'show-source', this.checked );
+	} );
+	$( '#ifo-expand-books, #ifo-collapse-books' ).on( 'click', function () {
+		var expand = this.id === 'ifo-expand-books';
+		$catalogue.find( '.ifo-content__book:not([hidden])' ).prop( 'open', expand );
+	} );
+	$( '#ifo-content-refresh' ).on( 'click', function () { window.location.reload(); } );
+	var contentDirty = false;
+	$( '.ifo-admin__form' ).on( 'change', 'input[name^="ifo_options"],select[name^="ifo_options"],textarea[name^="ifo_options"]', function () {
+		contentDirty = true;
+	} );
+	window.addEventListener( 'ifo:books-updated', function () {
+		$( '#ifo-content-refresh-note' ).prop( 'hidden', false );
+		if ( ! contentDirty && $( '.ifo-admin' ).hasClass( 'is-content-tab' ) ) {
+			window.location.reload();
+		}
+	} );
+	if ( $catalogue.length ) { filterBooks(); }
 
 	/* ---------- Media pickers ---------- */
 	$( '.ifo-media' ).each( function () {
@@ -158,6 +216,10 @@
 		window.setTimeout( function () {
 			$( '[form="' + $form.attr( 'id' ) + '"]' ).prop( 'disabled', true );
 		}, 0 );
+	} );
+
+	$( '#ifo-content-logs-form' ).on( 'submit', function ( event ) {
+		if ( ! window.confirm( 'Clear the saved import reports? Published content will not change.' ) ) { event.preventDefault(); }
 	} );
 
 	paintCustom();

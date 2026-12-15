@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.25.0 — 2026-12-15
+
+### Changed
+- All bundled chapter and translation records use JSON, with exact original text preserved. Legacy upload overrides must be converted before a bundled file may replace them.
+- Content tab uses the available admin width, live JSON chapter counts, searchable and collapsible book lists, compact sync indicators, actions and revision-aware logs.
+- Preserve matching source hashes and post dates during migration. Existing manual edits and chapters are retained; no automatic trashing.
+- Seed book manifests are the canonical chapter source; historical copies in the site seed are no longer competing imports.
+- Full seed reports and aggregate book reports no longer get replaced by partial runs. Stale reports and notices are not displayed as current.
+
 ## 1.24.0 — 2026-12-15
 
 ### Changed

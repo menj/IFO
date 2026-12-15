@@ -8,6 +8,9 @@ that the OCR reads at least once with a macron or a dot below, the line lists th
 chapter files, how often the OCR read each marked form, how often it read the word without marks,
 and the pages of the marked readings."""
 import collections, glob, os, re, sys, unicodedata
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from json_chapters import markdown_paths, read_text, write_text
 
 MARKED = set('āīūĀĪŪḥḤṣṢṭṬḍḌẓẒ')
 
@@ -42,8 +45,8 @@ def main():
                     plain[k] += 1
 
     text = collections.defaultdict(collections.Counter)
-    for f in glob.glob(os.path.join(book, '*.md')):
-        for w in re.findall(r"[\w‘’]+", open(f, encoding='utf-8').read()):
+    for f in markdown_paths(book):
+        for w in re.findall(r"[\w‘’]+", read_text(f)):
             w = w.strip('‘’')
             text[key(w)][w] += 1
 

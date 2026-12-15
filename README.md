@@ -4,7 +4,7 @@ Child theme of Twenty Twenty-Five for [ismailfaruqi.com](https://ismailfaruqi.co
 
 - Front page sections (hero, works grid, video, search band) are server-rendered blocks; their text, images and colours are edited under **Appearance → IFO Options**.
 - Books are their own section: books with chapters at `/books/<book>/<chapter>/`, with contents, chapter navigation and structured data. The Master's and Ph.D. theses are listed apart at `/theses/`.
-- Book text can be published from Markdown, plain-text or HTML files (`wp-content/uploads/ifo-books/<book>/`), ordered by each book's `book.json`; see "Book files" in `readme.txt` for the format.
+- Book text is published exclusively from UTF-8 JSON chapter records (`wp-content/uploads/ifo-books/<book>/`), ordered by each book's `book.json`; see "Book files" in `readme.txt` for the format.
 - Activating the theme imports the site content from `content/seed.json` and the images in `content/media/`. Existing items are skipped, so it is safe to run again.
 - Redirects are made only in Rank Math: the theme adds its standing list there once Rank Math's Redirections module is active (`inc/rank-math-redirects.php`, list in `errors/rank-math-redirects.md`).
 - Articles and chapters close with an end mark: an engraved portrait of al Faruqi tinted with the colour scheme's accent.
@@ -56,6 +56,10 @@ Then point an entry in `tools/seed_overrides.json` at the file (`books[].chapter
 
 `tools/hijrah/` does it for *The Hijrah: The Necessity of Its Iqāmat or Vergegenwärtigung* (`content/books/the-hijrah/`, raw output in `tools/sources/the-hijrah/`): the scan's own text layer merged word by word with a Tesseract reading that keeps the marks, the doubtful words checked against the page images. See `tools/hijrah/README.md`.
 
-*An Analytical Study of the Growth of Particularism in Hebrew Scripture* (`content/books/particularism-in-hebrew-scripture/`) and *Contemporary Sects in Judaism* (`content/books/contemporary-sects-in-judaism/`) are the Arabic editions (Maktabat Wahbah, Cairo, 2nd ed., 1988), shipped as PDFs in their book folders. Their English translations are in preparation: each `book.json` lists the chapters under the Arabic headings printed in the book's contents, linked to their pages in the PDF. Add a chapter's English text as `NN-<slug>.md` and give it its English title when it is ready.
+*An Analytical Study of the Growth of Particularism in Hebrew Scripture* (`content/books/particularism-in-hebrew-scripture/`) and *Contemporary Sects in Judaism* (`content/books/contemporary-sects-in-judaism/`) are the Arabic editions (Maktabat Wahbah, Cairo, 2nd ed., 1988), shipped as PDFs in their book folders. Their English translations are in preparation: each `book.json` lists the chapters under the Arabic headings printed in the book's contents, linked to their pages in the PDF. Add a chapter's English translation as `NN-<slug>.en.json` with the exact text in its `content` string.
 
 `tools/diacritics/` puts back the transliteration marks (macrons, dots below) that the OCR drops, taking each from the scan and logging it in `tools/sources/fixes.json`. See `tools/diacritics/README.md`.
+
+### JSON content validation and migration
+
+All deployable chapter records and translations use `{ "format": "markdown|text|html", "content": "..." }` in JSON. Original markup is retained inside the JSON string. For editorial tools and existing uploads, use `python3 tools/json_chapters.py --migrate /path/to/book-root` to convert legacy chapter files losslessly. The tool preserves legacy inputs by default; pass `--remove-legacy` only after backing them up. Validate a release with `python3 tools/json_chapters.py --check content/books`. Do not commit non-JSON chapter files under `content/books`.

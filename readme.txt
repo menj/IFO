@@ -3,7 +3,7 @@ Contributors: menj
 Requires at least: 6.7
 Tested up to: 7.1
 Requires PHP: 8.4
-Stable tag: 1.24.0
+Stable tag: 1.25.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -84,16 +84,16 @@ Each book folder needs a book.json listing its parts and chapters in order:
 ] }
 "part" entries start a part heading in the contents ("" ends it). "pdf_page" is the page of the book's PDF where the chapter starts. "file" is optional. A chapter with no file yet is listed in the contents and links to its page in the PDF; it is published as soon as its file appears. A book's PDF can ship with the theme: set its "PDF of the book" to theme:content/books/<book>/<file>.pdf.
 
-File names: NN-<slug>.md, .txt or .html, where NN is the chapter's position in book.json counting chapters only (01, 02, 03 …), e.g. 02-introduction.md, 03-the-jewish-background-jewish-ethic.md. A "file" entry in book.json overrides the name.
+File names: NN-<slug>.json, where NN is the chapter's position in book.json counting chapters only (01, 02, 03 …), e.g. 02-introduction.json. A "file" entry in book.json overrides the name. English translations use NN-<slug>.en.json. Every chapter file contains one UTF-8 JSON object: { "format": "markdown", "content": "Exact chapter text" }. The format field describes the markup inside the JSON string; accepted values are markdown, text and html. Only JSON chapter records are imported. Legacy uploaded overrides must first be migrated with tools/json_chapters.py; the importer will not replace a custom legacy source with a bundled file.
 
-Formats (UTF-8):
-* Markdown (.md): blank line between paragraphs (line breaks inside a paragraph are joined, except after a line ending in two spaces, which keeps its break); # or ## section heading, ### subsection, #### minor heading, ##### and ###### further levels; "> " quotations; *italic*, **bold**, [link](url); "-" or "1." lists (a numbered list starts at the number of its first item, so a list item set apart as its own paragraph keeps its number).
-* Plain text (.txt): the same paragraph, heading and quotation rules, but no other formatting: asterisks, underscores and HTML are shown as typed.
-* HTML (.html): kept as it is. Block markup (<!-- wp:… -->) stays editable as blocks; other HTML becomes a Classic block.
-* Footnotes (.md and .txt): mark the place with [^1] (any label) and give the note on its own line as "[^1]: text". Notes are numbered in the order they are given, as in a printed book, and listed under "Notes" at the end of the chapter, with links both ways. A note the text never refers to (some printed notes have no marker) is still listed, without a link back.
+Content markup inside the JSON content string (UTF-8):
+* markdown: blank line between paragraphs (line breaks inside a paragraph are joined, except after a line ending in two spaces, which keeps its break); # or ## section heading, ### subsection, #### minor heading, ##### and ###### further levels; "> " quotations; *italic*, **bold**, [link](url); "-" or "1." lists (a numbered list starts at the number of its first item, so a list item set apart as its own paragraph keeps its number).
+* text: the same paragraph, heading and quotation rules, but no other formatting: asterisks, underscores and HTML are shown as typed.
+* html: kept as it is. Block markup (<!-- wp:… -->) stays editable as blocks; other HTML becomes a Classic block.
+* Footnotes (markdown and text): mark the place with [^1] (any label) and give the note on its own line as "[^1]: text". Notes are numbered in the order they are given, as in a printed book, and listed under "Notes" at the end of the chapter, with links both ways. A note the text never refers to (some printed notes have no marker) is still listed, without a link back.
 The importer does not change the wording: no spelling, hyphen or punctuation correction is applied.
 
-Importing is automatic and immediate: when the theme is activated or updated, or its book files change (a deploy, or files uploaded to wp-content/uploads/ifo-books/), the books are imported in the background, one at a time. There is no hourly schedule. While it runs, a notice with a progress bar shows on every admin screen and an item in the admin bar counts the books; when it finishes, the notice reports what was published. A book whose page is missing gets it from the site content seed first. The Run update and Import book files buttons start it by hand. A chapter is created when its file appears, updated when the file changes, and skipped when unchanged (a hash of the file is stored). A chapter edited on the site is not overwritten unless "Also replace chapters edited on the site" is ticked. Chapters are never deleted. The Content tab shows each chapter's state.
+Importing is automatic and immediate: when the theme is activated or updated, or its book files change (a deploy, or files uploaded to wp-content/uploads/ifo-books/), the books are imported in the background, one at a time. There is no hourly schedule. While it runs, a notice with a progress bar shows on every admin screen and an item in the admin bar counts the books; when it finishes, the notice reports what was published. A book whose page is missing gets it from the site content seed first. The Run update and Import book files buttons start it by hand. A chapter is created when its file appears, updated when the file changes, and skipped when unchanged (a hash of the file is stored). A chapter edited on the site is not overwritten unless "Also replace chapters edited on the site" is ticked. Chapters are never deleted. The Content tab shows the actual manifest chapter count, live synchronization states, searchable collapsible books and optional JSON source filenames. Import activity reports are shown only for the current source revision. Clear reports deletes report records, not posts. Historical chapter copies in content/seed.json are retained for recognizing older imports but are not used to overwrite manifest-managed chapters.
 
 Until its file is present, a chapter is listed in the book's contents with a link to its page in the PDF ("PDF, p. 63"). Each imported chapter of a book with a PDF links to its page in the original scan. Books and chapters carry Book/Chapter structured data, and a meta description from the opening paragraphs when no SEO plugin is active. Without an SEO plugin the other pages get one too (inc/meta.php), with a canonical link on the home page and archives.
 

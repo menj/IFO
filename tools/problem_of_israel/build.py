@@ -3,6 +3,9 @@ Usage: python3 build.py /path/to/IFO   (run in the folder holding normal.md)"""
 import json, os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import fixes
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from json_chapters import write_record
 R = sys.argv[1]; SLUG = 'islam-and-the-problem-of-israel'
 t = open('normal.md').read()
 log = []
@@ -34,7 +37,7 @@ for n, i in enumerate(range(1, len(parts), 3), 1):
     num, page, body = parts[i], int(parts[i + 1]), parts[i + 2]
     slug, title = META[num]
     body = re.sub(r'(?m)^<\d+> ', '', body).strip()
-    open(f'{bd}/{n:02d}-{slug}.md', 'w').write(body + '\n')
+    write_record(f'{bd}/{n:02d}-{slug}.json', body + '\n', 'markdown')
     book['chapters'].append({"slug": slug, "title": title, "label": f"Chapter {num}", "pdf_page": page})
 json.dump(book, open(f'{bd}/book.json', 'w'), ensure_ascii=False, indent=1); open(f'{bd}/book.json', 'a').write('\n')
 json.dump(log, open('fixed_log.json', 'w'), ensure_ascii=False, indent=0)

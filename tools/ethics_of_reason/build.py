@@ -1,4 +1,7 @@
 import json,re,sys
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from json_chapters import write_record
 SLUG='the-ethics-of-reason-and-the-ethics-of-life'
 R=sys.argv[1]  # path to the IFO repository
 d=json.load(open('fixed.json')); ps=d['body'].split('\n\n'); notes=d['notes']
@@ -27,7 +30,7 @@ for n,(slug,title,pg,paras) in enumerate(chs,1):
     for m in re.findall(r'\[\^([^\]]+)\]',text):
         if m not in used: used.append(m)
     if used: text+='\n\n'+'\n'.join(f'[^{u}]: {notes[u]}' for u in used)
-    open(f'{bd}/{n:02d}-{slug}.md','w').write(text.strip()+'\n')
+    write_record(f'{bd}/{n:02d}-{slug}.json', text.strip()+'\n', 'markdown')
     book['chapters'].append({"slug":slug,"title":title,"pdf_page":pg})
 json.dump(book,open(f'{bd}/book.json','w'),ensure_ascii=False,indent=1); open(f'{bd}/book.json','a').write('\n')
 print([ (c[0],len(c[3])) for c in chs])
