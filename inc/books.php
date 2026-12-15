@@ -524,7 +524,7 @@ function ifo_render_book_shelf() {
 		array_filter(
 			$books,
 			static function ( $b ) use ( $theses ) {
-				return $theses === ( false !== stripos( ifo_book_kind( $b->ID ), 'thesis' ) );
+				return ( false !== stripos( ifo_book_kind( $b->ID ), 'thesis' ) ) === $theses;
 			}
 		)
 	);

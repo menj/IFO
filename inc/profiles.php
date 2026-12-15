@@ -178,7 +178,7 @@ add_filter(
 );
 
 /**
- * al Faruqi's records as `sameAs` wherever his Person node is built.
+ * Add al Faruqi's records as `sameAs` wherever his Person node is built.
  *
  * @param array $person Person node.
  * @return array

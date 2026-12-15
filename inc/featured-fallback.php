@@ -58,12 +58,18 @@ add_action(
 
 /**
  * Supply the fallback where `_thumbnail_id` is empty.
+ *
+ * @param mixed  $value     Existing metadata filter value.
+ * @param int    $object_id Post ID.
+ * @param string $meta_key  Metadata key.
+ * @param bool   $single    Whether a single value was requested.
+ * @return mixed
  */
 function ifo_featured_fallback( $value, $object_id, $meta_key, $single ) {
 	if ( '_thumbnail_id' !== $meta_key && '' !== $meta_key ) {
 		return $value;
 	}
-	if ( '' === $meta_key || is_admin() && ! wp_doing_ajax() ) {
+	if ( '' === $meta_key || ( is_admin() && ! wp_doing_ajax() ) ) {
 		return $value; // Full meta reads and the editor see the real value.
 	}
 	$type = get_post_type( $object_id );

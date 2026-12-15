@@ -443,9 +443,7 @@ function ifo_render_options_page() {
 				ifo_toggle( 'legacy_shortcodes', __( 'Clean page-builder shortcodes', 'ifo' ), __( 'Strips leftover <code>[vc_*]</code> and <code>[td_*]</code> shortcodes when posts are shown, keeping the text inside them. Images and videos from <code>[vc_single_image]</code> and <code>[vc_video]</code> are converted. The database is not touched.', 'ifo' ) );
 				ifo_toggle( 'legacy_video_meta', __( 'Show Newspaper featured videos', 'ifo' ), __( 'Posts that had a featured video in Newspaper show it in place of the featured image.', 'ifo' ) );
 				?>
-				<h2 class="ifo-panel__title"><?php esc_html_e( 'Addresses', 'ifo' ); ?></h2>
-				<?php
-				?>
+				<p><?php esc_html_e( 'Manage redirects and category addresses in Rank Math.', 'ifo' ); ?></p>
 			</section>
 
 			<?php /* ---------------- Content seed ---------------- */ ?>
