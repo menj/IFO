@@ -5,6 +5,11 @@ Only text outside existing *italics*, links and URLs is touched; the wording is
 unchanged. Run: python3 tools/italics/italicise.py [--dry] PATH...
 """
 import re, sys, pathlib
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from json_chapters import markdown_paths, read_text, write_text
+
+from json_chapters import load_record, CHAPTER_NAME
 
 PHRASES = r"""
 creatio ex nihilo|ex nihilo|a priori|a posteriori|a fortiori|per se|sui generis|par excellence|
@@ -49,17 +54,17 @@ def main(args):
     files = []
     for a in (x for x in args if x != "--dry"):
         p = pathlib.Path(a)
-        files += sorted(p.rglob("*.md")) + sorted(p.rglob("*.txt")) if p.is_dir() else [p]
+        files += (sorted(p.rglob("*.md")) + sorted(p.rglob("*.txt")) + [x for x in sorted(p.rglob("*.json")) if CHAPTER_NAME.match(x.stem) and load_record(x)["format"] == "markdown"]) if p.is_dir() else [p]
     n = 0
     for f in files:
-        lines = f.read_text(encoding="utf-8").split("\n")
+        lines = read_text(f).split("\n")
         new = [fix(l) for l in lines]
         for a, b in zip(lines, new):
             if a != b:
                 n += 1
                 if dry: print(f"{f}: {b[:0]}", re.findall(r"\*[^*]+\*", b)[:0] or "", sep="", end="")
         if new != lines and not dry:
-            f.write_text("\n".join(new), encoding="utf-8")
+            write_text(f, "\n".join(new))
     print(f"{n} lines changed")
 
 if __name__ == "__main__":

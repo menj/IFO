@@ -65,5 +65,20 @@ ifo_test( false !== strpos( ifo_render_responsive_logo( true ), 'loading="lazy"'
 ifo_test( in_array( 'ifo-cover-320', get_intermediate_image_sizes(), true ), 'Responsive book cover size is registered' );
 ifo_test( file_exists( IFO_DIR . '/css/ifo.min.css' ) && file_exists( IFO_DIR . '/css/ifo-home.min.css' ), 'Production stylesheets exist' );
 ifo_test( wp_filesize( IFO_DIR . '/css/ifo-home.min.css' ) < wp_filesize( IFO_DIR . '/css/ifo.min.css' ), 'Homepage stylesheet is smaller' );
+$record = array( 'format' => 'markdown', 'content' => "An exact text with ā and العربية.[^1]\n\n[^1]: Note." );
+ifo_test( $record === ifo_bf_decode_json( wp_json_encode( $record ) ), 'JSON preserves chapter text and diacritics' );
+ifo_test( null === ifo_bf_decode_json( '{"format":"invalid","content":"text"}' ), 'Invalid JSON chapter format rejected' );
+ifo_test( null === ifo_bf_decode_json( '{"format":"markdown","content":""}' ), 'Empty JSON chapter rejected' );
+ifo_test( ifo_bf_convert_text( $record['content'], true, 'test' ) === ifo_bf_convert_record( $record, 'test' ), 'JSON renders identical footnotes and text' );
+$count = 0;
+foreach ( ifo_book_manifests() as $slug => $info ) {
+	foreach ( ifo_book_manifest_chapters( $slug, $info['manifest'] ) as $entry ) {
+		if ( $entry['file'] ) {
+			++$count;
+			ifo_test( 'json' === pathinfo( $entry['file'], PATHINFO_EXTENSION ) && ! is_wp_error( ifo_bf_read_source( $entry['file'] ) ), 'Valid JSON chapter: ' . $entry['slug'] );
+		}
+	}
+}
+ifo_test( $count >= 70, 'Bundled book chapter files resolve as JSON' );
 update_option( 'ifo_options', $original );
 WP_CLI::success( 'IFO regression checks passed.' );

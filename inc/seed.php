@@ -27,6 +27,16 @@ function ifo_seed_path() {
 }
 
 /**
+ * Current site seed revision, used to label import reports accurately.
+ *
+ * @return string
+ */
+function ifo_seed_revision() {
+	$path = ifo_seed_path();
+	return IFO_CONTENT_SCHEMA_VERSION . ':' . ( is_readable( $path ) ? hash_file( 'sha256', $path ) : 'missing' );
+}
+
+/**
  * Decoded seed, or a WP_Error.
  *
  * @return array|WP_Error
@@ -107,13 +117,18 @@ function ifo_seed_status() {
 		}
 	}
 	$chapters = 0;
+	$manifests = ifo_book_manifests();
 	foreach ( (array) $seed['books'] as $book ) {
 		++$total;
 		$book_id = ! empty( $book['slug'] ) ? ifo_seed_find( 'ifo_book', $book['slug'], 0 ) : 0;
 		if ( $book_id ) {
 			++$present;
 		}
+		$managed = isset( $manifests[ $book['slug'] ] ) ? wp_list_pluck( ifo_book_manifest_chapters( $book['slug'], $manifests[ $book['slug'] ]['manifest'] ), 'slug' ) : array();
 		foreach ( isset( $book['chapters'] ) ? (array) $book['chapters'] : array() as $chapter ) {
+			if ( in_array( $chapter['slug'], $managed, true ) ) {
+				continue;
+			}
 			++$total;
 			++$chapters;
 			if ( $book_id && ! empty( $chapter['slug'] ) && ifo_seed_find( 'ifo_book', $chapter['slug'], $book_id ) ) {
@@ -455,11 +470,16 @@ function ifo_seed_import( $args = array() ) {
 		'media'      => 0,
 		'errors'     => array(),
 		'time'       => current_time( 'mysql' ),
+		'revision'   => ifo_seed_revision(),
+		'scope'      => is_array( $args['books'] ) ? 'partial' : 'all',
 	);
 
 	$seed = ifo_seed_data();
 	if ( is_wp_error( $seed ) ) {
 		$report['errors'][] = $seed->get_error_message();
+		if ( 'all' === $report['scope'] ) {
+			update_option( 'ifo_seed_report', $report, false );
+		}
 		return $report;
 	}
 
@@ -544,7 +564,9 @@ function ifo_seed_import( $args = array() ) {
 		}
 	}
 
-	// Books: the book first, then its chapters as children in order.
+	// Book manifests own chapter text. Historical seed copies remain only for
+	// recognising older imports, not as competing publication sources.
+	$manifests = ifo_book_manifests();
 	foreach ( (array) $seed['books'] as $book ) {
 		$fields = array();
 		foreach ( array( 'subtitle', 'authors', 'kind', 'lang', 'year', 'publisher', 'isbn', 'source', 'pdf' ) as $f ) {
@@ -558,7 +580,11 @@ function ifo_seed_import( $args = array() ) {
 		if ( ! $book_id ) {
 			continue;
 		}
+		$managed = isset( $manifests[ $book['slug'] ] ) ? wp_list_pluck( ifo_book_manifest_chapters( $book['slug'], $manifests[ $book['slug'] ]['manifest'] ), 'slug' ) : array();
 		foreach ( isset( $book['chapters'] ) ? array_values( (array) $book['chapters'] ) : array() as $i => $chapter ) {
+			if ( in_array( $chapter['slug'], $managed, true ) ) {
+				continue;
+			}
 			$chapter['menu_order'] = $i + 1;
 			if ( ! empty( $chapter['label'] ) ) {
 				$chapter['meta'] = array_merge( isset( $chapter['meta'] ) ? (array) $chapter['meta'] : array(), array( 'ifo_chapter_label' => (string) $chapter['label'] ) );
@@ -571,7 +597,9 @@ function ifo_seed_import( $args = array() ) {
 	add_action( 'publish_post', '_publish_post_hook', 5, 1 );
 	kses_init_filters();
 
-	update_option( 'ifo_seed_report', $report, false );
+	if ( 'all' === $report['scope'] ) {
+		update_option( 'ifo_seed_report', $report, false );
+	}
 	return $report;
 }
 

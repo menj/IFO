@@ -3,15 +3,18 @@
 
 Usage: python3 missed.py BOOK_DIR FORMS.json OUT.json"""
 import collections, json, os, re, subprocess, sys
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from json_chapters import markdown_paths, read_text, write_text
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from collect import key
 
 book, forms, out = sys.argv[1:]
 F = json.load(open(forms))
 text = collections.defaultdict(collections.Counter)
-for f in os.listdir(book):
-    if f.endswith('.md'):
-        body = re.sub(r'\[\^[^\]]*\]', ' ', open(os.path.join(book, f), encoding='utf-8').read())
+for f in markdown_paths(book):
+    if f.is_file():
+        body = re.sub(r'\[\^[^\]]*\]', ' ', read_text(f))
         for w in re.findall(r"[\w‘’]+", body):
             w = re.sub(r'’s$', '', w.strip('‘’'))
             if w.isalpha() or re.search(r'\w[‘’]\w', w):

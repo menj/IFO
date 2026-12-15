@@ -13,6 +13,9 @@ import json
 import os
 import re
 import sys
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from json_chapters import write_record
 
 SLUG = 'on-justifying-the-good'
 
@@ -117,7 +120,7 @@ def main():
         if printed:
             fixes[SLUG + '/' + f + ' (printed misspellings)'] = tally(printed)
         fixes[SLUG + '/' + f] = tally(pairs)
-        open(os.path.join(outdir, f), 'w').write(text)
+        write_record(os.path.join(outdir, f), text)
         print(f, len(pairs), 'repairs,', len(printed), 'printed')
     unused = [a for a, _ in manual.get('*', []) + manual.get('printed', {}).get('*', []) if a not in used]
     if unused:

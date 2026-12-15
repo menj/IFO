@@ -11,6 +11,9 @@ whole words, that repair misreadings found during the review; applied first). Ea
 case and its ‘ and ’. Every mark is listed in FIXES.json under "<book>/<file> (transliteration)", every
 repair under "<book>/<file>"."""
 import collections, json, os, re, sys, unicodedata
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from json_chapters import markdown_paths, read_text, write_text
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from collect import key
 
@@ -38,10 +41,9 @@ def main():
     W = O.get('words', {})
     slug = os.path.basename(os.path.normpath(book))
     log = {}
-    for f in sorted(os.listdir(book)):
-        if not f.endswith('.md'):
-            continue
-        p = os.path.join(book, f); t = open(p, encoding='utf-8').read()
+    for p in markdown_paths(book):
+        f = p.with_suffix('.md').name  # retain historical OCR log keys
+        t = read_text(p)
         changes = collections.Counter(); repairs = []
         for old, new in O.get('ocr', []):
             pat = re.compile(r"(?<![\w‘’'])" + re.escape(old) + r"(?![\w])")
@@ -69,8 +71,8 @@ def main():
         keep = ''.join('|' + re.escape(k) for k in O.get('keep', []))
         parts = re.split(r'(\[\^[^\]]*\]|\]\([^)]*\)' + keep + ')', t)
         t2 = ''.join(s if i % 2 else WORD.sub(sub, s) for i, s in enumerate(parts))
-        if t2 != open(p, encoding='utf-8').read():
-            open(p, 'w', encoding='utf-8').write(t2)
+        if t2 != read_text(p):
+            write_text(p, t2)
         if changes:
             log[f'{slug}/{f} (transliteration)'] = [[a, b] for (a, b), n in sorted(changes.items())]
         if repairs:
