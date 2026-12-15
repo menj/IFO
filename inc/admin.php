@@ -227,6 +227,7 @@ function ifo_render_options_page() {
 		'authors'  => __( 'Authors & Posts', 'ifo' ),
 		'typography' => __( 'Typography', 'ifo' ),
 		'reading'  => __( 'Reading Tools', 'ifo' ),
+		'performance' => __( 'Performance', 'ifo' ),
 		'security' => __( 'Security', 'ifo' ),
 		'schema'   => __( 'Structured Data', 'ifo' ),
 		'legacy'   => __( 'Legacy Content', 'ifo' ),
@@ -383,6 +384,18 @@ function ifo_render_options_page() {
 			</section>
 
 			<?php /* ---------------- Security ---------------- */ ?>
+			<section class="ifo-panel" role="tabpanel" id="ifo-panel-performance" aria-labelledby="ifo-tab-performance" hidden>
+				<h2 class="ifo-panel__title"><?php esc_html_e( 'Asset delivery', 'ifo' ); ?></h2>
+				<?php
+				ifo_toggle( 'perf_responsive', __( 'Responsive images', 'ifo' ), __( 'Use smaller bundled images and catalogue thumbnails. Original files are retained.', 'ifo' ) );
+				ifo_toggle( 'perf_min_css', __( 'Minified CSS', 'ifo' ), __( 'Serve production CSS to visitors; keep the full source in the editor.', 'ifo' ) );
+				ifo_toggle( 'perf_home_css', __( 'Smaller homepage stylesheet', 'ifo' ), __( 'Only for unmodified theme homepage, header and footer templates; other pages use the complete stylesheet.', 'ifo' ) );
+				ifo_toggle( 'perf_preload_hero', __( 'Preload homepage portrait', 'ifo' ), __( 'Discover the bundled portrait earlier. Custom uploads use WordPress image priority.', 'ifo' ) );
+				ifo_toggle( 'perf_preload_font', __( 'Preload primary font', 'ifo' ), __( 'Optional; compare network timings before enabling, as it competes with the portrait.', 'ifo' ) );
+				?>
+				<p><?php esc_html_e( 'See docs/performance.md for image regeneration, hosting settings and verification.', 'ifo' ); ?></p>
+			</section>
+
 			<section class="ifo-panel" role="tabpanel" id="ifo-panel-security" aria-labelledby="ifo-tab-security" hidden>
 				<h2 class="ifo-panel__title"><?php esc_html_e( 'Hardening', 'ifo' ); ?></h2>
 				<?php

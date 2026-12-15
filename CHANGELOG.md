@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.24.0 — 2026-12-15
+
+### Changed
+- Responsive AVIF portraits and WebP logos, with responsive attachment markup, smaller catalogue covers and safe fallback to originals.
+- Minified stylesheets and a smaller, stock-template-only homepage stylesheet. Custom templates and the editor keep full styles.
+- Selective homepage portrait preloading, optional font preloading and a Performance options tab.
+- Descriptive default biography anchor text and lowercase `al Faruqi` in the theme’s own voice. Preserve source texts, stored custom copy and URLs.
+- Deployment documentation for image regeneration, compression, HTTP/2, caching and Google tag/ARD verification.
+
+### Tests
+- Extend the existing WordPress smoke tests and check generated CSS in CI.
+
 ## 1.23.2 — 2026-12-13
 
 ### Changed

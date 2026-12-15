@@ -52,5 +52,18 @@ ifo_test( isset( $manifests['particularism-in-hebrew-scripture'], $manifests['co
 foreach ( array( 'particularism-in-hebrew-scripture/usul-al-sahyuniyyah-fi-al-din-al-yahudi.pdf', 'contemporary-sects-in-judaism/al-milal-al-muasirah-fi-al-din-al-yahudi.pdf' ) as $f ) {
 	ifo_test( file_exists( get_theme_file_path( 'content/books/' . $f ) ), 'Bundled PDF exists: ' . $f );
 }
+ifo_test( 1 === (int) ifo_opt( 'perf_responsive' ), 'Responsive images enabled by default' );
+update_option( 'ifo_options', array_merge( (array) $original, array( 'hero_button_label' => 'Read More', 'hero_button_url' => '/biography/' ) ) );
+ifo_test( 'Read al Faruqi’s Biography' === ifo_opt( 'hero_button_label' ), 'Legacy biography label is descriptive' );
+update_option( 'ifo_options', array_merge( (array) $original, array( 'hero_button_label' => 'Read More', 'hero_button_url' => '/custom/' ) ) );
+ifo_test( 'Read More' === ifo_opt( 'hero_button_label' ), 'Custom CTA destination is respected' );
+$portrait = ifo_render_responsive_portrait( array( 'portrait_id' => 0, 'hero_name' => 'Isma’il Raji al Faruqi' ), false );
+ifo_test( false !== strpos( $portrait, 'loading="eager"' ), 'Portrait is not lazy loaded' );
+ifo_test( false !== strpos( $portrait, 'width="1600"' ), 'Portrait retains intrinsic dimensions' );
+ifo_test( false !== strpos( $portrait, 'Portrait of Isma’il Raji al Faruqi' ), 'Portrait alternative text preserved' );
+ifo_test( false !== strpos( ifo_render_responsive_logo( true ), 'loading="lazy"' ), 'Footer logo is lazy loaded' );
+ifo_test( in_array( 'ifo-cover-320', get_intermediate_image_sizes(), true ), 'Responsive book cover size is registered' );
+ifo_test( file_exists( IFO_DIR . '/css/ifo.min.css' ) && file_exists( IFO_DIR . '/css/ifo-home.min.css' ), 'Production stylesheets exist' );
+ifo_test( wp_filesize( IFO_DIR . '/css/ifo-home.min.css' ) < wp_filesize( IFO_DIR . '/css/ifo.min.css' ), 'Homepage stylesheet is smaller' );
 update_option( 'ifo_options', $original );
 WP_CLI::success( 'IFO regression checks passed.' );
