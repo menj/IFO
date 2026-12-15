@@ -149,6 +149,7 @@ function ifo_option_defaults() {
 		'legacy_video_meta'     => 1,
 		// Structured data.
 		'schema_markup'         => 1,
+		'ard_manifest'          => 1,
 		// Content seed.
 		'seed_on_activate'      => 1,
 		'book_files_auto'       => 1,
@@ -339,7 +340,7 @@ function ifo_sanitize_options( $input ) {
 		$out[ $k ] = isset( $in[ $k ] ) ? absint( $in[ $k ] ) : 0;
 	}
 
-	$checks = array( 'bio_timeline', 'show_pennant', 'features_auto', 'features_numbered', 'disable_app_passwords', 'disable_xmlrpc', 'hide_generator', 'disable_file_edit', 'block_user_enum', 'custom_login', 'legacy_shortcodes', 'legacy_video_meta', 'seed_on_activate', 'book_files_auto', 'schema_markup', 'hero_arabic_image', 'perf_responsive', 'perf_min_css', 'perf_home_css', 'perf_preload_hero', 'perf_preload_font' );
+	$checks = array( 'bio_timeline', 'show_pennant', 'features_auto', 'features_numbered', 'disable_app_passwords', 'disable_xmlrpc', 'hide_generator', 'disable_file_edit', 'block_user_enum', 'custom_login', 'legacy_shortcodes', 'legacy_video_meta', 'seed_on_activate', 'book_files_auto', 'schema_markup', 'ard_manifest', 'hero_arabic_image', 'perf_responsive', 'perf_min_css', 'perf_home_css', 'perf_preload_hero', 'perf_preload_font' );
 	foreach ( $checks as $k ) {
 		$out[ $k ] = empty( $in[ $k ] ) ? 0 : 1;
 	}
