@@ -38,7 +38,7 @@ function ifo_biography_quote_upgrade( $saved ) {
 	$old = '…for truth wants to be known. It exerts pressure on the knower to share his vision of it with his peers.';
 	$cite = (string) ( $saved['header_quote_cite'] ?? 'Isma’il R. al Faruqi' );
 	$cite = str_replace( array( 'Al Faruqi', 'al-Faruqi', 'Al-Faruqi' ), 'al Faruqi', $cite );
-	if ( $old === ( $saved['header_quote'] ?? $old ) && 'Isma’il R. al Faruqi' === $cite ) {
+	if ( ( $saved['header_quote'] ?? $old ) === $old && 'Isma’il R. al Faruqi' === $cite ) {
 		$saved['header_quote'] = $quote['text'];
 		$saved['header_quote_cite'] = $quote['attribution'];
 	}
