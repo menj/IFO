@@ -448,9 +448,7 @@ function ifo_render_options_page() {
 
 			<?php /* ---------------- Content seed ---------------- */ ?>
 			<section class="ifo-panel" role="tabpanel" id="ifo-panel-content" aria-labelledby="ifo-tab-content" hidden>
-				<p class="ifo-run-update"><button type="submit" class="button button-primary" form="ifo-update-form"><?php esc_html_e( 'Run update', 'ifo' ); ?></button> <span class="description"><?php esc_html_e( 'Adds missing book pages and imports new or changed book files now.', 'ifo' ); ?></span></p>
-				<?php ifo_render_seed_panel(); ?>
-				<?php ifo_render_book_files_panel(); ?>
+				<?php ifo_render_content_dashboard(); ?>
 			</section>
 
 			<div class="ifo-admin__actions">
@@ -472,169 +470,275 @@ function ifo_render_options_page() {
 			<input type="hidden" name="action" value="ifo_book_files_import" />
 			<?php wp_nonce_field( 'ifo_book_files_import' ); ?>
 		</form>
+		<form id="ifo-content-logs-form" method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
+			<input type="hidden" name="action" value="ifo_reset_content_reports" />
+			<?php wp_nonce_field( 'ifo_reset_content_reports' ); ?>
+		</form>
 	</div>
 	<?php
 }
 
 /**
- * Content tab: seed status, the activation switch and the import button.
- * The button and its checkbox belong to #ifo-seed-form (outside the options
- * form) through the HTML form attribute.
+ * State labels for the chapter dashboard.
+ *
+ * @return array
  */
-function ifo_render_seed_panel() {
-	$status = ifo_seed_status();
-	$seed   = ifo_seed_data();
-	$report = get_option( 'ifo_seed_report' );
-	?>
-	<h2 class="ifo-panel__title"><?php esc_html_e( 'Site content', 'ifo' ); ?></h2>
-	<?php if ( is_wp_error( $status ) ) : ?>
-		<p class="ifo-note"><?php echo esc_html( $status->get_error_message() ); ?></p>
-		<?php
-		return;
-	endif;
-	?>
-	<div class="ifo-stats">
-		<div><strong><?php echo (int) $status['pages']; ?></strong><span><?php esc_html_e( 'pages', 'ifo' ); ?></span></div>
-		<div><strong><?php echo (int) $status['posts']; ?></strong><span><?php esc_html_e( 'posts', 'ifo' ); ?></span></div>
-		<div><strong><?php echo (int) $status['books']; ?></strong><span><?php echo esc_html( sprintf( /* translators: %d: chapters */ _n( 'book, %d chapter', 'books, %d chapters', (int) $status['chapters'], 'ifo' ), (int) $status['chapters'] ) ); ?></span></div>
-		<div><strong><?php echo (int) count( (array) $seed['media'] ); ?></strong><span><?php esc_html_e( 'images', 'ifo' ); ?></span></div>
-		<div><strong><?php echo (int) $status['categories']; ?></strong><span><?php esc_html_e( 'categories', 'ifo' ); ?></span></div>
-		<div class="<?php echo $status['present'] === $status['total'] ? 'is-done' : 'is-pending'; ?>"><strong><?php echo (int) $status['present']; ?>/<?php echo (int) $status['total']; ?></strong><span><?php esc_html_e( 'already on this site', 'ifo' ); ?></span></div>
-	</div>
-	<p class="ifo-field__help">
-		<?php
-		echo esc_html(
-			sprintf(
-				/* translators: 1: seed source, 2: date */
-				__( 'Seed file: content/seed.json, from %1$s, generated %2$s.', 'ifo' ),
-				$seed['source'] ? $seed['source'] : __( 'unknown source', 'ifo' ),
-				$seed['generated'] ? $seed['generated'] : '—'
-			)
-		);
-		?>
-	</p>
-	<?php
-	ifo_toggle( 'seed_on_activate', __( 'Import when the theme is activated', 'ifo' ), __( 'Adds any seed page, post, book, chapter, category or image that is not already on the site. Existing items, matched by slug, are never changed.', 'ifo' ) );
-
-	ifo_row_open( __( 'Import now', 'ifo' ), '', __( 'Runs the same import by hand. Images are copied into the uploads folder under their original names, so old image links in the content keep working.', 'ifo' ) );
-	?>
-	<label class="ifo-check"><input type="checkbox" name="ifo_seed_overwrite" value="1" form="ifo-seed-form" /> <?php esc_html_e( 'Overwrite pages and posts that already exist with the seed version', 'ifo' ); ?></label>
-	<p><button type="submit" class="button button-secondary" form="ifo-seed-form"><?php esc_html_e( 'Import seed content', 'ifo' ); ?></button></p>
-	<?php
-	ifo_row_close();
-
-	if ( is_array( $report ) ) :
-		?>
-		<div class="ifo-note">
-			<?php
-			echo esc_html(
-				sprintf(
-					/* translators: 1: date, 2: created, 3: updated, 4: skipped, 5: categories, 6: images */
-					__( 'Last import %1$s: %2$d added, %3$d updated, %4$d skipped, %5$d categories and %6$d images created.', 'ifo' ),
-					$report['time'],
-					$report['created'],
-					$report['updated'],
-					$report['skipped'],
-					$report['categories'],
-					isset( $report['media'] ) ? $report['media'] : 0
-				)
-			);
-			if ( ! empty( $report['errors'] ) ) {
-				echo '<ul class="ifo-errors">';
-				foreach ( $report['errors'] as $error ) {
-					echo '<li>' . esc_html( $error ) . '</li>';
-				}
-				echo '</ul>';
-			}
-			?>
-		</div>
-		<?php
-	endif;
-}
-
-/**
- * Content tab: book files status and import.
- */
-function ifo_render_book_files_panel() {
-	$status = ifo_book_files_status();
-	$labels = array(
-		'missing'   => __( 'Waiting for file', 'ifo' ),
+function ifo_content_state_labels() {
+	return array(
+		'current'   => __( 'Synced', 'ifo' ),
 		'new'       => __( 'Ready to import', 'ifo' ),
-		'current'   => __( 'Imported', 'ifo' ),
-		'changed'   => __( 'File changed', 'ifo' ),
-		'edited'    => __( 'Edited on the site', 'ifo' ),
-		'site-only' => __( 'On the site, no file', 'ifo' ),
+		'changed'   => __( 'Source changed', 'ifo' ),
+		'edited'    => __( 'Edited on site', 'ifo' ),
+		'invalid'   => __( 'Invalid JSON', 'ifo' ),
+		'legacy'    => __( 'Migration needed', 'ifo' ),
+		'missing'   => __( 'Source missing', 'ifo' ),
+		'site-only' => __( 'Site only', 'ifo' ),
 	);
-	$uploads = wp_upload_dir( null, false );
+}
+
+/**
+ * Count chapters by their current state.
+ *
+ * @param array $chapters Manifest chapter statuses.
+ * @return array
+ */
+function ifo_content_chapter_counts( $chapters ) {
+	$counts = array_fill_keys( array_keys( ifo_content_state_labels() ), 0 );
+	foreach ( $chapters as $chapter ) {
+		if ( isset( $counts[ $chapter['state'] ] ) ) {
+			++$counts[ $chapter['state'] ];
+		}
+	}
+	return $counts;
+}
+
+/**
+ * One summary metric.
+ *
+ * @param string|int $value Metric value.
+ * @param string     $label Metric caption.
+ */
+function ifo_content_metric( $value, $label ) {
 	?>
-	<h2 class="ifo-panel__title"><?php esc_html_e( 'Book files', 'ifo' ); ?></h2>
-	<p class="ifo-field__help">
-		<?php
-		echo wp_kses(
-			sprintf(
-				/* translators: 1: uploads folder, 2: theme folder */
-				__( 'Chapter text is read from <code>%1$s/&lt;book&gt;/</code> (kept across theme updates) or the theme’s <code>%2$s/&lt;book&gt;/</code>, as Markdown (.md), plain text (.txt) or HTML (.html), named as in the book’s <code>book.json</code>. See the theme’s readme for the format.', 'ifo' ),
-				esc_html( str_replace( ABSPATH, '', trailingslashit( $uploads['basedir'] ) . 'ifo-books' ) ),
-				'content/books'
-			),
-			array( 'code' => array() )
-		);
-		?>
-	</p>
-	<?php if ( ! $status ) : ?>
-		<p class="ifo-note"><?php esc_html_e( 'No book has a book.json yet.', 'ifo' ); ?></p>
-		<?php
-		return;
-	endif;
-	foreach ( $status as $book => $info ) :
-		?>
-		<table class="widefat striped ifo-bookfiles">
-			<thead><tr><th colspan="3"><?php echo esc_html( $info['title'] ); ?> <code><?php echo esc_html( $book ); ?></code></th></tr></thead>
-			<tbody>
-				<?php foreach ( $info['chapters'] as $ch ) : ?>
-					<tr>
-						<td class="ifo-bookfiles__label"><?php echo esc_html( $ch['label'] ); ?></td>
-						<td><?php echo $ch['id'] ? '<a href="' . esc_url( get_edit_post_link( $ch['id'] ) ) . '">' . esc_html( $ch['title'] ) . '</a>' : esc_html( $ch['title'] ); ?><br /><code><?php echo esc_html( $ch['file'] ? basename( $ch['file'] ) : sprintf( '%02d-%s.md|.txt|.html', $ch['order'], $ch['slug'] ) ); ?></code></td>
-						<td><span class="ifo-state is-<?php echo esc_attr( $ch['state'] ); ?>"><?php echo esc_html( $labels[ $ch['state'] ] ); ?></span></td>
-					</tr>
-				<?php endforeach; ?>
-			</tbody>
-		</table>
-		<?php
-	endforeach;
-	ifo_row_open( __( 'Import book files', 'ifo' ), '', __( 'Creates chapters whose file is new and updates those whose file changed. Unchanged files are skipped. Chapters edited on the site are left alone unless you tick the box.', 'ifo' ) );
-	?>
-	<label class="ifo-check"><input type="checkbox" name="ifo_book_files_force" value="1" form="ifo-book-files-form" /> <?php esc_html_e( 'Also replace chapters edited on the site', 'ifo' ); ?></label>
-	<p><button type="submit" class="button button-secondary" form="ifo-book-files-form"><?php esc_html_e( 'Import book files', 'ifo' ); ?></button></p>
+	<div class="ifo-content__metric"><strong><?php echo esc_html( (string) $value ); ?></strong><span><?php echo esc_html( $label ); ?></span></div>
 	<?php
-	ifo_row_close();
-	$report = get_option( 'ifo_book_files_report' );
-	if ( is_array( $report ) ) :
-		?>
-		<div class="ifo-note">
+}
+
+/**
+ * Content management dashboard: live status is independent of previous logs.
+ */
+function ifo_render_content_dashboard() {
+	$books = ifo_book_files_status();
+	$seed = ifo_seed_status();
+	$seed_data = ifo_seed_data();
+	$chapters = array();
+	foreach ( $books as $info ) {
+		$chapters = array_merge( $chapters, $info['chapters'] );
+	}
+	$counts = ifo_content_chapter_counts( $chapters );
+	$available = count( array_filter( $chapters, static fn( $chapter ) => ! empty( $chapter['file'] ) && 'invalid' !== $chapter['state'] ) );
+	$needs = array_sum( $counts ) - $counts['current'];
+	$running = 'running' === ifo_book_update_state()['state'];
+	?>
+	<div class="ifo-content">
+		<header class="ifo-content__hero">
+			<div>
+				<p class="ifo-content__eyebrow"><?php esc_html_e( 'Archive management', 'ifo' ); ?></p>
+				<h2><?php esc_html_e( 'Content dashboard', 'ifo' ); ?></h2>
+				<p><?php esc_html_e( 'Manage seeded pages, books and translations from their canonical JSON sources.', 'ifo' ); ?></p>
+			</div>
+			<div class="ifo-content__toolbar">
+				<button type="button" class="button" id="ifo-content-refresh"><?php esc_html_e( 'Refresh status', 'ifo' ); ?></button>
+				<button type="submit" class="button button-primary" form="ifo-update-form" <?php disabled( $running ); ?>><?php esc_html_e( 'Run update', 'ifo' ); ?></button>
+			</div>
+		</header>
+		<p class="ifo-content__refresh-note" id="ifo-content-refresh-note" role="status" hidden><?php esc_html_e( 'The update finished. Refresh status to see the new counts and reports.', 'ifo' ); ?></p>
+		<div class="ifo-content__metrics">
 			<?php
-			echo esc_html(
-				sprintf(
-					/* translators: 1: time, 2: created, 3: updated, 4: unchanged, 5: kept, 6: waiting, 7: manual or automatic */
-					__( 'Last book import (%7$s) %1$s: %2$d created, %3$d updated, %4$d unchanged, %5$d edited on the site and kept, %6$d waiting for a file.', 'ifo' ),
-					$report['time'],
-					$report['created'],
-					$report['updated'],
-					$report['unchanged'],
-					$report['kept'],
-					$report['waiting'],
-					empty( $report['auto'] ) ? __( 'manual', 'ifo' ) : __( 'automatic', 'ifo' )
-				)
-			);
-			if ( ! empty( $report['errors'] ) ) {
-				echo '<ul class="ifo-errors">';
-				foreach ( $report['errors'] as $error ) {
-					echo '<li>' . esc_html( $error ) . '</li>';
-				}
-				echo '</ul>';
-			}
+			ifo_content_metric( count( $books ), __( 'Books in catalogue', 'ifo' ) );
+			ifo_content_metric( count( $chapters ), __( 'Catalogue chapters', 'ifo' ) );
+			ifo_content_metric( $available, __( 'Valid JSON sources', 'ifo' ) );
+			ifo_content_metric( $counts['current'], __( 'Synced chapters', 'ifo' ) );
+			ifo_content_metric( $counts['edited'], __( 'Local edits preserved', 'ifo' ) );
+			ifo_content_metric( $needs, __( 'Not fully synced', 'ifo' ) );
 			?>
 		</div>
-		<?php
-	endif;
+		<div class="ifo-content__actions">
+			<section class="ifo-content__card">
+				<h3><?php esc_html_e( 'Site seed', 'ifo' ); ?></h3>
+				<?php if ( is_wp_error( $seed ) ) : ?>
+					<p class="ifo-note"><?php echo esc_html( $seed->get_error_message() ); ?></p>
+				<?php else : ?>
+					<div class="ifo-content__seed-stats">
+						<?php
+						ifo_content_metric( $seed['pages'], __( 'Pages', 'ifo' ) );
+						ifo_content_metric( $seed['posts'], __( 'Posts', 'ifo' ) );
+						ifo_content_metric( $seed['books'], __( 'Book pages', 'ifo' ) );
+						ifo_content_metric( $seed['present'] . '/' . $seed['total'], __( 'Seed items present', 'ifo' ) );
+						?>
+					</div>
+					<p class="description"><?php esc_html_e( 'Site metadata and pages: content/seed.json. Catalogue chapters are counted separately above.', 'ifo' ); ?></p>
+					<details class="ifo-content__technical">
+						<summary><?php esc_html_e( 'Seed provenance', 'ifo' ); ?></summary>
+						<p><?php echo esc_html( sprintf( /* translators: 1: source, 2: generation date */ __( 'Source: %1$s. Generated: %2$s.', 'ifo' ), $seed_data['source'] ?? '', $seed_data['generated'] ?? '' ) ); ?></p>
+						<p><?php echo esc_html( sprintf( /* translators: 1: image count, 2: category count */ __( '%1$d media files; %2$d categories.', 'ifo' ), count( (array) ( $seed_data['media'] ?? array() ) ), $seed['categories'] ) ); ?></p>
+					</details>
+				<?php endif; ?>
+				<?php ifo_toggle( 'seed_on_activate', __( 'Import on theme activation', 'ifo' ), __( 'Creates missing seed items. Save changes to apply this setting.', 'ifo' ) ); ?>
+				<label class="ifo-check"><input type="checkbox" name="ifo_seed_overwrite" value="1" form="ifo-seed-form" /> <?php esc_html_e( 'Replace existing seed pages and posts', 'ifo' ); ?></label>
+				<p><button type="submit" class="button button-secondary" form="ifo-seed-form" <?php disabled( $running ); ?>><?php esc_html_e( 'Import site seed', 'ifo' ); ?></button></p>
+			</section>
+			<section class="ifo-content__card">
+				<h3><?php esc_html_e( 'Book synchronization', 'ifo' ); ?></h3>
+				<p><?php esc_html_e( 'Run update creates missing book pages and synchronizes changed JSON chapters. Matching texts and manual edits are preserved.', 'ifo' ); ?></p>
+				<div class="ifo-content__seed-stats">
+					<?php
+					ifo_content_metric( $counts['new'], __( 'New', 'ifo' ) );
+					ifo_content_metric( $counts['changed'], __( 'Changed', 'ifo' ) );
+					ifo_content_metric( $counts['invalid'] + $counts['legacy'], __( 'Source issues', 'ifo' ) );
+					ifo_content_metric( $counts['missing'] + $counts['site-only'], __( 'No JSON source', 'ifo' ) );
+					?>
+				</div>
+				<details class="ifo-content__technical">
+					<summary><?php esc_html_e( 'JSON source details', 'ifo' ); ?></summary>
+					<p><?php esc_html_e( 'Each book has a book.json manifest and per-chapter JSON records. English translations have their own .en.json records. Custom upload overrides take priority; older overrides require conversion before import.', 'ifo' ); ?></p>
+					<p><code>wp-content/uploads/ifo-books/</code><br /><code>content/books/</code></p>
+				</details>
+				<label class="ifo-check"><input type="checkbox" name="ifo_book_files_force" value="1" form="ifo-book-files-form" /> <?php esc_html_e( 'Also replace chapters edited on the site', 'ifo' ); ?></label>
+				<p><button type="submit" class="button button-secondary" form="ifo-book-files-form" <?php disabled( $running ); ?>><?php esc_html_e( 'Import JSON chapters', 'ifo' ); ?></button></p>
+			</section>
+		</div>
+		<?php ifo_render_book_files_panel( $books ); ?>
+		<?php ifo_render_content_logs( $running ); ?>
+	</div>
+	<?php
 }
+
+/**
+ * Collapsible and filterable book catalogue.
+ *
+ * @param array $books Current book status data.
+ */
+function ifo_render_book_files_panel( $books ) {
+	$labels = ifo_content_state_labels();
+	?>
+	<section class="ifo-content__catalogue">
+		<div class="ifo-content__section-head">
+			<div><h3><?php esc_html_e( 'Book catalogue', 'ifo' ); ?></h3><p><?php esc_html_e( 'Expand a book to inspect individual chapters. Status is calculated from the current sources and existing posts.', 'ifo' ); ?></p></div>
+			<div class="ifo-content__toolbar">
+				<button type="button" class="button" id="ifo-expand-books"><?php esc_html_e( 'Expand all', 'ifo' ); ?></button>
+				<button type="button" class="button" id="ifo-collapse-books"><?php esc_html_e( 'Collapse all', 'ifo' ); ?></button>
+			</div>
+		</div>
+		<div class="ifo-content__filters">
+			<label><span><?php esc_html_e( 'Search books or chapters', 'ifo' ); ?></span><input type="search" id="ifo-book-search" placeholder="<?php esc_attr_e( 'Search titles, labels or slugs', 'ifo' ); ?>" /></label>
+			<label><span><?php esc_html_e( 'Sync status', 'ifo' ); ?></span><select id="ifo-book-status"><option value=""><?php esc_html_e( 'All statuses', 'ifo' ); ?></option>
+				<?php foreach ( $labels as $key => $label ) : ?>
+					<option value="<?php echo esc_attr( $key ); ?>"><?php echo esc_html( $label ); ?></option>
+				<?php endforeach; ?>
+			</select></label>
+			<label class="ifo-content__show-source"><input type="checkbox" id="ifo-book-show-source" /> <?php esc_html_e( 'Show JSON filenames', 'ifo' ); ?></label>
+		</div>
+		<p id="ifo-book-results" class="description" role="status"></p>
+		<div id="ifo-book-list" class="ifo-content__books">
+			<?php foreach ( $books as $slug => $book ) : ?>
+				<?php
+				$counts = ifo_content_chapter_counts( $book['chapters'] );
+				$total = count( $book['chapters'] );
+				$attention = $total - $counts['current'];
+				?>
+				<details class="ifo-content__book" data-book="<?php echo esc_attr( $book['title'] . ' ' . $slug ); ?>">
+					<summary>
+						<span class="ifo-content__book-name"><strong><?php echo esc_html( $book['title'] ); ?></strong><small><?php echo esc_html( $slug ); ?></small></span>
+						<span class="ifo-content__book-progress">
+							<span><?php echo esc_html( sprintf( /* translators: 1: synced chapters, 2: all chapters */ __( '%1$d/%2$d synced', 'ifo' ), $counts['current'], $total ) ); ?></span>
+							<progress max="<?php echo esc_attr( (string) max( 1, $total ) ); ?>" value="<?php echo esc_attr( (string) $counts['current'] ); ?>" aria-label="<?php esc_attr_e( 'Synced chapters', 'ifo' ); ?>"></progress>
+						</span>
+						<span class="ifo-state is-<?php echo $attention ? 'changed' : 'current'; ?>"><?php echo esc_html( $attention ? sprintf( /* translators: %d: number of chapters not fully synced */ __( '%d to review', 'ifo' ), $attention ) : __( 'Synced', 'ifo' ) ); ?></span>
+					</summary>
+					<div class="ifo-content__table-wrap">
+						<table class="widefat ifo-content__table">
+							<thead><tr><th scope="col"><?php esc_html_e( 'Chapter', 'ifo' ); ?></th><th scope="col"><?php esc_html_e( 'Title', 'ifo' ); ?></th><th scope="col" class="ifo-content__source"><?php esc_html_e( 'JSON source', 'ifo' ); ?></th><th scope="col"><?php esc_html_e( 'Status', 'ifo' ); ?></th></tr></thead>
+							<tbody>
+								<?php foreach ( $book['chapters'] as $chapter ) : ?>
+									<tr data-state="<?php echo esc_attr( $chapter['state'] ); ?>" data-search="<?php echo esc_attr( $chapter['label'] . ' ' . $chapter['title'] . ' ' . $chapter['slug'] . ' ' . basename( $chapter['file'] ) ); ?>">
+										<td class="ifo-content__chapter-label"><?php echo esc_html( $chapter['label'] ?: '—' ); ?></td>
+										<td><?php if ( $chapter['id'] && get_edit_post_link( $chapter['id'] ) ) : ?><a href="<?php echo esc_url( get_edit_post_link( $chapter['id'] ) ); ?>"><?php echo esc_html( $chapter['title'] ); ?></a><?php else : ?><?php echo esc_html( $chapter['title'] ); ?><?php endif; ?></td>
+										<td class="ifo-content__source"><code><?php echo esc_html( $chapter['file'] ? basename( $chapter['file'] ) : '—' ); ?></code></td>
+										<td><span class="ifo-state is-<?php echo esc_attr( $chapter['state'] ); ?>"><?php echo esc_html( $labels[ $chapter['state'] ] ?? $chapter['state'] ); ?></span></td>
+									</tr>
+								<?php endforeach; ?>
+							</tbody>
+						</table>
+					</div>
+				</details>
+			<?php endforeach; ?>
+		</div>
+		<p id="ifo-book-empty" class="ifo-note" <?php if ( $books ) { echo 'hidden'; } ?>><?php esc_html_e( 'No matching books or chapters.', 'ifo' ); ?></p>
+	</section>
+	<?php
+}
+
+/**
+ * Show only reports for the current source revision. Old reports remain
+ * historical in the database until replaced or explicitly cleared.
+ *
+ * @param bool $running Whether a book update is active.
+ */
+function ifo_render_content_logs( $running ) {
+	$reports = array(
+		'seed' => array( 'label' => __( 'Site seed import', 'ifo' ), 'option' => 'ifo_seed_report', 'revision' => ifo_seed_revision(), 'fields' => array( 'created' => __( 'Added', 'ifo' ), 'updated' => __( 'Updated', 'ifo' ), 'skipped' => __( 'Skipped', 'ifo' ), 'media' => __( 'Media created', 'ifo' ) ) ),
+		'books' => array( 'label' => __( 'Book synchronization', 'ifo' ), 'option' => 'ifo_book_files_report', 'revision' => ifo_book_files_signature(), 'fields' => array( 'created' => __( 'Published', 'ifo' ), 'updated' => __( 'Updated', 'ifo' ), 'unchanged' => __( 'Unchanged', 'ifo' ), 'kept' => __( 'Local edits kept', 'ifo' ), 'waiting' => __( 'Waiting', 'ifo' ) ) ),
+	);
+	?>
+	<section class="ifo-content__logs">
+		<div class="ifo-content__section-head">
+			<div><h3><?php esc_html_e( 'Import activity', 'ifo' ); ?></h3><p><?php esc_html_e( 'Latest complete reports for the active JSON revision. Earlier reports are not shown as current results.', 'ifo' ); ?></p></div>
+			<button class="button" type="submit" form="ifo-content-logs-form" <?php disabled( $running ); ?>><?php esc_html_e( 'Clear reports', 'ifo' ); ?></button>
+		</div>
+		<div class="ifo-content__actions">
+			<?php foreach ( $reports as $key => $config ) : ?>
+				<?php
+				$report = get_option( $config['option'] );
+				$current = is_array( $report ) && 'all' === ( $report['scope'] ?? '' ) && $config['revision'] === ( $report['revision'] ?? '' );
+				?>
+				<article class="ifo-content__card">
+					<h4><?php echo esc_html( $config['label'] ); ?></h4>
+					<?php if ( 'books' === $key && $running ) : ?>
+						<p role="status"><?php esc_html_e( 'Synchronization is running. The completed report will appear after refresh.', 'ifo' ); ?></p>
+					<?php elseif ( ! $current ) : ?>
+						<p class="description"><?php esc_html_e( 'No completed report for this source revision.', 'ifo' ); ?></p>
+					<?php else : ?>
+						<p class="description"><?php echo esc_html( $report['time'] ?? '' ); ?></p>
+						<div class="ifo-content__seed-stats">
+							<?php foreach ( $config['fields'] as $field => $label ) { ifo_content_metric( (int) ( $report[ $field ] ?? 0 ), $label ); } ?>
+						</div>
+						<?php if ( ! empty( $report['errors'] ) ) : ?>
+							<details class="ifo-content__technical" open><summary><?php echo esc_html( sprintf( /* translators: %d: number of reported problems */ __( '%d reported problems', 'ifo' ), count( $report['errors'] ) ) ); ?></summary><ul class="ifo-errors"><?php foreach ( $report['errors'] as $error ) { ?><li><?php echo esc_html( $error ); ?></li><?php } ?></ul></details>
+						<?php endif; ?>
+					<?php endif; ?>
+				</article>
+			<?php endforeach; ?>
+		</div>
+	</section>
+	<?php
+}
+
+add_action(
+	'admin_post_ifo_reset_content_reports',
+	static function () {
+		if ( ! current_user_can( 'edit_theme_options' ) || ! current_user_can( 'edit_others_pages' ) ) {
+			wp_die( esc_html__( 'You are not allowed to clear these reports.', 'ifo' ), 403 );
+		}
+		check_admin_referer( 'ifo_reset_content_reports' );
+		$state = ifo_book_update_state();
+		if ( 'running' === $state['state'] ) {
+			wp_die( esc_html__( 'Finish the current update before clearing reports.', 'ifo' ), 409 );
+		}
+		delete_option( 'ifo_seed_report' );
+		delete_option( 'ifo_book_files_report' );
+		update_option( 'ifo_book_update_seen', $state['finished'], false );
+		wp_safe_redirect( admin_url( 'themes.php?page=ifo-options#content' ) );
+		exit;
+	}
+);

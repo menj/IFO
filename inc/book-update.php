@@ -25,9 +25,14 @@ const IFO_BOOK_UPDATE_STALE = 120;
  */
 function ifo_book_update_state() {
 	$s = get_option( 'ifo_book_update' );
+	if ( ! is_array( $s ) || IFO_CONTENT_SCHEMA_VERSION !== ( $s['schema'] ?? '' ) ) {
+		$s = array();
+	}
 	return wp_parse_args(
 		is_array( $s ) ? $s : array(),
 		array(
+			'schema'   => IFO_CONTENT_SCHEMA_VERSION,
+			'revision' => '',
 			'state'    => 'idle',
 			'reason'   => '',
 			'queue'    => array(),
@@ -57,9 +62,14 @@ function ifo_book_update_save( $s ) {
  * @param string $reason activation, update, files or manual.
  */
 function ifo_book_update_start( $reason ) {
+	if ( 'running' === ifo_book_update_state()['state'] ) {
+		return;
+	}
 	$books = array_keys( ifo_book_manifests() );
 	ifo_book_update_save(
 		array(
+			'schema'   => IFO_CONTENT_SCHEMA_VERSION,
+			'revision' => ifo_book_files_signature(),
 			'state'    => $books ? 'running' : 'done',
 			'reason'   => $reason,
 			'queue'    => $books,
@@ -139,8 +149,8 @@ function ifo_book_update_step() {
 		$s['state']    = 'done';
 		$s['current']  = '';
 		$s['finished'] = time();
-		update_option( 'ifo_book_files_signature', ifo_book_files_signature(), false );
-		update_option( 'ifo_book_files_report', $s['report'] + array( 'time' => current_time( 'mysql' ), 'auto' => 'manual' !== $s['reason'] ? 1 : 0 ), false );
+		update_option( 'ifo_book_files_signature', $s['revision'], false );
+		update_option( 'ifo_book_files_report', $s['report'] + array( 'time' => current_time( 'mysql' ), 'auto' => 'manual' !== $s['reason'] ? 1 : 0, 'revision' => $s['revision'], 'scope' => 'all' ), false );
 		flush_rewrite_rules( false );
 	}
 	ifo_book_update_save( $s );
@@ -243,7 +253,7 @@ function ifo_book_update_public_state() {
 	$current = '';
 	if ( '' !== $s['current'] ) {
 		$m       = ifo_book_manifests();
-		$current = isset( $m[ $s['current'] ]['title'] ) ? $m[ $s['current'] ]['title'] : $s['current'];
+		$current = isset( $m[ $s['current'] ]['manifest']['title'] ) ? $m[ $s['current'] ]['manifest']['title'] : $s['current'];
 	}
 	return array(
 		'state'   => $s['state'],
@@ -269,6 +279,9 @@ function ifo_book_update_message( $s ) {
 			$s['done'],
 			$s['total']
 		);
+	}
+	if ( 'idle' === $s['state'] ) {
+		return __( 'No book update has run for this content format.', 'ifo' );
 	}
 	$r = $s['report'];
 	return sprintf(
@@ -324,7 +337,7 @@ function ifo_book_update_visible() {
 	if ( 'running' === $s['state'] ) {
 		return true;
 	}
-	return 'done' === $s['state'] && $s['finished'] && (int) get_option( 'ifo_book_update_seen' ) !== (int) $s['finished'] && time() - $s['finished'] < DAY_IN_SECONDS;
+	return 'done' === $s['state'] && $s['revision'] === ifo_book_files_signature() && $s['finished'] && (int) get_option( 'ifo_book_update_seen' ) !== (int) $s['finished'] && time() - $s['finished'] < DAY_IN_SECONDS;
 }
 
 /** Stylesheet and script of the indicator, coloured from the active scheme. */

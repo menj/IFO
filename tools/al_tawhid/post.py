@@ -9,6 +9,9 @@ import json
 import os
 import re
 import sys
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from json_chapters import write_record
 
 RULES = [
     # one curly double quote read as a cluster of quote marks (checked on the page images: the print has a plain double quote)
@@ -94,7 +97,7 @@ def main():
             for a, b in printed:
                 seen[(a, b)] = seen.get((a, b), 0) + 1
             fixes[os.environ.get('BOOK', 'christian-ethics') + '/' + f + ' (printed misspellings)'] = [[a, b] if n == 1 else [a, b, n] for (a, b), n in seen.items()]
-        open(os.path.join(outdir, f), 'w').write(text)
+        write_record(os.path.join(outdir, f), text)
         # collapse identical mechanical repairs into one entry with a count
         seen = {}
         for a, b in pairs:

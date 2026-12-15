@@ -5,7 +5,7 @@
  * Layout (the uploads copy wins over the theme copy, so text survives theme updates):
  *
  *   wp-content/uploads/ifo-books/<book-slug>/book.json
- *   wp-content/uploads/ifo-books/<book-slug>/<NN>-<chapter-slug>.md|.txt|.html
+ *   wp-content/uploads/ifo-books/<book-slug>/<NN>-<chapter-slug>.json
  *   wp-content/themes/ifo/content/books/<book-slug>/…   (same layout, shipped with the theme)
  *
  * book.json lists the book's parts and chapters in order. A chapter is created
@@ -73,43 +73,144 @@ function ifo_book_manifests() {
 }
 
 /**
- * Locate a chapter's file in any root.
+ * Resolve a JSON chapter, respecting upload precedence. Legacy upload
+ * overrides must be migrated before the bundled chapter may replace them.
  *
  * @param string $book Book slug.
- * @param string $base File name without extension (or with one).
- * @return string Path or ''.
+ * @param string $base Chapter filename or stem.
+ * @return array
  */
-function ifo_book_chapter_file( $book, $base ) {
+function ifo_book_chapter_source( $book, $base ) {
 	$base = basename( (string) $base );
+	$base = (string) preg_replace( '/\.(json|md|markdown|txt|html?)$/i', '', $base );
+	$empty = array( 'file' => '', 'legacy' => false );
 	if ( '' === $base ) {
-		return '';
+		return $empty;
 	}
-	$names = preg_match( '/\.(md|markdown|txt|html?)$/i', $base ) ? array( $base ) : array( $base . '.md', $base . '.markdown', $base . '.txt', $base . '.html', $base . '.htm' );
 	foreach ( ifo_book_file_roots() as $root ) {
-		foreach ( $names as $name ) {
-			$path = trailingslashit( $root ) . $book . '/' . $name;
-			if ( is_file( $path ) && is_readable( $path ) ) {
-				return $path;
+		$stem = trailingslashit( $root ) . $book . '/' . $base;
+		$path = $stem . '.json';
+		if ( is_file( $path ) && is_readable( $path ) ) {
+			return array( 'file' => $path, 'legacy' => false );
+		}
+		// Never read or publish a non-JSON file. Protect older custom uploads
+		// from accidentally being replaced by a lower-priority bundled file.
+		if ( wp_normalize_path( $root ) !== wp_normalize_path( IFO_DIR . '/content/books' ) ) {
+			foreach ( array( '.md', '.markdown', '.txt', '.html', '.htm' ) as $ext ) {
+				if ( is_file( $stem . $ext ) ) {
+					return array( 'file' => '', 'legacy' => true );
+				}
 			}
 		}
 	}
-	return '';
+	return $empty;
 }
 
 /**
- * The English translation that goes with a chapter file: the same name with
- * `.en` before the extension (01-introduction.md → 01-introduction.en.md).
+ * Locate the canonical JSON chapter file.
  *
- * @param string $path Chapter file.
- * @return string Its text, or '' when there is none.
+ * @param string $book Book slug.
+ * @param string $base Chapter filename or stem.
+ * @return string
  */
-function ifo_bf_translation_raw( $path ) {
-	$tr = (string) preg_replace( '/(\.[a-z]+)$/i', '.en$1', (string) $path );
-	if ( $tr === $path || ! is_file( $tr ) || ! is_readable( $tr ) ) {
-		return '';
+function ifo_book_chapter_file( $book, $base ) {
+	return ifo_book_chapter_source( $book, $base )['file'];
+}
+
+/**
+ * Decode and validate a UTF-8 JSON content record.
+ *
+ * @param string $raw JSON bytes.
+ * @return array|null
+ */
+function ifo_bf_decode_json( $raw ) {
+	$data = json_decode( $raw, true );
+	if ( ! is_array( $data ) || ! isset( $data['format'], $data['content'] ) ||
+		! in_array( $data['format'], array( 'markdown', 'text', 'html' ), true ) ||
+		! is_string( $data['content'] ) || '' === trim( $data['content'] ) ) {
+		return null;
 	}
-	$raw = file_get_contents( $tr ); // phpcs:ignore WordPress.WP.AlternativeFunctions
-	return is_string( $raw ) ? trim( $raw ) : '';
+	return array( 'format' => $data['format'], 'content' => $data['content'] );
+}
+
+/**
+ * Load the canonical chapter and its optional English translation.
+ *
+ * @param string $path JSON chapter path.
+ * @return array|WP_Error
+ */
+function ifo_bf_read_source( $path ) {
+	$raw = is_readable( $path ) ? file_get_contents( $path ) : false; // phpcs:ignore WordPress.WP.AlternativeFunctions
+	$data = is_string( $raw ) ? ifo_bf_decode_json( $raw ) : null;
+	if ( null === $data ) {
+		return new WP_Error( 'ifo_invalid_chapter_json', __( 'Chapter JSON is invalid, empty or unreadable.', 'ifo' ) );
+	}
+	$translation = null;
+	$stem = substr( $path, 0, -5 );
+	$tr = $stem . '.en.json';
+	if ( is_file( $tr ) ) {
+		$raw = is_readable( $tr ) ? file_get_contents( $tr ) : false; // phpcs:ignore WordPress.WP.AlternativeFunctions
+		$translation = is_string( $raw ) ? ifo_bf_decode_json( $raw ) : null;
+		if ( null === $translation ) {
+			return new WP_Error( 'ifo_invalid_translation_json', __( 'English translation JSON is invalid, empty or unreadable.', 'ifo' ) );
+		}
+	} elseif ( 0 !== strpos( wp_normalize_path( $path ), trailingslashit( wp_normalize_path( IFO_DIR . '/content/books' ) ) ) ) {
+		foreach ( array( '.md', '.markdown', '.txt', '.html', '.htm' ) as $ext ) {
+			if ( is_file( $stem . '.en' . $ext ) ) {
+				return new WP_Error( 'ifo_legacy_translation', __( 'Convert the existing English translation override to JSON first.', 'ifo' ) );
+			}
+		}
+	}
+	return array( 'chapter' => $data, 'translation' => $translation );
+}
+
+/**
+ * Hash decoded source records, not JSON whitespace or filenames.
+ *
+ * @param array $source Valid chapter and translation records.
+ * @return string
+ */
+function ifo_bf_source_hash( $source ) {
+	return hash( 'sha256', IFO_BOOK_CONVERTER . '|' . wp_json_encode( $source ) );
+}
+
+/**
+ * Recognise unchanged imports from before the JSON-only migration.
+ *
+ * @param int   $id Existing chapter.
+ * @param array $source Valid chapter and translation records.
+ * @return bool
+ */
+function ifo_bf_source_matches( $id, $source ) {
+	$stored = (string) get_post_meta( $id, '_ifo_source_hash', true );
+	if ( hash_equals( $stored, ifo_bf_source_hash( $source ) ) ) {
+		return true;
+	}
+	$old = strtolower( pathinfo( (string) get_post_meta( $id, '_ifo_source_file', true ), PATHINFO_EXTENSION ) );
+	$format = in_array( $old, array( 'md', 'markdown' ), true ) ? 'markdown' : ( 'txt' === $old ? 'text' : ( in_array( $old, array( 'html', 'htm' ), true ) ? 'html' : '' ) );
+	if ( $format !== $source['chapter']['format'] || ( $source['translation'] && 'markdown' !== $source['translation']['format'] ) ) {
+		return false;
+	}
+	$translation = $source['translation'] ? trim( $source['translation']['content'] ) : '';
+	return hash_equals( $stored, sha1( IFO_BOOK_CONVERTER . '|' . $source['chapter']['content'] . $translation ) );
+}
+
+/**
+ * Store canonical source identity without changing the post or its dates.
+ *
+ * @param int    $id Chapter post ID.
+ * @param string $path JSON source.
+ * @param array  $source Valid decoded records.
+ */
+function ifo_bf_store_source( $id, $path, $source ) {
+	$hash = ifo_bf_source_hash( $source );
+	if ( $hash !== get_post_meta( $id, '_ifo_source_hash', true ) ) {
+		update_post_meta( $id, '_ifo_source_hash', $hash );
+	}
+	$file = str_replace( WP_CONTENT_DIR, 'wp-content', $path );
+	if ( $file !== get_post_meta( $id, '_ifo_source_file', true ) ) {
+		update_post_meta( $id, '_ifo_source_file', $file );
+	}
 }
 
 /**
@@ -138,13 +239,15 @@ function ifo_book_manifest_chapters( $book, $manifest ) {
 		}
 		++$order;
 		$slug  = sanitize_title( $entry['slug'] );
+		$source = ifo_book_chapter_source( $book, isset( $entry['file'] ) ? $entry['file'] : sprintf( '%02d-%s', $order, $slug ) );
 		$out[] = array(
 			'slug'     => $slug,
 			'title'    => (string) $entry['title'],
 			'label'    => isset( $entry['label'] ) ? (string) $entry['label'] : '',
 			'part'     => $part,
 			'pdf_page' => isset( $entry['pdf_page'] ) ? (int) $entry['pdf_page'] : 0,
-			'file'     => ifo_book_chapter_file( $book, isset( $entry['file'] ) ? $entry['file'] : sprintf( '%02d-%s', $order, $slug ) ),
+			'file'     => $source['file'],
+			'legacy'   => $source['legacy'],
 			'order'    => $order,
 		);
 	}
@@ -335,26 +438,33 @@ function ifo_bf_footnotes( $html, $notes, $key ) {
 }
 
 /**
- * Convert a chapter file to post content.
+ * Convert a validated JSON record to the same WordPress markup as before.
  *
- * @param string      $path File.
- * @param string      $key  Footnote anchor prefix.
- * @param string|null $raw Already-read chapter text, if available.
+ * @param array  $data Valid decoded chapter or translation.
+ * @param string $key Footnote anchor prefix.
+ * @return string
+ */
+function ifo_bf_convert_record( $data, $key ) {
+	if ( 'html' === $data['format'] ) {
+		return trim( preg_replace( '/^\xEF\xBB\xBF/', '', $data['content'] ) );
+	}
+	return ifo_bf_convert_text( $data['content'], 'markdown' === $data['format'], $key );
+}
+
+/**
+ * Convert JSON chapter text to post content.
+ *
+ * @param string      $path JSON file.
+ * @param string      $key Footnote anchor prefix.
+ * @param string|null $raw Already-read JSON, if supplied.
  * @return string
  */
 function ifo_bf_convert_file( $path, $key, $raw = null ) {
 	if ( null === $raw ) {
-		$raw = file_get_contents( $path ); // phpcs:ignore WordPress.WP.AlternativeFunctions
+		$raw = is_readable( $path ) ? file_get_contents( $path ) : false; // phpcs:ignore WordPress.WP.AlternativeFunctions
 	}
-	if ( ! is_string( $raw ) ) {
-		return '';
-	}
-	$ext = strtolower( pathinfo( $path, PATHINFO_EXTENSION ) );
-	if ( 'html' === $ext || 'htm' === $ext ) {
-		// Block markup is kept as it is; plain HTML becomes a Classic block.
-		return trim( preg_replace( '/^\xEF\xBB\xBF/', '', $raw ) );
-	}
-	return ifo_bf_convert_text( $raw, 'txt' !== $ext, $key );
+	$data = is_string( $raw ) ? ifo_bf_decode_json( $raw ) : null;
+	return $data ? ifo_bf_convert_record( $data, $key ) : '';
 }
 
 /* --------------------------------------------------------------------------
@@ -377,14 +487,18 @@ function ifo_book_files_status() {
 		foreach ( ifo_book_manifest_chapters( $book, $info['manifest'] ) as $ch ) {
 			$id    = $book_id ? ifo_seed_find( 'ifo_book', $ch['slug'], $book_id ) : 0;
 			$state = 'missing';
-			if ( $ch['file'] ) {
-				$hash  = sha1( IFO_BOOK_CONVERTER . '|' . (string) file_get_contents( $ch['file'] ) . ifo_bf_translation_raw( $ch['file'] ) ); // phpcs:ignore WordPress.WP.AlternativeFunctions
-				$state = 'new';
-				if ( $id ) {
-					$state = get_post_meta( $id, '_ifo_source_hash', true ) === $hash ? 'current' : 'changed';
-					if ( 'changed' === $state && ifo_bf_edited( $id, $book, $ch['slug'] ) ) {
-						$state = 'edited';
-					}
+			if ( $ch['legacy'] ) {
+				$state = 'legacy';
+			} elseif ( $ch['file'] ) {
+				$source = ifo_bf_read_source( $ch['file'] );
+				if ( is_wp_error( $source ) ) {
+					$state = 'invalid';
+				} elseif ( ! $id ) {
+					$state = 'new';
+				} elseif ( ifo_bf_edited( $id, $book, $ch['slug'] ) ) {
+					$state = 'edited';
+				} else {
+					$state = ifo_bf_source_matches( $id, $source ) ? 'current' : 'changed';
 				}
 			} elseif ( $id ) {
 				$state = 'site-only';
@@ -468,6 +582,8 @@ function ifo_book_files_import( $args = array() ) {
 		'waiting'   => 0,
 		'errors'    => array(),
 		'time'      => current_time( 'mysql' ),
+		'revision'  => ifo_book_files_signature(),
+		'scope'     => null === $only ? 'all' : 'partial',
 	);
 
 	kses_remove_filters();
@@ -485,21 +601,29 @@ function ifo_book_files_import( $args = array() ) {
 			continue;
 		}
 		foreach ( ifo_book_manifest_chapters( $book, $info['manifest'] ) as $ch ) {
+			if ( $ch['legacy'] ) {
+				++$report['waiting'];
+				$report['errors'][] = $ch['title'] . ': ' . __( 'Convert the legacy upload override to JSON before importing.', 'ifo' );
+				continue;
+			}
 			if ( ! $ch['file'] ) {
 				++$report['waiting'];
 				continue;
 			}
-			$raw = file_get_contents( $ch['file'] ); // phpcs:ignore WordPress.WP.AlternativeFunctions
-			if ( false === $raw || '' === trim( $raw ) ) {
-				$report['errors'][] = $ch['title'] . ': ' . __( 'The chapter file is empty or could not be read.', 'ifo' );
+			$source_data = ifo_bf_read_source( $ch['file'] );
+			if ( is_wp_error( $source_data ) ) {
+				$report['errors'][] = $ch['title'] . ': ' . $source_data->get_error_message();
 				continue;
 			}
-			$tr_raw = ifo_bf_translation_raw( $ch['file'] );
-			$hash   = sha1( IFO_BOOK_CONVERTER . '|' . $raw . $tr_raw );
-			$id   = ifo_seed_find( 'ifo_book', $ch['slug'], $book_id );
+			$id = ifo_seed_find( 'ifo_book', $ch['slug'], $book_id );
 
-			if ( $id && ! $args['force'] && get_post_meta( $id, '_ifo_source_hash', true ) === $hash ) {
-				++$report['unchanged'];
+			if ( $id && ! $args['force'] && ifo_bf_source_matches( $id, $source_data ) ) {
+				ifo_bf_store_source( $id, $ch['file'], $source_data );
+				if ( ifo_bf_edited( $id, $book, $ch['slug'] ) ) {
+					++$report['kept'];
+				} else {
+					++$report['unchanged'];
+				}
 				continue;
 			}
 			if ( $id && ! $args['force'] && ifo_bf_edited( $id, $book, $ch['slug'] ) ) {
@@ -507,7 +631,7 @@ function ifo_book_files_import( $args = array() ) {
 				continue;
 			}
 
-			$content = ifo_bf_convert_file( $ch['file'], $ch['slug'], $raw );
+			$content = ifo_bf_convert_record( $source_data['chapter'], $ch['slug'] );
 			// The shipped archive is trusted theme code; files in uploads
 			// must not bypass WordPress's post HTML sanitization.
 			$trusted = realpath( IFO_DIR . '/content/books' );
@@ -543,9 +667,9 @@ function ifo_book_files_import( $args = array() ) {
 			update_post_meta( $saved, 'ifo_chapter_label', $ch['label'] );
 			update_post_meta( $saved, 'ifo_part', $ch['part'] );
 			update_post_meta( $saved, 'ifo_pdf_page', $ch['pdf_page'] );
-			update_post_meta( $saved, '_ifo_source_hash', $hash );
-			if ( '' !== $tr_raw ) {
-				$tr_html = ifo_bf_convert_text( $tr_raw, true, $ch['slug'] . '-en' );
+			ifo_bf_store_source( $saved, $ch['file'], $source_data );
+			if ( $source_data['translation'] ) {
+				$tr_html = ifo_bf_convert_record( $source_data['translation'], $ch['slug'] . '-en' );
 				update_post_meta( $saved, '_ifo_translation_en', wp_slash( null === $source || false === $trusted || 0 !== strpos( (string) $source, $trusted . DIRECTORY_SEPARATOR ) ? wp_kses_post( $tr_html ) : $tr_html ) );
 				$n_src = substr_count( $content, '<!-- wp:paragraph' ) + substr_count( $content, '<!-- wp:heading' );
 				$n_tr  = substr_count( $tr_html, '<!-- wp:paragraph' ) + substr_count( $tr_html, '<!-- wp:heading' );
@@ -556,7 +680,6 @@ function ifo_book_files_import( $args = array() ) {
 			} else {
 				delete_post_meta( $saved, '_ifo_translation_en' );
 			}
-			update_post_meta( $saved, '_ifo_source_file', str_replace( WP_CONTENT_DIR, 'wp-content', $ch['file'] ) );
 			update_post_meta( $saved, '_wpas_done_all', 1 );
 			clean_post_cache( $saved );
 			update_post_meta( $saved, '_ifo_imported_modified', get_post_field( 'post_modified_gmt', $saved ) );
@@ -569,19 +692,14 @@ function ifo_book_files_import( $args = array() ) {
 			}
 		}
 
-		// A chapter dropped from book.json goes to the trash, if it was
-		// published from a file (never one made by hand).
-		$keep = wp_list_pluck( ifo_book_manifest_chapters( $book, $info['manifest'] ), 'slug' );
-		foreach ( get_posts( array( 'post_type' => 'ifo_book', 'post_parent' => $book_id, 'post_status' => 'any', 'numberposts' => -1, 'fields' => 'ids' ) ) as $old ) {
-			if ( ! in_array( get_post_field( 'post_name', $old ), $keep, true ) && get_post_meta( $old, '_ifo_source_hash', true ) ) {
-				wp_trash_post( $old );
-			}
-		}
+		// Do not delete or trash existing chapters when files or manifests change.
 	}
 
 	add_action( 'publish_post', '_publish_post_hook', 5, 1 );
 	kses_init_filters();
-	update_option( 'ifo_book_files_report', $report, false );
+	if ( null === $only ) {
+		update_option( 'ifo_book_files_report', $report, false );
+	}
 	return $report;
 }
 
@@ -610,10 +728,10 @@ add_action(
  * @return string
  */
 function ifo_book_files_signature() {
-	$parts = array( IFO_BOOK_CONVERTER );
+	$parts = array( IFO_CONTENT_SCHEMA_VERSION, IFO_BOOK_CONVERTER );
 	foreach ( ifo_book_file_roots() as $root ) {
 		foreach ( (array) glob( trailingslashit( $root ) . '*/*' ) as $file ) {
-			if ( is_file( $file ) && preg_match( '/\.(json|md|markdown|txt|html?)$/i', $file ) ) {
+			if ( is_file( $file ) && preg_match( '/\.json$/i', $file ) ) {
 				$parts[] = $file . '|' . filesize( $file ) . '|' . filemtime( $file );
 			}
 		}

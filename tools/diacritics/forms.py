@@ -10,6 +10,9 @@ of an English word must be seen twice and in half its occurrences. Only words th
 the chapter files are kept, and words already written there with accented letters (French, German)
 are left out. OUT.json maps each word's key to its marked form in lower case and the evidence."""
 import collections, json, os, re, subprocess, sys, unicodedata
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from json_chapters import markdown_paths, read_text, write_text
 import numpy as np
 from PIL import Image
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -38,9 +41,9 @@ def main():
         mp = dict(p.split('=') for p in args[i + 1].split(',')); del args[i:i + 2]
     work, book, out = args
     text = collections.defaultdict(collections.Counter)
-    for f in os.listdir(book):
-        if f.endswith('.md'):
-            for w in re.findall(r"[\w‘’]+", open(os.path.join(book, f), encoding='utf-8').read()):
+    for f in markdown_paths(book):
+        if f.is_file():
+            for w in re.findall(r"[\w‘’]+", read_text(f)):
                 text[key(w)][w.strip('‘’')] += 1
     n = collections.Counter()
     marks = collections.defaultdict(lambda: collections.defaultdict(collections.Counter))

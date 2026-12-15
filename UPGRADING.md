@@ -15,6 +15,8 @@ Your content, settings (Appearance → IFO Options) and Media Library are never 
 
 ## Things to know when upgrading from earlier versions
 
+- **v1.25.0 — JSON chapter migration:** The bundled chapters and translations are now JSON, and the Content tab is a full-width catalogue dashboard. Existing imported posts are recognized by their previous hashes without republishing matching text. Older saved reports are hidden unless they match the current revision. Use Run update and refresh the dashboard for the current report. If you have custom legacy chapter files in uploads, back up that folder and run `python3 tools/json_chapters.py --migrate /path/to/wp-content/uploads/ifo-books` before syncing; verify the generated JSON. Unconverted custom overrides are blocked, not overwritten. Old files left by an in-place FTP deployment are ignored in the theme's bundled content folder; prefer a clean theme replacement.
+
 - **Redirects are now Rank Math's job.** The theme no longer makes any redirect. This affects:
   - Journal/News → In The Press
   - `/category/` stripping

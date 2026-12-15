@@ -12,6 +12,9 @@ saved beside the joined text as fixed.json for fixlog.py."""
 import json, os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from fixes import FIX, ALL
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from json_chapters import write_record
 
 BOOK = 'the-hijrah'
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -135,7 +138,7 @@ def main():
         refs = [int(x) for x in re.findall(r'\[\^(\d+)\]', body)]
         if refs:
             body += '\n\n' + '\n'.join(notes[r] for r in refs)
-        open(os.path.join(out, f'{i + 1:02d}-{slug}.md'), 'w').write(body + '\n')
+        write_record(os.path.join(out, f'{i + 1:02d}-{slug}.json'), body + '\n', 'markdown')
     book = {
         'book': BOOK,
         'title': 'The Hijrah: The Necessity of Its Iqāmat or Vergegenwärtigung',

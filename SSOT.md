@@ -4,7 +4,7 @@ Where each kind of information lives, and which copy wins. If you change somethi
 
 | What | Source of truth | Derived / follows |
 |---|---|---|
-| Book text (chapters) | `content/books/<book>/NN-<slug>.md` (`.txt`, `.html`); English translations of the Arabic studies in `NN-<slug>.en.md` | The `ifo_book` chapter posts. The book update (`inc/book-update.php`) republishes them whenever the files change. |
+| Book text (chapters) | `content/books/<book>/NN-<slug>.json` (UTF-8 `{format, content}`); English translations in `NN-<slug>.en.json` | The `ifo_book` chapter posts. The book update (`inc/book-update.php`) republishes them whenever the files change. |
 | Book contents, labels, parts, PDF pages | `content/books/<book>/book.json` | The chapter order and labels on the site |
 | Book publication details (subtitle, year, publisher, ISBN) | `ifo_book_publication()` in `inc/books.php` | It overrides the post meta of the same name; `content/seed.json` and `tools/seed_overrides.json` are kept matching |
 | Book synopsis and "Note on the text" | `tools/content/<book>/contents.html` | The `books[].content` field in `content/seed.json` |
@@ -21,3 +21,5 @@ Where each kind of information lives, and which copy wins. If you change somethi
 | Release version | `style.css` (Version) = `readme.txt` (Stable tag) = the top heading of `CHANGELOG.md` | The zip name |
 | Rules for contributors and AI assistants | `AGENTS.md` | `CLAUDE.md` includes it |
 | Rank Math focus keywords | `content/seo.json` (written into Rank Math by `inc/seo.php`) |
+
+All deployable seeded textual content is JSON. Editorial inputs in `tools/` are never imported directly. Manifest-managed chapters take priority over historical copies in `content/seed.json`; the latter remain for comparing existing imported posts. The chapter importer never silently falls back from an unmigrated custom upload override to bundled text.

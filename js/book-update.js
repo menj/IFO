@@ -59,6 +59,8 @@
 				render( res.data );
 				if ( 'running' === res.data.state ) {
 					window.setTimeout( poll, 1500 );
+				} else {
+					window.dispatchEvent( new CustomEvent( 'ifo:books-updated' ) );
 				}
 			} )
 			.catch( function () {
