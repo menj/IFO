@@ -36,7 +36,7 @@ function ifo_meta_trim( $text ) {
 function ifo_meta_description() {
 	if ( is_front_page() || is_home() ) {
 		$d = get_bloginfo( 'description' );
-		return '' !== trim( $d ) ? $d : sprintf( /* translators: %s: site name */ __( '%s: the books, articles and lectures of Isma’il Raji Al Faruqi, published in full.', 'ifo' ), get_bloginfo( 'name' ) );
+		return '' !== trim( $d ) ? $d : sprintf( /* translators: %s: site name */ __( '%s: the books, articles and lectures of Isma’il Raji al Faruqi, published in full.', 'ifo' ), get_bloginfo( 'name' ) );
 	}
 	if ( is_singular() ) {
 		$post = get_queried_object();
@@ -51,7 +51,7 @@ function ifo_meta_description() {
 	}
 	if ( is_category() || is_tag() || is_tax() ) {
 		$term = get_queried_object();
-		return '' !== trim( (string) $term->description ) ? $term->description : sprintf( /* translators: %s: term name */ __( '%s by and about Isma’il Raji Al Faruqi.', 'ifo' ), $term->name );
+		return '' !== trim( (string) $term->description ) ? $term->description : sprintf( /* translators: %s: term name */ __( '%s by and about Isma’il Raji al Faruqi.', 'ifo' ), $term->name );
 	}
 	if ( is_author() ) {
 		$author = get_queried_object();
@@ -62,7 +62,7 @@ function ifo_meta_description() {
 		return sprintf( /* translators: %s: period, e.g. "March 2005" */ __( 'Articles, reviews and news from %s.', 'ifo' ), wp_strip_all_tags( get_the_archive_title() ) );
 	}
 	if ( is_post_type_archive( 'ifo_book' ) ) {
-		return __( 'The books and theses of Isma’il Raji Al Faruqi, published in full, chapter by chapter.', 'ifo' );
+		return __( 'The books and theses of Isma’il Raji al Faruqi, published in full, chapter by chapter.', 'ifo' );
 	}
 	return '';
 }
@@ -145,7 +145,7 @@ add_filter(
 	'document_title_parts',
 	static function ( $parts ) {
 		if ( ( is_front_page() || is_home() ) && ! ifo_meta_has_seo_plugin() && empty( $parts['tagline'] ) ) {
-			$parts['tagline'] = __( 'The Works of Isma’il Raji Al Faruqi', 'ifo' );
+			$parts['tagline'] = __( 'The Works of Isma’il Raji al Faruqi', 'ifo' );
 		}
 		return $parts;
 	}
