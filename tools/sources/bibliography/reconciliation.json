@@ -1,0 +1,540 @@
+{
+  "source": "Owner-supplied bibliography, 2026-12-15; previous site seed archived separately",
+  "legacy_git_blob_sha": "4ca9841d0e7ba48e54543fc00898a63ac4be3025",
+  "source_row_count": 137,
+  "sections": [
+    {
+      "category": "Dissertations",
+      "entries": 2,
+      "sourceRows": 2
+    },
+    {
+      "category": "Books and monographs",
+      "entries": 10,
+      "sourceRows": 10
+    },
+    {
+      "category": "Books in Arabic",
+      "entries": 2,
+      "sourceRows": 2
+    },
+    {
+      "category": "Edited and collaboratively compiled works",
+      "entries": 6,
+      "sourceRows": 6
+    },
+    {
+      "category": "Translations and translated editions",
+      "entries": 6,
+      "sourceRows": 5
+    },
+    {
+      "category": "Posthumous works and collected writings",
+      "entries": 7,
+      "sourceRows": 7
+    },
+    {
+      "category": "Journal and periodical articles",
+      "entries": 47,
+      "sourceRows": 51
+    },
+    {
+      "category": "Essays and chapters in edited volumes",
+      "entries": 10,
+      "sourceRows": 12
+    },
+    {
+      "category": "Conference proceedings, lectures and reports",
+      "entries": 8,
+      "sourceRows": 9
+    },
+    {
+      "category": "Newspaper, magazine and bulletin articles",
+      "entries": 25,
+      "sourceRows": 27
+    },
+    {
+      "category": "Encyclopaedia and reference entries",
+      "entries": 1,
+      "sourceRows": 1
+    },
+    {
+      "category": "Works historically listed as forthcoming",
+      "entries": 3,
+      "sourceRows": 3
+    },
+    {
+      "category": "Related responses and records requiring verification",
+      "entries": 3,
+      "sourceRows": 2
+    }
+  ],
+  "editorial_notes": [
+    "All 137 supplied bullet rows accounted for; grouped serials, translations and reprints retain distinct venues and pagination. One row includes two separate art articles.",
+    "Edited works and translations classified by role; Cultural Atlas includes Lois Lamya’ al Faruqi and is listed as posthumous.",
+    "Publisher/catalogue corrections: Christian Ethics 1967 and historical/systematic subtitle; Historical Atlas 1974 and editorial roles; Zygon 2(3); International Review of Mission 65(260), 391–409. Earlier conflicting details retained in notes.",
+    "International Philosophical Quarterly volume 6 from publisher file identifier; old volume 101 noted. Al Nazzam edition, 1979/1980 translated Tawhid title/imprints and Civilizational Christ citation remain unresolved.",
+    "Existing page-only citations and extra details retained in reconciled bibliography; historical source archived unmodified. No claim of comprehensive verification."
+  ],
+  "coverage": [
+    {
+      "id": "dissertations",
+      "source_lines": [
+        [
+          5
+        ],
+        [
+          6
+        ]
+      ]
+    },
+    {
+      "id": "books",
+      "source_lines": [
+        [
+          12
+        ],
+        [
+          13
+        ],
+        [
+          16
+        ],
+        [
+          17
+        ],
+        [
+          19
+        ],
+        [
+          23
+        ],
+        [
+          24
+        ],
+        [
+          25
+        ],
+        [
+          26
+        ],
+        [
+          27
+        ]
+      ]
+    },
+    {
+      "id": "arabic-books",
+      "source_lines": [
+        [
+          29
+        ],
+        [
+          30
+        ]
+      ]
+    },
+    {
+      "id": "edited-works",
+      "source_lines": [
+        [
+          14
+        ],
+        [
+          15
+        ],
+        [
+          18
+        ],
+        [
+          20
+        ],
+        [
+          21
+        ],
+        [
+          22
+        ]
+      ]
+    },
+    {
+      "id": "translations",
+      "source_lines": [
+        [
+          40
+        ],
+        [
+          41
+        ],
+        [
+          42
+        ],
+        [
+          43
+        ],
+        [
+          44
+        ],
+        []
+      ]
+    },
+    {
+      "id": "posthumous",
+      "source_lines": [
+        [
+          28
+        ],
+        [
+          48
+        ],
+        [
+          49
+        ],
+        [
+          50
+        ],
+        [
+          51
+        ],
+        [
+          52
+        ],
+        [
+          53
+        ]
+      ]
+    },
+    {
+      "id": "journals",
+      "source_lines": [
+        [
+          57
+        ],
+        [
+          58
+        ],
+        [
+          59
+        ],
+        [
+          60
+        ],
+        [
+          61
+        ],
+        [
+          62
+        ],
+        [
+          63
+        ],
+        [
+          64
+        ],
+        [
+          65
+        ],
+        [
+          67
+        ],
+        [
+          68
+        ],
+        [
+          69
+        ],
+        [
+          71
+        ],
+        [
+          73
+        ],
+        [
+          74
+        ],
+        [
+          76
+        ],
+        [
+          77
+        ],
+        [],
+        [
+          78
+        ],
+        [
+          80
+        ],
+        [
+          81
+        ],
+        [
+          82
+        ],
+        [
+          83
+        ],
+        [
+          85
+        ],
+        [
+          87
+        ],
+        [
+          88
+        ],
+        [
+          89
+        ],
+        [
+          90
+        ],
+        [
+          93,
+          121
+        ],
+        [
+          96
+        ],
+        [
+          99
+        ],
+        [
+          101
+        ],
+        [
+          102
+        ],
+        [
+          103
+        ],
+        [
+          104,
+          108,
+          125
+        ],
+        [
+          106
+        ],
+        [
+          112
+        ],
+        [
+          117
+        ],
+        [
+          118
+        ],
+        [
+          127
+        ],
+        [
+          131
+        ],
+        [
+          143
+        ],
+        [
+          149
+        ],
+        [
+          150
+        ],
+        [
+          155
+        ],
+        [
+          158
+        ],
+        [
+          95,
+          97,
+          141
+        ]
+      ]
+    },
+    {
+      "id": "chapters",
+      "source_lines": [
+        [
+          72
+        ],
+        [
+          92,
+          147
+        ],
+        [
+          100
+        ],
+        [
+          109
+        ],
+        [
+          111
+        ],
+        [
+          119
+        ],
+        [
+          134
+        ],
+        [
+          146
+        ],
+        [
+          135,
+          128
+        ],
+        [
+          148
+        ]
+      ]
+    },
+    {
+      "id": "conference",
+      "source_lines": [
+        [
+          75
+        ],
+        [
+          79
+        ],
+        [
+          142
+        ],
+        [
+          151
+        ],
+        [
+          153
+        ],
+        [
+          136
+        ],
+        [
+          137
+        ],
+        [
+          154,
+          156
+        ]
+      ]
+    },
+    {
+      "id": "press",
+      "source_lines": [
+        [
+          70
+        ],
+        [
+          84
+        ],
+        [
+          86
+        ],
+        [
+          91
+        ],
+        [
+          94
+        ],
+        [
+          107
+        ],
+        [
+          110
+        ],
+        [
+          114
+        ],
+        [
+          115
+        ],
+        [
+          120
+        ],
+        [
+          122
+        ],
+        [
+          126
+        ],
+        [
+          129
+        ],
+        [
+          130
+        ],
+        [
+          132
+        ],
+        [
+          133
+        ],
+        [
+          138
+        ],
+        [
+          139
+        ],
+        [
+          140
+        ],
+        [
+          144
+        ],
+        [
+          157
+        ],
+        [
+          105
+        ],
+        [
+          116
+        ],
+        [
+          113,
+          123,
+          152
+        ],
+        [
+          145
+        ]
+      ]
+    },
+    {
+      "id": "reference",
+      "source_lines": [
+        [
+          66
+        ]
+      ]
+    },
+    {
+      "id": "forthcoming",
+      "source_lines": [
+        [
+          34
+        ],
+        [
+          35
+        ],
+        [
+          36
+        ]
+      ]
+    },
+    {
+      "id": "related",
+      "source_lines": [
+        [],
+        [
+          98
+        ],
+        [
+          124
+        ]
+      ]
+    }
+  ]
+}
