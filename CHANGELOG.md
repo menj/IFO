@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.26.1 — 2026-12-15
+
+### Changed
+- Refine the header quotation with the existing self-hosted Alegreya italic, balanced right-aligned lines, palette-aware quotation marks and a separate, legible Montserrat attribution. Retain the current colours, text, link behaviour and compact mobile header.
+- Regenerate both production stylesheets and retain the plain site-tagline fallback.
+
 ## 1.26.0 — 2026-12-15
 
 ### Added
