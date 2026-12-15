@@ -149,4 +149,28 @@ update_option( 'blog_public', 0 );
 ifo_test( ! ifo_ard_enabled() && array( 'entries' => array() ) === ifo_ard_manifest(), 'Private site does not expose a resource catalogue' );
 update_option( 'blog_public', $original_public );
 update_option( 'ifo_options', $original );
+
+// The bibliography-only migration never touches unrelated pages or local edits.
+$legacy_bib = file_get_contents( IFO_DIR . '/tools/sources/bibliography/legacy-page.html' );
+ifo_test( IFO_BIBLIOGRAPHY_LEGACY_BLOB === ifo_bibliography_fingerprint( $legacy_bib ), 'Legacy bibliography fingerprint matches the archived source' );
+$bib_id = wp_insert_post( wp_slash( array( 'post_type' => 'page', 'post_status' => 'publish', 'post_name' => 'bibliography', 'post_title' => 'Bibliography', 'post_content' => $legacy_bib, 'post_date' => '2007-01-21 02:32:41' ) ), true );
+ifo_test( ! is_wp_error( $bib_id ) && $bib_id > 0, 'Historical bibliography fixture created' );
+ifo_test( 'previous' === ifo_bibliography_status(), 'Known historical content is recognised' );
+delete_option( 'ifo_bibliography_reviewed_revision' );
+ifo_bibliography_maybe_upgrade();
+ifo_test( 'current' === ifo_bibliography_status(), 'Unchanged bibliography is upgraded in place' );
+ifo_test( '2007-01-21 02:32:41' === get_post_field( 'post_date', $bib_id ) && 'bibliography' === get_post_field( 'post_name', $bib_id ), 'Bibliography retains date and slug' );
+ifo_test( $legacy_bib === get_post_meta( $bib_id, '_ifo_bibliography_previous_content', true ), 'Previous content is backed up exactly' );
+ifo_test( 14 === substr_count( ifo_bibliography_content(), 'class="wp-block-heading"' ), 'Bibliography includes contents and all 13 publication categories' );
+wp_update_post( array( 'ID' => $bib_id, 'post_content' => 'Local editorial correction' ) );
+delete_option( 'ifo_bibliography_reviewed_revision' );
+ifo_bibliography_maybe_upgrade();
+ifo_test( 'local' === ifo_bibliography_status(), 'Local bibliography changes survive automatic update' );
+$local_hash = ifo_bibliography_fingerprint( 'Local editorial correction' );
+ifo_test( is_wp_error( ifo_bibliography_update_page( IFO_BIBLIOGRAPHY_LEGACY_BLOB, true ) ), 'Stale approval does not replace newer content' );
+ifo_test( is_wp_error( ifo_bibliography_update_page( $local_hash ) ), 'Local replacement requires explicit approval' );
+ifo_test( $bib_id === ifo_bibliography_update_page( $local_hash, true ) && 'current' === ifo_bibliography_status(), 'Explicit approval updates the bibliography only' );
+ifo_test( 'Local editorial correction' === get_post_meta( $bib_id, '_ifo_bibliography_previous_content', true ), 'Local version is retained in the private backup' );
+wp_delete_post( $bib_id, true );
+delete_option( 'ifo_bibliography_reviewed_revision' );
 WP_CLI::success( 'IFO regression checks passed.' );
