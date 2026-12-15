@@ -25,7 +25,7 @@ if ( version_compare( PHP_VERSION, '8.4', '<' ) ) {
 	return;
 }
 
-define( 'IFO_VERSION', '1.26.2' );
+define( 'IFO_VERSION', '1.26.4' );
 define( 'IFO_CONTENT_SCHEMA_VERSION', '2' );
 define( 'IFO_DIR', get_stylesheet_directory() );
 define( 'IFO_URI', get_stylesheet_directory_uri() );
@@ -74,6 +74,7 @@ require_once IFO_DIR . '/inc/taxonomy.php';
 require_once IFO_DIR . '/inc/seo.php';
 require_once IFO_DIR . '/inc/meta.php';
 require_once IFO_DIR . '/inc/seo-basics.php';
+require_once IFO_DIR . '/inc/ard.php';
 if ( is_admin() ) {
 	require_once IFO_DIR . '/inc/admin.php';
 	require_once IFO_DIR . '/inc/admin-features.php';

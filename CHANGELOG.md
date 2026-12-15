@@ -1,5 +1,18 @@
 # Changelog
 
+## 1.26.4 — 2026-12-15
+
+### Changed
+- Move visitor-triggered book-file checks and stalled-update recovery into a throttled, on-demand WordPress cron event instead of scanning the catalogue during the document request. Retain immediate admin and manual checks and the existing import safeguards.
+- Avoid checking the catalogue fingerprint for already dismissed or expired update notices. Add regression tests for scheduling, coalescing and unchanged import state.
+- Document server-level compression, HTTP/2 and TTFB validation; do not alter hosting configuration, response caching, crawler policies or scholarly content.
+
+## 1.26.3 — 2026-12-15
+
+### Added
+- Publish a real, read-only ARD v0.91 scholarly resource catalogue at the well-known path and a permalink-independent advertised query alias. Exclude protected, unlisted and explicitly noindex records; respect site visibility and add a Structured data on/off switch.
+- Validate the live disposable WordPress endpoint against Lighthouse's pinned upstream conformance tool and schema, plus HTTP and privacy regression checks. No changes to crawl policy, redirects, design or payment links.
+
 ## 1.26.2 — 2026-12-15
 
 ### Changed

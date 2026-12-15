@@ -46,6 +46,18 @@ wp_delete_post( $root, true );
 ifo_test( function_exists( 'ifo_book_update_start' ) && ! wp_next_scheduled( 'ifo_book_files_auto' ), 'Book update loads, with no hourly import' );
 $state = ifo_book_update_public_state();
 ifo_test( isset( $state['state'], $state['done'], $state['total'], $state['message'] ), 'Book update reports its progress' );
+wp_clear_scheduled_hook( 'ifo_book_update_check' );
+delete_transient( 'ifo_book_update_checked' );
+$book_update_before = ifo_book_update_state();
+$book_due_before = get_option( 'ifo_book_update_due' );
+ifo_book_update_schedule_check();
+$book_check = wp_next_scheduled( 'ifo_book_update_check' );
+ifo_test( false !== $book_check && false !== has_action( 'ifo_book_update_check', 'ifo_book_update_check' ), 'Visitor-triggered book checks are queued for WP-Cron' );
+ifo_test( $book_update_before === ifo_book_update_state() && $book_due_before === get_option( 'ifo_book_update_due' ), 'Queuing a book check does not start or change the import on the request' );
+ifo_book_update_schedule_check();
+ifo_test( $book_check === wp_next_scheduled( 'ifo_book_update_check' ) && 1 === (int) get_transient( 'ifo_book_update_checked' ), 'Repeated visitor requests reuse the throttled check' );
+wp_clear_scheduled_hook( 'ifo_book_update_check' );
+delete_transient( 'ifo_book_update_checked' );
 ifo_test( get_theme_file_uri( 'content/books/x/y.pdf' ) === ifo_link( 'theme:content/books/x/y.pdf' ), 'theme: links point into the theme' );
 $manifests = ifo_book_manifests();
 ifo_test( isset( $manifests['particularism-in-hebrew-scripture'], $manifests['contemporary-sects-in-judaism'] ), 'The Arabic editions have book manifests' );
@@ -112,5 +124,29 @@ foreach ( $bio['events'] as $event ) {
 $timeline = ifo_render_biography_timeline();
 ifo_test( false !== strpos( $timeline, 'Life and Intellectual Journey' ) && false !== strpos( $timeline, 'Sources and further reading' ), 'Timeline renders source references' );
 ifo_test( 16 === substr_count( $timeline, 'class="ifo-biography-timeline__event"' ), 'All milestones render' );
+// ARD catalogue never advertises non-public records.
+$original_public = get_option( 'blog_public' );
+update_option( 'blog_public', 1 );
+update_option( 'ifo_options', array_merge( (array) $original, array( 'ard_manifest' => 1 ) ) );
+$ard_posts = array();
+foreach ( array( 'Public ARD Test' => 'publish', 'Draft ARD Test' => 'draft', 'Private ARD Test' => 'private', 'Protected ARD Test' => 'publish', 'Unlisted ARD Test' => 'publish', 'Noindex ARD Test' => 'publish' ) as $title => $status ) {
+	$ard_posts[ $title ] = wp_insert_post( array( 'post_type' => 'post', 'post_status' => $status, 'post_title' => $title, 'post_content' => 'Not part of the catalogue' ) );
+}
+wp_update_post( array( 'ID' => $ard_posts['Protected ARD Test'], 'post_password' => 'test-only' ) );
+update_post_meta( $ard_posts['Unlisted ARD Test'], '_ifo_unlisted', 1 );
+update_post_meta( $ard_posts['Noindex ARD Test'], 'rank_math_robots', array( 'noindex' ) );
+$manifest = ifo_ard_manifest();
+ifo_test( 1 === count( $manifest['entries'] ) && 'application/json' === $manifest['entries'][0]['type'], 'ARD describes a real JSON resource catalogue' );
+$ard_titles = wp_list_pluck( $manifest['entries'][0]['data']['resources'], 'title' );
+ifo_test( in_array( 'Public ARD Test', $ard_titles, true ), 'Public post appears in ARD' );
+foreach ( array( 'Draft ARD Test', 'Private ARD Test', 'Protected ARD Test', 'Unlisted ARD Test', 'Noindex ARD Test' ) as $title ) {
+	ifo_test( ! in_array( $title, $ard_titles, true ), 'Excluded from ARD: ' . $title );
+}
+foreach ( $ard_posts as $id ) {
+	wp_delete_post( $id, true );
+}
+update_option( 'blog_public', 0 );
+ifo_test( ! ifo_ard_enabled() && array( 'entries' => array() ) === ifo_ard_manifest(), 'Private site does not expose a resource catalogue' );
+update_option( 'blog_public', $original_public );
 update_option( 'ifo_options', $original );
 WP_CLI::success( 'IFO regression checks passed.' );
