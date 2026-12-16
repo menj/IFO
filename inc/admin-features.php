@@ -65,6 +65,9 @@ function ifo_feature_field( $key, $label, $help = '', $names = array() ) {
 		case 'types':
 		case 'list':
 			$choices = 'types' === $def['type'] ? ifo_feature_post_types() : $def['choices'];
+			if ( 'toc_post_types' === $key ) {
+				$choices = array_diff( $choices, array( 'page' ) );
+			}
 			$chosen  = (array) $val;
 			ifo_row_open( $label, '', $help );
 			echo '<div class="ifo-checks">';
@@ -221,8 +224,8 @@ function ifo_render_feature_panel( $tab ) {
 
 	echo '<h2 class="ifo-panel__title">' . esc_html__( 'Table of contents', 'ifo' ) . '</h2>';
 	$f( 'toc_enabled', __( 'Table of contents', 'ifo' ), __( 'A linked list of the sections at the start of long texts, with anchors on each heading and schema.org data. Or place <code>[wp_toc]</code> where it should go; switch it off for one page in Page options.', 'ifo' ) );
-	$f( 'toc_post_types', __( 'Post types', 'ifo' ) );
-	$f( 'toc_min', __( 'Only with at least … headings', 'ifo' ) );
+	$f( 'toc_post_types', __( 'Additional post types', 'ifo' ), __( 'Pages automatically use the built-in table of contents from two matching headings onwards.', 'ifo' ) );
+	$f( 'toc_min', __( 'Minimum headings for additional post types', 'ifo' ) );
 	$f( 'toc_tags', __( 'Heading levels', 'ifo' ), '', array( 'h2' => 'H2', 'h3' => 'H3', 'h4' => 'H4', 'h5' => 'H5', 'h6' => 'H6' ) );
 	$f( 'toc_position', __( 'Position', 'ifo' ), '', array( 'before_first_heading' => __( 'Before the first heading', 'ifo' ), 'after_first_paragraph' => __( 'After the first paragraph', 'ifo' ), 'top' => __( 'At the top', 'ifo' ) ) );
 	$f( 'toc_title', __( 'Title', 'ifo' ) );

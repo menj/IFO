@@ -34,6 +34,11 @@ add_filter(
 			'collapsible' => ifo_opt( 'toc_collapsible' ) ? 'true' : 'false',
 			'collapsed'   => ifo_opt( 'toc_collapsed' ) ? 'true' : 'false',
 		);
+		// Include every multi-section page, even on sites with an older post type selection.
+		if ( $post_id && 'page' === get_post_type( $post_id ) ) {
+			$settings['post_types']  = array( 'page' );
+			$settings['atts']['min'] = '2';
+		}
 		if ( $post_id && get_post_meta( $post_id, '_ifo_no_toc', true ) ) {
 			$settings['enabled'] = false;
 		}
@@ -43,11 +48,13 @@ add_filter(
 	2
 );
 
-// Shortcode titles default to the theme's wording too.
+// Explicit placements inherit the same appearance as automatic tables.
 add_filter(
 	'wp_toc_default_atts',
 	function ( $atts ) {
-		$title = (string) ifo_opt( 'toc_title' );
+		$atts['collapsible'] = ifo_opt( 'toc_collapsible' ) ? 'true' : 'false';
+		$atts['collapsed']   = ifo_opt( 'toc_collapsed' ) ? 'true' : 'false';
+		$title               = (string) ifo_opt( 'toc_title' );
 		if ( '' !== $title ) {
 			$atts['title'] = $title;
 		}

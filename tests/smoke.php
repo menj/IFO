@@ -90,6 +90,12 @@ ifo_test( false !== strpos( $portrait, 'loading="eager"' ), 'Portrait is not laz
 ifo_test( false !== strpos( $portrait, 'width="1600"' ), 'Portrait retains intrinsic dimensions' );
 ifo_test( false !== strpos( $portrait, 'Portrait of Isma’il Raji al Faruqi' ), 'Portrait alternative text preserved' );
 ifo_test( false !== strpos( ifo_render_responsive_logo( true ), 'loading="lazy"' ), 'Footer logo is lazy loaded' );
+$footer = do_blocks( '<!-- wp:ifo/contact /-->' );
+ifo_test( str_contains( $footer, '<p class="ifo-contact__about">' ) && ! str_contains( $footer, '<ul' ), 'About paragraph aligns independently of optional contact rows' );
+foreach ( array( 'about' => 'Ismail Faruqi Online', 'biography' => 'Dr. Ismail al Faruqi', 'bibliography' => 'works', 'articles' => 'articles' ) as $slug => $label ) {
+	ifo_test( 1 === substr_count( $footer, 'href="' . esc_url( home_url( '/' . $slug . '/' ) ) . '">' . $label . '</a>' ), 'Footer links to ' . $slug . ' once' );
+}
+ifo_test( 'Our works &amp; &lt;articles&gt;' === ifo_footer_about_html( 'Our works & <articles>' ), 'Custom footer copy stays escaped and unmodified' );
 ifo_test( in_array( 'ifo-cover-320', get_intermediate_image_sizes(), true ), 'Responsive book cover size is registered' );
 ifo_test( file_exists( IFO_DIR . '/css/ifo.min.css' ) && file_exists( IFO_DIR . '/css/ifo-home.min.css' ), 'Production stylesheets exist' );
 ifo_test( wp_filesize( IFO_DIR . '/css/ifo-home.min.css' ) < wp_filesize( IFO_DIR . '/css/ifo.min.css' ), 'Homepage stylesheet is smaller' );
@@ -161,7 +167,28 @@ ifo_bibliography_maybe_upgrade();
 ifo_test( 'current' === ifo_bibliography_status(), 'Unchanged bibliography is upgraded in place' );
 ifo_test( '2007-01-21 02:32:41' === get_post_field( 'post_date', $bib_id ) && 'bibliography' === get_post_field( 'post_name', $bib_id ), 'Bibliography retains date and slug' );
 ifo_test( $legacy_bib === get_post_meta( $bib_id, '_ifo_bibliography_previous_content', true ), 'Previous content is backed up exactly' );
-ifo_test( 14 === substr_count( ifo_bibliography_content(), 'class="wp-block-heading"' ), 'Bibliography includes contents and all 13 publication categories' );
+// Simulate a singular main loop with an older selection that excluded pages.
+update_option( 'ifo_options', array_merge( (array) $original, array( 'toc_post_types' => array( 'post' ), 'toc_min' => 5 ) ) );
+$previous_query = $GLOBALS['wp_query'];
+$previous_main  = $GLOBALS['wp_the_query'];
+$previous_post  = $GLOBALS['post'] ?? null;
+$GLOBALS['wp_query'] = $GLOBALS['wp_the_query'] = new WP_Query( array( 'page_id' => $bib_id ) );
+$GLOBALS['wp_query']->the_post();
+$two_sections = '<h2 id="one">One</h2><p>First.</p><h2 id="two">Two</h2><p>Second.</p>';
+foreach ( array( $two_sections, '[wp_toc]' . $two_sections ) as $source ) {
+	$rendered = apply_filters( 'the_content', $source );
+	ifo_test( 1 === substr_count( $rendered, '<nav class="wp-toc ' ) && str_contains( $rendered, 'class="wp-toc-summary"' ) && str_contains( $rendered, 'href="#one"' ) && str_contains( $rendered, 'href="#two"' ), 'Two-section pages get one theme TOC with automatic or explicit placement' );
+}
+ifo_test( ! str_contains( apply_filters( 'the_content', '<h2>One section</h2>' ), '<nav class="wp-toc ' ), 'Short pages skip automatic navigation' );
+$bib_rendered = apply_filters( 'the_content', get_post_field( 'post_content', $bib_id, 'raw' ) );
+ifo_test( 1 === substr_count( $bib_rendered, '<nav class="wp-toc ' ) && str_contains( $bib_rendered, 'class="wp-toc-summary"' ), 'Bibliography uses one collapsible theme TOC' );
+preg_match_all( '/<h2\b[^>]*\bid="([^"]+)"/', $bib_rendered, $bib_sections );
+preg_match_all( '/<a href="#([^"]+)"/', $bib_rendered, $bib_links );
+ifo_test( 13 === count( $bib_sections[1] ) && $bib_links[1] === $bib_sections[1], 'TOC links match all 13 bibliography headings in order' );
+$GLOBALS['wp_query']     = $previous_query;
+$GLOBALS['wp_the_query'] = $previous_main;
+$GLOBALS['post']         = $previous_post;
+update_option( 'ifo_options', $original );
 wp_update_post( array( 'ID' => $bib_id, 'post_content' => 'Local editorial correction' ) );
 delete_option( 'ifo_bibliography_reviewed_revision' );
 ifo_bibliography_maybe_upgrade();
