@@ -55,6 +55,14 @@ if ( ifo_feature_opt( 'ul_enabled' ) && ! ifo_plugin_still_active( 'unlist' ) ) 
 			}
 			$ids = ifo_unlisted_ids();
 			if ( $ids ) {
+				// WP_Query ignores post__not_in when an inclusion list is set.
+				$included = $query->get( 'post__in' );
+				if ( $included && is_array( $included ) ) {
+					$visible = array_values( array_diff( $included, $ids ) );
+					// An empty inclusion list would select every post.
+					$query->set( 'post__in', $visible ? $visible : array( 0 ) );
+					return;
+				}
 				$query->set( 'post__not_in', array_unique( array_merge( (array) $query->get( 'post__not_in' ), $ids ) ) );
 			}
 		}

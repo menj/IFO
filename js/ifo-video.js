@@ -6,49 +6,19 @@
 ( function () {
 	'use strict';
 
-	var box = null;
-	var opener = null;
-
-	function close() {
-		if ( ! box ) {
-			return;
-		}
-		document.removeEventListener( 'keydown', onKey );
-		box.remove();
-		box = null;
-		document.documentElement.classList.remove( 'ifo-lightbox-open' );
-		if ( opener ) {
-			opener.focus();
-			opener = null;
-		}
-	}
-
-	function onKey( event ) {
-		if ( 'Escape' === event.key ) {
-			close();
-		} else if ( 'Tab' === event.key && box ) {
-			// Keep focus inside the lightbox.
-			event.preventDefault();
-			box.querySelector( '.ifo-lightbox__close' ).focus();
-		}
-	}
-
 	function open( player, event ) {
 		var id = player.getAttribute( 'data-ifo-youtube' );
-		if ( ! /^[A-Za-z0-9_-]{11}$/.test( id ) ) {
+		if ( ! /^[A-Za-z0-9_-]{11}$/.test( id ) || ! window.HTMLDialogElement || ! window.HTMLDialogElement.prototype.showModal ||
+			event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey ) {
 			return;
 		}
 		event.preventDefault();
-		close();
 
 		var link = player.querySelector( '.ifo-player__link' );
 		var label = link ? link.textContent.trim() : '';
-		opener = link;
 
-		box = document.createElement( 'div' );
+		var box = document.createElement( 'dialog' );
 		box.className = 'ifo-lightbox';
-		box.setAttribute( 'role', 'dialog' );
-		box.setAttribute( 'aria-modal', 'true' );
 		box.setAttribute( 'aria-label', label || 'Video' );
 
 		var inner = document.createElement( 'div' );
@@ -58,8 +28,8 @@
 		button.type = 'button';
 		button.className = 'ifo-lightbox__close';
 		button.setAttribute( 'aria-label', 'Close' );
-		button.innerHTML = '&times;';
-		button.addEventListener( 'click', close );
+		button.textContent = '×';
+		button.addEventListener( 'click', function () { box.close(); } );
 
 		var frame = document.createElement( 'iframe' );
 		frame.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0&modestbranding=1';
@@ -73,14 +43,21 @@
 		box.appendChild( inner );
 		box.addEventListener( 'click', function ( e ) {
 			if ( e.target === box ) {
-				close();
+				box.close();
 			}
 		} );
 
 		document.body.appendChild( box );
 		document.documentElement.classList.add( 'ifo-lightbox-open' );
-		document.addEventListener( 'keydown', onKey );
-		button.focus();
+		box.addEventListener( 'close', function () {
+			box.remove();
+			document.documentElement.classList.remove( 'ifo-lightbox-open' );
+			if ( link && link.isConnected ) {
+				link.focus();
+			}
+		} );
+		// Native modal focus handling keeps both Close and the player reachable.
+		box.showModal();
 	}
 
 	function init() {

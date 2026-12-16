@@ -16,7 +16,7 @@
 defined( 'ABSPATH' ) || exit;
 
 /** Seconds after which a step that has not reported back is taken over. */
-const IFO_BOOK_UPDATE_STALE = 120;
+const IFO_BOOK_UPDATE_STALE = 330;
 
 /**
  * Current state of the book update.
@@ -124,7 +124,9 @@ function ifo_book_update_step() {
 	}
 	ignore_user_abort( true );
 
-	$book         = (string) array_shift( $s['queue'] );
+	// Keep the active book queued until its report is saved. A worker that
+	// times out must retry this book before moving on to the next one.
+	$book         = (string) ( $s['queue'][0] ?? '' );
 	$s['current'] = $book;
 	$s['beat']    = time();
 	ifo_book_update_save( $s );
@@ -143,11 +145,14 @@ function ifo_book_update_step() {
 		$s['report']['errors'] = array_merge( $s['report']['errors'], (array) $r['errors'] );
 	}
 
-	++$s['done'];
+	if ( '' !== $book ) {
+		array_shift( $s['queue'] );
+		++$s['done'];
+	}
+	$s['current'] = '';
 	$s['beat'] = time();
 	if ( ! $s['queue'] ) {
 		$s['state']    = 'done';
-		$s['current']  = '';
 		$s['finished'] = time();
 		update_option( 'ifo_book_files_signature', $s['revision'], false );
 		update_option( 'ifo_book_files_report', $s['report'] + array( 'time' => current_time( 'mysql' ), 'auto' => 'manual' !== $s['reason'] ? 1 : 0, 'revision' => $s['revision'], 'scope' => 'all' ), false );

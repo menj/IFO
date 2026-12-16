@@ -32,9 +32,19 @@
 
 	var links = Array.prototype.slice.call( toc.querySelectorAll( '.wp-toc-list a[href^="#"]' ) );
 	var targets = links.map( function ( a ) {
-		return document.getElementById( decodeURIComponent( a.getAttribute( 'href' ).slice( 1 ) ) );
+		var id = a.getAttribute( 'href' ).slice( 1 );
+		var target = document.getElementById( id );
+		if ( target || ! id.includes( '%' ) ) {
+			return target;
+		}
+		try {
+			return document.getElementById( decodeURIComponent( id ) );
+		} catch ( error ) {
+			return null;
+		}
 	} );
 
+	var active = -1;
 	function update() {
 		var line = window.innerHeight * 0.3;
 		var current = -1;
@@ -43,6 +53,10 @@
 				current = i;
 			}
 		}
+		if ( current === active ) {
+			return;
+		}
+		active = current;
 		links.forEach( function ( a, i ) {
 			var on = i === current;
 			a.classList.toggle( 'is-current', on );
@@ -55,7 +69,7 @@
 	}
 
 	var queued = false;
-	window.addEventListener( 'scroll', function () {
+	function scheduleUpdate() {
 		if ( ! queued ) {
 			queued = true;
 			window.requestAnimationFrame( function () {
@@ -63,6 +77,9 @@
 				update();
 			} );
 		}
-	}, { passive: true } );
+	}
+	window.addEventListener( 'scroll', scheduleUpdate, { passive: true } );
+	window.addEventListener( 'resize', scheduleUpdate );
+	window.addEventListener( 'load', scheduleUpdate );
 	update();
 }() );

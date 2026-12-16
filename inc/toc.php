@@ -62,20 +62,23 @@ add_filter(
 	}
 );
 
-/**
- * Entry titles without footnote markers: a heading such as
- * "Arab Nationalism<sup>1</sup>" is listed as "Arab Nationalism".
- */
+// Mark actual footnotes for WP TOC, including older imported book chapters.
+// Stripping digits from plain labels would also truncate dates and names.
 add_filter(
-	'wp_toc_items',
-	function ( $items ) {
-		foreach ( $items as &$item ) {
-			if ( isset( $item['text'] ) ) {
-				$item['text'] = (string) preg_replace( '/(?<=[\p{L}\p{P}])[\d*†‡]+$/u', '', trim( (string) $item['text'] ) );
+	'the_content',
+	static function ( $content ) {
+		if ( ! is_string( $content ) || ! str_contains( $content, 'ifo-fnref' ) || ! str_contains( $content, '<h' ) ) {
+			return $content;
+		}
+		$tags = new WP_HTML_Tag_Processor( $content );
+		while ( $tags->next_tag( array( 'tag_name' => 'SUP', 'class_name' => 'ifo-fnref' ) ) ) {
+			if ( null === $tags->get_attribute( 'data-fn' ) ) {
+				$tags->set_attribute( 'data-fn', 'ifo' );
 			}
 		}
-		return $items;
-	}
+		return $tags->get_updated_html();
+	},
+	98
 );
 
 /**
