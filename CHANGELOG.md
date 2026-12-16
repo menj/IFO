@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.26.6 — 2026-12-16
+
+- Remove public editorial commentary from the bibliography while retaining categories and citation details. Upgrade the unchanged previous edition automatically.
+
 ## 1.26.5 — 2026-12-15
 
 ### Changed
