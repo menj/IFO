@@ -165,6 +165,12 @@ foreach ( array( '1921-01-01', '1944-01', '1948-05', '1948-09-19', '1949-06-12',
 	ifo_test( str_contains( $timeline, 'datetime="' . $bio_date . '"' ), 'Timeline contains ' . $bio_date );
 }
 ifo_test( ! str_contains( $timeline, 'web.archive.org' ), 'Timeline omits the archived site as a citation' );
+$reading = ifo_biography_further_reading( '<p>Local text <a href="http://en.wikipedia.org/wiki/Ismail_al-Faruqi">Wikipedia</a></p>' );
+ifo_test( str_contains( $reading, 'Local text' ) && $reading === ifo_biography_further_reading( $reading ), 'Further reading preserves local links and adds missing references once' );
+foreach ( array( 'Ismail_al-Faruqi', 'Lois_Lamya_al-Faruqi', 'Murder_of_the_Faruqis' ) as $entry ) {
+	$href = 'href="https://en.wikipedia.org/wiki/' . $entry . '"';
+	ifo_test( 1 === substr_count( $reading, $href ) && 1 === substr_count( $bio_page[0]['content'], $href ), 'One Wikipedia link on existing and new biographies for ' . $entry );
+}
 $bio_id = wp_insert_post( array( 'post_type' => 'page', 'post_status' => 'publish', 'post_name' => 'biography', 'post_title' => 'Biography', 'post_content' => 'Local biography' ) );
 $previous_query = $GLOBALS['wp_query'];
 $previous_main  = $GLOBALS['wp_the_query'];
@@ -174,6 +180,11 @@ $GLOBALS['wp_query']->the_post();
 $bio_rendered = apply_filters( 'the_content', '<h2>Early years</h2><h2>Teaching</h2>Local biography' );
 ifo_test( str_contains( $bio_rendered, 'Local biography' ) && 1 === substr_count( $bio_rendered, 'href="#ifo-biography-timeline-title"' ) && 1 === substr_count( $bio_rendered, '<nav class="wp-toc ' ), 'Biography retains local prose and links the timeline in one WP TOC' );
 ifo_test( 1 === substr_count( ifo_append_biography_timeline( $bio_rendered ), 'id="ifo-biography-timeline-title"' ), 'Timeline is never appended twice' );
+$bio_options = get_option( 'ifo_options' );
+update_option( 'ifo_options', array_merge( (array) $bio_options, array( 'bio_timeline' => 0 ) ) );
+$without_timeline = apply_filters( 'the_content', 'Local biography' );
+ifo_test( 3 === substr_count( $without_timeline, 'https://en.wikipedia.org/wiki/' ) && ! str_contains( $without_timeline, 'ifo-biography-timeline-title' ), 'Further reading is independent of the timeline switch' );
+update_option( 'ifo_options', $bio_options );
 $GLOBALS['wp_query'] = $previous_query;
 $GLOBALS['wp_the_query'] = $previous_main;
 $GLOBALS['post'] = $previous_post;

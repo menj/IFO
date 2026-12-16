@@ -230,20 +230,56 @@ function ifo_biography_current_text( $content ) {
 add_filter( 'the_content', 'ifo_biography_current_text', 1 );
 
 /**
+ * Show Wikipedia separately from the historical sources, even with the timeline off.
+ * Keep existing editorial links and upgrade old HTTP addresses in the rendered HTML.
+ *
+ * @param string $html Biography text.
+ * @return string
+ */
+function ifo_biography_further_reading( $html ) {
+	$references = ifo_biography_data()['further_reading'] ?? array();
+	$missing = array_column( $references, 'label', 'url' );
+	$tags = new WP_HTML_Tag_Processor( $html );
+	while ( $tags->next_tag( 'A' ) ) {
+		$href = $tags->get_attribute( 'href' );
+		if ( ! is_string( $href ) ) {
+			continue;
+		}
+		$url = preg_replace( '~^http://~i', 'https://', $href );
+		if ( isset( $missing[ $url ] ) ) {
+			if ( $url !== $href ) {
+				$tags->set_attribute( 'href', $url );
+			}
+			unset( $missing[ $url ] );
+		}
+	}
+	$html = $tags->get_updated_html();
+	if ( ! $missing ) {
+		return $html;
+	}
+	$links = '';
+	foreach ( $missing as $url => $label ) {
+		$links .= '<li><a href="' . esc_url( $url ) . '">' . esc_html( $label ) . '</a></li>';
+	}
+	return $html . '<aside class="ifo-bio-reading"><h3 data-no-toc>' . esc_html__( 'Further reading on Wikipedia', 'ifo' ) . '</h3><ul>' . $links . '</ul></aside>';
+}
+
+/**
  * Insert before WP TOC so the timeline appears once in page navigation.
  *
  * @param string $html Main biography.
  * @return string
  */
 function ifo_append_biography_timeline( $html ) {
-	if ( ! is_page( 'biography' ) || ! ifo_opt( 'bio_timeline' ) || is_admin() || is_feed() || ! is_main_query() || doing_filter( 'get_the_excerpt' ) || ! is_string( $html ) || '' === $html ) {
+	if ( ! is_page( 'biography' ) || is_admin() || is_feed() || ! is_main_query() || doing_filter( 'get_the_excerpt' ) || ! is_string( $html ) || '' === $html ) {
 		return $html;
 	}
 	$page = get_queried_object();
 	if ( ! ( $page instanceof WP_Post ) || 'biography' !== $page->post_name || $page->post_parent || get_the_ID() !== $page->ID || post_password_required( $page ) || str_contains( $html, 'id="ifo-biography-timeline-title"' ) ) {
 		return $html;
 	}
-	return $html . ifo_render_biography_timeline();
+	$html = ifo_biography_further_reading( $html );
+	return ifo_opt( 'bio_timeline' ) ? $html . ifo_render_biography_timeline() : $html;
 }
 add_filter( 'the_content', 'ifo_append_biography_timeline', 97 );
 
