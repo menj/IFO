@@ -159,6 +159,10 @@ update_option( 'ifo_options', $original );
 // The bibliography-only migration never touches unrelated pages or local edits.
 $legacy_bib = file_get_contents( IFO_DIR . '/tools/sources/bibliography/legacy-page.html' );
 ifo_test( IFO_BIBLIOGRAPHY_LEGACY_BLOB === ifo_bibliography_fingerprint( $legacy_bib ), 'Legacy bibliography fingerprint matches the archived source' );
+$legacy_crlf = str_replace( "\n", "\r\n", $legacy_bib );
+ifo_test( ifo_bibliography_is_previous( $legacy_crlf ), 'Editor line ending conversion preserves a shipped bibliography' );
+ifo_test( ! ifo_bibliography_is_previous( $legacy_bib . "\n" ), 'A locally added final newline counts as an edit' );
+ifo_test( ! ifo_bibliography_is_previous( $legacy_crlf . "\r\n\r\n" ), 'Trailing blank lines survive CRLF conversion' );
 $bib_id = wp_insert_post( wp_slash( array( 'post_type' => 'page', 'post_status' => 'publish', 'post_name' => 'bibliography', 'post_title' => 'Bibliography', 'post_content' => $legacy_bib, 'post_date' => '2007-01-21 02:32:41' ) ), true );
 ifo_test( ! is_wp_error( $bib_id ) && $bib_id > 0, 'Historical bibliography fixture created' );
 ifo_test( 'previous' === ifo_bibliography_status(), 'Known historical content is recognised' );

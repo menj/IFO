@@ -7,12 +7,13 @@
 
 defined( 'ABSPATH' ) || exit;
 
-const IFO_BIBLIOGRAPHY_REVISION = 'a7faeec1290e809df3f7ef02da47025973c53ee1';
+const IFO_BIBLIOGRAPHY_REVISION = '6ab343161d3db254d4504d0e3c4d225e9b648b43';
 const IFO_BIBLIOGRAPHY_LEGACY_BLOB = '4ca9841d0e7ba48e54543fc00898a63ac4be3025';
 const IFO_BIBLIOGRAPHY_ANNOTATED_BLOB = '0da6602167dac368949eaf067946e3213f035087';
 const IFO_BIBLIOGRAPHY_UNLINKED_BLOB = '16c16cd3114490dc8a90bb9f5a82d6264030dd34';
 const IFO_BIBLIOGRAPHY_CLEAN_BLOB = '7a2052acfaa7d3dae63477cc82dd3e67f56245a6';
 const IFO_BIBLIOGRAPHY_LINKED_BLOB = '67581d64749c90473cf723e0b124b54e43c775af';
+const IFO_BIBLIOGRAPHY_CATALOGUE_BLOB = 'a7faeec1290e809df3f7ef02da47025973c53ee1';
 
 const IFO_BIBLIOGRAPHY_PREVIOUS_BLOBS = array(
 	IFO_BIBLIOGRAPHY_LEGACY_BLOB,
@@ -20,6 +21,7 @@ const IFO_BIBLIOGRAPHY_PREVIOUS_BLOBS = array(
 	IFO_BIBLIOGRAPHY_UNLINKED_BLOB,
 	IFO_BIBLIOGRAPHY_CLEAN_BLOB,
 	IFO_BIBLIOGRAPHY_LINKED_BLOB,
+	IFO_BIBLIOGRAPHY_CATALOGUE_BLOB,
 );
 
 /**
@@ -68,12 +70,14 @@ function ifo_bibliography_fingerprint( $content ) {
  * @return bool
  */
 function ifo_bibliography_is_previous( $content ) {
-	if ( in_array( ifo_bibliography_fingerprint( $content ), IFO_BIBLIOGRAPHY_PREVIOUS_BLOBS, true ) ) {
+	$lf = str_replace( "\r\n", "\n", $content );
+	if ( in_array( ifo_bibliography_fingerprint( $lf ), IFO_BIBLIOGRAPHY_PREVIOUS_BLOBS, true ) ) {
 		return true;
 	}
-	$lf = rtrim( str_replace( "\r\n", "\n", $content ), "\n" );
-	return in_array( ifo_bibliography_fingerprint( $lf ), IFO_BIBLIOGRAPHY_PREVIOUS_BLOBS, true )
-		|| in_array( ifo_bibliography_fingerprint( $lf . "\n" ), IFO_BIBLIOGRAPHY_PREVIOUS_BLOBS, true );
+
+	// Editors may drop a final newline. Never strip a locally added one.
+	return ! str_ends_with( $lf, "\n" )
+		&& in_array( ifo_bibliography_fingerprint( $lf . "\n" ), IFO_BIBLIOGRAPHY_PREVIOUS_BLOBS, true );
 }
 
 /**

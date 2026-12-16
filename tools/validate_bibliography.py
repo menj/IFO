@@ -86,8 +86,9 @@ assert len(dois) == len(set(dois)) == 21
 assert {"10.5840/listening19791414", "10.1093/jaarel/XXXI.2.283", "10.2307/3269517",
         "10.2307/1595261", "10.2307/1595468", "10.2307/j.ctvkc66zz",
         "10.2307/j.ctvkc66zz.5", "10.2307/j.ctvkc66zz.6", "10.2307/j.ctvkc66zz.7"} <= set(dois)
-for part in ("35_2", "81_7"):
-    assert f"https://brill.com/abstract/journals/nu/12/1/article-p{part}.xml" in parser.links
+assert '(1): <a href="https://brill.com/abstract/journals/nu/12/1/article-p35_2.xml">35–65</a>' in html
+assert '(2): <a href="https://www.jstor.org/stable/3269517">81–86</a>' in html
+assert len(re.findall(r'<em><span lang="ar" dir="rtl">[ء-ي ]+</span> \([A-Za-z]', html)) == parser.counts["arabic-books"]
 assert "https://www.pdcnet.org/listening/content/listening_1979_0014_0001_0025_0043" in parser.links
 assert "https://www.zygonjournal.org/article/id/12577/" in parser.links
 arabic = [url for url in parser.links if url.startswith("https://almuslimalmuaser.org/")]
