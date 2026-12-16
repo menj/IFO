@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.26.7 — 2026-12-16
+
+- Use the built-in WP TOC on all pages with two or more matching headings. Explicit placements inherit the theme’s folding settings.
+- Align the footer paragraph with its heading, centre the emblem and link the default About text to About, Biography, Bibliography and Articles.
+- Generate the bibliography’s 13 section links with the theme’s built-in collapsible WP TOC.
+- Add four Arabic articles by al Faruqi and “Meta-Religion” to the bibliography. Link existing citations to journal archives, individual instalments and reprints. Preserve local edits during the bibliography update.
+
+## 1.26.6 — 2026-12-16
+
+- Remove public editorial commentary from the bibliography while retaining categories and citation details. Upgrade the unchanged previous edition automatically.
+
 ## 1.26.5 — 2026-12-15
 
 ### Changed

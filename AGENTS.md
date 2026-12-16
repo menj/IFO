@@ -26,6 +26,10 @@ Publishing in full means publishing the authors' **actual words**, taken from a 
 - **Articles, essays and reviews:** add to the seed through `tools/seed_overrides.json` and `tools/content/`, then rebuild `content/seed.json` with `tools/make_seed.py` (see `README.md`).
 - **Authorship:** credit Lois Lamya' al-Faruqi as author on her own works; do not file them under Isma'il al-Faruqi.
 
+## Page tables of contents
+
+Every page that needs a table of contents must use the theme’s built-in WP TOC integration (`inc/toc.php`). Use automatic placement or a single `[wp_toc]` shortcode block for explicit placement. Keep stable section heading IDs and let the theme generate the links, styling and navigation. Never hand-build a contents heading and list, duplicate the TOC or add a separate TOC style.
+
 ## Code conventions
 
 - JavaScript goes in `/js/` and CSS in `/css/`, enqueued from PHP. Inline output is kept to generated data only (the colour-scheme custom properties, small config objects, JSON-LD).

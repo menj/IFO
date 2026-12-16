@@ -3,7 +3,7 @@ Contributors: menj
 Requires at least: 6.7
 Tested up to: 7.1
 Requires PHP: 8.4
-Stable tag: 1.26.5
+Stable tag: 1.26.7
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -19,6 +19,10 @@ Child theme of Twenty Twenty-Five for ismailfaruqi.com, built from the 2024 desi
 == Performance ==
 
 Appearance → IFO Options → Performance controls responsive images, minified styles, the stock homepage stylesheet and resource preloading. Small variants of the bundled images are generated once after an administrator visits the dashboard. Regenerate missing sizes for existing media via WP-CLI. See docs/performance.md for server configuration and staging verification.
+
+== Page navigation ==
+
+The built-in WP TOC generates one table of contents for pages with at least two matching headings. Use [wp_toc] for explicit placement. The Reading Tools panel controls the heading levels and appearance. The minimum for posts and books is separate. Page options can disable automatic placement on an individual page.
 
 == Addresses ==
 

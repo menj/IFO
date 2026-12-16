@@ -7,8 +7,18 @@
 
 defined( 'ABSPATH' ) || exit;
 
-const IFO_BIBLIOGRAPHY_REVISION = '2026-12-15-1';
+const IFO_BIBLIOGRAPHY_REVISION = '2026-12-16-3';
 const IFO_BIBLIOGRAPHY_LEGACY_BLOB = '4ca9841d0e7ba48e54543fc00898a63ac4be3025';
+const IFO_BIBLIOGRAPHY_ANNOTATED_BLOB = '0da6602167dac368949eaf067946e3213f035087';
+const IFO_BIBLIOGRAPHY_UNLINKED_BLOB = '16c16cd3114490dc8a90bb9f5a82d6264030dd34';
+const IFO_BIBLIOGRAPHY_CLEAN_BLOB = '7a2052acfaa7d3dae63477cc82dd3e67f56245a6';
+
+const IFO_BIBLIOGRAPHY_PREVIOUS_BLOBS = array(
+	IFO_BIBLIOGRAPHY_LEGACY_BLOB,
+	IFO_BIBLIOGRAPHY_ANNOTATED_BLOB,
+	IFO_BIBLIOGRAPHY_UNLINKED_BLOB,
+	IFO_BIBLIOGRAPHY_CLEAN_BLOB,
+);
 
 /**
  * Canonical page content, maintained by the seed builder.
@@ -65,7 +75,7 @@ function ifo_bibliography_status() {
 	if ( $content === $page->post_content ) {
 		return 'current';
 	}
-	return IFO_BIBLIOGRAPHY_LEGACY_BLOB === ifo_bibliography_fingerprint( $page->post_content ) ? 'previous' : 'local';
+	return in_array( ifo_bibliography_fingerprint( $page->post_content ), IFO_BIBLIOGRAPHY_PREVIOUS_BLOBS, true ) ? 'previous' : 'local';
 }
 
 /**
@@ -93,7 +103,7 @@ function ifo_bibliography_update_page( $expected, $approved = false ) {
 	if ( $content === $current ) {
 		return $page->ID;
 	}
-	if ( ! $approved && IFO_BIBLIOGRAPHY_LEGACY_BLOB !== $hash ) {
+	if ( ! $approved && ! in_array( $hash, IFO_BIBLIOGRAPHY_PREVIOUS_BLOBS, true ) ) {
 		return new WP_Error( 'ifo_bibliography_local', __( 'Local bibliography edits were preserved. Approve replacement only after reviewing them.', 'ifo' ) );
 	}
 	update_post_meta( $page->ID, '_ifo_bibliography_previous_content', wp_slash( $current ) );

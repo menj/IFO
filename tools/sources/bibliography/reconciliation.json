@@ -35,7 +35,7 @@
     },
     {
       "category": "Journal and periodical articles",
-      "entries": 47,
+      "entries": 52,
       "sourceRows": 51
     },
     {
@@ -74,7 +74,8 @@
     "Edited works and translations classified by role; Cultural Atlas includes Lois Lamya’ al Faruqi and is listed as posthumous.",
     "Publisher/catalogue corrections: Christian Ethics 1967 and historical/systematic subtitle; Historical Atlas 1974 and editorial roles; Zygon 2(3); International Review of Mission 65(260), 391–409. Earlier conflicting details retained in notes.",
     "International Philosophical Quarterly volume 6 from publisher file identifier; old volume 101 noted. Al Nazzam edition, 1979/1980 translated Tawhid title/imprints and Civilizational Christ citation remain unresolved.",
-    "Existing page-only citations and extra details retained in reconciled bibliography; historical source archived unmodified. No claim of comprehensive verification."
+    "Existing page-only citations and extra details retained in reconciled bibliography; historical source archived unmodified. No claim of comprehensive verification.",
+    "Five journal entries added from publisher records on 2026-12-16: Al-Muslim al-Mu‘asir issues 36, 38, 39 and 43, and American Journal of Islamic Social Sciences 3 (1). Their source line arrays are empty because they are absent from the original 137 rows."
   ],
   "coverage": [
     {
@@ -350,7 +351,12 @@
           95,
           97,
           141
-        ]
+        ],
+        [],
+        [],
+        [],
+        [],
+        []
       ]
     },
     {

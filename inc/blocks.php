@@ -569,13 +569,35 @@ function ifo_render_search_band() {
 	return ob_get_clean();
 }
 
+/**
+ * Link the stock footer copy at render time. Custom copy stays plain text.
+ *
+ * @param string $text About text from the theme options.
+ * @return string
+ */
+function ifo_footer_about_html( $text ) {
+	$html = nl2br( esc_html( $text ) );
+	if ( ifo_option_defaults()['footer_about'] !== $text ) {
+		return $html;
+	}
+
+	$paths = array(
+		'Ismail Faruqi Online'  => '/about/',
+		'Dr. Ismail al Faruqi' => '/biography/',
+		'works'                => '/bibliography/',
+		'articles'             => '/articles/',
+	);
+	$links = array();
+	foreach ( $paths as $label => $path ) {
+		$links[ $label ] = '<a href="' . esc_url( home_url( $path ) ) . '">' . esc_html( $label ) . '</a>';
+	}
+	return strtr( $html, $links );
+}
+
 /** Footer "About us" column. */
 function ifo_render_contact() {
 	$o    = ifo_options();
 	$rows = array();
-	if ( $o['footer_about'] ) {
-		$rows[] = '<li>' . ifo_icon( 'home' ) . '<span>' . nl2br( esc_html( $o['footer_about'] ) ) . '</span></li>';
-	}
 	if ( $o['footer_email'] ) {
 		$rows[] = '<li>' . ifo_icon( 'mail' ) . '<a href="mailto:' . antispambot( sanitize_email( $o['footer_email'] ) ) . '">' . antispambot( sanitize_email( $o['footer_email'] ) ) . '</a></li>';
 	}
@@ -587,10 +609,11 @@ function ifo_render_contact() {
 		$rows[] = '<li>' . ifo_icon( 'user' ) . '<span>' . esc_html( $o['footer_contact'] ) . '</span></li>';
 	}
 	return sprintf(
-		'<div %1$s>%2$s<ul class="ifo-contact__list">%3$s</ul></div>',
+		'<div %1$s>%2$s%3$s%4$s</div>',
 		ifo_wrap( 'ifo-contact' ),
 		$o['footer_about_title'] ? '<h2 class="ifo-footer__heading">' . esc_html( $o['footer_about_title'] ) . '</h2>' : '',
-		implode( '', $rows )
+		$o['footer_about'] ? '<p class="ifo-contact__about">' . ifo_footer_about_html( $o['footer_about'] ) . '</p>' : '',
+		$rows ? '<ul class="ifo-contact__list">' . implode( '', $rows ) . '</ul>' : ''
 	);
 }
 
