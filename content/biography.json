@@ -142,11 +142,12 @@
     },
     {
       "date": "1951-09-02",
-      "title": "Marriage to Lois Ibsen",
-      "description": "He married Lois Rachel Ibsen in Kalispell, Montana.",
+      "title": "Kalispell, Montana",
+      "description": "He married Lois Lamya al Faruqi.",
       "sources": [
         "blankinship-2"
-      ]
+      ],
+      "link_label": "Lois Lamya al Faruqi"
     },
     {
       "date": "1951-09-15",
@@ -276,7 +277,7 @@
     {
       "date": "1986-05-27",
       "title": "Wyncote, Pennsylvania",
-      "description": "Isma’il and Lois Lamya’ al Faruqi were murdered in their home.",
+      "description": "He and his wife were murdered at home.",
       "sources": [
         "blankinship-3",
         "court"

@@ -169,7 +169,7 @@ $reading = ifo_biography_further_reading( '<p>Local text <a href="http://en.wiki
 ifo_test( str_contains( $reading, 'Local text' ) && $reading === ifo_biography_further_reading( $reading ), 'Further reading preserves local links and adds missing references once' );
 foreach ( array( 'Ismail_al-Faruqi', 'Lois_Lamya_al-Faruqi', 'Murder_of_the_Faruqis' ) as $entry ) {
 	$href = 'href="https://en.wikipedia.org/wiki/' . $entry . '"';
-	ifo_test( 1 === substr_count( $reading, $href ) && 1 === substr_count( $bio_page[0]['content'], $href ), 'One Wikipedia link on existing and new biographies for ' . $entry );
+	ifo_test( 1 === substr_count( $reading, $href ) && 1 === substr_count( $bio_page[0]['content'] . $timeline, $href ), 'One Wikipedia link on existing and new biographies for ' . $entry );
 }
 $bio_id = wp_insert_post( array( 'post_type' => 'page', 'post_status' => 'publish', 'post_name' => 'biography', 'post_title' => 'Biography', 'post_content' => 'Local biography' ) );
 $previous_query = $GLOBALS['wp_query'];
@@ -178,6 +178,9 @@ $previous_post  = $GLOBALS['post'] ?? null;
 $GLOBALS['wp_query'] = $GLOBALS['wp_the_query'] = new WP_Query( array( 'page_id' => $bio_id ) );
 $GLOBALS['wp_query']->the_post();
 $bio_rendered = apply_filters( 'the_content', '<h2>Early years</h2><h2>Teaching</h2>Local biography' );
+$lois_link = '<a href="https://en.wikipedia.org/wiki/Lois_Lamya_al-Faruqi">Lois Lamya al Faruqi</a>';
+ifo_test( str_contains( $bio_rendered, 'He married ' . $lois_link . '.' ) && 1 === substr_count( wp_strip_all_tags( $bio_rendered ), 'Lois' ), 'The marriage entry names Lois once in a brief linked sentence' );
+ifo_test( 1 === substr_count( ifo_append_biography_timeline( $lois_link ), $lois_link ), 'An existing editorial link is preserved without a duplicate' );
 ifo_test( str_contains( $bio_rendered, 'Local biography' ) && 1 === substr_count( $bio_rendered, 'href="#ifo-biography-timeline-title"' ) && 1 === substr_count( $bio_rendered, '<nav class="wp-toc ' ), 'Biography retains local prose and links the timeline in one WP TOC' );
 ifo_test( 1 === substr_count( ifo_append_biography_timeline( $bio_rendered ), 'id="ifo-biography-timeline-title"' ), 'Timeline is never appended twice' );
 $bio_options = get_option( 'ifo_options' );

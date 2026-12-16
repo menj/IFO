@@ -128,9 +128,10 @@ function ifo_biography_date( $event ) {
 /**
  * Render the dated milestones, grouped by period, with one source register.
  *
+ * @param string $existing Biography HTML with any existing editorial links.
  * @return string
  */
-function ifo_render_biography_timeline() {
+function ifo_render_biography_timeline( $existing = '' ) {
 	$data = ifo_biography_data();
 	if ( empty( $data['events'] ) || empty( $data['sources'] ) || ! is_array( $data['events'] ) || ! is_array( $data['sources'] ) ) {
 		return '';
@@ -141,6 +142,7 @@ function ifo_render_biography_timeline() {
 		$period = $event['period'] ?? $period;
 		$periods[ $period ][] = $event;
 	}
+	$links = array_column( $data['further_reading'] ?? array(), 'url', 'label' );
 	$numbers = array_flip( array_keys( $data['sources'] ) );
 	$years = array_column( $data['events'], 'date' );
 	ob_start();
@@ -164,7 +166,16 @@ function ifo_render_biography_timeline() {
 							<div class="ifo-bio-body">
 								<h4 data-no-toc><?php echo esc_html( $event['title'] ); ?></h4>
 								<p>
-									<?php echo esc_html( $event['description'] ); ?>
+									<?php
+									$link_label = $event['link_label'] ?? '';
+									$href = $links[ $link_label ] ?? '';
+									if ( $href && ! str_contains( $existing, $href ) && ! str_contains( $existing, set_url_scheme( $href, 'http' ) ) && str_contains( $event['description'], $link_label ) ) {
+										list( $before, $after ) = explode( $link_label, $event['description'], 2 );
+										echo esc_html( $before ) . '<a href="' . esc_url( $href ) . '">' . esc_html( $link_label ) . '</a>' . esc_html( $after );
+									} else {
+										echo esc_html( $event['description'] );
+									}
+									?>
 									<?php foreach ( $event['sources'] as $key ) : ?>
 										<?php if ( isset( $numbers[ $key ] ) ) : ?>
 											<sup><a href="#ifo-bio-source-<?php echo esc_attr( $key ); ?>" aria-label="<?php echo esc_attr( $data['sources'][ $key ]['label'] ); ?>"><?php echo esc_html( '[' . ( $numbers[ $key ] + 1 ) . ']' ); ?></a></sup>
@@ -278,8 +289,10 @@ function ifo_append_biography_timeline( $html ) {
 	if ( ! ( $page instanceof WP_Post ) || 'biography' !== $page->post_name || $page->post_parent || get_the_ID() !== $page->ID || post_password_required( $page ) || str_contains( $html, 'id="ifo-biography-timeline-title"' ) ) {
 		return $html;
 	}
-	$html = ifo_biography_further_reading( $html );
-	return ifo_opt( 'bio_timeline' ) ? $html . ifo_render_biography_timeline() : $html;
+	if ( ifo_opt( 'bio_timeline' ) ) {
+		$html .= ifo_render_biography_timeline( $html );
+	}
+	return ifo_biography_further_reading( $html );
 }
 add_filter( 'the_content', 'ifo_append_biography_timeline', 97 );
 
