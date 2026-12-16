@@ -19,19 +19,22 @@
 	var UNITS = 'p, h2, h3, h4, h5, h6';
 	function units( root ) {
 		return Array.prototype.filter.call( root.querySelectorAll( UNITS ), function ( el ) {
-			return ! el.closest( '.ifo-footnotes, .wp-toc, .ifo-cite, .ifo-tr-card, figcaption' );
+			return ! el.closest( '.ifo-footnotes, .ifo-footnotes-title, .ifo-reading-time-line, .wp-toc, .ifo-cite, .ifo-tr-card, figcaption' );
 		} );
 	}
 
 	var from = units( source );
 	var to = units( full.querySelector( '.ifo-tr-full__text' ) || full );
-	var count = Math.min( from.length, to.length );
+	// Keep the full translation available, but never pair mismatched paragraphs.
+	if ( ! from.length || from.length !== to.length || from.some( function ( el, i ) {
+		return el.tagName !== to[ i ].tagName;
+	} ) ) {
+		return;
+	}
+	var count = from.length;
 	for ( var i = 0; i < count; i++ ) {
 		from[ i ].setAttribute( 'data-ifo-tr', i );
 		from[ i ].classList.add( 'ifo-tr-unit' );
-	}
-	if ( ! count ) {
-		return;
 	}
 
 	var card = null;

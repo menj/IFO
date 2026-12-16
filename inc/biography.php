@@ -78,7 +78,7 @@ function ifo_biography_reference_url( $reference ) {
 	if ( empty( $reference['slug'] ) || ! in_array( $reference['type'] ?? '', array( 'post', 'ifo_book' ), true ) ) {
 		return '';
 	}
-	$post = get_page_by_path( $reference['slug'], OBJECT, $reference['type'] );
+	$post = get_page_by_path( $reference['slug'], OBJECT, array( $reference['type'] ) );
 	return $post && 'publish' === $post->post_status ? (string) get_permalink( $post ) : '';
 }
 
@@ -101,48 +101,102 @@ function ifo_biography_quote_citation( $quote, $cite ) {
 }
 
 /**
- * A server-rendered, accessible chronological list with source references.
+ * Date label with the recorded precision, from a single year to a full date.
  *
+ * @param array $event Timeline entry.
  * @return string
  */
-function ifo_render_biography_timeline() {
+function ifo_biography_date( $event ) {
+	$date = $event['date'];
+	$parts = explode( '-', $date );
+	$detail = '';
+	if ( isset( $parts[1] ) ) {
+		$month = gmdate( 'F', gmmktime( 0, 0, 0, (int) $parts[1], 1, 2000 ) );
+		$detail = ( isset( $parts[2] ) ? (int) $parts[2] . ' ' : '' ) . $month;
+	}
+	$html = '<time datetime="' . esc_attr( $date ) . '">' . esc_html( $parts[0] );
+	if ( '' !== $detail ) {
+		$html .= ' <small>' . esc_html( $detail ) . '</small>';
+	}
+	$html .= '</time>';
+	if ( ! empty( $event['end'] ) ) {
+		$html .= '–<time datetime="' . esc_attr( $event['end'] ) . '">' . esc_html( $event['end'] ) . '</time>';
+	}
+	return $html;
+}
+
+/**
+ * Render the dated milestones, grouped by period, with one source register.
+ *
+ * @param string $existing Biography HTML with any existing editorial links.
+ * @return string
+ */
+function ifo_render_biography_timeline( $existing = '' ) {
 	$data = ifo_biography_data();
-	if ( empty( $data['events'] ) || ! is_array( $data['events'] ) || empty( $data['sources'] ) || ! is_array( $data['sources'] ) ) {
+	if ( empty( $data['events'] ) || empty( $data['sources'] ) || ! is_array( $data['events'] ) || ! is_array( $data['sources'] ) ) {
 		return '';
 	}
+	$periods = array();
+	$period = '';
+	foreach ( $data['events'] as $event ) {
+		$period = $event['period'] ?? $period;
+		$periods[ $period ][] = $event;
+	}
+	$links = array_column( $data['further_reading'] ?? array(), 'url', 'label' );
 	$numbers = array_flip( array_keys( $data['sources'] ) );
+	$years = array_column( $data['events'], 'date' );
 	ob_start();
 	?>
 	<section class="ifo-biography-timeline" aria-labelledby="ifo-biography-timeline-title">
-		<h2 id="ifo-biography-timeline-title"><?php echo esc_html( $data['title'] ); ?></h2>
-		<p class="ifo-biography-timeline__intro"><?php echo esc_html( $data['intro'] ); ?></p>
-		<ol class="ifo-biography-timeline__events">
-			<?php foreach ( $data['events'] as $event ) : ?>
-				<li class="ifo-biography-timeline__event">
-					<span class="ifo-biography-timeline__date"><?php echo esc_html( $event['date'] ); ?></span>
-					<div class="ifo-biography-timeline__body">
-						<h3><?php echo esc_html( $event['title'] ); ?></h3>
-						<p>
-							<?php echo esc_html( $event['description'] ); ?>
-							<?php foreach ( $event['sources'] as $key ) : ?>
-								<?php if ( isset( $numbers[ $key ] ) ) : ?>
-									<sup><a href="#ifo-bio-source-<?php echo esc_attr( $key ); ?>" aria-label="<?php echo esc_attr( $data['sources'][ $key ]['label'] ); ?>"><?php echo esc_html( '[' . ( $numbers[ $key ] + 1 ) . ']' ); ?></a></sup>
+		<header class="ifo-bio-banner">
+			<div>
+				<strong><?php echo esc_html( $data['name'] ); ?></strong>
+				<h2 id="ifo-biography-timeline-title"><?php echo esc_html( $data['title'] ); ?></h2>
+				<span><?php echo esc_html( substr( reset( $years ), 0, 4 ) . ' – ' . substr( end( $years ), 0, 4 ) ); ?></span>
+			</div>
+			<img src="<?php echo esc_url( IFO_URI . '/assets/img/portrait-cutout.avif' ); ?>" width="443" height="538" loading="lazy" alt="" />
+		</header>
+		<?php foreach ( $periods as $label => $events ) : ?>
+			<section class="ifo-bio-period">
+				<h3 data-no-toc><i aria-hidden="true"></i><?php echo esc_html( $label ); ?></h3>
+				<ol role="list">
+					<?php foreach ( $events as $event ) : ?>
+						<li class="ifo-biography-timeline__event">
+							<div class="ifo-bio-date"><?php echo ifo_biography_date( $event ); // phpcs:ignore WordPress.Security.EscapeOutput -- Escaped in the helper. ?></div>
+							<div class="ifo-bio-body">
+								<h4 data-no-toc><?php echo esc_html( $event['title'] ); ?></h4>
+								<p>
+									<?php
+									$link_label = $event['link_label'] ?? '';
+									$href = $links[ $link_label ] ?? '';
+									if ( $href && ! str_contains( $existing, $href ) && ! str_contains( $existing, set_url_scheme( $href, 'http' ) ) && str_contains( $event['description'], $link_label ) ) {
+										list( $before, $after ) = explode( $link_label, $event['description'], 2 );
+										echo esc_html( $before ) . '<a href="' . esc_url( $href ) . '">' . esc_html( $link_label ) . '</a>' . esc_html( $after );
+									} else {
+										echo esc_html( $event['description'] );
+									}
+									?>
+									<?php foreach ( $event['sources'] as $key ) : ?>
+										<?php if ( isset( $numbers[ $key ] ) ) : ?>
+											<sup><a href="#ifo-bio-source-<?php echo esc_attr( $key ); ?>" aria-label="<?php echo esc_attr( $data['sources'][ $key ]['label'] ); ?>"><?php echo esc_html( '[' . ( $numbers[ $key ] + 1 ) . ']' ); ?></a></sup>
+										<?php endif; ?>
+									<?php endforeach; ?>
+								</p>
+								<?php
+								$related = $event['related'] ?? array();
+								$url = ifo_biography_reference_url( $related );
+								if ( $url && ! empty( $related['label'] ) ) :
+									?>
+									<a class="ifo-bio-related" href="<?php echo esc_url( $url ); ?>"><?php echo esc_html( $related['label'] ); ?></a>
 								<?php endif; ?>
-							<?php endforeach; ?>
-						</p>
-						<?php
-						$related = $event['related'] ?? array();
-						$url = ifo_biography_reference_url( $related );
-						if ( $url && ! empty( $related['label'] ) ) :
-							?>
-							<p class="ifo-biography-timeline__related"><a href="<?php echo esc_url( $url ); ?>"><?php echo esc_html( $related['label'] ); ?></a></p>
-						<?php endif; ?>
-					</div>
-				</li>
-			<?php endforeach; ?>
-		</ol>
-		<div class="ifo-biography-timeline__sources">
-			<h3><?php esc_html_e( 'Sources and further reading', 'ifo' ); ?></h3>
+							</div>
+						</li>
+					<?php endforeach; ?>
+				</ol>
+			</section>
+		<?php endforeach; ?>
+		<details class="ifo-bio-sources">
+			<summary><?php esc_html_e( 'Sources and further reading', 'ifo' ); ?></summary>
 			<ol>
 				<?php foreach ( $data['sources'] as $key => $source ) : ?>
 					<?php $url = ifo_biography_reference_url( $source ); ?>
@@ -155,41 +209,92 @@ function ifo_render_biography_timeline() {
 					</li>
 				<?php endforeach; ?>
 			</ol>
-		</div>
+		</details>
 	</section>
 	<?php
 	return ob_get_clean();
 }
 
 /**
- * Add the timeline after the main biography's post-content block. This also
- * works with a Site Editor override and does not alter post_content or dates.
+ * Only render corrections for the exact earlier stock biography. Never write it.
  *
- * @param string   $html Rendered post-content block.
- * @param array    $block Parsed block.
- * @param WP_Block $instance Block instance with post context.
+ * @param string $content Original block markup.
  * @return string
  */
-function ifo_append_biography_timeline( $html, $block, $instance ) {
-	if ( ! is_page( 'biography' ) || ! ifo_opt( 'bio_timeline' ) || empty( $html ) || 'core/post-content' !== ( $block['blockName'] ?? '' ) ) {
-		return $html;
+function ifo_biography_current_text( $content ) {
+	if ( ! is_string( $content ) || ! is_page( 'biography' ) || is_admin() || is_preview() || ! is_main_query() || get_the_ID() !== get_queried_object_id() || 'biography' !== get_post_field( 'post_name', get_the_ID(), 'raw' ) ) {
+		return $content;
 	}
-	$id = (int) ( $instance->context['postId'] ?? 0 );
-	if ( ! $id || get_queried_object_id() !== $id || false !== strpos( $html, 'id="ifo-biography-timeline-title"' ) ) {
-		return $html;
+	if ( ( ifo_biography_data()['previous_content_sha256'] ?? '' ) !== hash( 'sha256', $content ) ) {
+		return $content;
 	}
-	static $rendered = array();
-	if ( isset( $rendered[ $id ] ) ) {
-		return $html;
+	$seed = ifo_seed_data();
+	if ( ! is_wp_error( $seed ) && is_array( $seed['pages'] ?? null ) ) {
+		foreach ( $seed['pages'] as $page ) {
+			if ( 'biography' === ( $page['slug'] ?? '' ) && ! empty( $page['content'] ) && is_string( $page['content'] ) ) {
+				return $page['content'];
+			}
+		}
 	}
-	$timeline = ifo_render_biography_timeline();
-	if ( '' === $timeline ) {
-		return $html;
-	}
-	$rendered[ $id ] = true;
-	return $html . $timeline;
+	return $content;
 }
-add_filter( 'render_block_core/post-content', 'ifo_append_biography_timeline', 20, 3 );
+add_filter( 'the_content', 'ifo_biography_current_text', 1 );
+
+/**
+ * Show Wikipedia separately from the historical sources, even with the timeline off.
+ * Keep existing editorial links and upgrade old HTTP addresses in the rendered HTML.
+ *
+ * @param string $html Biography text.
+ * @return string
+ */
+function ifo_biography_further_reading( $html ) {
+	$references = ifo_biography_data()['further_reading'] ?? array();
+	$missing = array_column( $references, 'label', 'url' );
+	$tags = new WP_HTML_Tag_Processor( $html );
+	while ( $tags->next_tag( 'A' ) ) {
+		$href = $tags->get_attribute( 'href' );
+		if ( ! is_string( $href ) ) {
+			continue;
+		}
+		$url = preg_replace( '~^http://~i', 'https://', $href );
+		if ( isset( $missing[ $url ] ) ) {
+			if ( $url !== $href ) {
+				$tags->set_attribute( 'href', $url );
+			}
+			unset( $missing[ $url ] );
+		}
+	}
+	$html = $tags->get_updated_html();
+	if ( ! $missing ) {
+		return $html;
+	}
+	$links = '';
+	foreach ( $missing as $url => $label ) {
+		$links .= '<li><a href="' . esc_url( $url ) . '">' . esc_html( $label ) . '</a></li>';
+	}
+	return $html . '<aside class="ifo-bio-reading"><h3 data-no-toc>' . esc_html__( 'Further reading on Wikipedia', 'ifo' ) . '</h3><ul>' . $links . '</ul></aside>';
+}
+
+/**
+ * Insert before WP TOC so the timeline appears once in page navigation.
+ *
+ * @param string $html Main biography.
+ * @return string
+ */
+function ifo_append_biography_timeline( $html ) {
+	if ( ! is_page( 'biography' ) || is_admin() || is_feed() || ! is_main_query() || doing_filter( 'get_the_excerpt' ) || ! is_string( $html ) || '' === $html ) {
+		return $html;
+	}
+	$page = get_queried_object();
+	if ( ! ( $page instanceof WP_Post ) || 'biography' !== $page->post_name || $page->post_parent || get_the_ID() !== $page->ID || post_password_required( $page ) || str_contains( $html, 'id="ifo-biography-timeline-title"' ) ) {
+		return $html;
+	}
+	if ( ifo_opt( 'bio_timeline' ) ) {
+		$html .= ifo_render_biography_timeline( $html );
+	}
+	return ifo_biography_further_reading( $html );
+}
+add_filter( 'the_content', 'ifo_append_biography_timeline', 97 );
 
 add_action(
 	'wp_enqueue_scripts',

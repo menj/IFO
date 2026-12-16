@@ -302,6 +302,10 @@
   }
  ],
  "pages_replace": {
+  "biography": {
+   "file": "content/pages/biography.html",
+   "refresh_modified": true
+  },
   "contact-ismail-faruqi-online": {
    "file": "content/pages/contact-ismail-faruqi-online.html",
    "title": "Contact Ismail Faruqi Online"
