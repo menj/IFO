@@ -17,6 +17,10 @@ page = next(p for p in seed["pages"] if p["slug"] == "bibliography")
 overrides = json.loads((root / "tools/seed_overrides.json").read_text(encoding="utf-8"))
 assert overrides["pages_replace"]["bibliography"]["file"] == "content/pages/bibliography.html"
 assert overrides["pages_replace"]["bibliography"]["refresh_modified"] is True
+raw = html.encode("utf-8")
+revision = sha1(b"blob " + str(len(raw)).encode() + b"\x00" + raw).hexdigest()
+migration = (root / "inc/bibliography.php").read_text(encoding="utf-8")
+assert f"const IFO_BIBLIOGRAPHY_REVISION = '{revision}';" in migration, "Update the bibliography revision to its Git blob ID"
 assert page["content"] == html, "Seed content differs from the editorial source"
 assert "modified" not in page, "The new content must not retain the obsolete modified date"
 assert record["legacy_git_blob_sha"] == sha1(
@@ -70,6 +74,22 @@ assert parser.headings == ids
 assert html.count('[wp_toc tags="h2" collapsible="true"]') == 1
 assert not parser.anchors, "The built-in TOC generates section links at render time"
 assert parser.counts["journals"] == 52
+assert html.count("The Ummah and Its Civilizational Crisis") == 1
+numbers = re.findall(r'OCLC\s+<a href="https://search\.worldcat\.org/title/(\d+)">(\d+)</a>', html)
+assert all(url == label for url, label in numbers)
+assert [num for num, _ in numbers] == [
+    "450143", "9105283", "843942856", "43091055", "897542", "2062146",
+    "3786616", "3082206", "12839975", "634362296", "19512026", "881521692",
+]
+dois = [url.removeprefix("https://doi.org/") for url in parser.links if url.startswith("https://doi.org/")]
+assert len(dois) == len(set(dois)) == 21
+assert {"10.5840/listening19791414", "10.1093/jaarel/XXXI.2.283", "10.2307/3269517",
+        "10.2307/1595261", "10.2307/1595468", "10.2307/j.ctvkc66zz",
+        "10.2307/j.ctvkc66zz.5", "10.2307/j.ctvkc66zz.6", "10.2307/j.ctvkc66zz.7"} <= set(dois)
+for part in ("35_2", "81_7"):
+    assert f"https://brill.com/abstract/journals/nu/12/1/article-p{part}.xml" in parser.links
+assert "https://www.pdcnet.org/listening/content/listening_1979_0014_0001_0025_0043" in parser.links
+assert "https://www.zygonjournal.org/article/id/12577/" in parser.links
 arabic = [url for url in parser.links if url.startswith("https://almuslimalmuaser.org/")]
 assert len(arabic) == len(set(arabic)) == 19
 assert parser.links.count("https://www.ajis.org/index.php/ajiss/article/view/2902") == 1
