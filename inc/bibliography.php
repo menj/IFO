@@ -162,7 +162,7 @@ function ifo_bibliography_update_page( $expected, $approved = false ) {
 		true
 	);
 	if ( ! is_wp_error( $id ) && $id ) {
-		if ( $content !== get_post_field( 'post_content', $id, 'raw' ) ) {
+		if ( get_post_field( 'post_content', $id, 'raw' ) !== $content ) {
 			return new WP_Error( 'ifo_bibliography_verify', __( 'WordPress changed the bibliography during saving. Review the saved copy and the private backup.', 'ifo' ) );
 		}
 		update_option( 'ifo_bibliography_reviewed_revision', IFO_BIBLIOGRAPHY_REVISION, false );
