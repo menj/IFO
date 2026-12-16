@@ -7,17 +7,19 @@
 
 defined( 'ABSPATH' ) || exit;
 
-const IFO_BIBLIOGRAPHY_REVISION = '2026-12-16-3';
+const IFO_BIBLIOGRAPHY_REVISION = 'a7faeec1290e809df3f7ef02da47025973c53ee1';
 const IFO_BIBLIOGRAPHY_LEGACY_BLOB = '4ca9841d0e7ba48e54543fc00898a63ac4be3025';
 const IFO_BIBLIOGRAPHY_ANNOTATED_BLOB = '0da6602167dac368949eaf067946e3213f035087';
 const IFO_BIBLIOGRAPHY_UNLINKED_BLOB = '16c16cd3114490dc8a90bb9f5a82d6264030dd34';
 const IFO_BIBLIOGRAPHY_CLEAN_BLOB = '7a2052acfaa7d3dae63477cc82dd3e67f56245a6';
+const IFO_BIBLIOGRAPHY_LINKED_BLOB = '67581d64749c90473cf723e0b124b54e43c775af';
 
 const IFO_BIBLIOGRAPHY_PREVIOUS_BLOBS = array(
 	IFO_BIBLIOGRAPHY_LEGACY_BLOB,
 	IFO_BIBLIOGRAPHY_ANNOTATED_BLOB,
 	IFO_BIBLIOGRAPHY_UNLINKED_BLOB,
 	IFO_BIBLIOGRAPHY_CLEAN_BLOB,
+	IFO_BIBLIOGRAPHY_LINKED_BLOB,
 );
 
 /**
@@ -59,6 +61,45 @@ function ifo_bibliography_fingerprint( $content ) {
 }
 
 /**
+ * Match a shipped edition, allowing only newline conversion by the editor.
+ * Keep the exact raw fingerprint for backup and concurrency checks.
+ *
+ * @param string $content Saved page content.
+ * @return bool
+ */
+function ifo_bibliography_is_previous( $content ) {
+	if ( in_array( ifo_bibliography_fingerprint( $content ), IFO_BIBLIOGRAPHY_PREVIOUS_BLOBS, true ) ) {
+		return true;
+	}
+	$lf = rtrim( str_replace( "\r\n", "\n", $content ), "\n" );
+	return in_array( ifo_bibliography_fingerprint( $lf ), IFO_BIBLIOGRAPHY_PREVIOUS_BLOBS, true )
+		|| in_array( ifo_bibliography_fingerprint( $lf . "\n" ), IFO_BIBLIOGRAPHY_PREVIOUS_BLOBS, true );
+}
+
+/**
+ * Serve a recognised old edition from the new seed before do_blocks() runs.
+ * Public requests never change the saved post, revisions or review state.
+ *
+ * @param string $content Main page content.
+ * @return string
+ */
+function ifo_bibliography_render_current( $content ) {
+	if ( is_admin() || ! is_page( 'bibliography' ) || is_preview() || ! is_main_query() || ! in_the_loop() || ! is_string( $content ) ) {
+		return $content;
+	}
+	$page = get_queried_object();
+	if ( ! ( $page instanceof WP_Post ) || get_the_ID() !== $page->ID || $page->post_parent || 'publish' !== $page->post_status || post_password_required( $page ) ) {
+		return $content;
+	}
+	if ( $page->post_content !== $content || ! ifo_bibliography_is_previous( $content ) ) {
+		return $content;
+	}
+	$latest = ifo_bibliography_content();
+	return '' !== $latest ? $latest : $content;
+}
+add_filter( 'the_content', 'ifo_bibliography_render_current', 1 );
+
+/**
  * Compare the saved page with the known prior and new editions.
  *
  * @return string missing, unavailable, current, previous or local.
@@ -75,7 +116,7 @@ function ifo_bibliography_status() {
 	if ( $content === $page->post_content ) {
 		return 'current';
 	}
-	return in_array( ifo_bibliography_fingerprint( $page->post_content ), IFO_BIBLIOGRAPHY_PREVIOUS_BLOBS, true ) ? 'previous' : 'local';
+	return ifo_bibliography_is_previous( $page->post_content ) ? 'previous' : 'local';
 }
 
 /**
@@ -103,7 +144,7 @@ function ifo_bibliography_update_page( $expected, $approved = false ) {
 	if ( $content === $current ) {
 		return $page->ID;
 	}
-	if ( ! $approved && ! in_array( $hash, IFO_BIBLIOGRAPHY_PREVIOUS_BLOBS, true ) ) {
+	if ( ! $approved && ! ifo_bibliography_is_previous( $current ) ) {
 		return new WP_Error( 'ifo_bibliography_local', __( 'Local bibliography edits were preserved. Approve replacement only after reviewing them.', 'ifo' ) );
 	}
 	update_post_meta( $page->ID, '_ifo_bibliography_previous_content', wp_slash( $current ) );
@@ -121,6 +162,9 @@ function ifo_bibliography_update_page( $expected, $approved = false ) {
 		true
 	);
 	if ( ! is_wp_error( $id ) && $id ) {
+		if ( get_post_field( 'post_content', $id, 'raw' ) !== $content ) {
+			return new WP_Error( 'ifo_bibliography_verify', __( 'WordPress changed the bibliography during saving. Review the saved copy and the private backup.', 'ifo' ) );
+		}
 		update_option( 'ifo_bibliography_reviewed_revision', IFO_BIBLIOGRAPHY_REVISION, false );
 	}
 	return $id;

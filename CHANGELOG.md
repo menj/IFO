@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.26.8 — 2026-12-16
+
+- Correct the chapter title to “The Ummah and Its Civilizational Crisis”.
+- Link twelve verified WorldCat numbers and add journal, book and reprint DOIs. Link both parts of the Numen article and the original Listening and Zygon records.
+- Show the current bibliography immediately for recognised earlier copies, including the 47-entry journal list. The dashboard still backs up and updates the saved page. Preserve local edits and use the theme’s single WP TOC.
+
 ## 1.26.7 — 2026-12-16
 
 - Use the built-in WP TOC on all pages with two or more matching headings. Explicit placements inherit the theme’s folding settings.

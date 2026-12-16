@@ -3,7 +3,7 @@ Contributors: menj
 Requires at least: 6.7
 Tested up to: 7.1
 Requires PHP: 8.4
-Stable tag: 1.26.7
+Stable tag: 1.26.8
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -148,4 +148,4 @@ Book-file change detection and stalled-update recovery are queued as a throttled
 
 == Bibliography ==
 
-The categorised bibliography is bundled in content/seed.json and rebuilt from tools/content/pages/bibliography.html. On the first administrator visit, the exact earlier seeded bibliography is updated in place. A locally edited page is never overwritten automatically. Appearance → IFO Options → Content → Bibliography offers a separate confirmed update after reviewing the existing page. The page ID, slug, creation date, title, status and other content remain intact. WordPress revisions and the protected _ifo_bibliography_previous_content meta retain the previous text. Clear the site cache after updating.
+The categorised bibliography is bundled in content/seed.json and rebuilt from tools/content/pages/bibliography.html. On a public request for a recognised earlier edition, the theme renders the current bibliography before WordPress processes blocks and the built-in TOC. This requires no public database writes. On the first eligible dashboard visit, the theme backs up the old page and updates it in place. A locally edited page is never overwritten automatically. Appearance → IFO Options → Content → Bibliography offers a separate confirmed update after reviewing the existing page. The page ID, slug, creation date, title, status and other content remain intact. WordPress revisions and the protected _ifo_bibliography_previous_content meta retain the previous text. Clear the site cache after updating.
