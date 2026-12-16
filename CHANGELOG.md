@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.26.9 — 2026-12-16
+
+- Group 24 biography milestones into four periods, with dated references and links to the works. Correct the earlier biography for unchanged copies without updating the database.
+- Use WP TOC on the Site Map and keep numbers in headings while excluding footnote markers. Handle literal percent signs in section links.
+- Respect local bibliography whitespace edits, reject mismatched deployments and check again after backing up. Link the Numen continuation on JSTOR and mark the two Arabic book titles for right-to-left reading.
+- Keep an interrupted book in the import queue. Suppress paragraph pop-ups when translations are misaligned and respect chapter passwords.
+- Preserve manual Rank Math fields, improve reading time counts and exclude unlisted posts from explicit lists.
+- Allow keyboard navigation into the video player and restore focus when it closes.
+
 ## 1.26.8 — 2026-12-16
 
 - Correct the chapter title to “The Ummah and Its Civilizational Crisis”.

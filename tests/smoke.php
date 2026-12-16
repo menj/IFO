@@ -57,6 +57,29 @@ ifo_test( $book_update_before === ifo_book_update_state() && $book_due_before ==
 ifo_book_update_schedule_check();
 ifo_test( $book_check === wp_next_scheduled( 'ifo_book_update_check' ) && 1 === (int) get_transient( 'ifo_book_update_checked' ), 'Repeated visitor requests reuse the throttled check' );
 wp_clear_scheduled_hook( 'ifo_book_update_check' );
+// Simulate an interrupted worker immediately after its first checkpoint.
+$checkpoint = static function ( $old, $new ) {
+	if ( 'ci-retry' === $new['current'] ) {
+		throw new RuntimeException( 'ci-interrupted' );
+	}
+};
+$pending = $book_update_before;
+$pending['queue'] = array( 'ci-retry', 'ci-next' );
+$pending['state'] = 'running';
+$pending['total'] = 2;
+$pending['done'] = 0;
+ifo_book_update_save( $pending );
+add_action( 'update_option_ifo_book_update', $checkpoint, 10, 2 );
+try {
+	ifo_book_update_step();
+	ifo_test( false, 'Expected a worker interruption' );
+} catch ( RuntimeException $e ) {
+	ifo_test( 'ci-interrupted' === $e->getMessage() && $pending['queue'] === ifo_book_update_state()['queue'], 'Interrupted book remains first in the queue' );
+} finally {
+	remove_action( 'update_option_ifo_book_update', $checkpoint, 10 );
+	delete_transient( 'ifo_book_update_lock' );
+	ifo_book_update_save( $book_update_before );
+}
 delete_transient( 'ifo_book_update_checked' );
 ifo_test( get_theme_file_uri( 'content/books/x/y.pdf' ) === ifo_link( 'theme:content/books/x/y.pdf' ), 'theme: links point into the theme' );
 $manifests = ifo_book_manifests();
@@ -115,13 +138,21 @@ foreach ( ifo_book_manifests() as $slug => $info ) {
 }
 ifo_test( $count >= 70, 'Bundled book chapter files resolve as JSON' );
 $bio = ifo_biography_data();
-ifo_test( 16 === count( $bio['events'] ), 'All 16 biography milestones are present' );
+ifo_test( 24 === count( $bio['events'] ), 'All 24 biography milestones are present' );
 ifo_test( 'He became a man of two worlds, intelligently at ease in both and at peace with neither.' === $bio['quote']['text'], 'Frost quotation matches the foreword' );
 ifo_test( $bio['quote']['text'] === ifo_option_defaults()['header_quote'], 'Canonical quotation is the header default' );
 $old_quote = array( 'header_quote' => '…for truth wants to be known. It exerts pressure on the knower to share his vision of it with his peers.', 'header_quote_cite' => 'Isma’il R. al Faruqi' );
 ifo_test( $bio['quote']['text'] === ifo_biography_quote_upgrade( $old_quote )['header_quote'], 'Old default quote migrates' );
 $custom_quote = array( 'header_quote' => 'Custom quote', 'header_quote_cite' => 'Custom citation' );
 ifo_test( $custom_quote === ifo_biography_quote_upgrade( $custom_quote ), 'Custom quote remains untouched' );
+$bio_dates = array_column( $bio['events'], 'date' );
+$sorted_dates = $bio_dates;
+sort( $sorted_dates, SORT_STRING );
+ifo_test( $bio_dates === $sorted_dates && 4 === count( array_column( $bio['events'], 'period' ) ), 'Biography dates are chronological across four periods' );
+ifo_test( ! isset( $bio['sources']['archive'] ), 'Biography citations use independent references' );
+ifo_test( ! empty( $bio['events'][0]['period'] ), 'Biography opens with a named period' );
+$bio_page = array_values( array_filter( ifo_seed_data()['pages'], static fn( $page ) => 'biography' === $page['slug'] ) );
+ifo_test( 1 === count( $bio_page ) && file_get_contents( IFO_DIR . '/tools/content/pages/biography.html' ) === $bio_page[0]['content'], 'Biography source and seed agree' );
 foreach ( $bio['events'] as $event ) {
 	foreach ( $event['sources'] as $source ) {
 		ifo_test( isset( $bio['sources'][ $source ] ), 'Biography milestone has a defined reference' );
@@ -129,7 +160,24 @@ foreach ( $bio['events'] as $event ) {
 }
 $timeline = ifo_render_biography_timeline();
 ifo_test( false !== strpos( $timeline, 'Life and Intellectual Journey' ) && false !== strpos( $timeline, 'Sources and further reading' ), 'Timeline renders source references' );
-ifo_test( 16 === substr_count( $timeline, 'class="ifo-biography-timeline__event"' ), 'All milestones render' );
+ifo_test( 24 === substr_count( $timeline, 'class="ifo-biography-timeline__event"' ), 'All milestones render' );
+foreach ( array( '1921-01-01', '1944-01', '1948-05', '1948-09-19', '1949-06-12', '1951-09-02', '1968-07', '1983', '1986-05-27' ) as $bio_date ) {
+	ifo_test( str_contains( $timeline, 'datetime="' . $bio_date . '"' ), 'Timeline contains ' . $bio_date );
+}
+ifo_test( ! str_contains( $timeline, 'web.archive.org' ), 'Timeline omits the archived site as a citation' );
+$bio_id = wp_insert_post( array( 'post_type' => 'page', 'post_status' => 'publish', 'post_name' => 'biography', 'post_title' => 'Biography', 'post_content' => 'Local biography' ) );
+$previous_query = $GLOBALS['wp_query'];
+$previous_main  = $GLOBALS['wp_the_query'];
+$previous_post  = $GLOBALS['post'] ?? null;
+$GLOBALS['wp_query'] = $GLOBALS['wp_the_query'] = new WP_Query( array( 'page_id' => $bio_id ) );
+$GLOBALS['wp_query']->the_post();
+$bio_rendered = apply_filters( 'the_content', '<h2>Early years</h2><h2>Teaching</h2>Local biography' );
+ifo_test( str_contains( $bio_rendered, 'Local biography' ) && 1 === substr_count( $bio_rendered, 'href="#ifo-biography-timeline-title"' ) && 1 === substr_count( $bio_rendered, '<nav class="wp-toc ' ), 'Biography retains local prose and links the timeline in one WP TOC' );
+ifo_test( 1 === substr_count( ifo_append_biography_timeline( $bio_rendered ), 'id="ifo-biography-timeline-title"' ), 'Timeline is never appended twice' );
+$GLOBALS['wp_query'] = $previous_query;
+$GLOBALS['wp_the_query'] = $previous_main;
+$GLOBALS['post'] = $previous_post;
+wp_delete_post( $bio_id, true );
 // ARD catalogue never advertises non-public records.
 $original_public = get_option( 'blog_public' );
 update_option( 'blog_public', 1 );
@@ -141,6 +189,21 @@ foreach ( array( 'Public ARD Test' => 'publish', 'Draft ARD Test' => 'draft', 'P
 wp_update_post( array( 'ID' => $ard_posts['Protected ARD Test'], 'post_password' => 'test-only' ) );
 update_post_meta( $ard_posts['Unlisted ARD Test'], '_ifo_unlisted', 1 );
 update_post_meta( $ard_posts['Noindex ARD Test'], 'rank_math_robots', array( 'noindex' ) );
+$public_id = $ard_posts['Public ARD Test'];
+$unlisted_id = $ard_posts['Unlisted ARD Test'];
+$listing = array( 'post_type' => 'post', 'fields' => 'ids', 'post__in' => array( $public_id, $unlisted_id ) );
+ifo_test( array( $public_id ) === get_posts( $listing ), 'Explicit lists omit unlisted posts' );
+$listing['post__in'] = array( $unlisted_id );
+ifo_test( array() === get_posts( $listing ), 'A fully unlisted selection stays empty' );
+update_post_meta( $public_id, 'rank_math_focus_keyword', 'manual' );
+ifo_seo_apply( $public_id, 'manual' );
+ifo_seo_apply( $public_id, 'changed' );
+ifo_test( 'manual' === get_post_meta( $public_id, 'rank_math_focus_keyword', true ), 'A coinciding SEO suggestion cannot claim a manual field' );
+$sample = get_post( $public_id );
+$sample->post_content = str_repeat( 'ك', 180 );
+ifo_test( mb_strlen( ifo_seo_description( $sample, 'ك' ) ) > 140, 'Long terms remain readable in descriptions' );
+$sample->post_content = str_repeat( '<p>0</p>', (int) ifo_opt( 'rd_wpm' ) + 1 );
+ifo_test( 2 === ifo_reading_minutes( $sample ), 'Adjacent paragraphs and numeric zero count as words' );
 $manifest = ifo_ard_manifest();
 ifo_test( 1 === count( $manifest['entries'] ) && 'application/json' === $manifest['entries'][0]['type'], 'ARD describes a real JSON resource catalogue' );
 $ard_titles = wp_list_pluck( $manifest['entries'][0]['data']['resources'], 'title' );
@@ -201,6 +264,12 @@ foreach ( array( $two_sections, '[wp_toc]' . $two_sections ) as $source ) {
 	ifo_test( 1 === substr_count( $rendered, '<nav class="wp-toc ' ) && str_contains( $rendered, 'class="wp-toc-summary"' ) && str_contains( $rendered, 'href="#one"' ) && str_contains( $rendered, 'href="#two"' ), 'Two-section pages get one theme TOC with automatic or explicit placement' );
 }
 ifo_test( ! str_contains( apply_filters( 'the_content', '<h2>One section</h2>' ), '<nav class="wp-toc ' ), 'Short pages skip automatic navigation' );
+$headings = '<h2>COVID-19</h2><h2>HTML5<sup class="ifo-fnref"><a href="#note">2</a></sup></h2>';
+$heading_html = apply_filters( 'the_content', $headings );
+ifo_test( str_contains( $heading_html, 'itemprop="name">COVID-19</span>' ) && str_contains( $heading_html, 'itemprop="name">HTML5</span>' ), 'TOC preserves meaningful digits and skips marked footnotes' );
+$map = ifo_site_map_block( 'books', 'Book', 'Books', '', array() ) . ifo_site_map_block( 'pages', 'About', 'Pages', '', array() );
+$map_html = apply_filters( 'the_content', $map );
+ifo_test( 1 === substr_count( $map_html, '<nav class="wp-toc ' ) && str_contains( $map_html, 'href="#books"' ) && str_contains( $map_html, 'href="#pages"' ) && ! str_contains( ifo_site_map_html(), 'ifo-sitemap__jump' ), 'Site map uses only WP TOC with stable fragment links' );
 $bib_rendered = apply_filters( 'the_content', get_post_field( 'post_content', $bib_id, 'raw' ) );
 ifo_test( 1 === substr_count( $bib_rendered, '<nav class="wp-toc ' ) && str_contains( $bib_rendered, 'class="wp-toc-summary"' ), 'Bibliography uses one collapsible theme TOC' );
 preg_match_all( '/<h2\b[^>]*\bid="([^"]+)"/', $bib_rendered, $bib_sections );

@@ -24,8 +24,9 @@ function ifo_reading_minutes( $post = null ) {
 	if ( ! $post ) {
 		return 0;
 	}
-	$text  = wp_strip_all_tags( strip_shortcodes( $post->post_content ) );
-	$words = count( array_filter( (array) preg_split( '/\s+/u', $text ) ) );
+	$text  = preg_replace( '~</(?:p|h[1-6]|li|td|div)>|<br\b[^>]*>~i', ' ', strip_shortcodes( $post->post_content ) );
+	$text  = html_entity_decode( wp_strip_all_tags( $text ), ENT_QUOTES, 'UTF-8' );
+	$words = (int) preg_match_all( '/\S+/u', $text );
 	$wpm   = max( 50, (int) ifo_opt( 'rd_wpm' ) );
 	$extra = 0;
 	if ( ifo_opt( 'rd_images' ) ) {

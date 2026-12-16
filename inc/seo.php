@@ -34,15 +34,16 @@ function ifo_seo_description( $post, $kw ) {
 	}
 	// Start at the sentence that holds the keyword.
 	$before = mb_substr( $text, 0, $at );
-	$start  = max( (int) mb_strrpos( $before, '. ' ), (int) mb_strrpos( $before, '? ' ), (int) mb_strrpos( $before, ' . ' ) );
+	$start  = max( (int) mb_strrpos( $before, '. ' ), (int) mb_strrpos( $before, '? ' ), (int) mb_strrpos( $before, '! ' ) );
 	$start  = $start ? $start + 2 : 0;
 	if ( $at - $start > 100 ) {
 		$start = $at - 40;
 	}
-	$out = trim( mb_substr( $text, $start ), ' .،' );
+	$out = preg_replace( '/^[\s.،]+|[\s.،]+$/u', '', mb_substr( $text, $start ) );
 	if ( mb_strlen( $out ) > 155 ) {
 		$out = mb_substr( $out, 0, 152 );
-		$out = mb_substr( $out, 0, (int) mb_strrpos( $out, ' ' ) ) . '…';
+		$space = mb_strrpos( $out, ' ' );
+		$out = ( $space ? mb_substr( $out, 0, $space ) : $out ) . '…';
 	}
 	return $out;
 }
@@ -69,13 +70,18 @@ function ifo_seo_apply( $id, $kw ) {
 		'rank_math_description'   => ifo_seo_description( $post, $kw ),
 	);
 	$last  = (array) get_post_meta( $id, '_ifo_seo_auto', true );
+	$written = array();
 	foreach ( $want as $key => $value ) {
 		$now = (string) get_post_meta( $id, $key, true );
 		if ( '' === $now || ( isset( $last[ $key ] ) && $now === $last[ $key ] ) ) {
-			update_post_meta( $id, $key, $value );
+			update_post_meta( $id, $key, wp_slash( $value ) );
+			if ( get_post_meta( $id, $key, true ) === $value ) {
+				$written[ $key ] = $value;
+			}
 		}
 	}
-	update_post_meta( $id, '_ifo_seo_auto', $want );
+	// A suggested value that coincides with a manual edit is still a manual edit.
+	update_post_meta( $id, '_ifo_seo_auto', wp_slash( $written ) );
 
 	// Featured image alt text with the keyword, when the image is this post's own.
 	$thumb = (int) get_post_meta( $id, '_thumbnail_id', true );

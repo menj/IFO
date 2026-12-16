@@ -1,150 +1,238 @@
-/* Biography: chronological reading layout using the selected IFO palette. */
+/* Biography. The year stays on the same axis at every screen size. */
 .ifo-biography-timeline {
-	box-sizing: border-box;
+	--bio-display: var(--wp--preset--font-family--bebas-neue, sans-serif);
+	--bio-rule: color-mix(in srgb, var(--ifo-gold) 60%, transparent);
+	--bio-ink: color-mix(in srgb, var(--ifo-bronze) 72%, var(--ifo-ink));
 	clear: both;
-	max-width: min(100%, var(--wp--style--global--content-size, 760px));
-	margin: clamp(2.5rem, 6vw, 4.5rem) auto;
-	padding: clamp(1.25rem, 4vw, 2.25rem);
-	border: 1px solid color-mix(in srgb, var(--ifo-royal) 20%, transparent);
-	border-block-start: 3px solid var(--ifo-gold);
-	border-radius: 12px;
-	background: color-mix(in srgb, var(--ifo-cream) 92%, var(--ifo-royal));
+	max-width: var(--wp--style--global--content-size, 760px);
+	margin: 2.5rem auto;
 	color: var(--ifo-ink);
+	font-family: var(--wp--preset--font-family--montserrat, sans-serif);
+	text-align: start;
+	container-type: inline-size;
 }
-.ifo-biography-timeline h2 {
-	font-family: var(--wp--preset--font-family--marcellus);
-	font-size: clamp(1.6rem, 3.5vw, 2.2rem);
-	font-weight: 400;
-	line-height: 1.2;
-	color: var(--ifo-navy);
-	margin: 0 0 .5rem;
-}
-.ifo-biography-timeline__intro {
-	margin: 0 0 1.75rem;
-	line-height: 1.6;
-}
-.ifo-biography-timeline__events {
-	list-style: none;
-	margin: 0;
-	padding: 0;
-}
-.ifo-biography-timeline__event {
-	display: grid;
-	grid-template-columns: minmax(7rem, 27%) minmax(0, 1fr);
-	gap: 1rem;
-	margin: 0;
-	padding: 0;
-}
-.ifo-biography-timeline__date {
-	font-weight: 650;
-	color: var(--ifo-navy);
-	font-size: .9rem;
-	font-variant-numeric: tabular-nums;
-	padding-block: .2rem 1.4rem;
-	overflow-wrap: anywhere;
-}
-.ifo-biography-timeline__body {
+.ifo-bio-banner {
 	position: relative;
-	border-inline-start: 2px solid color-mix(in srgb, var(--ifo-gold) 75%, var(--ifo-cream));
-	padding: 0 0 1.4rem 1.3rem;
+	display: flex;
+	align-items: center;
+	isolation: isolate;
+	overflow: hidden;
+	box-sizing: border-box;
+	min-height: 11rem;
+	padding: 1.75rem 28% 1.6rem 2.125rem;
+	border-radius: 12px 12px 0 0;
+	border-bottom: 3px solid var(--ifo-gold);
+	background: linear-gradient(110deg, var(--ifo-midnight), var(--ifo-royal));
+	color: var(--ifo-gold-light);
 }
-.ifo-biography-timeline__body::before {
+.ifo-bio-banner::before {
 	content: "";
 	position: absolute;
-	inset-inline-start: -6px;
-	inset-block-start: .45rem;
-	width: 10px;
-	height: 10px;
-	border-radius: 50%;
-	background: var(--ifo-gold);
-	box-shadow: 0 0 0 3px var(--ifo-cream);
+	inset: 0;
+	background: var(--ifo-img-girih) center / 240px;
+	opacity: .16;
+	mask-image: linear-gradient(90deg, transparent 15%, black);
+	z-index: -2;
 }
-.ifo-biography-timeline__event:last-child .ifo-biography-timeline__body {
-	border-image: linear-gradient(var(--ifo-gold), transparent) 1;
-	padding-bottom: .6rem;
+.ifo-bio-banner img {
+	position: absolute;
+	right: 4%;
+	bottom: -3%;
+	width: auto;
+	max-width: 26%;
+	height: 96%;
+	object-fit: contain;
+	object-position: bottom;
+	z-index: -1;
+	filter: sepia(.24);
 }
-.ifo-biography-timeline h3 {
+.ifo-bio-banner strong {
+	display: block;
+	font-size: .69rem;
+	font-weight: 650;
+	text-transform: uppercase;
+	letter-spacing: .2em;
+}
+.ifo-bio-banner h2 {
+	margin: .5rem 0 .8rem;
+	font: 400 clamp(1.6rem, 4.7cqi, 2.25rem)/1.15 var(--wp--preset--font-family--marcellus, serif);
+	text-transform: none;
+	letter-spacing: -.025em;
+	color: var(--ifo-cream);
+}
+.ifo-bio-banner span {
+	display: flex;
+	gap: .8rem;
+	align-items: center;
+	font: 1.45rem/1 var(--bio-display);
+	letter-spacing: .1em;
+}
+.ifo-bio-banner span::before {
+	content: "";
+	width: 2.6rem;
+	border-top: 1px solid var(--ifo-gold);
+}
+.ifo-bio-period {
+	margin: 0 1.375rem;
+}
+.ifo-bio-period h3 {
+	display: flex;
+	gap: .85rem;
+	align-items: center;
+	margin: 2rem 0 1.44rem;
+	font: 1.625rem/1.1 var(--bio-display);
 	color: var(--ifo-navy);
-	font-family: var(--wp--preset--font-family--marcellus);
-	font-size: 1.12rem;
-	line-height: 1.35;
-	margin: 0 0 .3rem;
+	letter-spacing: .035em;
+	break-after: avoid;
 }
-.ifo-biography-timeline__body p {
+.ifo-bio-period h3::after {
+	content: "";
+	border-top: 1px solid var(--bio-rule);
+	flex: 1;
+}
+.ifo-bio-period i {
+	display: block;
+	flex: none;
+	width: 12px;
+	height: 12px;
+	border: 1px solid var(--ifo-bronze);
+	position: relative;
+	margin-inline-start: 3px;
+}
+.ifo-bio-period i::after {
+	content: "";
+	position: absolute;
+	inset: -1px;
+	border: inherit;
+	transform: rotate(45deg);
+}
+.ifo-bio-period ol {
+	padding: 0;
 	margin: 0;
-	line-height: 1.6;
-	font-size: .95rem;
-	text-align: start;
+	list-style: none;
 }
-.ifo-biography-timeline sup {
-	font-size: .7em;
-	white-space: nowrap;
-	margin-inline-start: .18em;
+.ifo-bio-period .ifo-biography-timeline__event {
+	display: grid;
+	grid-template-columns: 7.7rem minmax(0, 1fr);
+	margin: 0;
+	padding: 0;
+	break-inside: avoid;
+}
+.ifo-bio-date {
+	text-align: end;
+	font: 1.5rem/1 var(--bio-display);
+	letter-spacing: .025em;
+	padding-inline-end: 1.44rem;
+	color: var(--ifo-navy);
+	font-variant-numeric: tabular-nums;
+}
+.ifo-bio-date small {
+	display: block;
+	font: 600 .72rem/1.35 var(--wp--preset--font-family--montserrat, sans-serif);
+	margin-top: .25rem;
+	letter-spacing: normal;
+	color: var(--bio-ink);
+}
+.ifo-bio-body {
+	position: relative;
+	padding-inline-start: 1.5rem;
+	padding-bottom: 1.5rem;
+	border-inline-start: 1px solid var(--bio-rule);
+	overflow-wrap: anywhere;
+}
+.ifo-bio-body::before {
+	content: "";
+	position: absolute;
+	inset-inline-start: -5px;
+	top: .44rem;
+	width: 7px;
+	height: 7px;
+	box-sizing: content-box;
+	background: var(--ifo-cream);
+	border: 1px solid var(--ifo-bronze);
+	outline: 2px solid var(--ifo-cream);
+	border-radius: 50%;
+}
+.ifo-bio-period li:first-child .ifo-bio-body::before {
+	background: var(--ifo-gold);
+}
+.ifo-bio-period li:last-child .ifo-bio-body {
+	padding-bottom: 0;
+	border-color: transparent;
+}
+.ifo-bio-body h4 {
+	font: 600 1.06rem/1.4 var(--wp--preset--font-family--montserrat, sans-serif);
+	margin: 0 0 .2rem;
+	color: var(--ifo-navy);
+	letter-spacing: -.018em;
+	text-transform: none;
+}
+.ifo-biography-timeline .ifo-bio-body p {
+	margin: 0;
+	font-size: .91rem;
+	line-height: 1.55;
+	text-align: start;
+	text-wrap: pretty;
+	hyphens: manual;
 }
 .ifo-biography-timeline a {
 	color: var(--ifo-royal);
-	text-underline-offset: .15em;
+	text-underline-offset: .17em;
 }
-.ifo-biography-timeline__body .ifo-biography-timeline__related {
-	margin-block-start: .4rem;
-	font-size: .84rem;
+.ifo-bio-body sup {
+	line-height: 0;
+	font-size: .68rem;
 	font-weight: 600;
 }
-.ifo-biography-timeline__sources {
-	border-block-start: 1px solid color-mix(in srgb, var(--ifo-royal) 20%, transparent);
-	padding-top: 1rem;
-	margin-top: 1.1rem;
+.ifo-bio-body sup a {
+	color: var(--bio-ink);
+	text-decoration: none;
+	padding: .15rem;
 }
-.ifo-biography-timeline__sources ol {
-	font-size: .8rem;
-	line-height: 1.5;
-	padding-inline-start: 1.2rem;
-	margin: .5rem 0 0;
+.ifo-bio-body sup a:hover {
+	text-decoration: underline;
 }
-.ifo-biography-timeline__sources li {
-	margin-block: .25rem;
-	overflow-wrap: anywhere;
-	scroll-margin-top: 2rem;
+.ifo-bio-related {
+	display: inline-block;
+	margin-top: .25rem;
+	font-size: .83rem;
 }
-.ifo-biography-timeline__sources li:target {
-	outline: 1px solid var(--ifo-gold);
-	outline-offset: 3px;
+.ifo-bio-sources {
+	margin: 2.25rem 1.375rem;
+	font-size: .85rem;
+	line-height: 1.6;
+	border-block: 1px solid var(--bio-rule);
+	padding: 1rem 0;
 }
-@media (max-width: 600px) {
-	.ifo-biography-timeline__event {
-		display: block;
-		border-inline-start: 2px solid color-mix(in srgb, var(--ifo-gold) 75%, var(--ifo-cream));
-		padding-inline-start: 1rem;
-		position: relative;
-	}
-	.ifo-biography-timeline__date {
-		display: block;
-		padding-block: 0 .3rem;
-	}
-	.ifo-biography-timeline__body {
-		border: 0;
-		padding-inline-start: 0;
-	}
-	.ifo-biography-timeline__body::before {
-		display: none;
-	}
-	.ifo-biography-timeline__event::before {
-		content: "";
-		position: absolute;
-		inset-inline-start: -6px;
-		inset-block-start: .3rem;
-		width: 10px;
-		height: 10px;
-		border-radius: 50%;
-		background: var(--ifo-gold);
-	}
+.ifo-bio-sources summary {
+	font-weight: 620;
+	cursor: pointer;
+}
+.ifo-bio-sources li {
+	margin-bottom: .4rem;
+	scroll-margin: 3rem;
+}
+.ifo-bio-sources li:target {
+	background: color-mix(in srgb, var(--ifo-gold) 28%, transparent);
+}
+@container (max-width: 620px) {
+	.ifo-bio-banner { padding: 1.4rem 31% 1.4rem 1.25rem; min-height: 10rem; }
+	.ifo-bio-banner strong { font-size: .6rem; letter-spacing: .15em; }
+	.ifo-bio-banner h2 { font-size: clamp(1.35rem, 6.9cqi, 1.9rem); }
+	.ifo-bio-banner img { height: auto; max-height: 93%; max-width: 36%; width: 36%; right: -2%; }
+	.ifo-bio-banner span { font-size: 1.2rem; }
+	.ifo-bio-period h3 { font-size: 1.375rem; margin: 1.6rem 0 1.25rem; gap: .6rem; }
+	.ifo-bio-period, .ifo-bio-sources { margin-inline: .6rem; }
+	.ifo-bio-period .ifo-biography-timeline__event { grid-template-columns: 5.25rem minmax(0, 1fr); }
+	.ifo-bio-date { padding-inline-end: .7rem; font-size: 1.18rem; }
+	.ifo-bio-date small { font-size: .65rem; }
+	.ifo-bio-body { padding: 0 0 1.25rem .875rem; }
+	.ifo-bio-body::before { top: .31rem; }
+	.ifo-bio-body h4 { font-size: .94rem; line-height: 1.35; }
+	.ifo-biography-timeline .ifo-bio-body p { font-size: .85rem; line-height: 1.5; }
 }
 @media print {
-	.ifo-biography-timeline {
-		background: transparent;
-		border-color: #777;
-	}
-	.ifo-biography-timeline__event {
-		break-inside: avoid;
-	}
+	.ifo-biography-timeline { container-type: normal; }
+	.ifo-bio-banner { print-color-adjust: exact; }
+	.ifo-bio-sources > ol { display: block; }
 }

@@ -9,27 +9,38 @@
     "historical_note": "The February 2010 website header used the paraphrase “A man of two worlds: West and East, intelligently at ease in both but at peace with neither.” This release restores the exact sentence in Frost's foreword (McGill University Press, 1967, pp. v–vi)."
   },
   "title": "Life and Intellectual Journey",
-  "intro": "Key milestones in the life, education and scholarly career of Isma’il Raji al Faruqi.",
+  "name": "Isma’il Raji al Faruqi",
+  "previous_content_sha256": "c04c20480d0ffce9a102e1cb8fea7d650551dfb74eb0c70f8bf115738d557bf1",
   "sources": {
-    "archive": {
-      "label": "Ismail Faruqi Online, archived biography (19 February 2010)",
-      "url": "https://web.archive.org/web/20100219135936/http://www.ismailfaruqi.com/biography/"
+    "blankinship-1": {
+      "label": "Khalid Y. Blankinship, research notes on Isma’il al Faruqi (2024), p. 1"
+    },
+    "blankinship-2": {
+      "label": "Khalid Y. Blankinship, research notes on Isma’il al Faruqi (2024), p. 2"
+    },
+    "blankinship-3": {
+      "label": "Khalid Y. Blankinship, research notes on Isma’il al Faruqi (2024), p. 3"
     },
     "anb": {
       "label": "Dina Ripsman Eylon, American National Biography (2000)",
       "url": "https://doi.org/10.1093/anb/9780198606697.article.0801848"
     },
     "brief": {
-      "label": "Brief Biography of Isma’il Raji al Faruqi, IIIT",
+      "label": "IIIT, Brief Biography of Isma’il Raji al Faruqi (2018)",
       "url": "https://www.jstor.org/content/oa_chapter_monograph/j.ctvkc66zz.4"
     },
+    "frost": {
+      "label": "Stanley Brice Frost, Foreword to Christian Ethics (1967), pp. v–vi",
+      "type": "post",
+      "slug": "foreword-to-christian-ethics"
+    },
     "iiit": {
-      "label": "IIIT, al Faruqi Memorial Reception and Lecture (2022)",
+      "label": "IIIT, al Faruqi Memorial Lecture (2022)",
       "url": "https://iiit.org/en/iiit-al-faruqi-memorial-reception-and-lecture-2022-annual-meeting-of-the-american-academy-of-religion/"
     },
-    "institute": {
-      "label": "International Institute of Islamic Thought, institutional history",
-      "url": "https://iiit.org/en/about-us/"
+    "court": {
+      "label": "Commonwealth v. Young, Supreme Court of Pennsylvania (1990)",
+      "url": "https://law.justia.com/cases/pennsylvania/supreme-court/1990/524-pa-373-1.html"
     },
     "ma": {
       "label": "The Ethics of Reason and the Ethics of Life (Indiana University, 1949)",
@@ -45,66 +56,73 @@
       "label": "Christian Ethics (McGill University Press, 1967)",
       "type": "ifo_book",
       "slug": "christian-ethics"
-    },
-    "frost": {
-      "label": "Stanley Brice Frost, Foreword to Christian Ethics (1967), pp. v–vi",
-      "type": "post",
-      "slug": "foreword-to-christian-ethics"
     }
   },
   "events": [
     {
-      "date": "1 January 1921",
-      "title": "Born in Jaffa, Palestine",
-      "description": "Born into the family of ‘Abd al Huda al Faruqi, an Islamic judge. His early religious education took place at home and in the local mosque.",
+      "date": "1921-01-01",
+      "period": "Palestine and Beirut",
+      "title": "Jaffa, Palestine",
+      "description": "Isma’il Raji al Faruqi was born in Jaffa, where his father served as a judge.",
       "sources": [
-        "archive",
-        "anb"
+        "blankinship-1"
       ]
     },
     {
       "date": "1936",
-      "title": "Formal schooling in Jaffa",
-      "description": "Began attending the French Dominican Collège des Frères (St Joseph).",
+      "title": "From Jaffa to Beirut",
+      "description": "He left the Collège des Frères in Jaffa and moved to Beirut.",
       "sources": [
-        "archive"
+        "blankinship-1"
+      ]
+    },
+    {
+      "date": "1941",
+      "title": "American University of Beirut",
+      "description": "He earned a bachelor’s degree in philosophy.",
+      "sources": [
+        "anb"
       ]
     },
     {
       "date": "1942",
-      "title": "Registrar of Cooperative Societies",
-      "description": "Entered public service under the British Mandate administration in Jerusalem.",
+      "title": "Public service in Jerusalem",
+      "description": "He began working for the British Mandate administration in Jerusalem.",
       "sources": [
-        "archive",
-        "anb"
+        "blankinship-1"
       ]
     },
     {
-      "date": "1945",
-      "title": "District Governor of Galilee",
-      "description": "Was appointed district governor of Galilee by the British Mandate government.",
+      "date": "1944-01",
+      "title": "Governor of Galilee",
+      "description": "He served as district governor until the British Mandate ended in May 1948.",
       "sources": [
-        "archive",
-        "anb"
+        "blankinship-1"
       ]
     },
     {
-      "date": "1948",
-      "title": "Exile and a new academic direction",
-      "description": "Left Palestine after the establishment of Israel and continued his intellectual journey through Lebanon and the United States.",
+      "date": "1948-05",
+      "title": "Exile in Damascus",
+      "description": "He left Palestine for Syria and applied for a US student visa in Damascus.",
       "sources": [
-        "archive",
-        "anb",
-        "brief"
+        "blankinship-1"
       ]
     },
     {
-      "date": "1949",
-      "title": "M.A. in Philosophy, Indiana University",
-      "description": "Completed his master’s degree with a study of Kantian and Nietzschean ethics.",
+      "date": "1948-09-19",
+      "period": "Graduate studies in America",
+      "title": "Arrival in the United States",
+      "description": "He landed in Newark, New Jersey, to begin graduate studies at Indiana University.",
       "sources": [
-        "archive",
-        "anb",
+        "blankinship-1"
+      ]
+    },
+    {
+      "date": "1949-06-12",
+      "title": "Indiana University",
+      "description": "He earned an MA in philosophy with a thesis comparing the ethics of Kant and Nietzsche.",
+      "sources": [
+        "blankinship-1",
         "ma"
       ],
       "related": {
@@ -114,22 +132,36 @@
       }
     },
     {
-      "date": "March 1951",
-      "title": "M.A. in Philosophy, Harvard University",
-      "description": "Received a second master’s degree in philosophy before returning to Indiana University.",
+      "date": "1951-03",
+      "title": "Harvard University",
+      "description": "Harvard awarded him a second MA in philosophy.",
       "sources": [
-        "archive",
-        "brief",
-        "anb"
+        "blankinship-2",
+        "brief"
       ]
     },
     {
-      "date": "September 1952",
-      "title": "Ph.D. in Philosophy, Indiana University",
-      "description": "Completed his doctoral research in the epistemology and metaphysics of value.",
+      "date": "1951-09-02",
+      "title": "Marriage to Lois Ibsen",
+      "description": "He married Lois Rachel Ibsen in Kalispell, Montana.",
       "sources": [
-        "brief",
-        "anb",
+        "blankinship-2"
+      ]
+    },
+    {
+      "date": "1951-09-15",
+      "title": "Return to Indiana",
+      "description": "He resumed his doctoral studies in philosophy at Indiana University.",
+      "sources": [
+        "blankinship-2"
+      ]
+    },
+    {
+      "date": "1952-09",
+      "title": "Doctorate in philosophy",
+      "description": "Indiana University awarded him a PhD for his dissertation, On Justifying the Good.",
+      "sources": [
+        "blankinship-2",
         "phd"
       ],
       "related": {
@@ -139,39 +171,59 @@
       }
     },
     {
-      "date": "1954–1958",
-      "title": "Islamic studies in Cairo",
-      "description": "Pursued Islamic learning at al Azhar University.",
+      "date": "1954",
+      "end": "1958",
+      "period": "Cairo, Montréal and Karachi",
+      "title": "Al-Azhar University",
+      "description": "He moved from Syria to Cairo to study Islam at al-Azhar.",
       "sources": [
+        "blankinship-2",
         "iiit"
       ]
     },
     {
-      "date": "Late 1950s–early 1960s",
-      "title": "McGill and Karachi",
-      "description": "Studied Christianity at McGill’s Faculty of Divinity and taught at its Institute of Islamic Studies. He also taught at the Central Institute of Islamic Research in Karachi.",
+      "date": "1958",
+      "end": "1960",
+      "title": "McGill University",
+      "description": "As a visiting fellow in divinity in Montréal, he met the Pakistani scholar Fazlur Rahman.",
       "sources": [
-        "archive",
-        "brief",
-        "frost"
+        "blankinship-2"
       ]
     },
     {
-      "date": "1964–1968",
-      "title": "Syracuse University",
-      "description": "Served as Associate Professor of Religion and developed an Islamic studies programme.",
+      "date": "1961",
+      "end": "1963",
+      "title": "Central Institute of Islamic Research",
+      "description": "Fazlur Rahman arranged a two-year appointment for him in Karachi.",
       "sources": [
-        "archive",
-        "brief"
+        "blankinship-2"
+      ]
+    },
+    {
+      "date": "1963",
+      "end": "1964",
+      "period": "Teaching and scholarship",
+      "title": "University of Chicago",
+      "description": "He taught at the Divinity School as a visiting professor.",
+      "sources": [
+        "blankinship-2"
+      ]
+    },
+    {
+      "date": "1964-09",
+      "title": "Syracuse University",
+      "description": "He taught religion at Syracuse until July 1968, rising to associate professor.",
+      "sources": [
+        "blankinship-2"
       ]
     },
     {
       "date": "1967",
-      "title": "Publication of Christian Ethics",
-      "description": "McGill University Press published his historical and systematic study of Christian ethics, with a foreword by Stanley Brice Frost.",
+      "title": "Christian Ethics",
+      "description": "McGill University Press published his study of Christian ethics with a foreword by Stanley Brice Frost.",
       "sources": [
-        "christian",
-        "frost"
+        "frost",
+        "christian"
       ],
       "related": {
         "type": "ifo_book",
@@ -180,42 +232,55 @@
       }
     },
     {
-      "date": "1968–1986",
+      "date": "1968-07",
       "title": "Temple University",
-      "description": "Joined the Department of Religion in 1968, established its Islamic Studies programme and remained there until his death.",
+      "description": "He joined Temple’s Department of Religion in Philadelphia and founded its Islamic Studies programme.",
       "sources": [
-        "archive",
-        "brief",
+        "blankinship-2",
         "iiit"
       ]
     },
     {
       "date": "1973",
       "title": "American Academy of Religion",
-      "description": "Initiated the Academy’s section for the academic study of Islam.",
+      "description": "He established the Academy’s section for the study of Islam.",
       "sources": [
         "iiit"
+      ]
+    },
+    {
+      "date": "1980",
+      "title": "Islamabad, Pakistan",
+      "description": "He helped establish the International Islamic University in Islamabad.",
+      "sources": [
+        "blankinship-3"
       ]
     },
     {
       "date": "1981",
       "title": "International Institute of Islamic Thought",
-      "description": "Co-founded IIIT, which was established in 1981.",
+      "description": "He co-founded IIIT in the United States.",
       "sources": [
-        "iiit",
-        "institute"
+        "blankinship-3",
+        "iiit"
       ]
     },
     {
-      "date": "May 1986",
-      "title": "Death and enduring legacy",
-      "description": "His life and that of his wife, Lois Lamya’ al Faruqi, ended in May 1986. Their published works continue to inform scholarship in Islamic studies and comparative religion.",
+      "date": "1983",
+      "title": "Petaling Jaya, Malaysia",
+      "description": "He helped establish the International Islamic University Malaysia.",
       "sources": [
-        "archive",
-        "anb",
-        "iiit"
+        "blankinship-3"
+      ]
+    },
+    {
+      "date": "1986-05-27",
+      "title": "Wyncote, Pennsylvania",
+      "description": "Isma’il and Lois Lamya’ al Faruqi were murdered in their home.",
+      "sources": [
+        "blankinship-3",
+        "court"
       ]
     }
-  ],
-  "editorial_note": "The archived biography associates Justifying the Good with the Harvard degree. The Indiana University dissertation and the IIIT biographical account establish it as the 1952 doctoral work. The timeline therefore does not attach that title to the Harvard M.A. The date of the final event is given at month precision; the existing biography is retained without changes."
+  ]
 }

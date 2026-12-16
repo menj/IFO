@@ -31,12 +31,14 @@ const IFO_BIBLIOGRAPHY_PREVIOUS_BLOBS = array(
  */
 function ifo_bibliography_content() {
 	$seed = ifo_seed_data();
-	if ( is_wp_error( $seed ) ) {
+	if ( is_wp_error( $seed ) || ! is_array( $seed['pages'] ?? null ) ) {
 		return '';
 	}
 	foreach ( $seed['pages'] as $page ) {
 		if ( 'bibliography' === ( $page['slug'] ?? '' ) ) {
-			return (string) ( $page['content'] ?? '' );
+			// A partial deployment must never replace the saved page with stale data.
+			$content = $page['content'] ?? null;
+			return is_string( $content ) && IFO_BIBLIOGRAPHY_REVISION === ifo_bibliography_fingerprint( $content ) ? $content : '';
 		}
 	}
 	return '';
@@ -48,7 +50,7 @@ function ifo_bibliography_content() {
  * @return WP_Post|null
  */
 function ifo_bibliography_page() {
-	$page = get_page_by_path( 'bibliography', OBJECT, 'page' );
+	$page = get_page_by_path( 'bibliography', OBJECT, array( 'page' ) );
 	return $page instanceof WP_Post && 'page' === $page->post_type && 'trash' !== $page->post_status ? $page : null;
 }
 
@@ -92,7 +94,7 @@ function ifo_bibliography_render_current( $content ) {
 		return $content;
 	}
 	$page = get_queried_object();
-	if ( ! ( $page instanceof WP_Post ) || get_the_ID() !== $page->ID || $page->post_parent || 'publish' !== $page->post_status || post_password_required( $page ) ) {
+	if ( ! ( $page instanceof WP_Post ) || get_the_ID() !== $page->ID || 'bibliography' !== $page->post_name || $page->post_parent || 'publish' !== $page->post_status || post_password_required( $page ) ) {
 		return $content;
 	}
 	if ( $page->post_content !== $content || ! ifo_bibliography_is_previous( $content ) ) {
@@ -156,6 +158,9 @@ function ifo_bibliography_update_page( $expected, $approved = false ) {
 		return new WP_Error( 'ifo_bibliography_backup', __( 'The previous bibliography could not be backed up. No content was replaced.', 'ifo' ) );
 	}
 	wp_save_post_revision( $page->ID );
+	if ( get_post_field( 'post_content', $page->ID, 'raw' ) !== $current ) {
+		return new WP_Error( 'ifo_bibliography_conflict', __( 'The page changed since it was reviewed. Refresh the Content tab and review it again.', 'ifo' ) );
+	}
 	$id = wp_update_post(
 		wp_slash(
 			array(

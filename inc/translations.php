@@ -2,8 +2,8 @@
 /**
  * English translations of chapters in other languages (the Arabic books).
  *
- * A chapter file such as 01-introduction.md may have a translation beside it,
- * 01-introduction.en.md, with one English paragraph or heading for each one
+ * A chapter file such as 01-introduction.json may have a translation beside it,
+ * 01-introduction.en.json, with one English paragraph or heading for each one
  * in the original, in the same order. The importer stores it with the
  * chapter (meta `_ifo_translation_en`). On the page:
  *
@@ -27,7 +27,7 @@ defined( 'ABSPATH' ) || exit;
  */
 function ifo_translation( $post = null ) {
 	$post = get_post( $post );
-	if ( ! $post || 'ifo_book' !== $post->post_type || ! ifo_opt( 'tr_enabled' ) ) {
+	if ( ! $post || 'ifo_book' !== $post->post_type || ! ifo_opt( 'tr_enabled' ) || post_password_required( $post ) ) {
 		return null;
 	}
 	$html = (string) get_post_meta( $post->ID, '_ifo_translation_en', true );
