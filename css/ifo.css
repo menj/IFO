@@ -438,7 +438,7 @@ body,
 	bottom: 0;
 	mix-blend-mode: multiply;
 	position: absolute;
-	right: max(0px, calc((100% - var(--ifo-shell) - 2 * var(--ifo-gutter)) / 2));
+	right: max(0px, calc((100% - var(--ifo-shell) - 2 * var(--ifo-gutter)) / 2 - 1.5 * var(--ifo-gutter)));
 	top: 0;
 	width: min(63.5%, 920px);
 	z-index: -1;

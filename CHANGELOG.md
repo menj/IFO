@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.26.10 — 2026-12-17
+
+- Home page: the portrait in the hero sits further right, towards the edge of the page, clear of the introduction.
+
 ## 1.26.9 — 2026-12-16
 
 - Group 24 biography milestones into four periods, with dated references and links to the works. Correct the earlier biography for unchanged copies without updating the database.
