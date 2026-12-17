@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.26.16 — 2026-12-17
+
+- Citation box restyled to the theme: Montserrat controls with the theme's 6px corners in place of pills; the chosen style in the royal button colour; the theme's radius; no hard-coded white, so the box, menu and citation follow every colour scheme.
+
 ## 1.26.15 — 2026-12-17
 
 - Redirects: every 301 goes through Rank Math. WordPress's old-slug redirect is switched off, and the theme no longer seeds `_wp_old_slug`; the former slugs of The Essence of Islamic Civilization and of the Islam and the Problem of Israel chapters are in the Rank Math list instead (list version 3). With Rank Math off, only WordPress's canonical redirects remain.

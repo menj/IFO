@@ -8,7 +8,7 @@
 	background: var(--ifo-cream, #fdf5e0);
 	border: 1px solid var(--ifo-line, #e4e2e8);
 	border-top: 4px solid var(--cite-accent);
-	border-radius: 14px;
+	border-radius: var(--ifo-radius, 14px);
 	text-align: left;
 	hyphens: manual;
 }
@@ -33,10 +33,10 @@
 .ifo-cite__select {
 	padding: 0.3rem 0.6rem;
 	color: inherit;
-	font: inherit;
-	background: #fff;
-	border: 1px solid var(--cite-accent);
-	border-radius: 8px;
+	font: 500 0.85rem var(--wp--preset--font-family--montserrat, sans-serif);
+	background: var(--ifo-cream, #fdf5e0);
+	border: 1px solid var(--ifo-line, #e4e2e8);
+	border-radius: 6px;
 }
 
 .ifo-cite__tabs { display: flex; flex-wrap: wrap; gap: 0.3rem; }
@@ -44,24 +44,29 @@
 .ifo-cite__tab,
 .ifo-cite__btn {
 	padding: 0.3rem 0.75rem;
-	color: var(--ifo-ink, #1c2142);
-	font: inherit;
-	font-size: 0.85rem;
+	color: var(--ifo-royal, #252f61);
+	font: 600 0.8rem/1.2 var(--wp--preset--font-family--montserrat, sans-serif);
 	cursor: pointer;
 	background: transparent;
-	border: 1px solid var(--cite-accent);
-	border-radius: 999px;
+	border: 1px solid var(--ifo-line, #e4e2e8);
+	border-radius: 6px;
+	transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
 }
 
 .ifo-cite__tab[aria-pressed="true"],
 .ifo-cite__btn.is-done {
-	color: var(--ifo-midnight, #0c112e);
-	font-weight: 600;
-	background: linear-gradient(100deg, var(--ifo-gold-light, #e3c48a), var(--cite-accent));
+	color: #fff;
+	background: var(--ifo-royal, #252f61);
+	border-color: var(--ifo-royal, #252f61);
 }
 
 .ifo-cite__tab:hover,
-.ifo-cite__btn:hover { background: var(--ifo-gold-light, #e3c48a); }
+.ifo-cite__btn:hover {
+	border-color: var(--ifo-royal, #252f61);
+}
+
+.ifo-cite__tab[aria-pressed="true"]:hover,
+.ifo-cite__btn.is-done:hover { background: var(--ifo-navy, #1a2350); }
 
 .ifo-cite__tab:focus-visible,
 .ifo-cite__btn:focus-visible,
@@ -80,10 +85,10 @@
 	min-width: 12rem;
 	margin-top: 0.3rem;
 	padding: 0.3rem;
-	background: #fff;
+	background: var(--ifo-cream, #fdf5e0);
 	border: 1px solid var(--ifo-line, #e4e2e8);
-	border-radius: 12px;
-	box-shadow: 0 10px 24px rgba(12, 17, 46, 0.18);
+	border-radius: 6px;
+	box-shadow: 0 10px 24px color-mix(in srgb, var(--ifo-midnight, #0c112e) 18%, transparent);
 }
 
 .ifo-cite__menu[hidden] { display: none; }
@@ -91,24 +96,23 @@
 .ifo-cite__option {
 	padding: 0.45rem 0.7rem;
 	color: inherit;
-	font: inherit;
-	font-size: 0.9rem;
+	font: 500 0.85rem var(--wp--preset--font-family--montserrat, sans-serif);
 	text-align: left;
 	cursor: pointer;
 	background: none;
 	border: 0;
-	border-radius: 8px;
+	border-radius: 4px;
 }
 
-.ifo-cite__option:hover { background: var(--ifo-cream, #fdf5e0); }
+.ifo-cite__option:hover { background: color-mix(in srgb, var(--ifo-gold, #c5974b) 14%, transparent); }
 
 .ifo-cite__output {
 	padding: 0.75rem 0.9rem;
 	overflow-wrap: anywhere;
 	line-height: 1.6;
-	background: #fff;
+	background: color-mix(in srgb, var(--ifo-ink, #1c2142) 4%, var(--ifo-cream, #fdf5e0));
 	border-left: 3px solid var(--cite-accent);
-	border-radius: 8px;
+	border-radius: 0 6px 6px 0;
 }
 
 .ifo-cite__output.is-wiki { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.85rem; white-space: pre-wrap; }
