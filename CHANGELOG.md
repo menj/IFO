@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.26.13 — 2026-12-17
+
+Review fixes (CodeAnt).
+
+- Bible references: the Arabic names of the New Testament books from Acts to Revelation are recognised; "1  John" with two spaces still goes to 1 John; Persian digits are matched as well as Arabic-Indic ones; an Arabic reference followed by a further digit is not cut short; a `>` inside a quoted attribute no longer splits a tag; Arabic reference links carry `lang="ar" dir="rtl"`; each link tells screen readers it opens in a new tab; the book tables are built once per request.
+- Related reading: a book with a single related article is headed "Related article".
+- Table of contents: footnote numbers are also kept out of headings written in capitals (`<H2>`).
+
 ## 1.26.12 — 2026-12-17
 
 - Bible references in books and articles link to the verse on The Bible Exposed (`https://thebible.exposed/bible/<book>/<chapter>/#v<verse>`): English references (Genesis 6:2-4, 1 Corinthians 13:4, a following run such as "; 5:1-3") and the Arabic ones in the two Arabic works (سفر التكوين ، ٣٢ : ٢٨). The links are added as the page is shown; the stored text is unchanged. Text in links, headings and code is left alone, and a chapter beyond the book's last is not linked. Switch it off, or change the address, under IFO Options → Features → Bible references (`inc/scripture-links.php`).
