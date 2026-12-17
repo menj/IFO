@@ -196,9 +196,25 @@
 			}
 		}
 
+		// The picker is as wide as the chosen style's name, not the longest one.
+		function fit() {
+			if ( ! select || ( window.CSS && CSS.supports && CSS.supports( 'field-sizing', 'content' ) ) ) {
+				return;
+			}
+			var probe = document.createElement( 'span' );
+			var cs = window.getComputedStyle( select );
+			probe.style.cssText = 'position:absolute;visibility:hidden;white-space:pre;font:' + cs.font + ';letter-spacing:' + cs.letterSpacing + ';text-transform:' + cs.textTransform;
+			probe.textContent = select.options[ select.selectedIndex ].text;
+			document.body.appendChild( probe );
+			select.style.width = ( probe.getBoundingClientRect().width + parseFloat( cs.paddingRight ) + 2 ) + 'px';
+			document.body.removeChild( probe );
+		}
+
 		if ( select ) {
+			fit();
 			select.addEventListener( 'change', function () {
 				style = select.value;
+				fit();
 				render();
 			} );
 		}

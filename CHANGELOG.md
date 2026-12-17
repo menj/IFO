@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.26.18 — 2026-12-17
+
+- Citation box: the style picker is only as wide as the chosen style's name (no gap after "APA"), set in ink with a gold caret and underline, and joined to the label by a gold point.
+
 ## 1.26.17 — 2026-12-17
 
 - Citation box set like a journal's "How to cite" note: no card, a gold hairline above and a rule below, a small tracked label, the style picker and Copy / Export as small capitals, and the citation itself in Alegreya with a hanging indent. The reference list uses Alegreya too.

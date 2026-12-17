@@ -15,9 +15,14 @@
 .ifo-cite__head {
 	display: flex;
 	flex-wrap: wrap;
-	gap: 0.4rem 1rem;
+	gap: 0.4rem 0.5rem;
 	align-items: baseline;
 	margin-bottom: 0.7rem;
+}
+
+.ifo-cite__label::after {
+	content: "\2002\00B7";
+	color: var(--cite-accent);
 }
 
 .ifo-cite__label {
@@ -38,18 +43,21 @@
 }
 
 .ifo-cite__select {
+	field-sizing: content;
 	width: auto;
+	color: var(--ifo-ink, #1c2142);
+	font-weight: 600;
 	-webkit-appearance: none;
 	appearance: none;
-	padding: 0 0.9rem 0.1rem 0;
-	background-image: linear-gradient(45deg, transparent 50%, currentColor 50%), linear-gradient(135deg, currentColor 50%, transparent 50%);
+	padding: 0 0.85rem 0.15rem 0;
+	background-image: linear-gradient(45deg, transparent 50%, var(--cite-accent) 50%), linear-gradient(135deg, var(--cite-accent) 50%, transparent 50%);
 	background-position: right 4px center, right 0 center;
 	background-size: 4px 4px;
 	background-repeat: no-repeat;
 	cursor: pointer;
 	background-color: transparent;
 	border: 0;
-	border-bottom: 1px dotted currentColor;
+	border-bottom: 1px solid color-mix(in srgb, var(--cite-accent) 60%, transparent);
 	border-radius: 0;
 }
 
@@ -80,6 +88,8 @@
 .ifo-cite__btn:focus-visible,
 .ifo-cite__select:focus-visible,
 .ifo-cite__option:focus-visible { outline: 2px solid var(--ifo-royal, #252f61); outline-offset: 2px; }
+
+.ifo-cite__select:hover { border-bottom-color: var(--cite-accent); }
 
 .ifo-cite__tools { display: inline-flex; align-items: baseline; gap: 1.1rem; margin-left: auto; line-height: 1.4; }
 .ifo-cite__btn { line-height: inherit; }
