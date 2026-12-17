@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.26.11 — 2026-12-17
+
+- Books and articles link to each other where they bear directly on one another: an article ends with the book it belongs with, and the book's main page lists the articles (*Christian Ethics* and its foreword, preface and "Islam and Christianity: Diatribe or Dialogue?"; *Al Tawhid* and its synopsis and "The Essence of Islamic Civilization"; *Islam and the Problem of Israel* and its review; *Particularism in Hebrew Scripture* and "A Comparison of the Islamic and Christian Approaches to Hebrew Scripture"; *The Hijrah* and the two essays on da'wah). The pairs are kept in `content/related.json`.
+
 ## 1.26.10 — 2026-12-17
 
 - Home page: the portrait in the hero sits further right, towards the edge of the page, clear of the introduction.
