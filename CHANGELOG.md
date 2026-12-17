@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.26.17 — 2026-12-17
+
+- Citation box set like a journal's "How to cite" note: no card, a gold hairline above and a rule below, a small tracked label, the style picker and Copy / Export as small capitals, and the citation itself in Alegreya with a hanging indent. The reference list uses Alegreya too.
+
 ## 1.26.16 — 2026-12-17
 
 - Citation box restyled to the theme: Montserrat controls with the theme's 6px corners in place of pills; the chosen style in the royal button colour; the theme's radius; no hard-coded white, so the box, menu and citation follow every colour scheme.
