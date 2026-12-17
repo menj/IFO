@@ -1,0 +1,10 @@
+{
+ "_note": "Books and articles that bear directly on each other. Each pair is shown both ways: the books at the end of the article, the articles on the book's main page. Keep to close matches.",
+ "books": {
+  "christian-ethics": ["foreword-to-christian-ethics", "preface-to-christian-ethics", "islam-and-christianity-diatribe-or-dialogue"],
+  "al-tawhid": ["synopsis-of-al-tawhid-its-implications-for-thought-and-life", "essence-of-islamic-civilization"],
+  "islam-and-the-problem-of-israel": ["review-of-islam-and-the-problem-of-israel"],
+  "particularism-in-hebrew-scripture": ["islamic-and-christian-approaches-to-hebrew-scripture"],
+  "the-hijrah": ["dawah-in-the-west-promise-and-trial", "on-the-nature-of-islamic-dawah"]
+ }
+}

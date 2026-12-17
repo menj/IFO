@@ -21,6 +21,7 @@ Where each kind of information lives, and which copy wins. If you change somethi
 | Release version | `style.css` (Version) = `readme.txt` (Stable tag) = the top heading of `CHANGELOG.md` | The zip name |
 | Rules for contributors and AI assistants | `AGENTS.md` | `CLAUDE.md` includes it |
 | Rank Math focus keywords | `content/seo.json` (written into Rank Math by `inc/seo.php`) |
+| Related reading (books ↔ articles) | `content/related.json` (shown by `inc/related.php`) |
 
 All deployable seeded textual content is JSON. Editorial inputs in `tools/` are never imported directly. Manifest-managed chapters take priority over historical copies in `content/seed.json`; the latter remain for comparing existing imported posts. The chapter importer never silently falls back from an unmigrated custom upload override to bundled text.
 
