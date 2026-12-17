@@ -37,7 +37,7 @@ function ifo_related_items() {
 				$items[] = $p;
 			}
 		}
-		return array( __( 'Related articles', 'ifo' ), $items );
+		return array( 1 === count( $items ) ? __( 'Related article', 'ifo' ) : __( 'Related articles', 'ifo' ), $items );
 	}
 	if ( 'post' === $post->post_type ) {
 		$items = array();

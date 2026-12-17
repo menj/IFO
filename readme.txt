@@ -3,7 +3,7 @@ Contributors: menj
 Requires at least: 6.7
 Tested up to: 7.1
 Requires PHP: 8.4
-Stable tag: 1.26.12
+Stable tag: 1.26.18
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -118,7 +118,11 @@ Every article and chapter has a featured image. Seeded articles bring their own 
 
 == End mark ==
 
-Articles and chapters end with the theme's end mark: an engraved-line portrait of al Faruqi in a seal ring, tinted with the colour scheme's accent. Another image or a symbol can be chosen under Appearance → IFO Options.
+Articles and chapters end with the theme's end mark: an engraved-line portrait of al Faruqi in a seal ring, tinted with the colour scheme's accent. Another image or a symbol can be chosen under Appearance → IFO Options. The End mark block or `[endmark]` places it by hand; JSON-LD for the mark is optional.
+
+== Citations ==
+
+`[cite]` shows a "Cite this as" box (also the Citation block). `[cite mode="inline"]` gives a parenthetical citation; `[cite mode="bibliography" post_id="123"]` a numbered reference, listed by `[cite_bibliography]` with backlinks. Counts of copies and exports can be switched on under Appearance → IFO Options; they are anonymous totals.
 
 == Credits ==
 

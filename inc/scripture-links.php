@@ -16,7 +16,11 @@ defined( 'ABSPATH' ) || exit;
 
 /** Book slug => chapters, as The Bible Exposed numbers them. */
 function ifo_bx_books() {
-	return array(
+	static $map = null;
+	if ( null !== $map ) {
+		return $map;
+	}
+	$map = array(
 		'genesis' => 50, 'exodus' => 40, 'leviticus' => 27, 'numbers' => 36, 'deuteronomy' => 34, 'joshua' => 24, 'judges' => 21, 'ruth' => 4,
 		'1-samuel' => 31, '2-samuel' => 24, '1-kings' => 22, '2-kings' => 25, '1-chronicles' => 29, '2-chronicles' => 36, 'ezra' => 10, 'nehemiah' => 13,
 		'esther' => 10, 'job' => 42, 'psalms' => 150, 'proverbs' => 31, 'ecclesiastes' => 12, 'song-of-solomon' => 8, 'isaiah' => 66, 'jeremiah' => 52,
@@ -26,11 +30,16 @@ function ifo_bx_books() {
 		'colossians' => 4, '1-thessalonians' => 5, '2-thessalonians' => 3, '1-timothy' => 6, '2-timothy' => 4, 'titus' => 3, 'philemon' => 1,
 		'hebrews' => 13, 'james' => 5, '1-peter' => 5, '2-peter' => 3, '1-john' => 5, '2-john' => 1, '3-john' => 1, 'jude' => 1, 'revelation' => 22,
 	);
+	return $map;
 }
 
 /** English names and abbreviations => slug (numbered books without their number). */
 function ifo_bx_english() {
-	return array(
+	static $map = null;
+	if ( null !== $map ) {
+		return $map;
+	}
+	$map = array(
 		'Genesis' => 'genesis', 'Gen.' => 'genesis', 'Exodus' => 'exodus', 'Exod.' => 'exodus', 'Ex.' => 'exodus', 'Leviticus' => 'leviticus', 'Lev.' => 'leviticus',
 		'Numbers' => 'numbers', 'Num.' => 'numbers', 'Deuteronomy' => 'deuteronomy', 'Deut.' => 'deuteronomy', 'Joshua' => 'joshua', 'Josh.' => 'joshua',
 		'Judges' => 'judges', 'Judg.' => 'judges', 'Ruth' => 'ruth', 'Samuel' => 'samuel', 'Sam.' => 'samuel', 'Kings' => 'kings', 'Kgs.' => 'kings',
@@ -48,11 +57,16 @@ function ifo_bx_english() {
 		'Titus' => 'titus', 'Philemon' => 'philemon', 'Hebrews' => 'hebrews', 'Heb.' => 'hebrews', 'James' => 'james', 'Peter' => 'peter',
 		'Pet.' => 'peter', 'Jude' => 'jude', 'Revelation' => 'revelation', 'Revelations' => 'revelation', 'Rev.' => 'revelation',
 	);
+	return $map;
 }
 
 /** Arabic names => slug (with the number where the name carries it). */
 function ifo_bx_arabic() {
-	return array(
+	static $map = null;
+	if ( null !== $map ) {
+		return $map;
+	}
+	$map = array(
 		'التكوين' => 'genesis', 'الخروج' => 'exodus', 'اللاويين' => 'leviticus', 'العدد' => 'numbers', 'التثنية' => 'deuteronomy', 'يشوع' => 'joshua',
 		'القضاة' => 'judges', 'قضاة' => 'judges', 'راعوث' => 'ruth', 'صموئيل الأول' => '1-samuel', 'صموئيل الاول' => '1-samuel', 'صموئيل الثانى' => '2-samuel',
 		'صموئيل الثاني' => '2-samuel', 'الملوك الأول' => '1-kings', 'الملوك الاول' => '1-kings', 'الملوك الثانى' => '2-kings', 'الملوك الثاني' => '2-kings',
@@ -63,8 +77,16 @@ function ifo_bx_arabic() {
 		'إرميا' => 'jeremiah', 'المراثى' => 'lamentations', 'مراثى' => 'lamentations', 'حزقيال' => 'ezekiel', 'دانيال' => 'daniel', 'هوشع' => 'hosea',
 		'يوئيل' => 'joel', 'عاموس' => 'amos', 'عوبديا' => 'obadiah', 'يونان' => 'jonah', 'ميخا' => 'micah', 'ناحوم' => 'nahum', 'حبقوق' => 'habakkuk',
 		'صفنيا' => 'zephaniah', 'حجى' => 'haggai', 'حجي' => 'haggai', 'زكريا' => 'zechariah', 'ملاخى' => 'malachi', 'ملاخي' => 'malachi', 'متى' => 'matthew',
-		'مرقس' => 'mark', 'لوقا' => 'luke', 'يوحنا' => 'john',
+		'مرقس' => 'mark', 'لوقا' => 'luke', 'يوحنا' => 'john', 'أعمال الرسل' => 'acts', 'اعمال الرسل' => 'acts', 'رومية' => 'romans',
+		'كورنثوس الأولى' => '1-corinthians', 'كورنثوس الاولى' => '1-corinthians', 'كورنثوس الثانية' => '2-corinthians', 'غلاطية' => 'galatians',
+		'أفسس' => 'ephesians', 'افسس' => 'ephesians', 'فيلبي' => 'philippians', 'فيلبى' => 'philippians', 'كولوسي' => 'colossians', 'كولوسى' => 'colossians',
+		'تسالونيكي الأولى' => '1-thessalonians', 'تسالونيكى الأولى' => '1-thessalonians', 'تسالونيكي الثانية' => '2-thessalonians',
+		'تسالونيكى الثانية' => '2-thessalonians', 'تيموثاوس الأولى' => '1-timothy', 'تيموثاوس الثانية' => '2-timothy', 'تيطس' => 'titus',
+		'فليمون' => 'philemon', 'العبرانيين' => 'hebrews', 'عبرانيين' => 'hebrews', 'يعقوب' => 'james', 'بطرس الأولى' => '1-peter',
+		'بطرس الثانية' => '2-peter', 'يوحنا الأولى' => '1-john', 'يوحنا الثانية' => '2-john', 'يوحنا الثالثة' => '3-john', 'يهوذا' => 'jude',
+		'الرؤيا' => 'revelation', 'رؤيا يوحنا' => 'revelation',
 	);
+	return $map;
 }
 
 /** The address of a verse, or '' when the book or chapter is out of range. */
@@ -82,8 +104,10 @@ function ifo_bx_digits( $s ) {
 }
 
 /** One link. */
-function ifo_bx_link( $url, $text ) {
-	return '<a class="ifo-bible-ref" href="' . esc_url( $url ) . '" target="_blank" rel="noopener">' . $text . '</a>';
+function ifo_bx_link( $url, $text, $lang = '' ) {
+	$attrs = 'ar' === $lang ? ' lang="ar" dir="rtl"' : '';
+	return '<a class="ifo-bible-ref" href="' . esc_url( $url ) . '" target="_blank" rel="noopener"' . $attrs . '>' . $text
+		. '<span class="screen-reader-text"> ' . esc_html__( '(opens in a new tab)', 'ifo' ) . '</span></a>';
 }
 
 /** Link the references in one run of text (no tags). */
@@ -94,13 +118,13 @@ function ifo_bx_text( $text ) {
 		usort( $names, static fn( $a, $b ) => strlen( $b ) - strlen( $a ) );
 		$alt = implode( '|', array_map( static fn( $n ) => preg_quote( $n, '/' ), $names ) );
 		$ref = '\d{1,3}\s?:\s?\d{1,3}(?:\s?[-–]\s?\d{1,3})?';
-		$en  = '/\b(?:(?P<n>[123]|I{1,3}|First|Second|Third)\s)?(?P<b>' . $alt . ')\s(?P<r>' . $ref . ')(?P<more>(?:[;,]\s?' . $ref . ')*)(?![\d:])/u';
+		$en  = '/\b(?:(?P<n>[123]|I{1,3}|First|Second|Third)\s+)?(?P<b>' . $alt . ')\s(?P<r>' . $ref . ')(?P<more>(?:[;,]\s?' . $ref . ')*)(?![\d:])/u';
 		$an  = array_keys( ifo_bx_arabic() );
 		usort( $an, static fn( $a, $b ) => strlen( $b ) - strlen( $a ) );
 		$aalt = implode( '|', array_map( static fn( $n ) => preg_quote( $n, '/' ), $an ) );
-		$ad   = '[٠-٩0-9]{1,3}';
+		$ad   = '[٠-٩۰-۹0-9]{1,3}';
 		$aref = $ad . '\s*:\s*' . $ad . '(?:\s*(?:ــ|[-–])\s*' . $ad . ')?';
-		$ar   = '/(?<![\p{L}])(?P<pre>(?:و?سفر\s+)?)(?P<b>' . $aalt . ')(?P<sep>\s*،?\s*)(?P<r>' . $aref . ')(?P<more>(?:\s*(?:،|و)\s*' . $aref . ')*)/u';
+		$ar   = '/(?<![\p{L}])(?P<pre>(?:و?سفر\s+)?)(?P<b>' . $aalt . ')(?P<sep>\s*،?\s*)(?P<r>' . $aref . ')(?P<more>(?:\s*(?:،|و)\s*' . $aref . ')*)(?![٠-٩۰-۹0-9:])/u';
 	}
 
 	$text = preg_replace_callback(
@@ -137,15 +161,15 @@ function ifo_bx_text( $text ) {
 		static function ( $m ) {
 			$slug = ifo_bx_arabic()[ $m['b'] ];
 			$link = static function ( $ref, $shown ) use ( $slug ) {
-				if ( ! preg_match( '/^([٠-٩0-9]+)\s*:\s*([٠-٩0-9]+)/u', $ref, $cv ) ) {
+				if ( ! preg_match( '/^([٠-٩۰-۹0-9]+)\s*:\s*([٠-٩۰-۹0-9]+)/u', $ref, $cv ) ) {
 					return $shown;
 				}
 				$url = ifo_bx_url( $slug, ifo_bx_digits( $cv[1] ), ifo_bx_digits( $cv[2] ) );
-				return $url ? ifo_bx_link( $url, $shown ) : $shown;
+				return $url ? ifo_bx_link( $url, $shown, 'ar' ) : $shown;
 			};
 			$out = $link( $m['r'], $m['pre'] . $m['b'] . $m['sep'] . $m['r'] );
 			if ( '' !== $m['more'] ) {
-				$out .= preg_replace_callback( '/[٠-٩0-9]{1,3}\s*:\s*[٠-٩0-9]{1,3}(?:\s*(?:ــ|[-–])\s*[٠-٩0-9]{1,3})?/u', static fn( $x ) => $link( $x[0], $x[0] ), $m['more'] );
+				$out .= preg_replace_callback( '/[٠-٩۰-۹0-9]{1,3}\s*:\s*[٠-٩۰-۹0-9]{1,3}(?:\s*(?:ــ|[-–])\s*[٠-٩۰-۹0-9]{1,3})?/u', static fn( $x ) => $link( $x[0], $x[0] ), $m['more'] );
 			}
 			return $out;
 		},
@@ -155,10 +179,10 @@ function ifo_bx_text( $text ) {
 
 /** Link the references in a block of HTML, outside links, headings, code and scripts. */
 function ifo_bx_html( $html ) {
-	if ( '' === $html || ! preg_match( '/\d\s?:\s?\d|[٠-٩]\s*:\s*[٠-٩]/u', $html ) ) {
+	if ( '' === $html || ! preg_match( '/\d\s?:\s?\d|[٠-٩۰-۹]\s*:\s*[٠-٩۰-۹]/u', $html ) ) {
 		return $html;
 	}
-	$parts = preg_split( '/(<[^>]+>)/u', $html, -1, PREG_SPLIT_DELIM_CAPTURE );
+	$parts = preg_split( '/(<(?:[^>"\']|"[^"]*"|\'[^\']*\')*>)/u', $html, -1, PREG_SPLIT_DELIM_CAPTURE );
 	if ( ! $parts ) {
 		return $html;
 	}

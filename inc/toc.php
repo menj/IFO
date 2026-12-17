@@ -67,7 +67,7 @@ add_filter(
 add_filter(
 	'the_content',
 	static function ( $content ) {
-		if ( ! is_string( $content ) || ! str_contains( $content, 'ifo-fnref' ) || ! str_contains( $content, '<h' ) ) {
+		if ( ! is_string( $content ) || ! str_contains( $content, 'ifo-fnref' ) || false === stripos( $content, '<h' ) ) {
 			return $content;
 		}
 		$tags = new WP_HTML_Tag_Processor( $content );

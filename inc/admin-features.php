@@ -177,6 +177,9 @@ function ifo_render_feature_panel( $tab ) {
 	$f( 'ci_exports', __( 'Export formats', 'ifo' ), '', array( 'bibtex' => 'BibTeX', 'ris' => 'RIS', 'endnote' => 'EndNote', 'csl-json' => 'CSL-JSON', 'cff' => 'CFF', 'dublin-core' => 'Dublin Core' ) );
 	$f( 'ci_et_al', __( '"et al." after … authors', 'ifo' ) );
 	$f( 'ci_scholar', __( 'Google Scholar meta tags', 'ifo' ) );
+	$f( 'ci_bib_style', __( 'Reference list style', 'ifo' ), __( '<code>[cite mode="bibliography" post_id="…"]</code> numbers a reference in the text; <code>[cite_bibliography]</code> lists them.', 'ifo' ), array( 'apa' => 'APA', 'mla' => 'MLA' ) );
+	$f( 'ci_analytics', __( 'Count copies and exports', 'ifo' ), __( 'Keeps a running count per page and style. Nothing about the visitor is stored.', 'ifo' ) );
+	ifo_citation_analytics_table();
 
 	echo '<h2 class="ifo-panel__title">' . esc_html__( 'End mark', 'ifo' ) . '</h2>';
 	$f( 'em_enabled', __( 'End mark', 'ifo' ), __( 'A small symbol or image after the last paragraph. Also <code>[endmark]</code>; switch it off for one page in Page options.', 'ifo' ) );
@@ -187,6 +190,8 @@ function ifo_render_feature_panel( $tab ) {
 	$f( 'em_size', __( 'Size (px)', 'ifo' ) );
 	$f( 'em_min_words', __( 'Only on texts of at least … words', 'ifo' ) );
 	$f( 'em_exclude', __( 'Leave out (post IDs)', 'ifo' ) );
+	$f( 'em_schema', __( 'Structured data', 'ifo' ), __( 'Describes the end mark in the page\'s JSON-LD.', 'ifo' ) );
+	$f( 'em_schema_type', __( 'Schema type', 'ifo' ) );
 
 	echo '<h2 class="ifo-panel__title">' . esc_html__( 'Footnotes', 'ifo' ) . '</h2>';
 	$f( 'fn_enabled', __( 'Footnotes in double brackets', 'ifo' ), __( 'Text written as <code>((a note))</code> becomes a numbered footnote with a list at the end. Books keep their own <code>[^n]</code> notes.', 'ifo' ) );

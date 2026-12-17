@@ -1,5 +1,39 @@
 # Changelog
 
+## 1.26.18 — 2026-12-17
+
+- Citation box: the style picker is only as wide as the chosen style's name (no gap after "APA"), set in ink with a gold caret and underline, and joined to the label by a gold point.
+
+## 1.26.17 — 2026-12-17
+
+- Citation box set like a journal's "How to cite" note: no card, a gold hairline above and a rule below, a small tracked label, the style picker and Copy / Export as small capitals, and the citation itself in Alegreya with a hanging indent. The reference list uses Alegreya too.
+
+## 1.26.16 — 2026-12-17
+
+- Citation box restyled to the theme: Montserrat controls with the theme's 6px corners in place of pills; the chosen style in the royal button colour; the theme's radius; no hard-coded white, so the box, menu and citation follow every colour scheme.
+
+## 1.26.15 — 2026-12-17
+
+- Redirects: every 301 goes through Rank Math. WordPress's old-slug redirect is switched off, and the theme no longer seeds `_wp_old_slug`; the former slugs of The Essence of Islamic Civilization and of the Islam and the Problem of Israel chapters are in the Rank Math list instead (list version 3). With Rank Math off, only WordPress's canonical redirects remain.
+- End mark: switched on once for articles and chapters (an imported Endmark setting had left it off); chapters are in the default post types.
+
+## 1.26.14 — 2026-12-17
+
+The rest of CitePress and Endmark, now in the theme.
+
+- Citations: `[cite mode="bibliography"]` places a numbered reference (`post_id` cites another page, `page` adds a page number); repeat citations of one work share its number. `[cite_bibliography]` (also `[citepress_cite_bibliography]`) lists them, with backlinks to each mark in the text; attributes `style`, `heading`, `heading_tag`, `numbered`, `link_back`. Without a list on the page the mode prints the full citation. The list's default style is set in IFO Options.
+- Citations: the Citation block (`citepress/block`), so pages saved with the plugin keep their boxes.
+- Citations: optional counts of copies and exports, per page and style, shown under IFO Options → Citations. Anonymous totals in post meta; no table, no visitor records. Off by default.
+- End mark: the End mark block (`endmark/endmark`), and optional JSON-LD describing the mark (`WebPageElement` or `CreativeWork`; filter `endmark_schema_payload` still applies).
+
+## 1.26.13 — 2026-12-17
+
+Review fixes (CodeAnt).
+
+- Bible references: the Arabic names of the New Testament books from Acts to Revelation are recognised; "1  John" with two spaces still goes to 1 John; Persian digits are matched as well as Arabic-Indic ones; an Arabic reference followed by a further digit is not cut short; a `>` inside a quoted attribute no longer splits a tag; Arabic reference links carry `lang="ar" dir="rtl"`; each link tells screen readers it opens in a new tab; the book tables are built once per request.
+- Related reading: a book with a single related article is headed "Related article".
+- Table of contents: footnote numbers are also kept out of headings written in capitals (`<H2>`).
+
 ## 1.26.12 — 2026-12-17
 
 - Bible references in books and articles link to the verse on The Bible Exposed (`https://thebible.exposed/bible/<book>/<chapter>/#v<verse>`): English references (Genesis 6:2-4, 1 Corinthians 13:4, a following run such as "; 5:1-3") and the Arabic ones in the two Arabic works (سفر التكوين ، ٣٢ : ٢٨). The links are added as the page is shown; the stored text is unchanged. Text in links, headings and code is left alone, and a chapter beyond the book's last is not linked. Switch it off, or change the address, under IFO Options → Features → Bible references (`inc/scripture-links.php`).

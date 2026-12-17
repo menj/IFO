@@ -90,16 +90,20 @@ function ifo_feature_schema() {
 		'ci_default'       => array( 'type' => 'key', 'default' => 'apa', 'choices' => $formats ),
 		'ci_et_al'         => array( 'type' => 'int', 'default' => 3, 'min' => 1, 'max' => 99 ),
 		'ci_scholar'       => array( 'type' => 'flag', 'default' => 1 ),
+		'ci_bib_style'     => array( 'type' => 'key', 'default' => 'apa', 'choices' => $formats ),
+		'ci_analytics'     => array( 'type' => 'flag', 'default' => 0 ),
 
 		// End mark.
 		'em_enabled'       => array( 'type' => 'flag', 'default' => 1 ),
-		'em_post_types'    => array( 'type' => 'types', 'default' => array( 'post' ) ),
+		'em_post_types'    => array( 'type' => 'types', 'default' => array( 'post', 'ifo_book' ) ),
 		'em_type'          => array( 'type' => 'key', 'default' => 'image', 'choices' => array( 'symbol', 'image' ) ),
 		'em_symbol'        => array( 'type' => 'text', 'default' => '∎' ),
 		'em_image_id'      => array( 'type' => 'int', 'default' => 0, 'min' => 0, 'max' => PHP_INT_MAX ),
 		'em_size'          => array( 'type' => 'int', 'default' => 26, 'min' => 8, 'max' => 64 ),
 		'em_min_words'     => array( 'type' => 'int', 'default' => 0, 'min' => 0, 'max' => 100000 ),
 		'em_exclude'       => array( 'type' => 'ids', 'default' => '' ),
+		'em_schema'        => array( 'type' => 'flag', 'default' => 0 ),
+		'em_schema_type'   => array( 'type' => 'key', 'default' => 'WebPageElement', 'choices' => array( 'WebPageElement', 'CreativeWork' ) ),
 
 		// Footnotes written as ((like this)) inside a post.
 		'fn_enabled'       => array( 'type' => 'flag', 'default' => 1 ),
