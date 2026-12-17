@@ -2,7 +2,9 @@
 /**
  * End mark: a small symbol (or image) closing an article, as in a printed
  * magazine. Replaces the Endmark plugin. Placed at the end of the last
- * paragraph, before any notes; `[endmark]` places it by hand.
+ * paragraph, before any notes; `[endmark]` or the End mark block (the
+ * plugin's `endmark/endmark`) places it by hand. Optionally described in the
+ * page's JSON-LD, as the plugin did.
  *
  * @package IFO
  */
@@ -15,6 +17,7 @@ defined( 'ABSPATH' ) || exit;
  * @return string
  */
 function ifo_endmark_html() {
+	$GLOBALS['ifo_endmark_shown'] = true;
 	$size = (int) ifo_opt( 'em_size' );
 	// No image chosen: the theme's own, an engraved seal of al Faruqi, tinted in the scheme's accent colour.
 	if ( 'image' === ifo_opt( 'em_type' ) && ! (int) ifo_opt( 'em_image_id' ) ) {
@@ -105,3 +108,62 @@ if ( ifo_feature_opt( 'em_enabled' ) && ! ifo_plugin_still_active( 'endmark' ) )
 		9999
 	);
 }
+
+add_action(
+	'init',
+	static function () {
+		if ( WP_Block_Type_Registry::get_instance()->is_registered( 'endmark/endmark' ) ) {
+			return;
+		}
+		wp_register_script( 'ifo-endmark-block', IFO_URI . '/js/endmark-block.js', array( 'wp-blocks', 'wp-element', 'wp-block-editor', 'wp-i18n', 'wp-server-side-render' ), IFO_VERSION, true );
+		register_block_type(
+			'endmark/endmark',
+			array(
+				'api_version'     => 3,
+				'title'           => __( 'End mark', 'ifo' ),
+				'category'        => 'design',
+				'editor_script'   => 'ifo-endmark-block',
+				'attributes'      => array( 'useGlobalSettings' => array( 'type' => 'boolean', 'default' => true ) ),
+				'render_callback' => static function () {
+					wp_enqueue_style( 'ifo-content' );
+					return ifo_endmark_html();
+				},
+			)
+		);
+	}
+);
+
+// Structured data: the block theme draws the content before wp_head, so the mark is known by then.
+add_action(
+	'wp_head',
+	static function () {
+		if ( ! ifo_opt( 'em_schema' ) || empty( $GLOBALS['ifo_endmark_shown'] ) || ! is_singular() ) {
+			return;
+		}
+		$url = get_permalink();
+		if ( ! $url ) {
+			return;
+		}
+		$type   = in_array( ifo_opt( 'em_schema_type' ), array( 'WebPageElement', 'CreativeWork' ), true ) ? ifo_opt( 'em_schema_type' ) : 'WebPageElement';
+		$schema = array(
+			'@context'    => 'https://schema.org',
+			'@type'       => $type,
+			'@id'         => $url . '#endmark',
+			'name'        => __( 'End mark', 'ifo' ),
+			'description' => __( 'End-of-content marker', 'ifo' ),
+			'isPartOf'    => array( '@id' => $url ),
+		);
+		if ( 'image' === ifo_opt( 'em_type' ) ) {
+			$id  = (int) ifo_opt( 'em_image_id' );
+			$src = $id ? wp_get_attachment_image_url( $id, 'thumbnail' ) : IFO_URI . '/assets/img/endmark-faruqi.webp';
+			if ( $src ) {
+				$schema['image'] = array( 'contentUrl' => $src, 'encodingFormat' => $id ? get_post_mime_type( $id ) : 'image/webp' );
+			}
+		}
+		$schema = apply_filters( 'ifo_endmark_schema', apply_filters( 'endmark_schema_payload', $schema, array(), $url ), $url );
+		if ( is_array( $schema ) && $schema ) {
+			wp_print_inline_script_tag( wp_json_encode( $schema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG ), array( 'type' => 'application/ld+json' ) );
+		}
+	},
+	99
+);

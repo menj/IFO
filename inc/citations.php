@@ -6,8 +6,11 @@
  * plugin and keeps its `[cite]` shortcode. The box itself is built in the
  * browser by js/citations.js from the data printed here.
  *
- * Not carried over from CitePress: citation analytics (it kept a database
- * table of visitor actions), the generated bibliography list and the block.
+ * Also from CitePress: numbered references (`[cite mode="bibliography"]`)
+ * gathered into a reference list by `[cite_bibliography]`, the citation
+ * block (`citepress/block`, so saved pages keep working), and optional
+ * counts of copies and exports, kept per page as anonymous totals in post
+ * meta instead of the plugin's table of visitor records.
  *
  * @package IFO
  */
@@ -163,6 +166,7 @@ function ifo_citation_data( $post, $custom = '' ) {
 	$created = get_post_time( 'Y-m-d', false, $post );
 	$locale  = substr( get_locale(), 0, 2 );
 	return array(
+		'postId'        => (int) $post->ID,
 		'author'        => '' !== $custom ? $custom : ifo_citation_author_line( $names ),
 		'surnames'      => array_map(
 			static function ( $n ) {
@@ -200,6 +204,7 @@ function ifo_citation_print_shared() {
 		'names'   => ifo_citation_names(),
 		'et_al'   => (int) ifo_opt( 'ci_et_al' ),
 		'copied'  => __( 'Citation copied', 'ifo' ),
+		'count'   => ifo_opt( 'ci_analytics' ) ? esc_url_raw( rest_url( 'ifo/v1/cite-count' ) ) : '',
 	);
 	add_action(
 		'wp_footer',
@@ -220,14 +225,17 @@ function ifo_citation_print_shared() {
  * @return string
  */
 function ifo_citation_shortcode( $atts ) {
-	$post = get_post();
-	if ( ! ifo_citation_allowed( $post ) ) {
+	$host = get_post();
+	$atts = (array) $atts;
+	$post = ! empty( $atts['post_id'] ) ? get_post( absint( $atts['post_id'] ) ) : $host;
+	// Another work may be cited when it is published; the page itself only where citations are allowed.
+	if ( $post !== $host ? ! ( $post instanceof WP_Post && 'publish' === $post->post_status && ifo_opt( 'ci_enabled' ) ) : ! ifo_citation_allowed( $post ) ) {
 		return '';
 	}
 	$atts = shortcode_atts(
 		array(
 			'style' => '', 'mode' => 'box', 'formats' => '', 'exclude_formats' => '', 'custom_author' => '', 'page' => '',
-			'show_copy' => 'true', 'show_export' => 'true',
+			'show_copy' => 'true', 'show_export' => 'true', 'post_id' => 0,
 		),
 		$atts,
 		'cite'
@@ -259,8 +267,18 @@ function ifo_citation_shortcode( $atts ) {
 	$data           = ifo_citation_data( $post, sanitize_text_field( $atts['custom_author'] ) );
 	$data['style']  = $style;
 	$data['formats'] = $formats;
-	$data['mode']   = 'inline' === $atts['mode'] ? 'inline' : 'box';
+	$data['mode']   = in_array( $atts['mode'], array( 'inline', 'bibliography' ), true ) ? $atts['mode'] : 'box';
 	$data['page']   = sanitize_text_field( $atts['page'] );
+
+	if ( 'bibliography' === $data['mode'] ) {
+		if ( '' === trim( (string) ( is_array( $atts ) && isset( $atts['style'] ) ? $atts['style'] : '' ) ) ) {
+			$data['style'] = in_array( ifo_opt( 'ci_bib_style' ), $all, true ) ? ifo_opt( 'ci_bib_style' ) : $style;
+		}
+		if ( ! ifo_citation_has_bibliography( $host ) ) {
+			return '<span class="ifo-cite-plain" data-ifo-cite="' . esc_attr( wp_json_encode( $data ) ) . '"></span>';
+		}
+		return ifo_citation_reference( $post, $data );
+	}
 
 	if ( 'inline' === $data['mode'] ) {
 		return '<span class="ifo-cite-inline" data-ifo-cite="' . esc_attr( wp_json_encode( $data ) ) . '"></span>';
@@ -376,5 +394,247 @@ if ( ifo_feature_opt( 'ci_enabled' ) && ! ifo_plugin_still_active( 'citations' )
 			}
 		},
 		5
+	);
+}
+
+/**
+ * Whether a page carries a reference list.
+ *
+ * @param WP_Post|null $post Page.
+ * @return bool
+ */
+function ifo_citation_has_bibliography( $post ) {
+	if ( ! $post instanceof WP_Post ) {
+		return false;
+	}
+	$c = $post->post_content;
+	return has_shortcode( $c, 'cite_bibliography' ) || has_shortcode( $c, 'citepress_cite_bibliography' );
+}
+
+/**
+ * The references cited so far on this page, in order of first citation.
+ *
+ * @param array|null $add Entry to record: post, data.
+ * @return array{refs:array<int,array>,marks:int}
+ */
+function ifo_citation_refs( $add = null ) {
+	static $state = array( 'refs' => array(), 'marks' => 0 );
+	if ( null !== $add ) {
+		$id = (int) $add['post']->ID;
+		++$state['marks'];
+		if ( ! isset( $state['refs'][ $id ] ) ) {
+			$state['refs'][ $id ] = array( 'n' => count( $state['refs'] ) + 1, 'data' => $add['data'], 'marks' => array() );
+		}
+		$state['refs'][ $id ]['marks'][] = $state['marks'];
+	}
+	return $state;
+}
+
+/**
+ * A numbered reference mark in the text, linked to its entry in the list.
+ *
+ * @param WP_Post $post Work cited.
+ * @param array   $data Citation data.
+ * @return string
+ */
+function ifo_citation_reference( $post, $data ) {
+	$state = ifo_citation_refs( array( 'post' => $post, 'data' => $data ) );
+	$ref   = $state['refs'][ (int) $post->ID ];
+	$page  = '' !== $data['page'] ? ', ' . $data['page'] : '';
+	return sprintf(
+		'<sup class="ifo-cite-ref"><a href="#ifo-ref-%1$d" id="ifo-cite-mark-%2$d" role="doc-noteref" aria-label="%3$s">[%1$d%4$s]</a></sup>',
+		$ref['n'],
+		$state['marks'],
+		/* translators: %d: reference number */
+		esc_attr( sprintf( __( 'Reference %d', 'ifo' ), $ref['n'] ) ),
+		esc_html( $page )
+	);
+}
+
+/**
+ * `[cite_bibliography]`: the list of the references cited above it.
+ *
+ * Attributes: style, heading (default "References"), heading_tag (h2–h6),
+ * numbered (true), link_back (true).
+ *
+ * @param array $atts Attributes.
+ * @return string
+ */
+function ifo_citation_bibliography( $atts ) {
+	$atts  = shortcode_atts(
+		array( 'style' => '', 'heading' => __( 'References', 'ifo' ), 'heading_tag' => 'h3', 'numbered' => 'true', 'link_back' => 'true' ),
+		$atts,
+		'cite_bibliography'
+	);
+	$state = ifo_citation_refs();
+	if ( ! $state['refs'] ) {
+		return '';
+	}
+	$no       = array( 'false', '0', 'no' );
+	$tag      = in_array( $atts['heading_tag'], array( 'h2', 'h3', 'h4', 'h5', 'h6' ), true ) ? $atts['heading_tag'] : 'h3';
+	$list     = in_array( strtolower( $atts['numbered'] ), $no, true ) ? 'ul' : 'ol';
+	$back     = ! in_array( strtolower( $atts['link_back'] ), $no, true );
+	$style    = sanitize_key( $atts['style'] );
+	$styles   = ifo_citation_styles();
+	wp_enqueue_style( 'ifo-citations' );
+	wp_enqueue_script( 'ifo-citations' );
+	ifo_citation_print_shared();
+
+	$out = '<section class="ifo-bib" role="doc-bibliography">';
+	if ( '' !== trim( $atts['heading'] ) ) {
+		$out .= '<' . $tag . ' class="ifo-bib__title">' . esc_html( $atts['heading'] ) . '</' . $tag . '>';
+	}
+	$out .= '<' . $list . ' class="ifo-bib__list">';
+	foreach ( $state['refs'] as $ref ) {
+		$data = $ref['data'];
+		if ( isset( $styles[ $style ] ) ) {
+			$data['style'] = $style;
+		}
+		$out .= '<li id="ifo-ref-' . (int) $ref['n'] . '" role="doc-endnote"><span class="ifo-cite-plain" data-ifo-cite="' . esc_attr( wp_json_encode( $data ) ) . '"></span>';
+		if ( $back ) {
+			foreach ( $ref['marks'] as $i => $mark ) {
+				$label = count( $ref['marks'] ) > 1 ? '↩' . ( $i + 1 ) : '↩';
+				/* translators: %d: reference number */
+				$out  .= ' <a class="ifo-bib__back" href="#ifo-cite-mark-' . (int) $mark . '" role="doc-backlink" aria-label="' . esc_attr( sprintf( __( 'Back to reference %d in the text', 'ifo' ), $ref['n'] ) ) . '">' . esc_html( $label ) . '</a>';
+			}
+		}
+		$out .= '</li>';
+	}
+	return $out . '</' . $list . '></section>';
+}
+
+/**
+ * The citation block: the plugin's block, drawn on the server.
+ *
+ * @param array $a Block attributes.
+ * @return string
+ */
+function ifo_citation_block( $a ) {
+	$flag = static function ( $k ) use ( $a ) {
+		return ! isset( $a[ $k ] ) || $a[ $k ] ? 'true' : 'false';
+	};
+	return ifo_citation_shortcode(
+		array(
+			'style'           => isset( $a['citationStyle'] ) ? (string) $a['citationStyle'] : '',
+			'mode'            => isset( $a['mode'] ) ? (string) $a['mode'] : 'box',
+			'custom_author'   => isset( $a['customAuthor'] ) ? (string) $a['customAuthor'] : '',
+			'formats'         => isset( $a['formats'] ) ? (string) $a['formats'] : '',
+			'exclude_formats' => isset( $a['excludeFormats'] ) ? (string) $a['excludeFormats'] : '',
+			'page'            => isset( $a['page'] ) ? (string) $a['page'] : '',
+			'post_id'         => isset( $a['postId'] ) ? (int) $a['postId'] : 0,
+			'show_copy'       => $flag( 'showCopy' ),
+			'show_export'     => $flag( 'showExport' ),
+		)
+	);
+}
+
+/**
+ * Citation counts: copies and exports per page, as totals.
+ */
+function ifo_citation_count( WP_REST_Request $req ) {
+	$id     = absint( $req['post'] );
+	$action = sanitize_key( $req['action'] );
+	$what   = sanitize_key( $req['what'] );
+	$post   = get_post( $id );
+	if ( ! ifo_opt( 'ci_analytics' ) || ! $post || 'publish' !== $post->post_status || ! in_array( $action, array( 'copy', 'export' ), true ) || '' === $what || strlen( $what ) > 20 ) {
+		return new WP_REST_Response( null, 204 );
+	}
+	$known = 'copy' === $action ? array_keys( ifo_citation_styles() ) : array_keys( ifo_citation_exports() );
+	if ( ! in_array( $what, $known, true ) ) {
+		return new WP_REST_Response( null, 204 );
+	}
+	// One count per visitor and action a minute, without storing who they are.
+	$key = 'ifo_cc_' . md5( $id . $action . $what . ( isset( $_SERVER['REMOTE_ADDR'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REMOTE_ADDR'] ) ) : '' ) . wp_salt() );
+	if ( get_transient( $key ) ) {
+		return new WP_REST_Response( null, 204 );
+	}
+	set_transient( $key, 1, MINUTE_IN_SECONDS );
+	$counts = get_post_meta( $id, '_ifo_cite_counts', true );
+	$counts = is_array( $counts ) ? $counts : array();
+	$counts[ $action . ':' . $what ] = ( isset( $counts[ $action . ':' . $what ] ) ? (int) $counts[ $action . ':' . $what ] : 0 ) + 1;
+	update_post_meta( $id, '_ifo_cite_counts', $counts );
+	return new WP_REST_Response( null, 204 );
+}
+
+/**
+ * The counts, most cited first, for IFO Options.
+ */
+function ifo_citation_analytics_table() {
+	if ( ! ifo_opt( 'ci_analytics' ) ) {
+		return;
+	}
+	$posts = get_posts( array( 'post_type' => 'any', 'posts_per_page' => 200, 'meta_key' => '_ifo_cite_counts', 'fields' => 'ids', 'no_found_rows' => true ) );
+	$rows  = array();
+	foreach ( $posts as $id ) {
+		$c = get_post_meta( $id, '_ifo_cite_counts', true );
+		$c = is_array( $c ) ? array_filter( $c, 'is_int' ) : array();
+		$copy = $export = 0;
+		$top  = array();
+		foreach ( $c as $k => $n ) {
+			list( $a, $w ) = array_pad( explode( ':', $k, 2 ), 2, '' );
+			'copy' === $a ? $copy += (int) $n : $export += (int) $n;
+			$top[ $w ] = ( isset( $top[ $w ] ) ? $top[ $w ] : 0 ) + (int) $n;
+		}
+		arsort( $top );
+		$rows[] = array( $id, $copy, $export, (string) key( $top ) );
+	}
+	usort( $rows, static function ( $a, $b ) { return ( $b[1] + $b[2] ) - ( $a[1] + $a[2] ); } );
+	echo '<div class="ifo-field"><span class="ifo-field__label">' . esc_html__( 'Most cited', 'ifo' ) . '</span>';
+	if ( ! $rows ) {
+		echo '<p class="description">' . esc_html__( 'Nothing counted yet.', 'ifo' ) . '</p></div>';
+		return;
+	}
+	echo '<table class="widefat striped ifo-cite-stats"><thead><tr><th>' . esc_html__( 'Page', 'ifo' ) . '</th><th>' . esc_html__( 'Copies', 'ifo' ) . '</th><th>' . esc_html__( 'Exports', 'ifo' ) . '</th><th>' . esc_html__( 'Most used', 'ifo' ) . '</th></tr></thead><tbody>';
+	foreach ( array_slice( $rows, 0, 20 ) as $r ) {
+		printf( '<tr><td><a href="%s">%s</a></td><td>%d</td><td>%d</td><td>%s</td></tr>', esc_url( get_permalink( $r[0] ) ), esc_html( get_the_title( $r[0] ) ), $r[1], $r[2], esc_html( $r[3] ) );
+	}
+	echo '</tbody></table></div>';
+}
+
+if ( ifo_feature_opt( 'ci_enabled' ) && ! ifo_plugin_still_active( 'citations' ) ) {
+	add_shortcode( 'cite_bibliography', 'ifo_citation_bibliography' );
+	add_shortcode( 'citepress_cite_bibliography', 'ifo_citation_bibliography' );
+
+	add_action(
+		'init',
+		static function () {
+			wp_register_script( 'ifo-cite-block', IFO_URI . '/js/cite-block.js', array( 'wp-blocks', 'wp-element', 'wp-block-editor', 'wp-components', 'wp-i18n', 'wp-server-side-render' ), IFO_VERSION, true );
+			$attrs = array(
+				'citationStyle'  => array( 'type' => 'string', 'default' => '' ),
+				'mode'           => array( 'type' => 'string', 'default' => 'box' ),
+				'showExport'     => array( 'type' => 'boolean', 'default' => true ),
+				'showToggle'     => array( 'type' => 'boolean', 'default' => true ),
+				'showCopy'       => array( 'type' => 'boolean', 'default' => true ),
+				'showLink'       => array( 'type' => 'boolean', 'default' => true ),
+				'customAuthor'   => array( 'type' => 'string', 'default' => '' ),
+				'formats'        => array( 'type' => 'string', 'default' => '' ),
+				'excludeFormats' => array( 'type' => 'string', 'default' => '' ),
+				'page'           => array( 'type' => 'string', 'default' => '' ),
+				'postId'         => array( 'type' => 'integer', 'default' => 0 ),
+			);
+			if ( ! WP_Block_Type_Registry::get_instance()->is_registered( 'citepress/block' ) ) {
+				register_block_type( 'citepress/block', array( 'api_version' => 3, 'title' => __( 'Citation', 'ifo' ), 'category' => 'text', 'editor_script' => 'ifo-cite-block', 'attributes' => $attrs, 'render_callback' => 'ifo_citation_block' ) );
+			}
+		}
+	);
+
+	add_action(
+		'rest_api_init',
+		static function () {
+			register_rest_route(
+				'ifo/v1',
+				'/cite-count',
+				array(
+					'methods'             => 'POST',
+					'callback'            => 'ifo_citation_count',
+					'permission_callback' => '__return_true',
+					'args'                => array(
+						'post'   => array( 'required' => true, 'type' => 'integer' ),
+						'action' => array( 'required' => true, 'type' => 'string' ),
+						'what'   => array( 'required' => true, 'type' => 'string' ),
+					),
+				)
+			);
+		}
 	);
 }

@@ -116,3 +116,38 @@
 .ifo-cite__output a { color: var(--ifo-royal, #252f61); }
 
 @media print { .ifo-cite__tools { display: none; } }
+
+/* Numbered references and the reference list. */
+.ifo-cite-ref {
+	font-size: 0.72em;
+	line-height: 0;
+}
+.ifo-cite-ref a {
+	text-decoration: none;
+	color: var(--ifo-bronze, #9e6d2f);
+}
+.ifo-bib {
+	margin-block: 2.5rem 1rem;
+	border-top: 1px solid var(--ifo-line, #e4e2e8);
+	padding-top: 1rem;
+}
+.ifo-bib__title {
+	margin: 0 0 0.75rem;
+}
+.ifo-bib__list {
+	margin: 0;
+	padding-inline-start: 1.6em;
+	font-size: 0.92em;
+	line-height: 1.55;
+}
+.ifo-bib__list li {
+	margin-bottom: 0.5em;
+	scroll-margin-top: 6rem;
+}
+.ifo-bib__back {
+	text-decoration: none;
+	font-size: 0.85em;
+}
+.ifo-cite-plain:empty::before {
+	content: "\2026";
+}

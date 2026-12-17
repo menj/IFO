@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.26.14 — 2026-12-17
+
+The rest of CitePress and Endmark, now in the theme.
+
+- Citations: `[cite mode="bibliography"]` places a numbered reference (`post_id` cites another page, `page` adds a page number); repeat citations of one work share its number. `[cite_bibliography]` (also `[citepress_cite_bibliography]`) lists them, with backlinks to each mark in the text; attributes `style`, `heading`, `heading_tag`, `numbered`, `link_back`. Without a list on the page the mode prints the full citation. The list's default style is set in IFO Options.
+- Citations: the Citation block (`citepress/block`), so pages saved with the plugin keep their boxes.
+- Citations: optional counts of copies and exports, per page and style, shown under IFO Options → Citations. Anonymous totals in post meta; no table, no visitor records. Off by default.
+- End mark: the End mark block (`endmark/endmark`), and optional JSON-LD describing the mark (`WebPageElement` or `CreativeWork`; filter `endmark_schema_payload` still applies).
+
 ## 1.26.13 — 2026-12-17
 
 Review fixes (CodeAnt).

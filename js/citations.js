@@ -157,6 +157,18 @@
 
 	var types = { bibtex: 'application/x-bibtex', ris: 'application/x-research-info-systems', endnote: 'text/plain', 'csl-json': 'application/json', cff: 'text/yaml', 'dublin-core': 'application/xml' };
 
+	// Anonymous totals of copies and exports, when the site counts them.
+	function count( d, action, what ) {
+		if ( ! shared.count || ! d.postId || ! navigator.sendBeacon ) {
+			return;
+		}
+		var body = new FormData();
+		body.append( 'post', d.postId );
+		body.append( 'action', action );
+		body.append( 'what', what );
+		navigator.sendBeacon( shared.count, body );
+	}
+
 	function initBox( box ) {
 		var d;
 		try {
@@ -204,6 +216,7 @@
 		if ( copy ) {
 			copy.addEventListener( 'click', function () {
 				var text = out.textContent;
+				count( d, 'copy', style );
 				var done = function () {
 					if ( status ) { status.textContent = shared.copied || ''; }
 					copy.classList.add( 'is-done' );
@@ -255,6 +268,7 @@
 			Array.prototype.forEach.call( menu.querySelectorAll( '.ifo-cite__option' ), function ( opt ) {
 				opt.addEventListener( 'click', function () {
 					var format = opt.getAttribute( 'data-format' );
+					count( d, 'export', format );
 					download( exportText( format, d ), 'citation.' + opt.getAttribute( 'data-ext' ), types[ format ] || 'text/plain' );
 					close();
 				} );
@@ -276,6 +290,23 @@
 		el.innerHTML = fill( template, d, { author: esc( authorsShort( d ) ), page: esc( page ), ref: '1' } );
 	}
 
+	// A full citation as plain text: a reference list entry, or [cite mode="bibliography"].
+	function initPlain( el ) {
+		var d;
+		try {
+			d = JSON.parse( el.getAttribute( 'data-ifo-cite' ) );
+		} catch ( e ) {
+			return;
+		}
+		var c = citation( d, d.style );
+		if ( c.wiki ) {
+			el.textContent = c.text;
+		} else {
+			el.innerHTML = c.html || '';
+		}
+	}
+
 	Array.prototype.forEach.call( document.querySelectorAll( '.ifo-cite[data-ifo-cite]' ), initBox );
+	Array.prototype.forEach.call( document.querySelectorAll( '.ifo-cite-plain[data-ifo-cite]' ), initPlain );
 	Array.prototype.forEach.call( document.querySelectorAll( '.ifo-cite-inline[data-ifo-cite]' ), initInline );
 }() );
