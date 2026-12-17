@@ -161,6 +161,10 @@ function ifo_feature_schema() {
 		'pf_person'        => array( 'type' => 'area', 'default' => '' ),
 		'pf_site'          => array( 'type' => 'area', 'default' => '' ),
 
+		// Bible references linked to The Bible Exposed.
+		'bx_enabled'       => array( 'type' => 'flag', 'default' => 1 ),
+		'bx_base'          => array( 'type' => 'text', 'default' => 'https://thebible.exposed/bible/' ),
+
 		// Wikipedia Preview.
 		'wp_enabled'       => array( 'type' => 'flag', 'default' => 1 ),
 		'wp_detect'        => array( 'type' => 'flag', 'default' => 1 ),
