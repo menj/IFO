@@ -72,6 +72,27 @@ function ifo_endmark_position( $html ) {
 	return $last;
 }
 
+/**
+ * Once: switch the end mark on for articles and chapters. An imported plugin
+ * setting had left it off. After that, IFO Options decides.
+ */
+add_action(
+	'init',
+	static function () {
+		if ( get_option( 'ifo_endmark_on' ) ) {
+			return;
+		}
+		update_option( 'ifo_endmark_on', 1, true );
+		$saved = get_option( 'ifo_options' );
+		if ( is_array( $saved ) ) {
+			$saved['em_enabled']    = 1;
+			$saved['em_post_types'] = array_values( array_unique( array_merge( isset( $saved['em_post_types'] ) ? (array) $saved['em_post_types'] : array(), array( 'post', 'ifo_book' ) ) ) );
+			update_option( 'ifo_options', $saved );
+		}
+	},
+	20
+);
+
 add_shortcode(
 	'endmark',
 	static function () {

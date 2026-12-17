@@ -405,13 +405,7 @@ function ifo_seed_item( $type, $item, $ctx, &$report ) {
 		update_post_meta( $id, '_ifo_imported_content_hash', hash( 'sha256', (string) get_post_field( 'post_content', $id, 'raw' ) ) );
 	}
 
-	// Former slugs: WordPress and the theme's 404 fallback redirect them here.
-	foreach ( isset( $item['old_slugs'] ) ? (array) $item['old_slugs'] : array() as $old ) {
-		$old = sanitize_title( $old );
-		if ( '' !== $old && $old !== $slug && ! in_array( $old, (array) get_post_meta( $id, '_wp_old_slug', false ), true ) ) {
-			add_post_meta( $id, '_wp_old_slug', $old );
-		}
-	}
+	// Former slugs are redirected by Rank Math (inc/rank-math-redirects.php), not by _wp_old_slug.
 
 	if ( ! empty( $item['featured'] ) && isset( $ctx['media'][ $item['featured'] ] ) ) {
 		set_post_thumbnail( $id, $ctx['media'][ $item['featured'] ]['id'] );

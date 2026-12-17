@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.26.15 — 2026-12-17
+
+- Redirects: every 301 goes through Rank Math. WordPress's old-slug redirect is switched off, and the theme no longer seeds `_wp_old_slug`; the former slugs of The Essence of Islamic Civilization and of the Islam and the Problem of Israel chapters are in the Rank Math list instead (list version 3). With Rank Math off, only WordPress's canonical redirects remain.
+- End mark: switched on once for articles and chapters (an imported Endmark setting had left it off); chapters are in the default post types.
+
 ## 1.26.14 — 2026-12-17
 
 The rest of CitePress and Endmark, now in the theme.

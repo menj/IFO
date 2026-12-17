@@ -30,3 +30,13 @@ Not carried over:
 - `/?author=N`: now answered with a 404, not a redirect to the home page.
 - `/<category>/` → its real address (302): not needed while the category base
   is stripped, as `/articles/`, `/reviews/` and so on are the real addresses.
+
+## Former slugs (list version 3)
+
+WordPress's own old-slug redirect (`wp_old_slug_redirect`) is switched off:
+with Rank Math off, the only redirects left are core's canonical ones. These
+former addresses are in the Rank Math list instead (regex, 301):
+
+- `essence-islamic-civilization` → `/articles/essence-of-islamic-civilization/`
+- `islam-and-the-problem-of-israel-<chapter>` and `islam-problem-israel-<chapter>`
+  → `/books/islam-and-the-problem-of-israel/<chapter>/`

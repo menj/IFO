@@ -1,6 +1,8 @@
 <?php
 /**
- * Redirects belong to Rank Math. The theme makes none itself; instead, once
+ * Redirects belong to Rank Math. The theme makes none itself, and switches
+ * off WordPress's old-slug redirect (a 301 outside Rank Math); only core's
+ * canonical redirects remain when Rank Math is off. Instead, once
  * Rank Math and its Redirections module are active, it adds the site's
  * standing redirects there (once per list version) and turns on Rank Math's
  * Auto Post Redirect and Strip Category Base. They can then be edited in Rank Math → Redirections.
@@ -12,7 +14,7 @@
 defined( 'ABSPATH' ) || exit;
 
 /** Bump when the list changes, so the new entries are added. */
-const IFO_RM_REDIRECTS_VERSION = '2';
+const IFO_RM_REDIRECTS_VERSION = '3';
 
 /**
  * The redirects: regex source (matched by Rank Math against the path without
@@ -45,9 +47,21 @@ function ifo_rm_redirect_list() {
 		'^books/contemporary-sects-in-judaism/chapter-6/?$' => '/books/contemporary-sects-in-judaism/%D8%A7%D9%84%D9%85%D8%AD%D8%A7%D9%81%D8%B8%D8%A9/',
 		'^books/contemporary-sects-in-judaism/chapter-7/?$' => '/books/contemporary-sects-in-judaism/%D8%A7%D9%84%D8%B5%D9%87%D9%8A%D9%88%D9%86%D9%8A%D8%A9/',
 		'^books/contemporary-sects-in-judaism/chapter-8/?$' => '/books/contemporary-sects-in-judaism/%D8%A7%D9%84%D9%8A%D9%87%D9%88%D8%AF%D9%8A%D8%A9/',
+		// Former slugs (were _wp_old_slug, redirected by WordPress outside Rank Math).
+		'^(?:.*/)?essence-islamic-civilization/?$' => '/articles/essence-of-islamic-civilization/',
+		'^(?:.*/)?islam-and-the-problem-of-israel-the-three-cornered-nature-of-the-problem/?$' => '/books/islam-and-the-problem-of-israel/the-three-cornered-nature-of-the-problem/',
+		'^(?:.*/)?islam-and-the-problem-of-israel-apercu-of-jewish-history-in-the-christian-west-prior-to-the-emancipation/?$' => '/books/islam-and-the-problem-of-israel/apercu-of-jewish-history-in-the-christian-west-prior-to-the-emancipation/',
+		'^(?:.*/)?islam-and-the-problem-of-israel-the-emancipation-and-its-aftermath/?$' => '/books/islam-and-the-problem-of-israel/the-emancipation-and-its-aftermath/',
+		'^(?:.*/)?islam-and-the-problem-of-israel-the-romantic-relapse-of-europe/?$' => '/books/islam-and-the-problem-of-israel/the-romantic-relapse-of-europe/',
+		'^(?:.*/)?islam-and-the-problem-of-israel-zionism-the-european-jews-counsel-of-despair/?$' => '/books/islam-and-the-problem-of-israel/zionism-the-european-jews-counsel-of-despair/',
+		'^(?:.*/)?islam-problem-israel-jewish-universalism-ethnocentrism/?$' => '/books/islam-and-the-problem-of-israel/jewish-universalism-and-ethnocentrism/',
+		'^(?:.*/)?islam-problem-israel-zionism-religion/?$' => '/books/islam-and-the-problem-of-israel/zionism-as-religion/',
 	);
 	return $list;
 }
+
+// WordPress's own old-slug 301s: not a canonical redirect, so they go. Rank Math's Auto Post Redirect takes their place.
+remove_action( 'template_redirect', 'wp_old_slug_redirect' );
 
 add_action(
 	'admin_init',

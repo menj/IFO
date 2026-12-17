@@ -95,7 +95,7 @@ function ifo_feature_schema() {
 
 		// End mark.
 		'em_enabled'       => array( 'type' => 'flag', 'default' => 1 ),
-		'em_post_types'    => array( 'type' => 'types', 'default' => array( 'post' ) ),
+		'em_post_types'    => array( 'type' => 'types', 'default' => array( 'post', 'ifo_book' ) ),
 		'em_type'          => array( 'type' => 'key', 'default' => 'image', 'choices' => array( 'symbol', 'image' ) ),
 		'em_symbol'        => array( 'type' => 'text', 'default' => '∎' ),
 		'em_image_id'      => array( 'type' => 'int', 'default' => 0, 'min' => 0, 'max' => PHP_INT_MAX ),
