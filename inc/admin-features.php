@@ -245,6 +245,10 @@ function ifo_render_feature_panel( $tab ) {
 	$f( 'sp_enabled', __( 'Readable search addresses', 'ifo' ), __( 'Searches go to <code>/search/word/</code> instead of <code>/?s=word</code>. Needs pretty permalinks.', 'ifo' ) );
 	$f( 'sp_base', __( 'Word in the address', 'ifo' ) );
 
+	echo '<h2 class="ifo-panel__title">' . esc_html__( 'Bible references', 'ifo' ) . '</h2>';
+	$f( 'bx_enabled', __( 'Link Bible references', 'ifo' ), __( 'Chapter-and-verse references in the text (Genesis 6:2-4, Matthew 22:21, سفر التكوين ٣٢ : ٢٨) open the verse on The Bible Exposed. The text itself is not changed.', 'ifo' ) );
+	$f( 'bx_base', __( 'Bible address', 'ifo' ), __( 'Book, chapter and verse are added as <code>genesis/6/#v2</code>.', 'ifo' ) );
+
 	echo '<h2 class="ifo-panel__title">' . esc_html__( 'Wikipedia previews', 'ifo' ) . '</h2>';
 	$f( 'wp_enabled', __( 'Wikipedia previews', 'ifo' ), __( 'A card with the start of the article appears when a marked link is used. When one is opened, the reader\'s browser asks wikipedia.org for it; nothing is requested before that.', 'ifo' ) );
 	$f( 'wp_detect', __( 'Detect links', 'ifo' ), __( 'Also treats ordinary links to Wikipedia as previews.', 'ifo' ) );

@@ -3,7 +3,7 @@ Contributors: menj
 Requires at least: 6.7
 Tested up to: 7.1
 Requires PHP: 8.4
-Stable tag: 1.26.11
+Stable tag: 1.26.12
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -91,7 +91,7 @@ Each book folder needs a book.json listing its parts and chapters in order:
 File names: NN-<slug>.json, where NN is the chapter's position in book.json counting chapters only (01, 02, 03 …), e.g. 02-introduction.json. A "file" entry in book.json overrides the name. English translations use NN-<slug>.en.json. Every chapter file contains one UTF-8 JSON object: { "format": "markdown", "content": "Exact chapter text" }. The format field describes the markup inside the JSON string; accepted values are markdown, text and html. Only JSON chapter records are imported. Legacy uploaded overrides must first be migrated with tools/json_chapters.py; the importer will not replace a custom legacy source with a bundled file.
 
 Content markup inside the JSON content string (UTF-8):
-* markdown: blank line between paragraphs (line breaks inside a paragraph are joined, except after a line ending in two spaces, which keeps its break); # or ## section heading, ### subsection, #### minor heading, ##### and ###### further levels; "> " quotations; *italic*, **bold**, [link](url); "-" or "1." lists (a numbered list starts at the number of its first item, so a list item set apart as its own paragraph keeps its number). Books and articles that bear directly on each other link both ways (a "Related articles" list on the book's main page, "Related book" at the end of the article); the pairs are in content/related.json.
+* markdown: blank line between paragraphs (line breaks inside a paragraph are joined, except after a line ending in two spaces, which keeps its break); # or ## section heading, ### subsection, #### minor heading, ##### and ###### further levels; "> " quotations; *italic*, **bold**, [link](url); "-" or "1." lists (a numbered list starts at the number of its first item, so a list item set apart as its own paragraph keeps its number). Books and articles that bear directly on each other link both ways (a "Related articles" list on the book's main page, "Related book" at the end of the article); the pairs are in content/related.json. Chapter-and-verse Bible references, English and Arabic, link to the verse on The Bible Exposed (thebible.exposed) as the page is shown; the setting is under IFO Options → Features → Bible references.
 * text: the same paragraph, heading and quotation rules, but no other formatting: asterisks, underscores and HTML are shown as typed.
 * html: kept as it is. Block markup (<!-- wp:… -->) stays editable as blocks; other HTML becomes a Classic block.
 * Footnotes (markdown and text): mark the place with [^1] (any label) and give the note on its own line as "[^1]: text". Notes are numbered in the order they are given, as in a printed book, and listed under "Notes" at the end of the chapter, with links both ways. A note the text never refers to (some printed notes have no marker) is still listed, without a link back.

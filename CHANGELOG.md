@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.26.12 — 2026-12-17
+
+- Bible references in books and articles link to the verse on The Bible Exposed (`https://thebible.exposed/bible/<book>/<chapter>/#v<verse>`): English references (Genesis 6:2-4, 1 Corinthians 13:4, a following run such as "; 5:1-3") and the Arabic ones in the two Arabic works (سفر التكوين ، ٣٢ : ٢٨). The links are added as the page is shown; the stored text is unchanged. Text in links, headings and code is left alone, and a chapter beyond the book's last is not linked. Switch it off, or change the address, under IFO Options → Features → Bible references (`inc/scripture-links.php`).
+
 ## 1.26.11 — 2026-12-17
 
 - Books and articles link to each other where they bear directly on one another: an article ends with the book it belongs with, and the book's main page lists the articles (*Christian Ethics* and its foreword, preface and "Islam and Christianity: Diatribe or Dialogue?"; *Al Tawhid* and its synopsis and "The Essence of Islamic Civilization"; *Islam and the Problem of Israel* and its review; *Particularism in Hebrew Scripture* and "A Comparison of the Islamic and Christian Approaches to Hebrew Scripture"; *The Hijrah* and the two essays on da'wah). The pairs are kept in `content/related.json`.
