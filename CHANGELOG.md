@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.26.22 — 2026-12-18
+
+The rest of ReOrder Post Within Categories, now in the theme (its `_rpwc2` order data was already read).
+
+- Taxonomies: choose which can be ordered (IFO Options → Authors & Posts → Reorder); a Reorder screen appears under each post type that uses them. The plugin's choices are taken over once.
+- Each term: "Use this order on the site" (switch it off while preparing an order) and "Also in lists sorted another way". The plugin's per-term switches are taken over once.
+- The order now reaches the theme's own category lists (Articles by / about al Faruqi, In the Press, Reviews …) and Query Loop blocks of one category, not only the main archive query.
+- New posts not yet placed appear at the top or at the bottom (option).
+- Select several posts to move them together: to the top, the bottom, or a position; dragging a selected post carries the others. Reset order forgets a term's order.
+- Previous/next post links follow the order (option); a post sent to the bin leaves every order.
+
 ## 1.26.21 — 2026-12-18
 
 Bible references: more abbreviations, and chapters alone.
