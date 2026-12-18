@@ -118,13 +118,16 @@ function ifo_bx_text( $text ) {
 		usort( $names, static fn( $a, $b ) => strlen( $b ) - strlen( $a ) );
 		$alt = implode( '|', array_map( static fn( $n ) => preg_quote( $n, '/' ), $names ) );
 		$ref = '\d{1,3}\s?:\s?\d{1,3}(?:\s?[-–]\s?\d{1,3})?';
-		$en  = '/\b(?:(?P<n>[123]|I{1,3}|First|Second|Third)\s+)?(?P<b>' . $alt . ')\s(?P<r>' . $ref . ')(?P<more>(?:[;,]\s?' . $ref . ')*)(?![\d:])/u';
+		// After a comma a bare number is a further verse of the same chapter ("John 8:44, 47"), unless a book name follows it ("…, 2 Peter").
+		$verse = '\d{1,3}(?:\s?[-–]\s?\d{1,3})?(?![\d:])(?!\s+\p{Lu})';
+		$en  = '/\b(?:(?P<n>[123]|I{1,3}|First|Second|Third)\s+)?(?P<b>' . $alt . ')\s(?P<r>' . $ref . ')(?P<more>(?:[;,]\s?' . $ref . '|,\s?' . $verse . ')*)(?![\d:])/u';
 		$an  = array_keys( ifo_bx_arabic() );
 		usort( $an, static fn( $a, $b ) => strlen( $b ) - strlen( $a ) );
 		$aalt = implode( '|', array_map( static fn( $n ) => preg_quote( $n, '/' ), $an ) );
 		$ad   = '[٠-٩۰-۹0-9]{1,3}';
 		$aref = $ad . '\s*:\s*' . $ad . '(?:\s*(?:ــ|[-–])\s*' . $ad . ')?';
-		$ar   = '/(?<![\p{L}])(?P<pre>(?:و?سفر\s+)?)(?P<b>' . $aalt . ')(?P<sep>\s*،?\s*)(?P<r>' . $aref . ')(?P<more>(?:\s*(?:،|و)\s*' . $aref . ')*)(?![٠-٩۰-۹0-9:])/u';
+		$averse = $ad . '(?:\s*(?:ــ|[-–])\s*' . $ad . ')?(?![٠-٩۰-۹0-9]|\s*:)';
+		$ar   = '/(?<![\p{L}])(?P<pre>(?:و?سفر\s+)?)(?P<b>' . $aalt . ')(?P<sep>\s*،?\s*)(?P<r>' . $aref . ')(?P<more>(?:\s*(?:،|و)\s*(?:' . $aref . '|' . $averse . '))*)(?![٠-٩۰-۹0-9:])/u';
 	}
 
 	$text = preg_replace_callback(
@@ -139,17 +142,23 @@ function ifo_bx_text( $text ) {
 				// "John" with a number is an epistle; "Samuel" without one is not a book.
 				return $m[0];
 			}
-			$link = static function ( $ref, $shown ) use ( $slug ) {
-				if ( ! preg_match( '/^(\d+)\s?:\s?(\d+)/', $ref, $cv ) ) {
+			$chapter = 0;
+			$link    = static function ( $ref, $shown ) use ( $slug, &$chapter ) {
+				if ( preg_match( '/^(\d+)\s?:\s?(\d+)/', $ref, $cv ) ) {
+					$chapter = (int) $cv[1];
+					$verse   = (int) $cv[2];
+				} elseif ( $chapter && preg_match( '/^(\d+)/', $ref, $cv ) ) {
+					$verse = (int) $cv[1];
+				} else {
 					return $shown;
 				}
-				$url = ifo_bx_url( $slug, (int) $cv[1], (int) $cv[2] );
+				$url = ifo_bx_url( $slug, $chapter, $verse );
 				return $url ? ifo_bx_link( $url, $shown ) : $shown;
 			};
 			$lead = substr( $m[0], 0, strlen( $m[0] ) - strlen( $m['r'] ) - strlen( $m['more'] ) );
 			$out  = $link( $m['r'], $lead . $m['r'] );
 			if ( '' !== $m['more'] ) {
-				$out .= preg_replace_callback( '/\d{1,3}\s?:\s?\d{1,3}(?:\s?[-–]\s?\d{1,3})?/u', static fn( $x ) => $link( $x[0], $x[0] ), $m['more'] );
+				$out .= preg_replace_callback( '/\d{1,3}(?:\s?:\s?\d{1,3})?(?:\s?[-–]\s?\d{1,3})?/u', static fn( $x ) => $link( $x[0], $x[0] ), $m['more'] );
 			}
 			return $out;
 		},
@@ -160,16 +169,22 @@ function ifo_bx_text( $text ) {
 		$ar,
 		static function ( $m ) {
 			$slug = ifo_bx_arabic()[ $m['b'] ];
-			$link = static function ( $ref, $shown ) use ( $slug ) {
-				if ( ! preg_match( '/^([٠-٩۰-۹0-9]+)\s*:\s*([٠-٩۰-۹0-9]+)/u', $ref, $cv ) ) {
+			$chapter = 0;
+			$link    = static function ( $ref, $shown ) use ( $slug, &$chapter ) {
+				if ( preg_match( '/^([٠-٩۰-۹0-9]+)\s*:\s*([٠-٩۰-۹0-9]+)/u', $ref, $cv ) ) {
+					$chapter = ifo_bx_digits( $cv[1] );
+					$verse   = ifo_bx_digits( $cv[2] );
+				} elseif ( $chapter && preg_match( '/^([٠-٩۰-۹0-9]+)/u', $ref, $cv ) ) {
+					$verse = ifo_bx_digits( $cv[1] );
+				} else {
 					return $shown;
 				}
-				$url = ifo_bx_url( $slug, ifo_bx_digits( $cv[1] ), ifo_bx_digits( $cv[2] ) );
+				$url = ifo_bx_url( $slug, $chapter, $verse );
 				return $url ? ifo_bx_link( $url, $shown, 'ar' ) : $shown;
 			};
 			$out = $link( $m['r'], $m['pre'] . $m['b'] . $m['sep'] . $m['r'] );
 			if ( '' !== $m['more'] ) {
-				$out .= preg_replace_callback( '/[٠-٩۰-۹0-9]{1,3}\s*:\s*[٠-٩۰-۹0-9]{1,3}(?:\s*(?:ــ|[-–])\s*[٠-٩۰-۹0-9]{1,3})?/u', static fn( $x ) => $link( $x[0], $x[0] ), $m['more'] );
+				$out .= preg_replace_callback( '/[٠-٩۰-۹0-9]{1,3}(?:\s*:\s*[٠-٩۰-۹0-9]{1,3})?(?:\s*(?:ــ|[-–])\s*[٠-٩۰-۹0-9]{1,3})?/u', static fn( $x ) => $link( $x[0], $x[0] ), $m['more'] );
 			}
 			return $out;
 		},

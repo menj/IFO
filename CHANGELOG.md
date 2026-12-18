@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.26.19 — 2026-12-18
+
+- Bible references: a further verse after a comma is linked to the same chapter: "John 8:44, 47" links 47 to John 8:47, "Matt. 5:3, 7, 9" links each verse, and ranges ("47-48") too. The same in Arabic after "،" or "و" (يوحنا ٨: ٤٤، ٤٧). A number followed by a book name ("John 3:16, 2 Peter 1:1") is still read as the next book.
+
 ## 1.26.18 — 2026-12-17
 
 - Citation box: the style picker is only as wide as the chosen style's name (no gap after "APA"), set in ink with a gold caret and underline, and joined to the label by a gold point.
