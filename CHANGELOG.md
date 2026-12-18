@@ -1,5 +1,21 @@
 # Changelog
 
+## 1.26.21 — 2026-12-18
+
+Bible references: more abbreviations, and chapters alone.
+
+- Abbreviations: every abbreviation also works without its full stop ("Rom 3:23", "Jn 1:1"), and the short forms in common use are added: Jn, Jhn, Joh, Mt, Mk, Lk, Gn, Dt, Ps, Psa, Pss, Isa, Is, Jas, Phlm, Rv and the rest (SBL, Chicago and older works).
+- Chapters alone are linked to the chapter: "Jhn 1", "Psalm 23", "Romans 8–9" (to its first chapter), "Luke 15 and 16", "Acts 2, 4". Names that are also words or people (Mark, Job, John, Acts …) are linked only when no lower-case word follows, so "Mark 10 times" stays plain.
+- A chapter and verse printed with a hyphen, which shows as a range that runs backwards ("II Samuel 11-3, 27", "2 Corinthians 11-2" in Christian Ethics), goes to the verses.
+
+## 1.26.20 — 2026-12-18
+
+- Bible references: "and" and "&" carry on a reference like a comma: "John 8:44 and 47" links 47 to John 8:47, "John 8:44, 45, and 47" links all three, "John 8:44 and 9:2" links 9:2.
+
+## 1.26.19 — 2026-12-18
+
+- Bible references: a further verse after a comma is linked to the same chapter: "John 8:44, 47" links 47 to John 8:47, "Matt. 5:3, 7, 9" links each verse, and ranges ("47-48") too. The same in Arabic after "،" or "و" (يوحنا ٨: ٤٤، ٤٧). A number followed by a book name ("John 3:16, 2 Peter 1:1") is still read as the next book.
+
 ## 1.26.18 — 2026-12-17
 
 - Citation box: the style picker is only as wide as the chosen style's name (no gap after "APA"), set in ink with a gold caret and underline, and joined to the label by a gold point.
