@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.26.22 — 2026-12-18
+
+- New article: Isma'il al Faruqi, "History of Religions: Its Nature and Significance for Christian Education and the Muslim-Christian Dialogue" (Numen 12, no. 1, January 1965, pp. 35–65), Part I, with its thirty-one notes, four of them Prof. Charles H. Long's critical notes. Text read from the scan, italics restored from the page images; OCR repairs and printed misspellings listed apart in `tools/sources/fixes.json`. The instalment ends "To be continued".
+
 ## 1.26.21 — 2026-12-18
 
 Bible references: more abbreviations, and chapters alone.
