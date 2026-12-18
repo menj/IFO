@@ -56,7 +56,25 @@ function ifo_bx_english() {
 		'Col.' => 'colossians', 'Thessalonians' => 'thessalonians', 'Thess.' => 'thessalonians', 'Timothy' => 'timothy', 'Tim.' => 'timothy',
 		'Titus' => 'titus', 'Philemon' => 'philemon', 'Hebrews' => 'hebrews', 'Heb.' => 'hebrews', 'James' => 'james', 'Peter' => 'peter',
 		'Pet.' => 'peter', 'Jude' => 'jude', 'Revelation' => 'revelation', 'Revelations' => 'revelation', 'Rev.' => 'revelation',
+		// Further abbreviations in common use (SBL, Chicago and the short forms of older works).
+		'Gn.' => 'genesis', 'Exo.' => 'exodus', 'Lv.' => 'leviticus', 'Nm.' => 'numbers', 'Dt.' => 'deuteronomy', 'Jos.' => 'joshua', 'Jdg.' => 'judges', 'Jgs.' => 'judges',
+		'Rth.' => 'ruth', 'Sm.' => 'samuel', 'Kg.' => 'kings', 'Ki.' => 'kings', 'Chr.' => 'chronicles', 'Ezr.' => 'ezra', 'Est.' => 'esther', 'Esth.' => 'esther',
+		'Jb.' => 'job', 'Psa.' => 'psalms', 'Pss.' => 'psalms', 'Prv.' => 'proverbs', 'Pro.' => 'proverbs', 'Ecc.' => 'ecclesiastes', 'Eccles.' => 'ecclesiastes', 'Qoh.' => 'ecclesiastes',
+		'Song' => 'song-of-solomon', 'Cant.' => 'song-of-solomon', 'Is.' => 'isaiah', 'Jr.' => 'jeremiah', 'Ezk.' => 'ezekiel', 'Dn.' => 'daniel', 'Ho.' => 'hosea',
+		'Jl.' => 'joel', 'Am.' => 'amos', 'Ob.' => 'obadiah', 'Obad.' => 'obadiah', 'Jon.' => 'jonah', 'Mi.' => 'micah', 'Na.' => 'nahum', 'Nah.' => 'nahum',
+		'Hab.' => 'habakkuk', 'Zeph.' => 'zephaniah', 'Zep.' => 'zephaniah', 'Hag.' => 'haggai', 'Zec.' => 'zechariah', 'Ml.' => 'malachi',
+		'Mt.' => 'matthew', 'Mat.' => 'matthew', 'Mk.' => 'mark', 'Mrk.' => 'mark', 'Lk.' => 'luke', 'Luk.' => 'luke', 'Jn.' => 'john', 'Jhn.' => 'john', 'Joh.' => 'john',
+		'Ac.' => 'acts', 'Ro.' => 'romans', 'Rm.' => 'romans', 'Co.' => 'corinthians', 'Ga.' => 'galatians', 'Ep.' => 'ephesians', 'Php.' => 'philippians', 'Phi.' => 'philippians',
+		'Cl.' => 'colossians', 'Th.' => 'thessalonians', 'Thes.' => 'thessalonians', 'Ti.' => 'timothy', 'Tit.' => 'titus', 'Phlm.' => 'philemon', 'Philem.' => 'philemon', 'Phm.' => 'philemon',
+		'Hb.' => 'hebrews', 'Jas.' => 'james', 'Jm.' => 'james', 'Pt.' => 'peter', 'Jd.' => 'jude', 'Rv.' => 'revelation', 'Apoc.' => 'revelation',
 	);
+	// Every abbreviation also without its full stop ("Rom 3:23", "Jn 1:1"), except those that are also ordinary words.
+	foreach ( $map as $name => $slug ) {
+		$bare = rtrim( $name, '.' );
+		if ( $bare !== $name && ! isset( $map[ $bare ] ) && ! in_array( $bare, array( 'Co', 'Jon', 'Mat', 'Ho', 'Na', 'Mi', 'Ti', 'Th', 'Ac', 'Est', 'Pro', 'Ob', 'Ep', 'Jr', 'Sm' ), true ) ) {
+			$map[ $bare ] = $slug;
+		}
+	}
 	return $map;
 }
 
@@ -89,13 +107,13 @@ function ifo_bx_arabic() {
 	return $map;
 }
 
-/** The address of a verse, or '' when the book or chapter is out of range. */
+/** The address of a verse (verse 0: the whole chapter), or '' when the book or chapter is out of range. */
 function ifo_bx_url( $slug, $chapter, $verse ) {
 	$books = ifo_bx_books();
-	if ( ! isset( $books[ $slug ] ) || $chapter < 1 || $chapter > $books[ $slug ] || $verse < 1 ) {
+	if ( ! isset( $books[ $slug ] ) || $chapter < 1 || $chapter > $books[ $slug ] || $verse < 0 ) {
 		return '';
 	}
-	return trailingslashit( (string) ifo_opt( 'bx_base', 'https://thebible.exposed/bible/' ) ) . $slug . '/' . $chapter . '/#v' . $verse;
+	return trailingslashit( (string) ifo_opt( 'bx_base', 'https://thebible.exposed/bible/' ) ) . $slug . '/' . $chapter . '/' . ( $verse ? '#v' . $verse : '' );
 }
 
 /** Arabic-Indic and Persian digits to ASCII. */
@@ -112,15 +130,18 @@ function ifo_bx_link( $url, $text, $lang = '' ) {
 
 /** Link the references in one run of text (no tags). */
 function ifo_bx_text( $text ) {
-	static $en = null, $ar = null;
+	static $en = null, $ar = null, $cn = null;
 	if ( null === $en ) {
 		$names = array_keys( ifo_bx_english() );
 		usort( $names, static fn( $a, $b ) => strlen( $b ) - strlen( $a ) );
 		$alt = implode( '|', array_map( static fn( $n ) => preg_quote( $n, '/' ), $names ) );
 		$ref = '\d{1,3}\s?:\s?\d{1,3}(?:\s?[-–]\s?\d{1,3})?';
 		// After a comma or "and" a bare number is a further verse of the same chapter ("John 8:44, 47"), unless a book name follows it ("…, 2 Peter").
+		// A chapter alone ("John 3", "Jhn 1", "Romans 8–9", "Luke 15 and 16"): read in a second pass.
+		$cr = '\d{1,3}(?:\s?[-–]\s?\d{1,3})?';
+		$cn = '/\b(?:(?P<n>[123]|I{1,3}|First|Second|Third)\s+)?(?P<b>' . $alt . ')\s(?P<c>' . $cr . ')(?P<more>(?:(?:,\s?|,?\s+(?:and|&amp;|&#038;|&)\s+)' . $cr . ')*)(?![\d:%]|[.,]\d|\s?[-–]\s?\d)(?=(?P<after>\s+\p{Ll}+)?)/u';
 		$verse = '\d{1,3}(?:\s?[-–]\s?\d{1,3})?(?![\d:])(?!\s+\p{Lu})';
-		$en  = '/\b(?:(?P<n>[123]|I{1,3}|First|Second|Third)\s+)?(?P<b>' . $alt . ')\s(?P<r>' . $ref . ')(?P<more>(?:(?:[;,]\s?|,?\s+(?:and|&amp;|&#038;|&)\s+)' . $ref . '|(?:,\s?|,?\s+(?:and|&amp;|&#038;|&)\s+)' . $verse . ')*)(?![\d:])/u';
+		$en = '/\b(?:(?P<n>[123]|I{1,3}|First|Second|Third)\s+)?(?P<b>' . $alt . ')\s(?P<r>' . $ref . ')(?P<more>(?:(?:[;,]\s?|,?\s+(?:and|&amp;|&#038;|&)\s+)' . $ref . '|(?:,\s?|,?\s+(?:and|&amp;|&#038;|&)\s+)' . $verse . ')*)(?![\d:])/u';
 		$an  = array_keys( ifo_bx_arabic() );
 		usort( $an, static fn( $a, $b ) => strlen( $b ) - strlen( $a ) );
 		$aalt = implode( '|', array_map( static fn( $n ) => preg_quote( $n, '/' ), $an ) );
@@ -159,6 +180,48 @@ function ifo_bx_text( $text ) {
 			$out  = $link( $m['r'], $lead . $m['r'] );
 			if ( '' !== $m['more'] ) {
 				$out .= preg_replace_callback( '/\d{1,3}(?:\s?:\s?\d{1,3})?(?:\s?[-–]\s?\d{1,3})?/u', static fn( $x ) => $link( $x[0], $x[0] ), $m['more'] );
+			}
+			return $out;
+		},
+		$text
+	);
+
+	$text = preg_replace_callback(
+		$cn,
+		static function ( $m ) {
+			$num  = array( '1' => 1, '2' => 2, '3' => 3, 'I' => 1, 'II' => 2, 'III' => 3, 'First' => 1, 'Second' => 2, 'Third' => 3 )[ $m['n'] ] ?? 0;
+			$base = ifo_bx_english()[ $m['b'] ];
+			$slug = $num ? $num . '-' . $base : $base;
+			if ( ! isset( ifo_bx_books()[ $slug ] ) ) {
+				return $m[0];
+			}
+			// Names that are also words or people ("Mark 10 times", "Job 2 years"): only before a capital, a stop or the end.
+			$words = array( 'Mark', 'Job', 'Acts', 'Numbers', 'Judges', 'Kings', 'Song', 'Ruth', 'James', 'John', 'Peter', 'Jude', 'Amos', 'Joel', 'Titus', 'Daniel', 'Jonah', 'Micah', 'Ezra', 'Timothy', 'Luke', 'Matthew', 'Samuel', 'Ex', 'Is', 'Am', 'Col', 'Num', 'Dan', 'Jon', 'Phil', 'Mic', 'Hos', 'Nah', 'Lam', 'Est', 'Jas', 'Ps' );
+			if ( ! $num && ! empty( $m['after'] ) && in_array( $m['b'], $words, true ) ) {
+				return $m[0];
+			}
+			$in   = 0;
+			$link = static function ( $ref, $shown ) use ( $slug, &$in ) {
+				// A range that runs backwards ("II Samuel 11-3") is a chapter and verse printed with a hyphen;
+				// numbers after it are further verses of that chapter ("11-3, 27").
+				if ( preg_match( '/^(\d+)\s?[-–]\s?(\d+)$/', $ref, $r ) && (int) $r[2] < (int) $r[1] ) {
+					$in      = (int) $r[1];
+					$chapter = $in;
+					$verse   = (int) $r[2];
+				} elseif ( $in ) {
+					$chapter = $in;
+					$verse   = (int) $ref;
+				} else {
+					$chapter = (int) $ref;
+					$verse   = 0;
+				}
+				$url = ifo_bx_url( $slug, $chapter, $verse );
+				return $url ? ifo_bx_link( $url, $shown ) : $shown;
+			};
+			$lead = substr( $m[0], 0, strlen( $m[0] ) - strlen( $m['c'] ) - strlen( $m['more'] ) );
+			$out  = $link( $m['c'], $lead . $m['c'] );
+			if ( '' !== $m['more'] ) {
+				$out .= preg_replace_callback( '/\d{1,3}(?:\s?[-–]\s?\d{1,3})?/u', static fn( $x ) => $link( $x[0], $x[0] ), $m['more'] );
 			}
 			return $out;
 		},
