@@ -118,9 +118,9 @@ function ifo_bx_text( $text ) {
 		usort( $names, static fn( $a, $b ) => strlen( $b ) - strlen( $a ) );
 		$alt = implode( '|', array_map( static fn( $n ) => preg_quote( $n, '/' ), $names ) );
 		$ref = '\d{1,3}\s?:\s?\d{1,3}(?:\s?[-–]\s?\d{1,3})?';
-		// After a comma a bare number is a further verse of the same chapter ("John 8:44, 47"), unless a book name follows it ("…, 2 Peter").
+		// After a comma or "and" a bare number is a further verse of the same chapter ("John 8:44, 47"), unless a book name follows it ("…, 2 Peter").
 		$verse = '\d{1,3}(?:\s?[-–]\s?\d{1,3})?(?![\d:])(?!\s+\p{Lu})';
-		$en  = '/\b(?:(?P<n>[123]|I{1,3}|First|Second|Third)\s+)?(?P<b>' . $alt . ')\s(?P<r>' . $ref . ')(?P<more>(?:[;,]\s?' . $ref . '|,\s?' . $verse . ')*)(?![\d:])/u';
+		$en  = '/\b(?:(?P<n>[123]|I{1,3}|First|Second|Third)\s+)?(?P<b>' . $alt . ')\s(?P<r>' . $ref . ')(?P<more>(?:(?:[;,]\s?|,?\s+(?:and|(?:and|&)amp;|&#038;|&)\s+)' . $ref . '|(?:,\s?|,?\s+(?:and|(?:and|&)amp;|&#038;|&)\s+)' . $verse . ')*)(?![\d:])/u';
 		$an  = array_keys( ifo_bx_arabic() );
 		usort( $an, static fn( $a, $b ) => strlen( $b ) - strlen( $a ) );
 		$aalt = implode( '|', array_map( static fn( $n ) => preg_quote( $n, '/' ), $an ) );

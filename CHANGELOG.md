@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.26.20 — 2026-12-18
+
+- Bible references: "and" and "&" carry on a reference like a comma: "John 8:44 and 47" links 47 to John 8:47, "John 8:44, 45, and 47" links all three, "John 8:44 and 9:2" links 9:2.
+
 ## 1.26.19 — 2026-12-18
 
 - Bible references: a further verse after a comma is linked to the same chapter: "John 8:44, 47" links 47 to John 8:47, "Matt. 5:3, 7, 9" links each verse, and ranges ("47-48") too. The same in Arabic after "،" or "و" (يوحنا ٨: ٤٤، ٤٧). A number followed by a book name ("John 3:16, 2 Peter 1:1") is still read as the next book.
