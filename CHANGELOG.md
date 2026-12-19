@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.26.25 — 2026-12-19
+
+- Bibliography: the Muslim World series entry links to the article, sections IV and V.
+
 ## 1.26.24 — 2026-12-19
 
 - New article: Isma'il al Faruqi, "On the Ethics of the Brethren of Purity", sections IV and V (The Muslim World 50, no. 3, July 1960, pp. 193–198, and no. 4, October 1960, pp. 252–258), with notes 64–93. Text read from the scans; transliteration marks and italics restored from the page images; OCR repairs and printed misspellings listed apart in `tools/sources/fixes.json`.
