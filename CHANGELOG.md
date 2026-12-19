@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.26.30 — 2026-12-19
+
+- New article: Isma'il al Faruqi, "On the Significance of Niebuhr's Ideas of Society" (Canadian Journal of Theology 7, no. 2, April 1961, pp. 99–107), with its thirty-four notes. Text read from the scan; italics, dashes and accents restored from the page images; OCR repairs listed in `tools/sources/fixes.json`. The editor's prefatory note is not reproduced.
+
 ## 1.26.29 — 2026-12-19
 
 - Tags: the three newest posts carry the same "ismail al faruqi" tag as the older ones, still six at most.
