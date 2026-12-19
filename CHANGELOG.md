@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.26.27 — 2026-12-19
+
+- Tags: the Numen article, the Izutsu review and the Brethren of Purity article carry up to six lowercase, search-minded tags each.
+
 ## 1.26.26 — 2026-12-19
 
 - Bibliography: the Muslim World series entry now lists 50 (3): 193–198 (section IV), with its DOI; four instalments.
