@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.26.33 — 2026-12-19
+
+- Bibliography: the Niebuhr entry links to the article ("Read on IFO").
+
 ## 1.26.32 — 2026-12-19
 
 - Breadcrumbs: the trail lines up with the left edge of the site shell, as the logo and page content do, instead of sitting centred in a narrow column.
