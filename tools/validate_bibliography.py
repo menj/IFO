@@ -82,7 +82,7 @@ assert [num for num, _ in numbers] == [
     "3786616", "3082206", "12839975", "634362296", "19512026", "881521692",
 ]
 dois = [url.removeprefix("https://doi.org/") for url in parser.links if url.startswith("https://doi.org/")]
-assert len(dois) == len(set(dois)) == 21
+assert len(dois) == len(set(dois)) == 22
 assert {"10.5840/listening19791414", "10.1093/jaarel/XXXI.2.283", "10.2307/3269517",
         "10.2307/1595261", "10.2307/1595468", "10.2307/j.ctvkc66zz",
         "10.2307/j.ctvkc66zz.5", "10.2307/j.ctvkc66zz.6", "10.2307/j.ctvkc66zz.7"} <= set(dois)

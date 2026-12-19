@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.26.26 — 2026-12-19
+
+- Bibliography: the Muslim World series entry now lists 50 (3): 193–198 (section IV), with its DOI; four instalments.
+
 ## 1.26.25 — 2026-12-19
 
 - Bibliography: the Muslim World series entry links to the article, sections IV and V.
