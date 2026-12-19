@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.26.23 — 2026-12-19
+
+- New review: Isma'il al Faruqi on Toshihiko Izutsu, The Structure of the Ethical Terms in the Koran (Islamic Studies 1, no. 2, June 1962, pp. 148–154), with its Arabic quotations. Text read from the scan; transliteration marks and italics restored from the page images; OCR repairs and printed misspellings listed apart in `tools/sources/fixes.json`.
+
 ## 1.26.22 — 2026-12-18
 
 - New article: Isma'il al Faruqi, "History of Religions: Its Nature and Significance for Christian Education and the Muslim-Christian Dialogue" (Numen 12, no. 1, January 1965, pp. 35–65), Part I, with its thirty-one notes, four of them Prof. Charles H. Long's critical notes. Text read from the scan, italics restored from the page images; OCR repairs and printed misspellings listed apart in `tools/sources/fixes.json`. The instalment ends "To be continued".
