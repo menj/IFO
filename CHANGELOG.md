@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.26.28 — 2026-12-19
+
+- Tags: every older post now has lowercase, search-minded tags, six at most.
+
 ## 1.26.27 — 2026-12-19
 
 - Tags: the Numen article, the Izutsu review and the Brethren of Purity article carry up to six lowercase, search-minded tags each.
