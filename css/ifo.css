@@ -2443,9 +2443,16 @@ body.tag .wp-block-query-title {
 	color: color-mix(in srgb, var(--ifo-ink) 60%, var(--ifo-cream));
 	font-size: 0.8rem;
 	letter-spacing: 0.04em;
+	box-sizing: border-box;
 	margin: 0 auto;
-	max-width: var(--wp--style--global--content-size, 760px);
-	padding: 0.75rem var(--wp--preset--spacing--40, 1rem) 0;
+	max-width: calc(var(--ifo-shell) + 2 * var(--ifo-gutter));
+	padding: 0.65rem var(--ifo-gutter);
+	text-align: start;
+	width: 100%;
+}
+
+.ifo-crumbs--rm {
+	text-align: start;
 }
 
 .ifo-crumbs ol {

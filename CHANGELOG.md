@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.26.32 — 2026-12-19
+
+- Breadcrumbs: the trail lines up with the left edge of the site shell, as the logo and page content do, instead of sitting centred in a narrow column.
+
 ## 1.26.31 — 2026-12-19
 
 - Niebuhr article: the journal's editorial note (signed S.B.F.) is now printed above the article, as in the original.
