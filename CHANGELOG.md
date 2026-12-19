@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.26.24 — 2026-12-19
+
+- New article: Isma'il al Faruqi, "On the Ethics of the Brethren of Purity", sections IV and V (The Muslim World 50, no. 3, July 1960, pp. 193–198, and no. 4, October 1960, pp. 252–258), with notes 64–93. Text read from the scans; transliteration marks and italics restored from the page images; OCR repairs and printed misspellings listed apart in `tools/sources/fixes.json`.
+
 ## 1.26.23 — 2026-12-19
 
 - New review: Isma'il al Faruqi on Toshihiko Izutsu, The Structure of the Ethical Terms in the Koran (Islamic Studies 1, no. 2, June 1962, pp. 148–154), with its Arabic quotations. Text read from the scan; transliteration marks and italics restored from the page images; OCR repairs and printed misspellings listed apart in `tools/sources/fixes.json`.
