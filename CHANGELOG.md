@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.26.34 — 2026-12-19
+
+- Breadcrumbs redesigned: a slim full-width band with a gold hairline, small uppercase type, gold slash separators, bronze links and the current page in bold navy, trimmed with an ellipsis rather than wrapping.
+
 ## 1.26.33 — 2026-12-19
 
 - Bibliography: the Niebuhr entry links to the article ("Read on IFO").
