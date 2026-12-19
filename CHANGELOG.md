@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.26.29 — 2026-12-19
+
+- Tags: the three newest posts carry the same "ismail al faruqi" tag as the older ones, still six at most.
+
 ## 1.26.28 — 2026-12-19
 
 - Tags: every older post now has lowercase, search-minded tags, six at most.
