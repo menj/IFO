@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.26.35 — 2026-12-19
+
+- Breadcrumbs name the theme's Montserrat explicitly, the same face as the main menu.
+
 ## 1.26.34 — 2026-12-19
 
 - Breadcrumbs redesigned: a slim full-width band with a gold hairline, small uppercase type, gold slash separators, bronze links and the current page in bold navy, trimmed with an ellipsis rather than wrapping.
