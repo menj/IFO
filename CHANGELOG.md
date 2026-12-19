@@ -3,6 +3,7 @@
 ## 1.26.23 — 2026-12-19
 
 - New review: Isma'il al Faruqi on Toshihiko Izutsu, The Structure of the Ethical Terms in the Koran (Islamic Studies 1, no. 2, June 1962, pp. 148–154), with its Arabic quotations. Text read from the scan; transliteration marks and italics restored from the page images; OCR repairs and printed misspellings listed apart in `tools/sources/fixes.json`.
+- Bibliography: the review is listed among the journal articles, with a link to it.
 
 ## 1.26.22 — 2026-12-18
 

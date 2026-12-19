@@ -1,7 +1,7 @@
 {
   "source": "Owner-supplied bibliography, 2026-12-15; previous site seed archived separately",
   "legacy_git_blob_sha": "4ca9841d0e7ba48e54543fc00898a63ac4be3025",
-  "source_row_count": 137,
+  "source_row_count": 138,
   "sections": [
     {
       "category": "Dissertations",
@@ -35,8 +35,8 @@
     },
     {
       "category": "Journal and periodical articles",
-      "entries": 52,
-      "sourceRows": 51
+      "entries": 53,
+      "sourceRows": 52
     },
     {
       "category": "Essays and chapters in edited volumes",
@@ -70,7 +70,7 @@
     }
   ],
   "editorial_notes": [
-    "All 137 supplied bullet rows accounted for; grouped serials, translations and reprints retain distinct venues and pagination. One row includes two separate art articles.",
+    "All 138 supplied bullet rows accounted for; grouped serials, translations and reprints retain distinct venues and pagination. One row includes two separate art articles.",
     "Edited works and translations classified by role; Cultural Atlas includes Lois Lamya’ al Faruqi and is listed as posthumous.",
     "Publisher/catalogue corrections: Christian Ethics 1967 and historical/systematic subtitle; Historical Atlas 1974 and editorial roles; Zygon 2(3); International Review of Mission 65(260), 391–409. Earlier conflicting details retained in notes.",
     "International Philosophical Quarterly volume 6 from publisher file identifier; old volume 101 noted. Al Nazzam edition and 1979/1980 translated Tawhid title/imprints remain unresolved. The owner corrected line 124 to The Ummah and Its Civilizational Crisis on 2026-12-16.",
@@ -216,6 +216,9 @@
         ],
         [
           59
+        ],
+        [
+          159
         ],
         [
           60
