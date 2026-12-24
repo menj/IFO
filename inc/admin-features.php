@@ -63,8 +63,9 @@ function ifo_feature_field( $key, $label, $help = '', $names = array() ) {
 			ifo_row_close();
 			return;
 		case 'types':
+		case 'taxes':
 		case 'list':
-			$choices = 'types' === $def['type'] ? ifo_feature_post_types() : $def['choices'];
+			$choices = 'types' === $def['type'] ? ifo_feature_post_types() : ( 'taxes' === $def['type'] ? ifo_feature_taxonomies() : $def['choices'] );
 			if ( 'toc_post_types' === $key ) {
 				$choices = array_diff( $choices, array( 'page' ) );
 			}
@@ -75,6 +76,9 @@ function ifo_feature_field( $key, $label, $help = '', $names = array() ) {
 				$text = $nm( $c );
 				if ( 'types' === $def['type'] ) {
 					$obj  = get_post_type_object( $c );
+					$text = $obj ? $obj->labels->name : $c;
+				} elseif ( 'taxes' === $def['type'] ) {
+					$obj  = get_taxonomy( $c );
 					$text = $obj ? $obj->labels->name : $c;
 				}
 				printf(
@@ -114,6 +118,11 @@ function ifo_render_feature_panel( $tab ) {
 		echo '<h2 class="ifo-panel__title">' . esc_html__( 'Language alternates', 'ifo' ) . '</h2>';
 		$f( 'hl_html_lang', __( 'Page language', 'ifo' ), __( 'Lets a page set its own language code (for example ar) on the html element.', 'ifo' ) );
 		$f( 'hl_post_types', __( 'Post types', 'ifo' ) );
+
+		echo '<h2 class="ifo-panel__title">' . esc_html__( 'Reorder', 'ifo' ) . '</h2>';
+		$f( 'ro_taxonomies', __( 'Taxonomies', 'ifo' ), __( 'Their terms can be put in a manual order, under Reorder in the menu of each post type that uses them.', 'ifo' ) );
+		$f( 'ro_new', __( 'New posts', 'ifo' ), __( 'Where posts not yet placed appear in an ordered list.', 'ifo' ), array( 'top' => __( 'At the top', 'ifo' ), 'bottom' => __( 'At the bottom', 'ifo' ) ) );
+		$f( 'ro_adjacent', __( 'Previous and next follow the order', 'ifo' ), __( 'On a post in an ordered category, the previous/next links go to its neighbours in that order.', 'ifo' ) );
 		return;
 	}
 

@@ -1,5 +1,29 @@
 # Changelog
 
+## 1.26.39 — 2026-12-24
+
+- Bible references: a chapter alone ("Jhn 1", "Rom 5") is now linked on a page that has no chapter-and-verse reference. Such pages were skipped.
+- Coding-standard fixes in the Reorder, citation and Bible-link code; `tools/validate_bibliography.py` knows the "Works on al Faruqi" section.
+
+## 1.26.38 — 2026-12-24
+
+- Bibliography page restyled as a printed reference list (new `css/bibliography.css`, loaded on that page only): section headings in Marcellus under a gold hairline; subheadings in small tracked capitals with a gold rule; entries in Alegreya with a hanging indent, no bullets and dotted separators; "Read on IFO" links as small capitals with an arrow. Colours come from the colour scheme.
+
+## 1.26.37 — 2026-12-24
+
+- Bibliography: a new section, "Works on al Faruqi", with sixteen entries taken from Fathi Hasan Malkawi's bibliography (*Islāmiyyat al-Maʿrifah*, 2013): four theses, a book and two chapters, eight articles (among them six from the 2011 *AJISS* issue on al Faruqi) and Malkawi's own list. It is grouped under Theses, Books and chapters, Articles and Bibliographies, in the same reference style as the rest of the page, and appears in the page's table of contents. Every work by al Faruqi that Malkawi lists was already on the page.
+
+## 1.26.36 — 2026-12-24
+
+The rest of ReOrder Post Within Categories, now in the theme (its `_rpwc2` order data was already read).
+
+- Taxonomies: choose which can be ordered (IFO Options → Authors & Posts → Reorder); a Reorder screen appears under each post type that uses them. The plugin's choices are taken over once.
+- Each term: "Use this order on the site" (switch it off while preparing an order) and "Also in lists sorted another way". The plugin's per-term switches are taken over once.
+- The order now reaches the theme's own category lists (Articles by / about al Faruqi, In the Press, Reviews …) and Query Loop blocks of one category, not only the main archive query.
+- New posts not yet placed appear at the top or at the bottom (option).
+- Select several posts to move them together: to the top, the bottom, or a position; dragging a selected post carries the others. Reset order forgets a term's order.
+- Previous/next post links follow the order (option); a post sent to the bin leaves every order.
+
 ## 1.26.35 — 2026-12-19
 
 - Breadcrumbs name the theme's Montserrat explicitly, the same face as the main menu.

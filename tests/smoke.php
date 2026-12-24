@@ -28,6 +28,7 @@ ifo_test( false !== strpos( $notes, 'fnref-123-1-2' ), 'Repeated footnotes link 
 ifo_test( false === strpos( $notes, 'data-note=' ), 'Disabled tooltips are not rendered' );
 $malformed = ifo_footnotes_process( '<p>((note)) <!--ifo-keep-999--></p>', 124 );
 ifo_test( false !== strpos( $malformed, '<!--ifo-keep-999-->' ), 'Unknown placeholders are not dereferenced' );
+ifo_test( 1 === substr_count( ifo_bx_html( '<p>See Jhn 1 for this.</p>' ), 'ifo-bible-ref' ), 'A chapter alone is linked on a page with no verse reference' );
 $token = ifo_contact_token( time() - 5 );
 ifo_test( ifo_contact_token_age( $token ) >= 5, 'Valid signed contact token' );
 ifo_test( -1 === ifo_contact_token_age( $token . 'x' ), 'Tampered contact token rejected' );
@@ -288,7 +289,7 @@ $bib_rendered = apply_filters( 'the_content', get_post_field( 'post_content', $b
 ifo_test( 1 === substr_count( $bib_rendered, '<nav class="wp-toc ' ) && str_contains( $bib_rendered, 'class="wp-toc-summary"' ), 'Bibliography uses one collapsible theme TOC' );
 preg_match_all( '/<h2\b[^>]*\bid="([^"]+)"/', $bib_rendered, $bib_sections );
 preg_match_all( '/<a href="#([^"]+)"/', $bib_rendered, $bib_links );
-ifo_test( 13 === count( $bib_sections[1] ) && $bib_links[1] === $bib_sections[1], 'TOC links match all 13 bibliography headings in order' );
+ifo_test( 14 === count( $bib_sections[1] ) && $bib_links[1] === $bib_sections[1], 'TOC links match all 14 bibliography headings in order' );
 $GLOBALS['wp_query']     = $previous_query;
 $GLOBALS['wp_the_query'] = $previous_main;
 $GLOBALS['post']         = $previous_post;

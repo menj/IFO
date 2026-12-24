@@ -70,7 +70,11 @@ class BibliographyParser(HTMLParser):
 parser = BibliographyParser()
 parser.feed(html)
 ids = [section["id"] for section in record["coverage"]]
-assert parser.headings == ids
+# "Works on al Faruqi" comes from Malkawi's bibliography (2013), not from the
+# supplied source rows, so it stands outside the reconciliation record.
+secondary = "works-on"
+assert parser.headings == ids[:-1] + [secondary] + ids[-1:]
+assert parser.counts[secondary] == 16
 assert html.count('[wp_toc tags="h2" collapsible="true"]') == 1
 assert not parser.anchors, "The built-in TOC generates section links at render time"
 assert parser.counts["journals"] == 53
@@ -82,10 +86,11 @@ assert [num for num, _ in numbers] == [
     "3786616", "3082206", "12839975", "634362296", "19512026", "881521692",
 ]
 dois = [url.removeprefix("https://doi.org/") for url in parser.links if url.startswith("https://doi.org/")]
-assert len(dois) == len(set(dois)) == 22
+assert len(dois) == len(set(dois)) == 23
 assert {"10.5840/listening19791414", "10.1093/jaarel/XXXI.2.283", "10.2307/3269517",
         "10.2307/1595261", "10.2307/1595468", "10.2307/j.ctvkc66zz",
-        "10.2307/j.ctvkc66zz.5", "10.2307/j.ctvkc66zz.6", "10.2307/j.ctvkc66zz.7"} <= set(dois)
+        "10.2307/j.ctvkc66zz.5", "10.2307/j.ctvkc66zz.6", "10.2307/j.ctvkc66zz.7",
+        "10.12816/0012949"} <= set(dois)
 assert '(1): <a href="https://brill.com/abstract/journals/nu/12/1/article-p35_2.xml">35–65</a>' in html
 assert '(2): <a href="https://www.jstor.org/stable/3269517">81–86</a>' in html
 assert len(re.findall(r'<em><span lang="ar" dir="rtl">[ء-ي ]+</span> \([A-Za-z]', html)) == parser.counts["arabic-books"]
@@ -99,4 +104,4 @@ for stats, section in zip(record["sections"], record["coverage"], strict=True):
     assert stats["sourceRows"] == sum(len(row) for row in section["source_lines"])
 assert sum(parser.counts[i] for i in ids) == 136
 assert len(ids) == 13
-print("Bibliography: 138 source rows, 136 grouped records, 13 categories; source and seed agree.")
+print("Bibliography: 138 source rows, 136 grouped records, 13 categories, 16 works on al Faruqi; source and seed agree.")

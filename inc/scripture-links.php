@@ -107,7 +107,14 @@ function ifo_bx_arabic() {
 	return $map;
 }
 
-/** The address of a verse (verse 0: the whole chapter), or '' when the book or chapter is out of range. */
+/**
+ * The address of a verse (verse 0: the whole chapter), or '' when the book or chapter is out of range.
+ *
+ * @param string $slug    Book slug.
+ * @param int    $chapter Chapter.
+ * @param int    $verse   Verse.
+ * @return string
+ */
 function ifo_bx_url( $slug, $chapter, $verse ) {
 	$books = ifo_bx_books();
 	if ( ! isset( $books[ $slug ] ) || $chapter < 1 || $chapter > $books[ $slug ] || $verse < 0 ) {
@@ -116,19 +123,36 @@ function ifo_bx_url( $slug, $chapter, $verse ) {
 	return trailingslashit( (string) ifo_opt( 'bx_base', 'https://thebible.exposed/bible/' ) ) . $slug . '/' . $chapter . '/' . ( $verse ? '#v' . $verse : '' );
 }
 
-/** Arabic-Indic and Persian digits to ASCII. */
+/**
+ * Arabic-Indic and Persian digits to ASCII.
+ *
+ * @param string $s Digits.
+ * @return int
+ */
 function ifo_bx_digits( $s ) {
 	return (int) strtr( $s, array( '٠' => '0', '١' => '1', '٢' => '2', '٣' => '3', '٤' => '4', '٥' => '5', '٦' => '6', '٧' => '7', '٨' => '8', '٩' => '9', '۰' => '0', '۱' => '1', '۲' => '2', '۳' => '3', '۴' => '4', '۵' => '5', '۶' => '6', '۷' => '7', '۸' => '8', '۹' => '9' ) );
 }
 
-/** One link. */
+/**
+ * One link.
+ *
+ * @param string $url  Address.
+ * @param string $text Link text.
+ * @param string $lang Language, when not English.
+ * @return string
+ */
 function ifo_bx_link( $url, $text, $lang = '' ) {
 	$attrs = 'ar' === $lang ? ' lang="ar" dir="rtl"' : '';
 	return '<a class="ifo-bible-ref" href="' . esc_url( $url ) . '" target="_blank" rel="noopener"' . $attrs . '>' . $text
 		. '<span class="screen-reader-text"> ' . esc_html__( '(opens in a new tab)', 'ifo' ) . '</span></a>';
 }
 
-/** Link the references in one run of text (no tags). */
+/**
+ * Link the references in one run of text (no tags).
+ *
+ * @param string $text Text.
+ * @return string
+ */
 function ifo_bx_text( $text ) {
 	static $en = null, $ar = null, $cn = null;
 	if ( null === $en ) {
@@ -255,9 +279,14 @@ function ifo_bx_text( $text ) {
 	);
 }
 
-/** Link the references in a block of HTML, outside links, headings, code and scripts. */
+/**
+ * Link the references in a block of HTML, outside links, headings, code and scripts.
+ *
+ * @param string $html HTML.
+ * @return string
+ */
 function ifo_bx_html( $html ) {
-	if ( '' === $html || ! preg_match( '/\d\s?:\s?\d|[٠-٩۰-۹]\s*:\s*[٠-٩۰-۹]/u', $html ) ) {
+	if ( '' === $html || ! preg_match( '/\p{Nd}/u', $html ) ) {
 		return $html;
 	}
 	$parts = preg_split( '/(<(?:[^>"\']|"[^"]*"|\'[^\']*\')*>)/u', $html, -1, PREG_SPLIT_DELIM_CAPTURE );
