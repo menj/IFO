@@ -325,4 +325,38 @@ ifo_test( $bib_id === ifo_bibliography_update_page( $local_hash, true ) && 'curr
 ifo_test( 'Local editorial correction' === get_post_meta( $bib_id, '_ifo_bibliography_previous_content', true ), 'Local version is retained in the private backup' );
 wp_delete_post( $bib_id, true );
 delete_option( 'ifo_bibliography_reviewed_revision' );
+// Pull quotes: every chosen line is still in its text, and every article and prose chapter gets one.
+$pq_data  = json_decode( file_get_contents( IFO_DIR . '/content/pullquotes.json' ), true );
+$pq_wrong = array();
+foreach ( ifo_seed_data()['posts'] as $item ) {
+	$line = $pq_data['articles'][ $item['slug'] ] ?? null;
+	if ( null === $line || ( '' !== $line && ! ifo_pullquote_find( ifo_pullquote_paragraphs( wpautop( do_blocks( $item['content'] ) ) ), $line ) ) ) {
+		$pq_wrong[] = $item['slug'];
+	}
+}
+foreach ( glob( IFO_DIR . '/content/books/*/[0-9]*.json' ) as $file ) {
+	$book  = basename( dirname( $file ) );
+	$name  = basename( $file, '.json' );
+	$line  = $pq_data['books'][ $book ][ $name ] ?? null;
+	$plain = trim( preg_replace( '/\s+/u', ' ', preg_replace( '/\[\^\d+\]|[*_]|<[^>]+>/', '', json_decode( file_get_contents( $file ), true )['content'] ) ) );
+	if ( null === $line || ( '' !== $line && ! ifo_pullquote_find( array( array( 'text' => $plain ) ), $line ) ) ) {
+		$pq_wrong[] = $book . '/' . $name;
+	}
+}
+ifo_test( ! $pq_wrong, 'Every article and chapter has a pull quote in its own words: ' . implode( ', ', $pq_wrong ) );
+$pq_id   = wp_insert_post( array( 'post_type' => 'post', 'post_status' => 'publish', 'post_title' => 'PQ', 'post_content' => 'x' ) );
+$pq_post = get_post( $pq_id );
+$pq_text = '<p>Opening words of the text.</p><p>A second paragraph.</p><h2>Part</h2><p>The scholar’s <em>ijtihad</em> is never finished, and every age must take it up again with an open mind.</p><p>' . str_repeat( 'filler words, ', 80 ) . '</p>';
+$pq_html = ifo_pullquote_insert( $pq_text, $pq_post );
+ifo_test( 1 === substr_count( $pq_html, 'ifo-pullquote' ) && str_contains( $pq_html, '<blockquote><p>The scholar’s <em>ijtihad</em> is never' ) && ! str_contains( $pq_html, '</h2><div' ), 'A text without a chosen line gets one of its sentences, not under a heading' );
+ifo_test( $pq_text === str_replace( substr( $pq_html, strpos( $pq_html, '<div class="wp-block-pullquote' ), strpos( $pq_html, '</div>' ) + 6 - strpos( $pq_html, '<div class="wp-block-pullquote' ) ), '', $pq_html ), 'The text around a pull quote is unchanged' );
+update_post_meta( $pq_id, '_ifo_pullquote', "A second paragraph.\nWords <b>of</b> the owner" );
+$pq_html = ifo_pullquote_insert( $pq_text, $pq_post );
+ifo_test( 2 === substr_count( $pq_html, 'ifo-pullquote' ) && str_contains( $pq_html, 'Words &lt;b&gt;of' ), 'Page options choose the pull quotes' );
+update_post_meta( $pq_id, '_ifo_pullquote_off', 1 );
+ifo_test( $pq_text === ifo_pullquote_insert( $pq_text, $pq_post ), 'A page can switch its pull quote off' );
+delete_post_meta( $pq_id, '_ifo_pullquote_off' );
+$pq_hand = '<figure class="wp-block-pullquote"></figure>' . $pq_text;
+ifo_test( $pq_hand === ifo_pullquote_insert( $pq_hand, $pq_post ), 'A Pullquote block placed by hand is left alone' );
+wp_delete_post( $pq_id, true );
 WP_CLI::success( 'IFO regression checks passed.' );

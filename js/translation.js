@@ -19,7 +19,7 @@
 	var UNITS = 'p, h2, h3, h4, h5, h6';
 	function units( root ) {
 		return Array.prototype.filter.call( root.querySelectorAll( UNITS ), function ( el ) {
-			return ! el.closest( '.ifo-footnotes, .ifo-footnotes-title, .ifo-reading-time-line, .wp-toc, .ifo-cite, .ifo-tr-card, figcaption' );
+			return ! el.closest( '.wp-block-pullquote, .ifo-footnotes, .ifo-footnotes-title, .ifo-reading-time-line, .wp-toc, .ifo-cite, .ifo-tr-card, figcaption' );
 		} );
 	}
 

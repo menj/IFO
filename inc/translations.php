@@ -58,7 +58,7 @@ add_filter(
 		return '<div class="ifo-tr-source" lang="' . esc_attr( $tr['lang'] ) . '" dir="' . $dir . '">' . $content . '</div>'
 			. '<details class="ifo-tr-full" id="ifo-translation" lang="en" dir="ltr"><summary>'
 			. esc_html( '' !== $open ? $open : __( 'English translation of this chapter', 'ifo' ) )
-			. '</summary><div class="ifo-tr-full__text">' . do_blocks( $tr['html'] ) . '</div></details>';
+			. '</summary><div class="ifo-tr-full__text">' . ifo_pullquote_insert( do_blocks( $tr['html'] ), get_post(), true ) . '</div></details>';
 	},
 	40
 );

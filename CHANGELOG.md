@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.27.0 — 2026-12-24
+
+- Pull quotes: every article and chapter has one line of its text set apart in a frame. It is drawn in the theme's own terms: hairlines and large quotation marks in the colour scheme's accent, the line in Alegreya italic (Amiri for Arabic, with the frame mirrored), and a plain ruled version in print.
+  - Each line was chosen by hand and is the text's own words (`content/pullquotes.json`). Arabic chapters have one in the Arabic and one in the English translation. Lists of references, glossaries and short site notices have none.
+  - A new article, or one edited since its line was chosen, gets a fitting sentence from its own text. Stored texts are not changed.
+  - Page options: another line, several lines, or none. Appearance → IFO Options has the switches for the whole site, above End mark.
+  - The Pullquote block has the same design, on the site and in the editor. A text that contains one gets no other.
+- *Al Tawhid*: nine scan errors repaired ("a/ tawḥīd" for "al tawḥīd"). *On Justifying the Good*: two ("up&n", "Thea").
+
 ## 1.26.41 — 2026-12-24
 
 Fixes from an SEO audit of the live site.

@@ -98,6 +98,13 @@ function ifo_feature_schema() {
 		'ci_bib_style'     => array( 'type' => 'key', 'default' => 'apa', 'choices' => $formats ),
 		'ci_analytics'     => array( 'type' => 'flag', 'default' => 0 ),
 
+		// Pull quotes.
+		'pq_enabled'       => array( 'type' => 'flag', 'default' => 1 ),
+		'pq_post_types'    => array( 'type' => 'types', 'default' => array( 'post', 'ifo_book' ) ),
+		'pq_auto'          => array( 'type' => 'flag', 'default' => 1 ),
+		'pq_min_words'     => array( 'type' => 'int', 'default' => 150, 'min' => 0, 'max' => 100000 ),
+		'pq_exclude'       => array( 'type' => 'ids', 'default' => '' ),
+
 		// End mark.
 		'em_enabled'       => array( 'type' => 'flag', 'default' => 1 ),
 		'em_post_types'    => array( 'type' => 'types', 'default' => array( 'post', 'ifo_book' ) ),

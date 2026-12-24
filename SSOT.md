@@ -10,6 +10,7 @@ Where each kind of information lives, and which copy wins. If you change somethi
 | Book synopsis and "Note on the text" | `tools/content/<book>/contents.html` | The `books[].content` field in `content/seed.json` |
 | Articles, reviews, notices, pages | `tools/seed_overrides.json` + `tools/content/` → `content/seed.json` (built by `tools/make_seed.py`) | Imported posts. Once a post is imported, edits made in WordPress win: the import skips items that already exist. |
 | Images that ship with the content | `content/media/` + `tools/media.json` (alt text, caption/credit, source page, old names) | The `media` list in `content/seed.json`, and Media Library attachments |
+| Pull quotes | `content/pullquotes.json` | Read on display, never stored in posts. Page options (`_ifo_pullquote`) override it. The smoke test checks every line against its text |
 | Featured images | the `featured` field of each item in `content/seed.json` | Set on import, and once on existing sites (`ifo_featured_backfill`). Chapters fall back to the book cover and articles to `assets/img/default-featured.webp` (`inc/featured-fallback.php`). An image set by hand wins. |
 | Repairs to source texts | `tools/sources/fixes.json` (OCR repairs; printed misspellings under keys ending “(printed misspellings)”) | — |
 | Theme settings | the `ifo_options` option, edited under Appearance → IFO Options (tabs) | Colour-scheme custom properties printed inline |
