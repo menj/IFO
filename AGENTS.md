@@ -24,6 +24,7 @@ Publishing in full means publishing the authors' **actual words**, taken from a 
 
 - **Books:** `content/books/<book-slug>/` with a `book.json` (contents, parts, labels and the PDF page where each chapter starts) and one canonical UTF-8 JSON record per chapter named `NN-<slug>.json`, with `format` (`markdown`, `text`, `html`) and `content` fields. English translations use `NN-<slug>.en.json`. **All deployable seeded textual content must be JSON.** Markdown, plain text and HTML source files are permitted only as editorial/transcription inputs outside the deployment content tree. Preserve all source words, markup and footnotes in the JSON content string; never publish placeholder records. Run `python3 tools/json_chapters.py --check content/books` before committing.
 - **Articles, essays and reviews:** add to the seed through `tools/seed_overrides.json` and `tools/content/`, then rebuild `content/seed.json` with `tools/make_seed.py` (see `README.md`).
+- **Pull quotes:** every new article and chapter (and each `.en` translation) needs a line in `content/pullquotes.json`, a sentence copied word for word from the text that states the author's own view, not one he reports. Use an empty value for lists of references and glossaries.
 - **Authorship:** credit Lois Lamya' al-Faruqi as author on her own works; do not file them under Isma'il al-Faruqi.
 
 ## Page tables of contents

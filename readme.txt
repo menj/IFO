@@ -3,7 +3,7 @@ Contributors: menj
 Requires at least: 6.7
 Tested up to: 7.1
 Requires PHP: 8.4
-Stable tag: 1.26.41
+Stable tag: 1.27.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -115,6 +115,10 @@ All redirects are made in Rank Math (Redirections module); the theme makes none.
 == Featured images ==
 
 Every article and chapter has a featured image. Seeded articles bring their own (photographs from Pexels, credited in the caption); a chapter without one shows its book's cover, and any other article without one the theme's default portrait image. An image set by hand always wins.
+
+== Pull quotes ==
+
+Every article and chapter has one line of its text set apart in a frame, in the colour scheme's accent. The lines are chosen in `content/pullquotes.json`; a text without one gets a fitting sentence of its own. Page options can choose another line, several, or none, and Appearance → IFO Options has the switches for the whole site. The Pullquote block uses the same design, and a text that contains one gets no other.
 
 == End mark ==
 

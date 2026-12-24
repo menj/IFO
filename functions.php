@@ -25,7 +25,7 @@ if ( version_compare( PHP_VERSION, '8.4', '<' ) ) {
 	return;
 }
 
-define( 'IFO_VERSION', '1.26.41' );
+define( 'IFO_VERSION', '1.27.0' );
 define( 'IFO_CONTENT_SCHEMA_VERSION', '2' );
 define( 'IFO_DIR', get_stylesheet_directory() );
 define( 'IFO_URI', get_stylesheet_directory_uri() );
@@ -58,6 +58,7 @@ require_once IFO_DIR . '/inc/search-urls.php';
 require_once IFO_DIR . '/inc/post-options.php';
 require_once IFO_DIR . '/inc/unlist.php';
 require_once IFO_DIR . '/inc/endmark.php';
+require_once IFO_DIR . '/inc/pullquotes.php';
 require_once IFO_DIR . '/inc/footnotes.php';
 require_once IFO_DIR . '/inc/abstract.php';
 require_once IFO_DIR . '/inc/typography.php';

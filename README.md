@@ -7,6 +7,7 @@ Child theme of Twenty Twenty-Five for [ismailfaruqi.com](https://ismailfaruqi.co
 - Book text is published exclusively from UTF-8 JSON chapter records (`wp-content/uploads/ifo-books/<book>/`), ordered by each book's `book.json`; see "Book files" in `readme.txt` for the format.
 - Activating the theme imports the site content from `content/seed.json` and the images in `content/media/`. Existing items are skipped, so it is safe to run again.
 - Redirects are made only in Rank Math: the theme adds its standing list there once Rank Math's Redirections module is active (`inc/rank-math-redirects.php`, list in `errors/rank-math-redirects.md`).
+- Articles and chapters carry a pull quote in their own words, chosen in `content/pullquotes.json` (articles by slug, chapters by book and file name; an empty value means none).
 - Articles and chapters close with an end mark: an engraved portrait of al Faruqi tinted with the colour scheme's accent.
 - Security hardening switches (application passwords, XML-RPC, file editors, username discovery) are on by default.
 

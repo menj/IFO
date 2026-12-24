@@ -190,6 +190,13 @@ function ifo_render_feature_panel( $tab ) {
 	$f( 'ci_analytics', __( 'Count copies and exports', 'ifo' ), __( 'Keeps a running count per page and style. Nothing about the visitor is stored.', 'ifo' ) );
 	ifo_citation_analytics_table();
 
+	echo '<h2 class="ifo-panel__title">' . esc_html__( 'Pull quotes', 'ifo' ) . '</h2>';
+	$f( 'pq_enabled', __( 'Pull quotes', 'ifo' ), __( 'One line of the text, in its own words, set apart in a frame. Page options can choose another line or switch it off for one page. A text with a Pullquote block of its own is left alone.', 'ifo' ) );
+	$f( 'pq_post_types', __( 'Post types', 'ifo' ) );
+	$f( 'pq_auto', __( 'Pick a line when none is chosen', 'ifo' ), __( 'For new articles and chapters, and for a text edited since its line was chosen.', 'ifo' ) );
+	$f( 'pq_min_words', __( 'Pick only from texts of at least … words', 'ifo' ) );
+	$f( 'pq_exclude', __( 'Leave out (post IDs)', 'ifo' ) );
+
 	echo '<h2 class="ifo-panel__title">' . esc_html__( 'End mark', 'ifo' ) . '</h2>';
 	$f( 'em_enabled', __( 'End mark', 'ifo' ), __( 'A small symbol or image after the last paragraph. Also <code>[endmark]</code>; switch it off for one page in Page options.', 'ifo' ) );
 	$f( 'em_post_types', __( 'Post types', 'ifo' ) );
