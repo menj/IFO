@@ -120,6 +120,28 @@ function ifo_bibliography_render_current( $content ) {
 add_filter( 'the_content', 'ifo_bibliography_render_current', 1 );
 
 /**
+ * Point the page's links to articles and reviews at their addresses on this
+ * site, whatever its permalinks, and leave out a link whose text is not here.
+ *
+ * @param string $content Rendered page content.
+ * @return string
+ */
+function ifo_bibliography_resolve_links( $content ) {
+	if ( is_admin() || ! is_page( 'bibliography' ) || ! is_string( $content ) ) {
+		return $content;
+	}
+	return (string) preg_replace_callback(
+		'~\s*<a href="/(?:articles|reviews)/([a-z0-9-]+)/"([^>]*)>(.*?)</a>~s',
+		static function ( $m ) {
+			$post = get_page_by_path( $m[1], OBJECT, 'post' );
+			return $post && 'publish' === $post->post_status ? ' <a href="' . esc_url( get_permalink( $post ) ) . '"' . $m[2] . '>' . $m[3] . '</a>' : '';
+		},
+		$content
+	);
+}
+add_filter( 'the_content', 'ifo_bibliography_resolve_links', 12 );
+
+/**
  * Compare the saved page with the known prior and new editions.
  *
  * @return string missing, unavailable, current, previous or local.

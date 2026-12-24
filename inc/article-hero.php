@@ -73,6 +73,18 @@ add_action(
 	115
 );
 
+// The heading above has the page's one <h1>: the template's own title, which
+// css/article-hero.css hides, is not printed as well.
+add_filter(
+	'render_block_core/post-title',
+	static function ( $html, $block ) {
+		$class = (string) ( $block['attrs']['className'] ?? '' );
+		return str_contains( $class, 'ifo-page-title' ) && ifo_has_article_hero() ? '' : $html;
+	},
+	10,
+	2
+);
+
 /**
  * Renders the article heading.
  *

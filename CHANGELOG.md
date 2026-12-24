@@ -1,5 +1,18 @@
 # Changelog
 
+## 1.26.41 — 2026-12-24
+
+Fixes from an SEO audit of the live site.
+
+- Articles added to the theme now reach sites that already exist. Until now only new books did, so the bibliography linked to four articles that gave a 404. On the first dashboard visit after the update, the six missing ones are added (the Niebuhr, Brethren of Purity and History of Religions articles, the Izutsu review, and the foreword and preface to *Christian Ethics*). Each is offered once: one you delete is not added again, and older articles you removed are left alone.
+- Bibliography: "Read on IFO" links to articles go straight to the article's address on the site instead of through a redirect, and a link is left out when the article is not there.
+- Structured data (Rank Math): articles name their real author (the guest author, or al Faruqi for "Articles by al Faruqi") instead of the WordPress account; other texts and pages name the site.
+- Search titles: the keyword is put in front only when the title does not contain it, chapters carry the book's name, and the site name is added only where the whole fits in 60 characters.
+- Meta descriptions start at a whole sentence; some had started in the middle of a word. Descriptions changed by hand in Rank Math are not touched.
+- Proper descriptions for the front page, book list, article, review, press, obituary and news lists, and the site map.
+- Article pages have one `<h1>`; the hidden second one is gone.
+- *On Arabism*: seven scan errors repaired ("1s" for "is", a stray colon).
+
 ## 1.26.40 — 2026-12-24
 
 - *The Great Asian Religions: An Anthology* (New York: Macmillan, 1969): Part Four, "Islam", the part by al Faruqi, is published in full as a book of seven chapters: his Introduction and Chapters 26–31 (Knowledge, Religion and Religions, The Moment of Islām in the History of Revelation, God, Man, Society). The other three parts, by the other compilers, are not included.
