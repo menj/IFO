@@ -7,7 +7,8 @@
 
 defined( 'ABSPATH' ) || exit;
 
-const IFO_BIBLIOGRAPHY_REVISION = 'f3d5f4c2b73e9904c87ff29cdd18d99a7e5afe1f';
+const IFO_BIBLIOGRAPHY_REVISION = '6bd85ac065f0f51bb7d2dd6acec0aa5db56348cc';
+const IFO_BIBLIOGRAPHY_WORKS_ON_BLOB = 'f3d5f4c2b73e9904c87ff29cdd18d99a7e5afe1f';
 const IFO_BIBLIOGRAPHY_LINKED_NIEBUHR_BLOB = '1942417af6b33605434f49abe65f577cd64f8587';
 const IFO_BIBLIOGRAPHY_LEGACY_BLOB = '4ca9841d0e7ba48e54543fc00898a63ac4be3025';
 const IFO_BIBLIOGRAPHY_ANNOTATED_BLOB = '0da6602167dac368949eaf067946e3213f035087';
@@ -34,6 +35,7 @@ const IFO_BIBLIOGRAPHY_PREVIOUS_BLOBS = array(
 	IFO_BIBLIOGRAPHY_LINK_BLOB,
 	IFO_BIBLIOGRAPHY_NIEBUHR_BLOB,
 	IFO_BIBLIOGRAPHY_LINKED_NIEBUHR_BLOB,
+	IFO_BIBLIOGRAPHY_WORKS_ON_BLOB,
 );
 
 /**
@@ -116,6 +118,28 @@ function ifo_bibliography_render_current( $content ) {
 	return '' !== $latest ? $latest : $content;
 }
 add_filter( 'the_content', 'ifo_bibliography_render_current', 1 );
+
+/**
+ * Point the page's links to articles and reviews at their addresses on this
+ * site, whatever its permalinks, and leave out a link whose text is not here.
+ *
+ * @param string $content Rendered page content.
+ * @return string
+ */
+function ifo_bibliography_resolve_links( $content ) {
+	if ( is_admin() || ! is_page( 'bibliography' ) || ! is_string( $content ) ) {
+		return $content;
+	}
+	return (string) preg_replace_callback(
+		'~\s*<a href="/(?:articles|reviews)/([a-z0-9-]+)/"([^>]*)>(.*?)</a>~s',
+		static function ( $m ) {
+			$post = get_page_by_path( $m[1], OBJECT, 'post' );
+			return $post && 'publish' === $post->post_status ? ' <a href="' . esc_url( get_permalink( $post ) ) . '"' . $m[2] . '>' . $m[3] . '</a>' : '';
+		},
+		$content
+	);
+}
+add_filter( 'the_content', 'ifo_bibliography_resolve_links', 12 );
 
 /**
  * Compare the saved page with the known prior and new editions.

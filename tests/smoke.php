@@ -217,6 +217,11 @@ ifo_test( 'manual' === get_post_meta( $public_id, 'rank_math_focus_keyword', tru
 $sample = get_post( $public_id );
 $sample->post_content = str_repeat( 'ك', 180 );
 ifo_test( mb_strlen( ifo_seo_description( $sample, 'ك' ) ) > 140, 'Long terms remain readable in descriptions' );
+$sample->post_content = '<h2>Lecture</h2><p>* * *</p><p>Dr. Voll spoke of history, of the study of religions as Georgetown University has long pursued it with patience and care in many seminars, and of da’wah.</p><p>Tawhid is the core of Islam. It orders thought.</p>';
+ifo_test( str_starts_with( ifo_seo_description( $sample, 'tawhid' ), 'Tawhid is the core' ) && str_starts_with( ifo_seo_description( $sample, "da'wah" ), 'Dr. Voll spoke' ), 'Descriptions start at a sentence, never inside a word' );
+$sample->post_title = 'On the Nature of Islamic Da’wah';
+ifo_test( str_starts_with( ifo_seo_title( $sample, "da'wah" ), '%title%' ) && str_starts_with( ifo_seo_title( $sample, 'mission' ), 'Mission: %title%' ), 'A title that has the keyword is not opened by it again' );
+ifo_test( array( '@id' => 'org' ) === ifo_schema_rm_author( (object) array( 'ID' => 0, 'post_type' => 'page', 'post_author' => 0 ), 'org' ), 'Pages without a named author are the site’s own' );
 $sample->post_content = str_repeat( '<p>0</p>', (int) ifo_opt( 'rd_wpm' ) + 1 );
 ifo_test( 2 === ifo_reading_minutes( $sample ), 'Adjacent paragraphs and numeric zero count as words' );
 $manifest = ifo_ard_manifest();
@@ -256,6 +261,21 @@ $public_bib = apply_filters( 'the_content', get_the_content() );
 ifo_test( 1 === substr_count( $public_bib, '<nav class="wp-toc ' ) && ! str_contains( $public_bib, 'id="bibliography-contents"' ), 'Public bibliography immediately uses one built-in TOC' );
 ifo_test( 12 === substr_count( $public_bib, 'https://search.worldcat.org/title/' ) && str_contains( $public_bib, '10.5840/listening19791414' ) && str_contains( $public_bib, '10.35632/ajis.v3i1.2902' ), 'Anonymous requests see the updated links before dashboard migration' );
 ifo_test( $legacy_bib === get_post_field( 'post_content', $bib_id, 'raw' ) && ! metadata_exists( 'post', $bib_id, '_ifo_bibliography_previous_content' ), 'Public display performs no page migration' );
+// New articles: links wait for them, each is offered once, deletions are respected.
+$niebuhr = 'on-the-significance-of-niebuhrs-ideas-of-society';
+$had     = ifo_seed_find( 'post', $niebuhr );
+if ( $had ) {
+	wp_delete_post( $had, true );
+}
+delete_option( 'ifo_seed_posts_offered' );
+$niebuhr_link = '<a href="/articles/' . $niebuhr . '/">Read on IFO</a>';
+ifo_test( '' === ifo_bibliography_resolve_links( $niebuhr_link ), 'The bibliography does not link to an article the site lacks' );
+ifo_test( in_array( $niebuhr, ifo_seed_new_posts(), true ) && ! in_array( 'why-islam', ifo_seed_new_posts(), true ) && ifo_seed_add_new_posts(), 'Only articles newer than the old site are offered' );
+$added = ifo_seed_find( 'post', $niebuhr );
+ifo_test( $added && str_contains( ifo_bibliography_resolve_links( $niebuhr_link ), get_permalink( $added ) ), 'A new article is added and linked at its own address' );
+wp_delete_post( $added, true );
+ifo_seed_add_new_posts();
+ifo_test( ! ifo_seed_find( 'post', $niebuhr ), 'A new article the owner deleted is not added again' );
 ifo_test( ! ifo_bibliography_is_previous( $legacy_bib . 'Local correction' ), 'An edited copy is never treated as the old seed' );
 $GLOBALS['wp_query']     = $previous_query;
 $GLOBALS['wp_the_query'] = $previous_main;

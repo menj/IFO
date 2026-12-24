@@ -75,7 +75,12 @@ add_filter(
 add_filter(
 	'rank_math/frontend/description',
 	static function ( $description ) {
-		if ( '' !== trim( (string) $description ) ) {
+		$rm = trim( (string) $description );
+		// Rank Math's own stand-ins say little: the tagline on the front page,
+		// "Books Archive | site name" on the book list.
+		$stand_in = ( is_front_page() && trim( html_entity_decode( get_bloginfo( 'description' ), ENT_QUOTES, 'UTF-8' ) ) === html_entity_decode( $rm, ENT_QUOTES, 'UTF-8' ) )
+			|| ( is_post_type_archive( 'ifo_book' ) && preg_match( '/^\S+ Archive\b/u', $rm ) );
+		if ( '' !== $rm && ! $stand_in ) {
 			return $description;
 		}
 		$own = ifo_meta_final_description();

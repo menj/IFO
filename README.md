@@ -56,6 +56,8 @@ Then point an entry in `tools/seed_overrides.json` at the file (`books[].chapter
 
 `tools/hijrah/` does it for *The Hijrah: The Necessity of Its Iqāmat or Vergegenwärtigung* (`content/books/the-hijrah/`, raw output in `tools/sources/the-hijrah/`): the scan's own text layer merged word by word with a Tesseract reading that keeps the marks, the doubtful words checked against the page images. See `tools/hijrah/README.md`.
 
+`tools/great_asian_religions/` does it for Part Four, "Islam", of *The Great Asian Religions: An Anthology* (`content/books/the-great-asian-religions/`, raw output in `tools/sources/the-great-asian-religions/`): a two-column book read with Tesseract's Latin-script model and checked word by word against the scan's own text layer. Only al Faruqi's part is published. See `tools/great_asian_religions/README.md`.
+
 *An Analytical Study of the Growth of Particularism in Hebrew Scripture* (`content/books/particularism-in-hebrew-scripture/`) and *Contemporary Sects in Judaism* (`content/books/contemporary-sects-in-judaism/`) are the Arabic editions (Maktabat Wahbah, Cairo, 2nd ed., 1988), shipped as PDFs in their book folders. Their English translations are in preparation: each `book.json` lists the chapters under the Arabic headings printed in the book's contents, linked to their pages in the PDF. Add a chapter's English translation as `NN-<slug>.en.json` with the exact text in its `content` string.
 
 `tools/diacritics/` puts back the transliteration marks (macrons, dots below) that the OCR drops, taking each from the scan and logging it in `tools/sources/fixes.json`. See `tools/diacritics/README.md`.

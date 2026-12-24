@@ -1,0 +1,49 @@
+{
+ "book": "the-great-asian-religions",
+ "title": "The Great Asian Religions: An Anthology",
+ "_note": "The Great Asian Religions: An Anthology, compiled by Wing-tsit Chan, Isma‘il Rāgī al Fārūqī, Joseph M. Kitagawa and P. T. Raju (New York: Macmillan, 1969). Only Part Four, \"Islam\", pp. 307-377, by al Faruqi, is given; Parts One to Three are by the other compilers and are left out. pdf_page is the page of the PDF where each chapter starts (printed page = PDF page - 22).",
+ "chapters": [
+  {
+   "slug": "introduction",
+   "title": "Introduction",
+   "label": "",
+   "pdf_page": 329
+  },
+  {
+   "slug": "knowledge",
+   "title": "Knowledge",
+   "label": "Chapter 26",
+   "pdf_page": 341
+  },
+  {
+   "slug": "religion-and-religions",
+   "title": "Religion and Religions",
+   "label": "Chapter 27",
+   "pdf_page": 345
+  },
+  {
+   "slug": "the-moment-of-islam-in-the-history-of-revelation",
+   "title": "The Moment of Islām in the History of Revelation",
+   "label": "Chapter 28",
+   "pdf_page": 354
+  },
+  {
+   "slug": "god",
+   "title": "God",
+   "label": "Chapter 29",
+   "pdf_page": 361
+  },
+  {
+   "slug": "man",
+   "title": "Man",
+   "label": "Chapter 30",
+   "pdf_page": 368
+  },
+  {
+   "slug": "society",
+   "title": "Society",
+   "label": "Chapter 31",
+   "pdf_page": 381
+  }
+ ]
+}
