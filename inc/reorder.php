@@ -179,6 +179,7 @@ add_action(
 				'unsaved'  => __( 'Unsaved changes', 'ifo' ),
 				'error'    => __( 'The order could not be saved.', 'ifo' ),
 				'reset'    => __( 'Forget the manual order of this category? Its posts go back to date order. This cannot be undone.', 'ifo' ),
+				/* translators: %d: number of selected posts. */
 				'selected' => __( '%d selected', 'ifo' ),
 				'settings' => __( 'Settings saved.', 'ifo' ),
 			)
@@ -348,10 +349,12 @@ add_action(
 	static function () {
 		list( $term, $type ) = ifo_reorder_request();
 		$term_id             = (int) $term->term_id;
+		// phpcs:disable WordPress.Security.NonceVerification.Missing -- Checked in ifo_reorder_request().
 		if ( ! isset( $_POST['order'] ) || ! is_array( $_POST['order'] ) ) {
 			wp_send_json_error( null, 400 );
 		}
 		$order = wp_unslash( $_POST['order'] );
+		// phpcs:enable WordPress.Security.NonceVerification.Missing
 		foreach ( $order as $id ) {
 			if ( ! is_scalar( $id ) || ! ctype_digit( (string) $id ) || ! absint( $id ) ) {
 				wp_send_json_error( null, 400 );
@@ -420,8 +423,10 @@ add_action(
 	'wp_ajax_ifo_reorder_flag',
 	static function () {
 		list( $term ) = ifo_reorder_request();
+		// phpcs:disable WordPress.Security.NonceVerification.Missing -- Checked in ifo_reorder_request().
 		$flag         = isset( $_POST['flag'] ) && 'override' === $_POST['flag'] ? 'override' : 'live';
 		$on           = ! empty( $_POST['on'] ) && 'false' !== $_POST['on'];
+		// phpcs:enable WordPress.Security.NonceVerification.Missing
 		update_term_meta( (int) $term->term_id, 'live' === $flag ? '_ifo_reorder_live' : '_ifo_reorder_override', $on ? '1' : '0' );
 		wp_send_json_success();
 	}

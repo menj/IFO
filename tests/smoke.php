@@ -28,6 +28,7 @@ ifo_test( false !== strpos( $notes, 'fnref-123-1-2' ), 'Repeated footnotes link 
 ifo_test( false === strpos( $notes, 'data-note=' ), 'Disabled tooltips are not rendered' );
 $malformed = ifo_footnotes_process( '<p>((note)) <!--ifo-keep-999--></p>', 124 );
 ifo_test( false !== strpos( $malformed, '<!--ifo-keep-999-->' ), 'Unknown placeholders are not dereferenced' );
+ifo_test( 1 === substr_count( ifo_bx_html( '<p>See Jhn 1 for this.</p>' ), 'ifo-bible-ref' ), 'A chapter alone is linked on a page with no verse reference' );
 $token = ifo_contact_token( time() - 5 );
 ifo_test( ifo_contact_token_age( $token ) >= 5, 'Valid signed contact token' );
 ifo_test( -1 === ifo_contact_token_age( $token . 'x' ), 'Tampered contact token rejected' );

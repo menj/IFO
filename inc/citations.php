@@ -530,6 +530,9 @@ function ifo_citation_block( $a ) {
 
 /**
  * Citation counts: copies and exports per page, as totals.
+ *
+ * @param WP_REST_Request $req Request.
+ * @return WP_REST_Response
  */
 function ifo_citation_count( WP_REST_Request $req ) {
 	$id     = absint( $req['post'] );
@@ -563,13 +566,14 @@ function ifo_citation_analytics_table() {
 	if ( ! ifo_opt( 'ci_analytics' ) ) {
 		return;
 	}
-	$posts = get_posts( array( 'post_type' => 'any', 'posts_per_page' => 200, 'meta_key' => '_ifo_cite_counts', 'fields' => 'ids', 'no_found_rows' => true ) );
+	$posts = get_posts( array( 'post_type' => 'any', 'posts_per_page' => 100, 'meta_key' => '_ifo_cite_counts', 'fields' => 'ids', 'no_found_rows' => true ) );
 	$rows  = array();
 	foreach ( $posts as $id ) {
 		$c = get_post_meta( $id, '_ifo_cite_counts', true );
 		$c = is_array( $c ) ? array_filter( $c, 'is_int' ) : array();
-		$copy = $export = 0;
-		$top  = array();
+		$copy   = 0;
+		$export = 0;
+		$top    = array();
 		foreach ( $c as $k => $n ) {
 			list( $a, $w ) = array_pad( explode( ':', $k, 2 ), 2, '' );
 			'copy' === $a ? $copy += (int) $n : $export += (int) $n;
@@ -578,7 +582,12 @@ function ifo_citation_analytics_table() {
 		arsort( $top );
 		$rows[] = array( $id, $copy, $export, (string) key( $top ) );
 	}
-	usort( $rows, static function ( $a, $b ) { return ( $b[1] + $b[2] ) - ( $a[1] + $a[2] ); } );
+	usort(
+		$rows,
+		static function ( $a, $b ) {
+			return ( $b[1] + $b[2] ) - ( $a[1] + $a[2] );
+		}
+	);
 	echo '<div class="ifo-field"><span class="ifo-field__label">' . esc_html__( 'Most cited', 'ifo' ) . '</span>';
 	if ( ! $rows ) {
 		echo '<p class="description">' . esc_html__( 'Nothing counted yet.', 'ifo' ) . '</p></div>';
@@ -586,7 +595,7 @@ function ifo_citation_analytics_table() {
 	}
 	echo '<table class="widefat striped ifo-cite-stats"><thead><tr><th>' . esc_html__( 'Page', 'ifo' ) . '</th><th>' . esc_html__( 'Copies', 'ifo' ) . '</th><th>' . esc_html__( 'Exports', 'ifo' ) . '</th><th>' . esc_html__( 'Most used', 'ifo' ) . '</th></tr></thead><tbody>';
 	foreach ( array_slice( $rows, 0, 20 ) as $r ) {
-		printf( '<tr><td><a href="%s">%s</a></td><td>%d</td><td>%d</td><td>%s</td></tr>', esc_url( get_permalink( $r[0] ) ), esc_html( get_the_title( $r[0] ) ), $r[1], $r[2], esc_html( $r[3] ) );
+		printf( '<tr><td><a href="%s">%s</a></td><td>%d</td><td>%d</td><td>%s</td></tr>', esc_url( get_permalink( $r[0] ) ), esc_html( get_the_title( $r[0] ) ), (int) $r[1], (int) $r[2], esc_html( $r[3] ) );
 	}
 	echo '</tbody></table></div>';
 }

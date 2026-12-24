@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.26.39 — 2026-12-24
+
+- Bible references: a chapter alone ("Jhn 1", "Rom 5") is now linked on a page that has no chapter-and-verse reference. Such pages were skipped.
+- Coding-standard fixes in the Reorder, citation and Bible-link code; `tools/validate_bibliography.py` knows the "Works on al Faruqi" section.
+
 ## 1.26.38 — 2026-12-24
 
 - Bibliography page restyled as a printed reference list (new `css/bibliography.css`, loaded on that page only): section headings in Marcellus under a gold hairline; subheadings in small tracked capitals with a gold rule; entries in Alegreya with a hanging indent, no bullets and dotted separators; "Read on IFO" links as small capitals with an arrow. Colours come from the colour scheme.
