@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.26.40 — 2026-12-24
+
+- *The Great Asian Religions: An Anthology* (New York: Macmillan, 1969): Part Four, "Islam", the part by al Faruqi, is published in full as a book of seven chapters: his Introduction and Chapters 26–31 (Knowledge, Religion and Religions, The Moment of Islām in the History of Revelation, God, Man, Society). The other three parts, by the other compilers, are not included.
+  - The text, its italics and its transliteration marks were read from the scan and checked page by page. Every repair and every corrected misprint is listed in `tools/sources/fixes.json`; the scripts are in `tools/great_asian_religions/`.
+  - The bibliography entry links to it ("Read on IFO").
+
 ## 1.26.39 — 2026-12-24
 
 - Bible references: a chapter alone ("Jhn 1", "Rom 5") is now linked on a page that has no chapter-and-verse reference. Such pages were skipped.

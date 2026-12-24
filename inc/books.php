@@ -559,6 +559,7 @@ function ifo_book_publication() {
 	return array(
 		'on-arabism'                              => array( 'subtitle' => 'An Analysis of the Dominant Ideas of Arabism and of Islam as Its Highest Moment of Consciousness', 'year' => '1962', 'publisher' => 'Amsterdam: Djambatan (On Arabism, Vol. 1)' ),
 		'christian-ethics'                        => array( 'subtitle' => 'A Systematic and Historical Analysis of Its Dominant Ideas', 'year' => '1968', 'publisher' => 'Montreal and Amsterdam: McGill University Press and Djambatan' ),
+		'the-great-asian-religions'               => array( 'subtitle' => 'Part Four: Islam', 'year' => '1969', 'publisher' => 'New York: Macmillan' ),
 		'islam-and-the-problem-of-israel'         => array( 'year' => '1980', 'publisher' => 'London: The Islamic Council of Europe', 'isbn' => '983954134X' ),
 		'the-hijrah'                              => array( 'subtitle' => '', 'year' => '1981', 'publisher' => 'Kuala Lumpur: ABIM' ),
 		'al-tawhid'                               => array( 'year' => '1982', 'publisher' => 'Kuala Lumpur: IIIT' ),
