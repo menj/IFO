@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.26.22 — 2026-12-18
+## 1.26.36 — 2026-12-24
 
 The rest of ReOrder Post Within Categories, now in the theme (its `_rpwc2` order data was already read).
 
@@ -10,6 +10,64 @@ The rest of ReOrder Post Within Categories, now in the theme (its `_rpwc2` order
 - New posts not yet placed appear at the top or at the bottom (option).
 - Select several posts to move them together: to the top, the bottom, or a position; dragging a selected post carries the others. Reset order forgets a term's order.
 - Previous/next post links follow the order (option); a post sent to the bin leaves every order.
+
+## 1.26.35 — 2026-12-19
+
+- Breadcrumbs name the theme's Montserrat explicitly, the same face as the main menu.
+
+## 1.26.34 — 2026-12-19
+
+- Breadcrumbs redesigned: a slim full-width band with a gold hairline, small uppercase type, gold slash separators, bronze links and the current page in bold navy, trimmed with an ellipsis rather than wrapping.
+
+## 1.26.33 — 2026-12-19
+
+- Bibliography: the Niebuhr entry links to the article ("Read on IFO").
+
+## 1.26.32 — 2026-12-19
+
+- Breadcrumbs: the trail lines up with the left edge of the site shell, as the logo and page content do, instead of sitting centred in a narrow column.
+
+## 1.26.31 — 2026-12-19
+
+- Niebuhr article: the journal's editorial note (signed S.B.F.) is now printed above the article, as in the original.
+
+## 1.26.30 — 2026-12-19
+
+- New article: Isma'il al Faruqi, "On the Significance of Niebuhr's Ideas of Society" (Canadian Journal of Theology 7, no. 2, April 1961, pp. 99–107), with its thirty-four notes. Text read from the scan; italics, dashes and accents restored from the page images; OCR repairs listed in `tools/sources/fixes.json`. The editor's prefatory note is not reproduced.
+
+## 1.26.29 — 2026-12-19
+
+- Tags: the three newest posts carry the same "ismail al faruqi" tag as the older ones, still six at most.
+
+## 1.26.28 — 2026-12-19
+
+- Tags: every older post now has lowercase, search-minded tags, six at most.
+
+## 1.26.27 — 2026-12-19
+
+- Tags: the Numen article, the Izutsu review and the Brethren of Purity article carry up to six lowercase, search-minded tags each.
+
+## 1.26.26 — 2026-12-19
+
+- Bibliography: the Muslim World series entry now lists 50 (3): 193–198 (section IV), with its DOI; four instalments.
+
+## 1.26.25 — 2026-12-19
+
+- Bibliography: the Muslim World series entry links to the article, sections IV and V.
+
+## 1.26.24 — 2026-12-19
+
+- New article: Isma'il al Faruqi, "On the Ethics of the Brethren of Purity", sections IV and V (The Muslim World 50, no. 3, July 1960, pp. 193–198, and no. 4, October 1960, pp. 252–258), with notes 64–93. Text read from the scans; transliteration marks and italics restored from the page images; OCR repairs and printed misspellings listed apart in `tools/sources/fixes.json`.
+
+## 1.26.23 — 2026-12-19
+
+- New review: Isma'il al Faruqi on Toshihiko Izutsu, The Structure of the Ethical Terms in the Koran (Islamic Studies 1, no. 2, June 1962, pp. 148–154), with its Arabic quotations. Text read from the scan; transliteration marks and italics restored from the page images; OCR repairs and printed misspellings listed apart in `tools/sources/fixes.json`.
+- Bibliography: the review is listed among the journal articles, with a link to it.
+
+## 1.26.22 — 2026-12-18
+
+- New article: Isma'il al Faruqi, "History of Religions: Its Nature and Significance for Christian Education and the Muslim-Christian Dialogue" (Numen 12, no. 1, January 1965, pp. 35–65), Part I, with its thirty-one notes, four of them Prof. Charles H. Long's critical notes. Text read from the scan, italics restored from the page images; OCR repairs and printed misspellings listed apart in `tools/sources/fixes.json`. The instalment ends "To be continued".
+- Bibliography: the Numen entry links to the article ("Read Part I on IFO").
 
 ## 1.26.21 — 2026-12-18
 
