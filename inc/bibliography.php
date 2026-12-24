@@ -232,3 +232,24 @@ add_action(
 		exit;
 	}
 );
+
+/**
+ * The bibliography page's reference-list style.
+ */
+add_filter(
+	'body_class',
+	static function ( $classes ) {
+		if ( is_page( 'bibliography' ) ) {
+			$classes[] = 'ifo-bibliography';
+		}
+		return $classes;
+	}
+);
+add_action(
+	'wp_enqueue_scripts',
+	static function () {
+		if ( is_page( 'bibliography' ) ) {
+			wp_enqueue_style( 'ifo-bibliography', IFO_URI . '/css/bibliography.css', array( 'ifo' ), IFO_VERSION );
+		}
+	}
+);

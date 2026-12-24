@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.26.38 — 2026-12-24
+
+- Bibliography page restyled as a printed reference list (new `css/bibliography.css`, loaded on that page only): section headings in Marcellus under a gold hairline; subheadings in small tracked capitals with a gold rule; entries in Alegreya with a hanging indent, no bullets and dotted separators; "Read on IFO" links as small capitals with an arrow. Colours come from the colour scheme.
+
 ## 1.26.37 — 2026-12-24
 
 - Bibliography: a new section, "Works on al Faruqi", with sixteen entries taken from Fathi Hasan Malkawi's bibliography (*Islāmiyyat al-Maʿrifah*, 2013): four theses, a book and two chapters, eight articles (among them six from the 2011 *AJISS* issue on al Faruqi) and Malkawi's own list. It is grouped under Theses, Books and chapters, Articles and Bibliographies, in the same reference style as the rest of the page, and appears in the page's table of contents. Every work by al Faruqi that Malkawi lists was already on the page.
