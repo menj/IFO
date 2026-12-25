@@ -442,7 +442,9 @@ function ifo_seed_item( $type, $item, $ctx, &$report ) {
  * @param array $args {
  *     Options.
  *
- *     @type bool $overwrite Replace items that already exist.
+ *     @type bool          $overwrite Replace items that already exist.
+ *     @type string[]|null $books     Add only these books.
+ *     @type string[]|null $posts     Add only these posts.
  * }
  * @return array{created:int,updated:int,skipped:int,categories:int,errors:string[],time:string}
  */
@@ -454,6 +456,7 @@ function ifo_seed_import( $args = array() ) {
 		array(
 			'overwrite' => false,
 			'books'     => null, // Slugs: add only these books, their chapters and covers.
+			'posts'     => null, // Slugs: add only these posts, their categories and pictures.
 		)
 	);
 	$report = array(
@@ -465,7 +468,7 @@ function ifo_seed_import( $args = array() ) {
 		'errors'     => array(),
 		'time'       => current_time( 'mysql' ),
 		'revision'   => ifo_seed_revision(),
-		'scope'      => is_array( $args['books'] ) ? 'partial' : 'all',
+		'scope'      => is_array( $args['books'] ) || is_array( $args['posts'] ) ? 'partial' : 'all',
 	);
 
 	$seed = ifo_seed_data();
@@ -499,6 +502,16 @@ function ifo_seed_import( $args = array() ) {
 		$seed['pages']      = array();
 		$seed['posts']      = array();
 		$seed['categories'] = array();
+	} elseif ( is_array( $args['posts'] ) ) {
+		$only          = $args['posts'];
+		$seed['pages'] = array();
+		$seed['books'] = array();
+		$seed['posts'] = array_values( array_filter( (array) $seed['posts'], static fn( $p ) => in_array( $p['slug'] ?? '', $only, true ) ) );
+		$cats          = array_merge( array(), ...array_map( static fn( $p ) => (array) ( $p['categories'] ?? array() ), $seed['posts'] ) );
+		$pictures      = array_filter( array_column( $seed['posts'], 'featured' ) );
+
+		$seed['categories'] = array_values( array_filter( (array) $seed['categories'], static fn( $c ) => in_array( $c['slug'] ?? '', $cats, true ) ) );
+		$seed['media']      = array_values( array_filter( (array) ( $seed['media'] ?? array() ), static fn( $m ) => in_array( $m['file'] ?? '', $pictures, true ) ) );
 	}
 
 	if ( function_exists( 'set_time_limit' ) ) {
@@ -634,6 +647,62 @@ add_action(
 		}
 		flush_rewrite_rules( false );
 	}
+);
+
+/**
+ * Articles the theme gained after the old site's archive (its last post is of
+ * 28 May 2024) and has not yet offered to this site.
+ *
+ * Each is offered once: one the owner deletes afterwards stays deleted.
+ *
+ * @return string[] Slugs.
+ */
+function ifo_seed_new_posts() {
+	$seed = ifo_seed_data();
+	if ( is_wp_error( $seed ) ) {
+		return array();
+	}
+	$done = (array) get_option( 'ifo_seed_posts_offered', array() );
+	$new  = array();
+	foreach ( (array) $seed['posts'] as $post ) {
+		if ( ( $post['date'] ?? '' ) > '2024-12-31' && ! in_array( $post['slug'], $done, true ) ) {
+			$new[] = $post['slug'];
+		}
+	}
+	return $new;
+}
+
+/** Add the new articles this site does not have, and note them as offered. */
+function ifo_seed_add_new_posts() {
+	$new = ifo_seed_new_posts();
+	if ( ! $new ) {
+		return true;
+	}
+	$report = ifo_seed_import( array( 'posts' => $new ) );
+	$here   = array_values( array_filter( $new, static fn( $slug ) => (bool) ifo_seed_find( 'post', $slug ) ) );
+	update_option( 'ifo_seed_posts_offered', array_values( array_unique( array_merge( (array) get_option( 'ifo_seed_posts_offered', array() ), $here ) ) ), false );
+	return ! $report['errors'];
+}
+
+// On the first dashboard visit after an update; before inc/seo.php fills in
+// the Rank Math fields (priority 20).
+add_action(
+	'admin_init',
+	static function () {
+		if ( wp_doing_ajax() || ! current_user_can( 'edit_theme_options' ) || ! current_user_can( 'edit_others_posts' ) ) {
+			return;
+		}
+		$revision = IFO_VERSION . ':' . ifo_seed_revision();
+		if ( get_option( 'ifo_seed_posts_checked' ) === $revision || get_transient( 'ifo_seed_posts_lock' ) ) {
+			return;
+		}
+		set_transient( 'ifo_seed_posts_lock', 1, 5 * MINUTE_IN_SECONDS );
+		if ( ifo_seed_add_new_posts() ) {
+			update_option( 'ifo_seed_posts_checked', $revision, false );
+		}
+		delete_transient( 'ifo_seed_posts_lock' );
+	},
+	15
 );
 
 // One-time notice after the activation import.

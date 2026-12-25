@@ -2,11 +2,12 @@
 
 Child theme of Twenty Twenty-Five for [ismailfaruqi.com](https://ismailfaruqi.com/), rebuilt from the 2024 design file after the earlier Newspaper 7 site was lost.
 
-- Front page sections (hero, works grid, video, search band) are server-rendered blocks; their text, images and colours are edited under **Appearance → IFO Options**.
+- Front page sections (hero, works grid with its opening quotation, video, search band) are server-rendered blocks; their text, images and colours are edited under **Appearance → IFO Options**.
 - Books are their own section: books with chapters at `/books/<book>/<chapter>/`, with contents, chapter navigation and structured data. The Master's and Ph.D. theses are listed apart at `/theses/`.
 - Book text is published exclusively from UTF-8 JSON chapter records (`wp-content/uploads/ifo-books/<book>/`), ordered by each book's `book.json`; see "Book files" in `readme.txt` for the format.
 - Activating the theme imports the site content from `content/seed.json` and the images in `content/media/`. Existing items are skipped, so it is safe to run again.
 - Redirects are made only in Rank Math: the theme adds its standing list there once Rank Math's Redirections module is active (`inc/rank-math-redirects.php`, list in `errors/rank-math-redirects.md`).
+- Articles and chapters carry a pull quote in their own words, chosen in `content/pullquotes.json` (articles by slug, chapters by book and file name; an empty value means none).
 - Articles and chapters close with an end mark: an engraved portrait of al Faruqi tinted with the colour scheme's accent.
 - Security hardening switches (application passwords, XML-RPC, file editors, username discovery) are on by default.
 
@@ -17,7 +18,7 @@ See `readme.txt` for installation and options, `CHANGELOG.md` for versions, `UPG
 The repository root is the theme folder. Build the installable zip with:
 
 ```sh
-git archive --format=zip --prefix=ifo/ -o ifo-$(grep -m1 '^Version:' style.css | awk '{print $2}').zip HEAD
+git archive --format=zip --prefix=IFO/ -o ifo-$(grep -m1 '^Version:' style.css | awk '{print $2}').zip HEAD
 ```
 
 ## Rebuilding the content seed
@@ -55,6 +56,8 @@ Then point an entry in `tools/seed_overrides.json` at the file (`books[].chapter
 `tools/problem_of_israel/` does it for *Islam and the Problem of Israel* (`content/books/islam-and-the-problem-of-israel/`, raw output in `tools/sources/islam-and-the-problem-of-israel/`): the Internet Archive's own OCR of a printed book, checked against a second reading with Tesseract and against the text of Chapters I–VIII from the old site. See `tools/problem_of_israel/README.md`.
 
 `tools/hijrah/` does it for *The Hijrah: The Necessity of Its Iqāmat or Vergegenwärtigung* (`content/books/the-hijrah/`, raw output in `tools/sources/the-hijrah/`): the scan's own text layer merged word by word with a Tesseract reading that keeps the marks, the doubtful words checked against the page images. See `tools/hijrah/README.md`.
+
+`tools/great_asian_religions/` does it for Part Four, "Islam", of *The Great Asian Religions: An Anthology* (`content/books/the-great-asian-religions/`, raw output in `tools/sources/the-great-asian-religions/`): a two-column book read with Tesseract's Latin-script model and checked word by word against the scan's own text layer. Only al Faruqi's part is published. See `tools/great_asian_religions/README.md`.
 
 *An Analytical Study of the Growth of Particularism in Hebrew Scripture* (`content/books/particularism-in-hebrew-scripture/`) and *Contemporary Sects in Judaism* (`content/books/contemporary-sects-in-judaism/`) are the Arabic editions (Maktabat Wahbah, Cairo, 2nd ed., 1988), shipped as PDFs in their book folders. Their English translations are in preparation: each `book.json` lists the chapters under the Arabic headings printed in the book's contents, linked to their pages in the PDF. Add a chapter's English translation as `NN-<slug>.en.json` with the exact text in its `content` string.
 

@@ -213,7 +213,7 @@ function ifo_cover_thumbnail( $book, $home ) {
 			$size = 'ifo-cover-320';
 		}
 		if ( $home ) {
-			$attrs['sizes'] = '(max-width: 599px) 42vw, (max-width: 1100px) 28vw, (max-width: 1280px) 14vw, 180px';
+			$attrs['sizes'] = '(max-width: 599px) 42vw, (max-width: 1100px) 28vw, (max-width: 1384px) 16vw, 210px';
 		}
 	}
 	return get_the_post_thumbnail( $book, $size, $attrs );

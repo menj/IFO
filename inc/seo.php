@@ -6,9 +6,10 @@
  * (each checked to occur in its text). On the first dashboard visit after a
  * theme update, every listed post gets, in Rank Math's own fields:
  * - rank_math_focus_keyword: the keyword;
- * - rank_math_title: the title, opened by the keyword when it does not already;
- * - rank_math_description: up to 155 characters from the text, taken from the
- *   first sentence that contains the keyword.
+ * - rank_math_title: the title, opened by the keyword when it does not contain
+ *   it, with the book or site name after it where that fits in 60 characters;
+ * - rank_math_description: up to 155 characters of whole sentences from the
+ *   text, starting with one that contains the keyword.
  * A field changed by hand in Rank Math is left alone: the theme only writes
  * fields that are empty or still hold the value it wrote last time.
  *
@@ -18,34 +19,110 @@
 defined( 'ABSPATH' ) || exit;
 
 /**
- * Meta description: the first sentence containing the keyword, cut to 155 characters.
+ * Text in the form used to look for a keyword: lower case, no accents, one
+ * kind of apostrophe.
+ *
+ * @param string $text Text.
+ * @return string
+ */
+function ifo_seo_fold( $text ) {
+	return str_replace( array( '’', '‘', '`', 'ʿ', 'ʾ' ), "'", remove_accents( mb_strtolower( html_entity_decode( (string) $text, ENT_QUOTES, 'UTF-8' ) ) ) );
+}
+
+/**
+ * The sentences of a post, headings and note marks left out.
+ *
+ * @param WP_Post $post Post.
+ * @return string[]
+ */
+function ifo_seo_sentences( $post ) {
+	$html = $post->post_excerpt . "\n\n" . strip_shortcodes( $post->post_content );
+	$html = preg_replace( '~<h[1-6]\b.*?</h[1-6]>|<sup\b.*?</sup>|<!--.*?-->|\[\^[^\]]+\]:?~su', '', $html );
+	$html = preg_replace( '~</(?:p|li|blockquote|div|td|figcaption)>|<br\s*/?>~i', "\n\n", $html );
+	$text = html_entity_decode( wp_strip_all_tags( $html ), ENT_QUOTES, 'UTF-8' );
+	$out  = array();
+	foreach ( preg_split( '/\R\s*\R/u', $text ) as $para ) {
+		$para = trim( preg_replace( '/\s+/u', ' ', $para ) );
+		// Not after an initial or a common abbreviation, and only before a capital, a quotation mark or Arabic.
+		$parts = '' === $para ? array() : preg_split( '/(?<=[.?!؟]|[.?!؟][”’"\')])(?<!\b\p{Lu}\.)(?<!\b(?:Dr|Mr|Ms|St|pp|ed|tr|cf|no|ch)\.)(?<!\b(?:Mrs|vol|Vol)\.)(?<!\bProf\.)\s+(?=[\p{Lu}“"‘\p{Arabic}])/u', $para );
+		foreach ( (array) $parts as $part ) {
+			if ( '' !== trim( $part ) ) {
+				$out[] = trim( $part );
+			}
+		}
+	}
+	return $out;
+}
+
+/**
+ * Meta description: whole sentences from the text, starting with the first one
+ * that has the keyword within reach, cut to 155 characters between words.
  *
  * @param WP_Post $post Post.
  * @param string  $kw   Focus keyword.
  * @return string
  */
 function ifo_seo_description( $post, $kw ) {
-	$text = trim( preg_replace( '/\s+/u', ' ', wp_strip_all_tags( strip_shortcodes( $post->post_excerpt . ' ' . $post->post_content ) ) ) );
-	$text = preg_replace( '/\[\^[^\]]+\]:?/u', '', $text );
-	$fold = remove_accents( mb_strtolower( $text ) );
-	$at   = mb_strpos( $fold, remove_accents( mb_strtolower( $kw ) ) );
-	if ( false === $at ) {
-		return wp_html_excerpt( $text, 152, '…' );
+	$sentences = ifo_seo_sentences( $post );
+	$fold      = ifo_seo_fold( $kw );
+	$start     = null;
+	$clean     = null;
+	foreach ( $sentences as $i => $sentence ) {
+		// A list number, a rule or the tail of a broken line is no opening.
+		if ( ! preg_match( '/^[“"‘\']?[\p{Lu}\p{Arabic}]/u', $sentence ) ) {
+			continue;
+		}
+		if ( null === $clean && mb_strlen( $sentence ) > 40 ) {
+			$clean = $i;
+		}
+		$at = '' === $fold ? false : mb_strpos( ifo_seo_fold( $sentence ), $fold );
+		if ( false !== $at && $at + mb_strlen( $fold ) <= 145 ) {
+			$start = $i;
+			break;
+		}
 	}
-	// Start at the sentence that holds the keyword.
-	$before = mb_substr( $text, 0, $at );
-	$start  = max( (int) mb_strrpos( $before, '. ' ), (int) mb_strrpos( $before, '? ' ), (int) mb_strrpos( $before, '! ' ) );
-	$start  = $start ? $start + 2 : 0;
-	if ( $at - $start > 100 ) {
-		$start = $at - 40;
+	$start = $start ?? $clean ?? 0;
+	$out   = '';
+	foreach ( array_slice( $sentences, $start ) as $sentence ) {
+		$out = trim( $out . ' ' . $sentence );
+		if ( mb_strlen( $out ) >= 110 ) {
+			break;
+		}
 	}
-	$out = preg_replace( '/^[\s.،]+|[\s.،]+$/u', '', mb_substr( $text, $start ) );
 	if ( mb_strlen( $out ) > 155 ) {
-		$out = mb_substr( $out, 0, 152 );
+		$out   = mb_substr( $out, 0, 152 );
 		$space = mb_strrpos( $out, ' ' );
-		$out = ( $space ? mb_substr( $out, 0, $space ) : $out ) . '…';
+		$out   = rtrim( $space ? mb_substr( $out, 0, $space ) : $out, ' ,;:–—' ) . '…';
 	}
 	return $out;
+}
+
+/**
+ * Rank Math title: the post's title, opened by the keyword only when the title
+ * does not contain it and the two fit in 60 characters. The book (for a chapter) or the site name follows
+ * where the whole stays within 60 characters.
+ *
+ * @param WP_Post $post Post.
+ * @param string  $kw   Focus keyword.
+ * @return string
+ */
+function ifo_seo_title( $post, $kw ) {
+	$title = html_entity_decode( wp_strip_all_tags( get_the_title( $post ) ), ENT_QUOTES, 'UTF-8' );
+	$has   = str_contains( ifo_seo_fold( $title ), ifo_seo_fold( $kw ) );
+	$lead  = $has ? '' : ( preg_match( '/\p{Arabic}/u', $kw ) ? $kw : mb_convert_case( $kw, MB_CASE_TITLE ) ) . ': ';
+	$lead  = mb_strlen( $lead . $title ) <= 60 ? $lead : '';
+	$used  = mb_strlen( $lead . $title );
+	if ( $post->post_parent ) {
+		$book = html_entity_decode( wp_strip_all_tags( get_the_title( $post->post_parent ) ), ENT_QUOTES, 'UTF-8' );
+		foreach ( array( $book, trim( explode( ':', $book )[0] ) ) as $name ) {
+			// The book's name serves better than a keyword added in front.
+			if ( mb_strlen( $title . ' — ' . $name ) <= 60 ) {
+				return '%title% — ' . $name;
+			}
+		}
+	}
+	$site = html_entity_decode( get_bloginfo( 'name' ), ENT_QUOTES, 'UTF-8' );
+	return $lead . '%title%' . ( $used + 3 + mb_strlen( $site ) <= 60 ? ' %sep% %sitename%' : '' );
 }
 
 /**
@@ -60,16 +137,12 @@ function ifo_seo_apply( $id, $kw ) {
 		return;
 	}
 	$title = get_the_title( $post );
-	// Rank Math scores a title best when it opens with the keyword.
-	$seo   = 0 === mb_stripos( remove_accents( $title ), remove_accents( $kw ) )
-		? '%title% %sep% %sitename%'
-		: ( preg_match( '/\p{Arabic}/u', $kw ) ? $kw : mb_convert_case( $kw, MB_CASE_TITLE ) ) . ': ' . $title . ' %sep% %sitename%';
-	$want  = array(
+	$want    = array(
 		'rank_math_focus_keyword' => $kw,
-		'rank_math_title'         => $seo,
+		'rank_math_title'         => ifo_seo_title( $post, $kw ),
 		'rank_math_description'   => ifo_seo_description( $post, $kw ),
 	);
-	$last  = (array) get_post_meta( $id, '_ifo_seo_auto', true );
+	$last    = (array) get_post_meta( $id, '_ifo_seo_auto', true );
 	$written = array();
 	foreach ( $want as $key => $value ) {
 		$now = (string) get_post_meta( $id, $key, true );

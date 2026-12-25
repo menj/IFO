@@ -31,7 +31,11 @@
   "essence-of-islamic-civilization": "islamic civilization",
   "islamic-and-christian-approaches-to-hebrew-scripture": "hebrew scripture",
   "foreword-to-christian-ethics": "christian ethics",
-  "preface-to-christian-ethics": "christian ethics"
+  "preface-to-christian-ethics": "christian ethics",
+  "history-of-religions-its-nature-and-significance": "history of religions",
+  "review-of-izutsus-structure-of-the-ethical-terms-in-the-koran": "izutsu",
+  "on-the-ethics-of-the-brethren-of-purity-sections-iv-and-v": "brethren of purity",
+  "on-the-significance-of-niebuhrs-ideas-of-society": "niebuhr"
  },
  "books": {
   "al-tawhid": {
@@ -153,6 +157,16 @@
    "list-of-islamic-words-concepts": "islamic",
    "list-of-terms-relevant-to-the-islamic-sciences": "islamic sciences",
    "list-of-islamic-devotional-and-social-terms": "islamic"
+  },
+  "the-great-asian-religions": {
+   "": "great asian religions",
+   "introduction": "islam",
+   "knowledge": "knowledge",
+   "religion-and-religions": "religion",
+   "the-moment-of-islam-in-the-history-of-revelation": "revelation",
+   "god": "god",
+   "man": "man",
+   "society": "society"
   }
  }
 }

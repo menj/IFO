@@ -63,8 +63,9 @@ function ifo_feature_field( $key, $label, $help = '', $names = array() ) {
 			ifo_row_close();
 			return;
 		case 'types':
+		case 'taxes':
 		case 'list':
-			$choices = 'types' === $def['type'] ? ifo_feature_post_types() : $def['choices'];
+			$choices = 'types' === $def['type'] ? ifo_feature_post_types() : ( 'taxes' === $def['type'] ? ifo_feature_taxonomies() : $def['choices'] );
 			if ( 'toc_post_types' === $key ) {
 				$choices = array_diff( $choices, array( 'page' ) );
 			}
@@ -75,6 +76,9 @@ function ifo_feature_field( $key, $label, $help = '', $names = array() ) {
 				$text = $nm( $c );
 				if ( 'types' === $def['type'] ) {
 					$obj  = get_post_type_object( $c );
+					$text = $obj ? $obj->labels->name : $c;
+				} elseif ( 'taxes' === $def['type'] ) {
+					$obj  = get_taxonomy( $c );
 					$text = $obj ? $obj->labels->name : $c;
 				}
 				printf(
@@ -114,6 +118,11 @@ function ifo_render_feature_panel( $tab ) {
 		echo '<h2 class="ifo-panel__title">' . esc_html__( 'Language alternates', 'ifo' ) . '</h2>';
 		$f( 'hl_html_lang', __( 'Page language', 'ifo' ), __( 'Lets a page set its own language code (for example ar) on the html element.', 'ifo' ) );
 		$f( 'hl_post_types', __( 'Post types', 'ifo' ) );
+
+		echo '<h2 class="ifo-panel__title">' . esc_html__( 'Reorder', 'ifo' ) . '</h2>';
+		$f( 'ro_taxonomies', __( 'Taxonomies', 'ifo' ), __( 'Their terms can be put in a manual order, under Reorder in the menu of each post type that uses them.', 'ifo' ) );
+		$f( 'ro_new', __( 'New posts', 'ifo' ), __( 'Where posts not yet placed appear in an ordered list.', 'ifo' ), array( 'top' => __( 'At the top', 'ifo' ), 'bottom' => __( 'At the bottom', 'ifo' ) ) );
+		$f( 'ro_adjacent', __( 'Previous and next follow the order', 'ifo' ), __( 'On a post in an ordered category, the previous/next links go to its neighbours in that order.', 'ifo' ) );
 		return;
 	}
 
@@ -180,6 +189,13 @@ function ifo_render_feature_panel( $tab ) {
 	$f( 'ci_bib_style', __( 'Reference list style', 'ifo' ), __( '<code>[cite mode="bibliography" post_id="…"]</code> numbers a reference in the text; <code>[cite_bibliography]</code> lists them.', 'ifo' ), array( 'apa' => 'APA', 'mla' => 'MLA' ) );
 	$f( 'ci_analytics', __( 'Count copies and exports', 'ifo' ), __( 'Keeps a running count per page and style. Nothing about the visitor is stored.', 'ifo' ) );
 	ifo_citation_analytics_table();
+
+	echo '<h2 class="ifo-panel__title">' . esc_html__( 'Pull quotes', 'ifo' ) . '</h2>';
+	$f( 'pq_enabled', __( 'Pull quotes', 'ifo' ), __( 'One line of the text, in its own words, set apart in a frame. Page options can choose another line or switch it off for one page. A text with a Pullquote block of its own is left alone.', 'ifo' ) );
+	$f( 'pq_post_types', __( 'Post types', 'ifo' ) );
+	$f( 'pq_auto', __( 'Pick a line when none is chosen', 'ifo' ), __( 'For new articles and chapters, and for a text edited since its line was chosen.', 'ifo' ) );
+	$f( 'pq_min_words', __( 'Pick only from texts of at least … words', 'ifo' ) );
+	$f( 'pq_exclude', __( 'Leave out (post IDs)', 'ifo' ) );
 
 	echo '<h2 class="ifo-panel__title">' . esc_html__( 'End mark', 'ifo' ) . '</h2>';
 	$f( 'em_enabled', __( 'End mark', 'ifo' ), __( 'A small symbol or image after the last paragraph. Also <code>[endmark]</code>; switch it off for one page in Page options.', 'ifo' ) );

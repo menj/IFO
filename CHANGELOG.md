@@ -1,8 +1,72 @@
 # Changelog
 
-## 1.26.36 — 2026-12-25
+## 1.28.1 — 2026-12-25
 
 - New articles: "Islam as Culture and Civilization" (Islam and Contemporary Society, 1982) and "Science and Traditional Values in Islamic Society" (Science and the Human Condition in India and Pakistan, 1968), in full with notes, source lines and tags.
+
+## 1.28.0 — 2026-12-25
+
+- Front page redesigned so that every section shares one style: headings in Marcellus over a short gold rule, soft panels with a hairline and a gold rollover, and even spacing. All colours come from the selected colour scheme.
+  - A quotation from "Essence of Islamic Civilization" opens the works band. The text, highlighted words, source and link are in Appearance → IFO Options → Front Page; an empty text hides it.
+  - Theses and published works are separate groups: two wide cards for the theses, then the books in rows of five, drawn as bound books, with "Read" on rollover and keyboard focus. Small screens show the first six books and a link to all of them.
+  - The first heading is now "Books & Theses". The old default saved in the options is replaced once; a heading of your own is kept.
+  - The video is smaller and level with its text; the YouTube badge, the caption over the player and the chain border are gone.
+  - The search band has a faint girih ground in place of the side panels.
+- Header menu: a plain dark bar with a hairline. Footer: gold Marcellus headings and justified About text. Both apply to every page.
+- The hero buttons use Montserrat; the optional uploaded Bebas font is no longer loaded.
+- Packaging: the zip's folder is `IFO`, the name of the installed theme folder, so an upload replaces it.
+
+## 1.27.0 — 2026-12-24
+
+- Pull quotes: every article and chapter has one line of its text set apart in a frame. It is drawn in the theme's own terms: hairlines and large quotation marks in the colour scheme's accent, the line in Alegreya italic (Amiri for Arabic, with the frame mirrored), and a plain ruled version in print.
+  - Each line was chosen by hand and is the text's own words (`content/pullquotes.json`). Arabic chapters have one in the Arabic and one in the English translation. Lists of references, glossaries and short site notices have none.
+  - A new article, or one edited since its line was chosen, gets a fitting sentence from its own text. Stored texts are not changed.
+  - Page options: another line, several lines, or none. Appearance → IFO Options has the switches for the whole site, above End mark.
+  - The Pullquote block has the same design, on the site and in the editor. A text that contains one gets no other.
+- *Al Tawhid*: nine scan errors repaired ("a/ tawḥīd" for "al tawḥīd"). *On Justifying the Good*: two ("up&n", "Thea").
+
+## 1.26.41 — 2026-12-24
+
+Fixes from an SEO audit of the live site.
+
+- Articles added to the theme now reach sites that already exist. Until now only new books did, so the bibliography linked to four articles that gave a 404. On the first dashboard visit after the update, the six missing ones are added (the Niebuhr, Brethren of Purity and History of Religions articles, the Izutsu review, and the foreword and preface to *Christian Ethics*). Each is offered once: one you delete is not added again, and older articles you removed are left alone.
+- Bibliography: "Read on IFO" links to articles go straight to the article's address on the site instead of through a redirect, and a link is left out when the article is not there.
+- Structured data (Rank Math): articles name their real author (the guest author, or al Faruqi for "Articles by al Faruqi") instead of the WordPress account; other texts and pages name the site.
+- Search titles: the keyword is put in front only when the title does not contain it, chapters carry the book's name, and the site name is added only where the whole fits in 60 characters.
+- Meta descriptions start at a whole sentence; some had started in the middle of a word. Descriptions changed by hand in Rank Math are not touched.
+- Proper descriptions for the front page, book list, article, review, press, obituary and news lists, and the site map.
+- Article pages have one `<h1>`; the hidden second one is gone.
+- *On Arabism*: seven scan errors repaired ("1s" for "is", a stray colon).
+
+## 1.26.40 — 2026-12-24
+
+- *The Great Asian Religions: An Anthology* (New York: Macmillan, 1969): Part Four, "Islam", the part by al Faruqi, is published in full as a book of seven chapters: his Introduction and Chapters 26–31 (Knowledge, Religion and Religions, The Moment of Islām in the History of Revelation, God, Man, Society). The other three parts, by the other compilers, are not included.
+  - The text, its italics and its transliteration marks were read from the scan and checked page by page. Every repair and every corrected misprint is listed in `tools/sources/fixes.json`; the scripts are in `tools/great_asian_religions/`.
+  - The bibliography entry links to it ("Read on IFO").
+
+## 1.26.39 — 2026-12-24
+
+- Bible references: a chapter alone ("Jhn 1", "Rom 5") is now linked on a page that has no chapter-and-verse reference. Such pages were skipped.
+- Coding-standard fixes in the Reorder, citation and Bible-link code; `tools/validate_bibliography.py` knows the "Works on al Faruqi" section.
+
+## 1.26.38 — 2026-12-24
+
+- Bibliography page restyled as a printed reference list (new `css/bibliography.css`, loaded on that page only): section headings in Marcellus under a gold hairline; subheadings in small tracked capitals with a gold rule; entries in Alegreya with a hanging indent, no bullets and dotted separators; "Read on IFO" links as small capitals with an arrow. Colours come from the colour scheme.
+
+## 1.26.37 — 2026-12-24
+
+- Bibliography: a new section, "Works on al Faruqi", with sixteen entries taken from Fathi Hasan Malkawi's bibliography (*Islāmiyyat al-Maʿrifah*, 2013): four theses, a book and two chapters, eight articles (among them six from the 2011 *AJISS* issue on al Faruqi) and Malkawi's own list. It is grouped under Theses, Books and chapters, Articles and Bibliographies, in the same reference style as the rest of the page, and appears in the page's table of contents. Every work by al Faruqi that Malkawi lists was already on the page.
+
+## 1.26.36 — 2026-12-24
+
+The rest of ReOrder Post Within Categories, now in the theme (its `_rpwc2` order data was already read).
+
+- Taxonomies: choose which can be ordered (IFO Options → Authors & Posts → Reorder); a Reorder screen appears under each post type that uses them. The plugin's choices are taken over once.
+- Each term: "Use this order on the site" (switch it off while preparing an order) and "Also in lists sorted another way". The plugin's per-term switches are taken over once.
+- The order now reaches the theme's own category lists (Articles by / about al Faruqi, In the Press, Reviews …) and Query Loop blocks of one category, not only the main archive query.
+- New posts not yet placed appear at the top or at the bottom (option).
+- Select several posts to move them together: to the top, the bottom, or a position; dragging a selected post carries the others. Reset order forgets a term's order.
+- Previous/next post links follow the order (option); a post sent to the bin leaves every order.
 
 ## 1.26.35 — 2026-12-19
 

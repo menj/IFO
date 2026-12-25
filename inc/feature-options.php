@@ -37,6 +37,11 @@ function ifo_feature_schema() {
 		'ga_join'          => array( 'type' => 'key', 'default' => 'natural', 'choices' => $joins ),
 		'ga_singular_only' => array( 'type' => 'flag', 'default' => 0 ),
 
+		// Reorder.
+		'ro_taxonomies'    => array( 'type' => 'taxes', 'default' => array( 'category' ) ),
+		'ro_new'           => array( 'type' => 'key', 'default' => 'top', 'choices' => array( 'top', 'bottom' ) ),
+		'ro_adjacent'      => array( 'type' => 'flag', 'default' => 1 ),
+
 		// Abstract box.
 		'ab_enabled'       => array( 'type' => 'flag', 'default' => 1 ),
 		'ab_style'         => array( 'type' => 'key', 'default' => 'modern', 'choices' => array( 'modern', 'academic', 'minimal', 'card', 'ruled', 'editorial', 'summary' ) ),
@@ -92,6 +97,13 @@ function ifo_feature_schema() {
 		'ci_scholar'       => array( 'type' => 'flag', 'default' => 1 ),
 		'ci_bib_style'     => array( 'type' => 'key', 'default' => 'apa', 'choices' => $formats ),
 		'ci_analytics'     => array( 'type' => 'flag', 'default' => 0 ),
+
+		// Pull quotes.
+		'pq_enabled'       => array( 'type' => 'flag', 'default' => 1 ),
+		'pq_post_types'    => array( 'type' => 'types', 'default' => array( 'post', 'ifo_book' ) ),
+		'pq_auto'          => array( 'type' => 'flag', 'default' => 1 ),
+		'pq_min_words'     => array( 'type' => 'int', 'default' => 150, 'min' => 0, 'max' => 100000 ),
+		'pq_exclude'       => array( 'type' => 'ids', 'default' => '' ),
 
 		// End mark.
 		'em_enabled'       => array( 'type' => 'flag', 'default' => 1 ),
@@ -221,6 +233,15 @@ function ifo_feature_post_types() {
 }
 
 /**
+ * Taxonomies with an admin screen, for options that pick taxonomies.
+ *
+ * @return string[]
+ */
+function ifo_feature_taxonomies() {
+	return array_values( array_diff( array_keys( get_taxonomies( array( 'show_ui' => true ) ) ), array( 'post_format', 'wp_pattern_category', 'link_category', 'nav_menu' ) ) );
+}
+
+/**
  * Sanitise a CSS length, or a bare number (for line-height).
  *
  * @param mixed $value Raw value.
@@ -248,7 +269,7 @@ function ifo_feature_sanitize( $in ) {
 			continue;
 		}
 		$raw = $has ? $in[ $key ] : null;
-		if ( ! in_array( $def['type'], array( 'types', 'list' ), true ) && ! is_scalar( $raw ) && null !== $raw ) {
+		if ( ! in_array( $def['type'], array( 'types', 'taxes', 'list' ), true ) && ! is_scalar( $raw ) && null !== $raw ) {
 			$out[ $key ] = $def['default'];
 			continue;
 		}
@@ -275,6 +296,9 @@ function ifo_feature_sanitize( $in ) {
 				break;
 			case 'types':
 				$out[ $key ] = array_values( array_intersect( array_map( 'sanitize_key', array_filter( (array) $raw, 'is_string' ) ), ifo_feature_post_types() ) );
+				break;
+			case 'taxes':
+				$out[ $key ] = array_values( array_intersect( array_map( 'sanitize_key', array_filter( (array) $raw, 'is_string' ) ), ifo_feature_taxonomies() ) );
 				break;
 			case 'list':
 				$out[ $key ] = array_values( array_intersect( array_filter( (array) $raw, 'is_string' ), $def['choices'] ) );

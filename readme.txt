@@ -3,7 +3,7 @@ Contributors: menj
 Requires at least: 6.7
 Tested up to: 7.1
 Requires PHP: 8.4
-Stable tag: 1.26.36
+Stable tag: 1.28.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -59,7 +59,7 @@ Seed format: { "source", "generated", "categories": [{ "slug", "name" }], "media
 
 * Appearance → IFO Options
   - General: emblem, pennant on/off, header quote.
-  - Front Page: hero (Arabic and Latin name, introduction, button, portrait), works grid (six items), video feature (YouTube link, title, text), search band.
+  - Front Page: hero (Arabic and Latin name, introduction, button, portrait), quotation (words between *asterisks* take the accent colour), works grid (theses, published works and sections, built from the site), video feature (YouTube link, title, text), search band.
   - Footer: about text, email, phone, contact person, copyright line ({year} is replaced with the current year).
   - Colours: four ready-made schemes plus eleven individual colours. They also replace the block-editor palette.
   - Security: application passwords, XML-RPC, generator tag, file editors, username discovery. All on by default.
@@ -102,7 +102,7 @@ Importing is automatic and immediate: when the theme is activated or updated, or
 Until its file is present, a chapter is listed in the book's contents with a link to its page in the PDF ("PDF, p. 63"). Each imported chapter of a book with a PDF links to its page in the original scan. Books and chapters carry Book/Chapter structured data, and a meta description from the opening paragraphs when no SEO plugin is active. Without an SEO plugin the other pages get one too (inc/meta.php), with a canonical link on the home page and archives.
 
 == Built-in features (replace plugins) ==
-Guest authors, abstract box, typography (justify, drop cap), citations, end mark, `((footnotes))`, unlisted posts, hreflang, private login address, Reorder (Posts → Reorder), Wikipedia previews, reading time, readable search addresses, a "last updated" line with a lock for the modified date, and a `[contact-form-7]` compatibility shortcode are part of the theme. Options: Appearance → IFO Options (Authors & Posts, Typography, Reading Tools, Security). Per-page settings: the "Page options" box. Settings of the old plugins are imported once; after that the plugins can be deactivated. Wikipedia previews contact wikipedia.org only when a reader opens a card.
+Guest authors, abstract box, typography (justify, drop cap), citations, end mark, `((footnotes))`, unlisted posts, hreflang, private login address, Reorder (Reorder under each post type: manual order per category, taking over the ReOrder Post Within Categories plugin and its data), Wikipedia previews, reading time, readable search addresses, a "last updated" line with a lock for the modified date, and a `[contact-form-7]` compatibility shortcode are part of the theme. Options: Appearance → IFO Options (Authors & Posts, Typography, Reading Tools, Security). Per-page settings: the "Page options" box. Settings of the old plugins are imported once; after that the plugins can be deactivated. Wikipedia previews contact wikipedia.org only when a reader opens a card.
 
 == Contact form ==
 
@@ -115,6 +115,10 @@ All redirects are made in Rank Math (Redirections module); the theme makes none.
 == Featured images ==
 
 Every article and chapter has a featured image. Seeded articles bring their own (photographs from Pexels, credited in the caption); a chapter without one shows its book's cover, and any other article without one the theme's default portrait image. An image set by hand always wins.
+
+== Pull quotes ==
+
+Every article and chapter has one line of its text set apart in a frame, in the colour scheme's accent. The lines are chosen in `content/pullquotes.json`; a text without one gets a fitting sentence of its own. Page options can choose another line, several, or none, and Appearance → IFO Options has the switches for the whole site. The Pullquote block uses the same design, and a text that contains one gets no other.
 
 == End mark ==
 
@@ -140,7 +144,7 @@ The header defaults to Stanley Brice Frost’s exact sentence from his 1967 fore
 
 The Biography and Donate buttons sit in a left-aligned responsive row below the hero introduction. The Donate button uses the selected scheme's gold accent and defaults to the owner-specified PayPal.Me destination. Both label and link are editable in Appearance → IFO Options → Front page. Clear the donation label or link to hide it. Payment links must use HTTPS or a local site path.
 
-The hero buttons use original Bebas Regular when installed on the visitor's system or supplied by the site owner as `ifo-fonts/Bebas-Regular.otf` inside the WordPress uploads base directory (normally `wp-content/uploads/`). The theme detects the file without issuing requests for missing assets. Otherwise the bundled, OFL-licensed Bebas Neue is used. The uploaded original Bebas v1.100 is not redistributed by this theme; see https://bebasfont.com/ for the designer's terms and confirm web-serving rights before hosting it. Only the hero actions use this font selection. Both buttons have distinct hover and keyboard focus colours, a subtle lift and arrow movement, pressed feedback, and reduced-motion support.
+The hero buttons use the site's own Montserrat. They have distinct hover and keyboard focus colours, a subtle lift and arrow movement, pressed feedback, and reduced-motion support.
 
 == Agentic Resource Discovery ==
 

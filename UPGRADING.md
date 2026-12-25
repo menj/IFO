@@ -30,6 +30,7 @@ Your content, settings (Appearance → IFO Options) and Media Library are never 
 - **Theses** moved from `/books/<thesis>/` to `/theses/<thesis>/`. No redirect is added. If you want one, add it in Rank Math.
 - **`?author=N`** now returns a 404 instead of redirecting.
 - **Image formats.** Theme images are now AVIF (photographs) and WEBP (graphics). A child theme or custom CSS that pointed at the old `.png` or `.webp` names in `assets/img/` must be updated. `site-icon.png` and `screenshot.jpg` are unchanged.
+- **Pull quotes** are on by default for articles and chapters. To change that, go to Appearance → IFO Options; for one page, use Page options.
 - **End mark** is on by default and shows the engraved portrait. To change it, go to Appearance → IFO Options.
 
 ## Forcing a step to run again

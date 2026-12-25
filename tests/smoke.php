@@ -28,6 +28,7 @@ ifo_test( false !== strpos( $notes, 'fnref-123-1-2' ), 'Repeated footnotes link 
 ifo_test( false === strpos( $notes, 'data-note=' ), 'Disabled tooltips are not rendered' );
 $malformed = ifo_footnotes_process( '<p>((note)) <!--ifo-keep-999--></p>', 124 );
 ifo_test( false !== strpos( $malformed, '<!--ifo-keep-999-->' ), 'Unknown placeholders are not dereferenced' );
+ifo_test( 1 === substr_count( ifo_bx_html( '<p>See Jhn 1 for this.</p>' ), 'ifo-bible-ref' ), 'A chapter alone is linked on a page with no verse reference' );
 $token = ifo_contact_token( time() - 5 );
 ifo_test( ifo_contact_token_age( $token ) >= 5, 'Valid signed contact token' );
 ifo_test( -1 === ifo_contact_token_age( $token . 'x' ), 'Tampered contact token rejected' );
@@ -92,8 +93,6 @@ update_option( 'ifo_options', array_merge( (array) $original, array( 'hero_butto
 ifo_test( 'Read al Faruqi’s Biography' === ifo_opt( 'hero_button_label' ), 'Legacy biography label is descriptive' );
 update_option( 'ifo_options', array_merge( (array) $original, array( 'hero_button_label' => 'Read More', 'hero_button_url' => '/custom/' ) ) );
 ifo_test( 'Read More' === ifo_opt( 'hero_button_label' ), 'Custom CTA destination is respected' );
-$cta_font = ifo_hero_cta_font_css();
-ifo_test( false !== strpos( $cta_font, 'local("Bebas Regular")' ) && false !== strpos( $cta_font, 'font-display:swap' ), 'CTA font supports original Bebas and non-blocking display' );
 $paypal = 'https://www.paypal.com/paypalme/menj';
 ifo_test( $paypal === ifo_option_defaults()['hero_donate_url'], 'Donate defaults to the owner-specified PayPal link' );
 ifo_test( $paypal === ifo_sanitize_donation_url( $paypal ), 'HTTPS donation link is accepted' );
@@ -113,6 +112,29 @@ ifo_test( false !== strpos( $portrait, 'loading="eager"' ), 'Portrait is not laz
 ifo_test( false !== strpos( $portrait, 'width="1600"' ), 'Portrait retains intrinsic dimensions' );
 ifo_test( false !== strpos( $portrait, 'Portrait of Isma’il Raji al Faruqi' ), 'Portrait alternative text preserved' );
 ifo_test( false !== strpos( ifo_render_responsive_logo( true ), 'loading="lazy"' ), 'Footer logo is lazy loaded' );
+$works = ifo_render_statement( array( 'statement_text' => 'One *two* <b>', 'statement_cite' => 'A & B', 'statement_url' => '' ) );
+ifo_test( '<figure class="ifo-statement"><blockquote><p>One <em>two</em> &lt;b&gt;</p></blockquote><figcaption>A &amp; B</figcaption></figure>' === $works, 'Front-page quotation highlights marked words and escapes the rest' );
+ifo_test( '' === ifo_render_statement( array( 'statement_text' => ' ', 'statement_cite' => 'A', 'statement_url' => '' ) ), 'An empty quotation is hidden' );
+$quoted = false;
+foreach ( ifo_seed_data()['posts'] as $item ) {
+	$quoted = $quoted || ( 'essence-of-islamic-civilization' === $item['slug'] && str_contains( wp_strip_all_tags( $item['content'] ), rtrim( str_replace( '*', '', ifo_option_defaults()['statement_text'] ), '.' ) ) );
+}
+ifo_test( $quoted, 'The front-page quotation is al Faruqi’s own words' );
+$shelf = array();
+foreach ( range( 1, 8 ) as $n ) {
+	$shelf[] = wp_insert_post( array( 'post_type' => 'ifo_book', 'post_status' => 'publish', 'post_title' => 'Shelf ' . $n, 'meta_input' => array( 'ifo_book_year' => 1950 + $n, 'ifo_book_kind' => 1 === $n ? 'Ph.D. thesis' : '' ) ) );
+}
+$works = do_blocks( '<!-- wp:ifo/features /-->' );
+ifo_test( 1 === substr_count( $works, 'ifo-statement"' ) && str_contains( $works, '1951 · Ph.D. thesis' ) && strpos( $works, '--theses"' ) < strpos( $works, '--books"' ) && str_contains( $works, 'ifo-features__more' ), 'Works band: quotation, theses, published works, link to all books' );
+array_map( 'wp_delete_post', $shelf, array_fill( 0, count( $shelf ), true ) );
+update_option( 'ifo_options', array_merge( (array) $original, array( 'features_heading' => 'Works & Tribute' ) ) );
+delete_option( 'ifo_features_heading_128' );
+ifo_features_heading_once();
+ifo_test( 'Books & Theses' === ifo_opt( 'features_heading' ), 'The old works heading is replaced once' );
+update_option( 'ifo_options', array_merge( (array) $original, array( 'features_heading' => 'Works & Tribute' ) ) );
+ifo_features_heading_once();
+ifo_test( 'Works & Tribute' === ifo_opt( 'features_heading' ), 'A heading chosen afterwards is kept' );
+update_option( 'ifo_options', $original );
 $footer = do_blocks( '<!-- wp:ifo/contact /-->' );
 ifo_test( str_contains( $footer, '<p class="ifo-contact__about">' ) && ! str_contains( $footer, '<ul' ), 'About paragraph aligns independently of optional contact rows' );
 foreach ( array( 'about' => 'Ismail Faruqi Online', 'biography' => 'Dr. Ismail al Faruqi', 'bibliography' => 'works', 'articles' => 'articles' ) as $slug => $label ) {
@@ -216,6 +238,11 @@ ifo_test( 'manual' === get_post_meta( $public_id, 'rank_math_focus_keyword', tru
 $sample = get_post( $public_id );
 $sample->post_content = str_repeat( 'ك', 180 );
 ifo_test( mb_strlen( ifo_seo_description( $sample, 'ك' ) ) > 140, 'Long terms remain readable in descriptions' );
+$sample->post_content = '<h2>Lecture</h2><p>* * *</p><p>Dr. Voll spoke of history, of the study of religions as Georgetown University has long pursued it with patience and care in many seminars, and of da’wah.</p><p>Tawhid is the core of Islam. It orders thought.</p>';
+ifo_test( str_starts_with( ifo_seo_description( $sample, 'tawhid' ), 'Tawhid is the core' ) && str_starts_with( ifo_seo_description( $sample, "da'wah" ), 'Dr. Voll spoke' ), 'Descriptions start at a sentence, never inside a word' );
+$sample->post_title = 'On the Nature of Islamic Da’wah';
+ifo_test( str_starts_with( ifo_seo_title( $sample, "da'wah" ), '%title%' ) && str_starts_with( ifo_seo_title( $sample, 'mission' ), 'Mission: %title%' ), 'A title that has the keyword is not opened by it again' );
+ifo_test( array( '@id' => 'org' ) === ifo_schema_rm_author( (object) array( 'ID' => 0, 'post_type' => 'page', 'post_author' => 0 ), 'org' ), 'Pages without a named author are the site’s own' );
 $sample->post_content = str_repeat( '<p>0</p>', (int) ifo_opt( 'rd_wpm' ) + 1 );
 ifo_test( 2 === ifo_reading_minutes( $sample ), 'Adjacent paragraphs and numeric zero count as words' );
 $manifest = ifo_ard_manifest();
@@ -255,6 +282,21 @@ $public_bib = apply_filters( 'the_content', get_the_content() );
 ifo_test( 1 === substr_count( $public_bib, '<nav class="wp-toc ' ) && ! str_contains( $public_bib, 'id="bibliography-contents"' ), 'Public bibliography immediately uses one built-in TOC' );
 ifo_test( 12 === substr_count( $public_bib, 'https://search.worldcat.org/title/' ) && str_contains( $public_bib, '10.5840/listening19791414' ) && str_contains( $public_bib, '10.35632/ajis.v3i1.2902' ), 'Anonymous requests see the updated links before dashboard migration' );
 ifo_test( $legacy_bib === get_post_field( 'post_content', $bib_id, 'raw' ) && ! metadata_exists( 'post', $bib_id, '_ifo_bibliography_previous_content' ), 'Public display performs no page migration' );
+// New articles: links wait for them, each is offered once, deletions are respected.
+$niebuhr = 'on-the-significance-of-niebuhrs-ideas-of-society';
+$had     = ifo_seed_find( 'post', $niebuhr );
+if ( $had ) {
+	wp_delete_post( $had, true );
+}
+delete_option( 'ifo_seed_posts_offered' );
+$niebuhr_link = '<a href="/articles/' . $niebuhr . '/">Read on IFO</a>';
+ifo_test( '' === ifo_bibliography_resolve_links( $niebuhr_link ), 'The bibliography does not link to an article the site lacks' );
+ifo_test( in_array( $niebuhr, ifo_seed_new_posts(), true ) && ! in_array( 'why-islam', ifo_seed_new_posts(), true ) && ifo_seed_add_new_posts(), 'Only articles newer than the old site are offered' );
+$added = ifo_seed_find( 'post', $niebuhr );
+ifo_test( $added && str_contains( ifo_bibliography_resolve_links( $niebuhr_link ), get_permalink( $added ) ), 'A new article is added and linked at its own address' );
+wp_delete_post( $added, true );
+ifo_seed_add_new_posts();
+ifo_test( ! ifo_seed_find( 'post', $niebuhr ), 'A new article the owner deleted is not added again' );
 ifo_test( ! ifo_bibliography_is_previous( $legacy_bib . 'Local correction' ), 'An edited copy is never treated as the old seed' );
 $GLOBALS['wp_query']     = $previous_query;
 $GLOBALS['wp_the_query'] = $previous_main;
@@ -288,7 +330,7 @@ $bib_rendered = apply_filters( 'the_content', get_post_field( 'post_content', $b
 ifo_test( 1 === substr_count( $bib_rendered, '<nav class="wp-toc ' ) && str_contains( $bib_rendered, 'class="wp-toc-summary"' ), 'Bibliography uses one collapsible theme TOC' );
 preg_match_all( '/<h2\b[^>]*\bid="([^"]+)"/', $bib_rendered, $bib_sections );
 preg_match_all( '/<a href="#([^"]+)"/', $bib_rendered, $bib_links );
-ifo_test( 13 === count( $bib_sections[1] ) && $bib_links[1] === $bib_sections[1], 'TOC links match all 13 bibliography headings in order' );
+ifo_test( 14 === count( $bib_sections[1] ) && $bib_links[1] === $bib_sections[1], 'TOC links match all 14 bibliography headings in order' );
 $GLOBALS['wp_query']     = $previous_query;
 $GLOBALS['wp_the_query'] = $previous_main;
 $GLOBALS['post']         = $previous_post;
@@ -304,4 +346,38 @@ ifo_test( $bib_id === ifo_bibliography_update_page( $local_hash, true ) && 'curr
 ifo_test( 'Local editorial correction' === get_post_meta( $bib_id, '_ifo_bibliography_previous_content', true ), 'Local version is retained in the private backup' );
 wp_delete_post( $bib_id, true );
 delete_option( 'ifo_bibliography_reviewed_revision' );
+// Pull quotes: every chosen line is still in its text, and every article and prose chapter gets one.
+$pq_data  = json_decode( file_get_contents( IFO_DIR . '/content/pullquotes.json' ), true );
+$pq_wrong = array();
+foreach ( ifo_seed_data()['posts'] as $item ) {
+	$line = $pq_data['articles'][ $item['slug'] ] ?? null;
+	if ( null === $line || ( '' !== $line && ! ifo_pullquote_find( ifo_pullquote_paragraphs( wpautop( do_blocks( $item['content'] ) ) ), $line ) ) ) {
+		$pq_wrong[] = $item['slug'];
+	}
+}
+foreach ( glob( IFO_DIR . '/content/books/*/[0-9]*.json' ) as $file ) {
+	$book  = basename( dirname( $file ) );
+	$name  = basename( $file, '.json' );
+	$line  = $pq_data['books'][ $book ][ $name ] ?? null;
+	$plain = trim( preg_replace( '/\s+/u', ' ', preg_replace( '/\[\^\d+\]|[*_]|<[^>]+>/', '', json_decode( file_get_contents( $file ), true )['content'] ) ) );
+	if ( null === $line || ( '' !== $line && ! ifo_pullquote_find( array( array( 'text' => $plain ) ), $line ) ) ) {
+		$pq_wrong[] = $book . '/' . $name;
+	}
+}
+ifo_test( ! $pq_wrong, 'Every article and chapter has a pull quote in its own words: ' . implode( ', ', $pq_wrong ) );
+$pq_id   = wp_insert_post( array( 'post_type' => 'post', 'post_status' => 'publish', 'post_title' => 'PQ', 'post_content' => 'x' ) );
+$pq_post = get_post( $pq_id );
+$pq_text = '<p>Opening words of the text.</p><p>A second paragraph.</p><h2>Part</h2><p>The scholar’s <em>ijtihad</em> is never finished, and every age must take it up again with an open mind.</p><p>' . str_repeat( 'filler words, ', 80 ) . '</p>';
+$pq_html = ifo_pullquote_insert( $pq_text, $pq_post );
+ifo_test( 1 === substr_count( $pq_html, 'ifo-pullquote' ) && str_contains( $pq_html, '<blockquote><p>The scholar’s <em>ijtihad</em> is never' ) && ! str_contains( $pq_html, '</h2><div' ), 'A text without a chosen line gets one of its sentences, not under a heading' );
+ifo_test( $pq_text === str_replace( substr( $pq_html, strpos( $pq_html, '<div class="wp-block-pullquote' ), strpos( $pq_html, '</div>' ) + 6 - strpos( $pq_html, '<div class="wp-block-pullquote' ) ), '', $pq_html ), 'The text around a pull quote is unchanged' );
+update_post_meta( $pq_id, '_ifo_pullquote', "A second paragraph.\nWords <b>of</b> the owner" );
+$pq_html = ifo_pullquote_insert( $pq_text, $pq_post );
+ifo_test( 2 === substr_count( $pq_html, 'ifo-pullquote' ) && str_contains( $pq_html, 'Words &lt;b&gt;of' ), 'Page options choose the pull quotes' );
+update_post_meta( $pq_id, '_ifo_pullquote_off', 1 );
+ifo_test( $pq_text === ifo_pullquote_insert( $pq_text, $pq_post ), 'A page can switch its pull quote off' );
+delete_post_meta( $pq_id, '_ifo_pullquote_off' );
+$pq_hand = '<figure class="wp-block-pullquote"></figure>' . $pq_text;
+ifo_test( $pq_hand === ifo_pullquote_insert( $pq_hand, $pq_post ), 'A Pullquote block placed by hand is left alone' );
+wp_delete_post( $pq_id, true );
 WP_CLI::success( 'IFO regression checks passed.' );

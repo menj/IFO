@@ -293,10 +293,17 @@ function ifo_render_options_page() {
 				ifo_media( 'portrait_id', __( 'Portrait', 'ifo' ), __( 'Blended onto the hero background with a multiply effect, so white areas disappear. Use a photo on a white or very light background.', 'ifo' ), IFO_URI . '/assets/img/portrait.avif' );
 				?>
 
+				<h2 class="ifo-panel__title"><?php esc_html_e( 'Quotation', 'ifo' ); ?></h2>
+				<?php
+				ifo_textarea( 'statement_text', __( 'Quotation', 'ifo' ), __( 'Large quotation above the books. Put words between *asterisks* to set them in the accent colour. Leave empty to hide it.', 'ifo' ), 3 );
+				ifo_text( 'statement_cite', __( 'Source', 'ifo' ) );
+				ifo_text( 'statement_url', __( 'Source link', 'ifo' ), __( 'A full URL, or a path on this site such as <code>/about/</code>. Optional.', 'ifo' ) );
+				?>
+
 				<h2 class="ifo-panel__title"><?php esc_html_e( 'Works grid', 'ifo' ); ?></h2>
 				<?php
 				ifo_text( 'features_heading', __( 'Heading', 'ifo' ) );
-				ifo_toggle( 'features_auto', __( 'Build the grid from the site', 'ifo' ), __( 'Shows the books, oldest first, with their covers, then a card for each section with its count. The hand-typed items below are used only when this is off.', 'ifo' ) );
+				ifo_toggle( 'features_auto', __( 'Build the grid from the site', 'ifo' ), __( 'Shows the theses, then the published works, oldest first, with their covers, then a card for each section with its count. The hand-typed items below are used only when this is off.', 'ifo' ) );
 				ifo_toggle( 'features_numbered', __( 'Show numbers (001–006)', 'ifo' ) );
 				ifo_row_open( __( 'Items', 'ifo' ), '', __( 'Up to six. Empty titles are skipped. Links are optional.', 'ifo' ) );
 				echo '<div class="ifo-repeater">';
@@ -320,7 +327,7 @@ function ifo_render_options_page() {
 				<?php
 				ifo_text( 'video_heading', __( 'Heading', 'ifo' ) );
 				ifo_text( 'video_url', __( 'YouTube link', 'ifo' ), __( 'Any YouTube watch, share, Shorts or embed link. The player loads from youtube-nocookie.com only when a visitor presses play.', 'ifo' ), 'url' );
-				ifo_text( 'video_title', __( 'Video title', 'ifo' ), __( 'Shown under the player and read out by screen readers.', 'ifo' ) );
+				ifo_text( 'video_title', __( 'Video title', 'ifo' ), __( 'Read out by screen readers and used in the structured data.', 'ifo' ) );
 				ifo_textarea( 'video_text', __( 'Text beside the video', 'ifo' ), __( 'Basic HTML allowed: links, bold, italic. A blank line starts a new paragraph.', 'ifo' ), 8 );
 				?>
 

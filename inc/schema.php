@@ -226,6 +226,29 @@ function ifo_schema_post_author( $post ) {
 	return $list ? ifo_schema_one_or_many( $list ) : null;
 }
 
+/**
+ * Author for Rank Math's Article entities, which name the WordPress account a
+ * text was entered with. Null when that account did write it.
+ *
+ * In order: the post's guest authors; Isma'il al Faruqi for what the site
+ * lists as "Articles by al Faruqi" (see `_ifo_article_kind`); the site itself.
+ *
+ * @param WP_Post $post   Post or page.
+ * @param string  $org_id @id of the site's Organization.
+ * @return array|null
+ */
+function ifo_schema_rm_author( $post, $org_id ) {
+	$people = ifo_post_people( $post->ID );
+	if ( $people ) {
+		$user = get_userdata( (int) $post->post_author );
+		return $user && array( $user->display_name ) === wp_list_pluck( $people, 'name' ) ? null : ifo_schema_post_author( $post );
+	}
+	if ( 'post' === $post->post_type && has_category( 'articles', $post ) && 'about' !== get_post_meta( $post->ID, '_ifo_article_kind', true ) ) {
+		return ifo_schema_person( 'Isma’il Raji al Faruqi' );
+	}
+	return array( '@id' => $org_id );
+}
+
 /* --------------------------------------------------------------------------
  * Entities the theme always owns (Rank Math has no equivalent)
  * ----------------------------------------------------------------------- */
@@ -790,6 +813,18 @@ add_filter(
 			}
 			if ( array_intersect( $types, array( 'Book', 'Chapter' ) ) ) {
 				add_filter( 'ifo_book_schema', '__return_false' );
+			}
+		}
+		if ( is_singular( array( 'post', 'page' ) ) && ! is_front_page() ) {
+			$post   = get_queried_object();
+			$author = ifo_schema_rm_author( $post, isset( $data['publisher']['@id'] ) ? $data['publisher']['@id'] : home_url( '/#organization' ) );
+			foreach ( null === $author ? array() : $data as $key => $node ) {
+				$types = isset( $node['@type'] ) ? (array) $node['@type'] : array();
+				if ( array_intersect( $types, array( 'Article', 'BlogPosting', 'NewsArticle' ) ) ) {
+					$data[ $key ]['author'] = $author;
+				} elseif ( in_array( 'Person', $types, true ) && str_ends_with( (string) ( $node['@id'] ?? '' ), '#author' ) ) {
+					unset( $data[ $key ] );
+				}
 			}
 		}
 		$page_id = null !== $page_key ? $data[ $page_key ]['@id'] : ifo_schema_url() . '#webpage';

@@ -35,8 +35,7 @@ function ifo_meta_trim( $text ) {
 /** The description for the current request. */
 function ifo_meta_description() {
 	if ( is_front_page() || is_home() ) {
-		$d = get_bloginfo( 'description' );
-		return '' !== trim( $d ) ? $d : sprintf( /* translators: %s: site name */ __( '%s: the books, articles and lectures of Isma’il Raji al Faruqi, published in full.', 'ifo' ), get_bloginfo( 'name' ) );
+		return __( 'The life and works of Isma’il Raji al Faruqi (1921–1986), Palestinian-American philosopher of Islam: his books, theses and articles in full, free to read.', 'ifo' );
 	}
 	if ( is_singular() ) {
 		$post = get_queried_object();
@@ -51,6 +50,16 @@ function ifo_meta_description() {
 	}
 	if ( is_category() || is_tag() || is_tax() ) {
 		$term = get_queried_object();
+		$own  = array(
+			'articles'     => __( 'Articles and essays by Isma’il Raji al Faruqi on Islam, tawhid, da‘wah, ethics and the study of religions, with studies of his thought, in full.', 'ifo' ),
+			'reviews'      => __( 'Book reviews by Isma’il Raji al Faruqi, and reviews of his own books, among them Islam and the Problem of Israel and Islam and Other Faiths.', 'ifo' ),
+			'in-the-press' => __( 'Reports, lectures and award ceremonies in memory of Isma’il Raji al Faruqi, including the Ismail Faruqi Award and the annual Faruqi lecture.', 'ifo' ),
+			'obituary'     => __( 'Obituaries and tributes to Isma’il Raji al Faruqi and Lois Lamya’ al Faruqi, killed at their home in May 1986, by colleagues, students and friends.', 'ifo' ),
+			'site-news'    => __( 'News of Ismail Faruqi Online: new texts, features and changes to the archive of Isma’il Raji al Faruqi’s life and works.', 'ifo' ),
+		);
+		if ( '' === trim( (string) $term->description ) && 'category' === $term->taxonomy && isset( $own[ $term->slug ] ) ) {
+			return $own[ $term->slug ];
+		}
 		return '' !== trim( (string) $term->description ) ? $term->description : sprintf( /* translators: %s: term name */ __( '%s by and about Isma’il Raji al Faruqi.', 'ifo' ), $term->name );
 	}
 	if ( is_author() ) {
@@ -62,7 +71,7 @@ function ifo_meta_description() {
 		return sprintf( /* translators: %s: period, e.g. "March 2005" */ __( 'Articles, reviews and news from %s.', 'ifo' ), wp_strip_all_tags( get_the_archive_title() ) );
 	}
 	if ( is_post_type_archive( 'ifo_book' ) ) {
-		return __( 'The books and theses of Isma’il Raji al Faruqi, published in full, chapter by chapter.', 'ifo' );
+		return __( 'The books and theses of Isma’il Raji al Faruqi, published in full and chapter by chapter: Al Tawhid, Christian Ethics, The Hijrah, On Arabism and more.', 'ifo' );
 	}
 	return '';
 }
@@ -79,6 +88,9 @@ function ifo_meta_final_description() {
 	}
 	$has_own = is_singular() && ! is_front_page() && '' === trim( (string) get_post_meta( get_queried_object_id(), 'rank_math_description', true ) );
 	$d       = $has_own && function_exists( 'ifo_text_summary' ) ? ifo_text_summary( get_queried_object() ) : ifo_meta_trim( ifo_meta_description() );
+	if ( '' === $d && is_page() && has_block( 'ifo/site-map', get_queried_object() ) ) {
+		$d = __( 'Every book, chapter, article, review and page on Ismail Faruqi Online, the archive of Isma’il Raji al Faruqi’s life and works, in one list.', 'ifo' );
+	}
 	$paged   = (int) get_query_var( 'paged' );
 	if ( '' !== $d && $paged > 1 && ! is_singular() ) {
 		/* translators: 1: description, 2: page number */
