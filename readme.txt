@@ -3,7 +3,7 @@ Contributors: menj
 Requires at least: 6.7
 Tested up to: 7.1
 Requires PHP: 8.4
-Stable tag: 1.27.0
+Stable tag: 1.28.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -59,7 +59,7 @@ Seed format: { "source", "generated", "categories": [{ "slug", "name" }], "media
 
 * Appearance → IFO Options
   - General: emblem, pennant on/off, header quote.
-  - Front Page: hero (Arabic and Latin name, introduction, button, portrait), works grid (six items), video feature (YouTube link, title, text), search band.
+  - Front Page: hero (Arabic and Latin name, introduction, button, portrait), quotation (words between *asterisks* take the accent colour), works grid (theses, published works and sections, built from the site), video feature (YouTube link, title, text), search band.
   - Footer: about text, email, phone, contact person, copyright line ({year} is replaced with the current year).
   - Colours: four ready-made schemes plus eleven individual colours. They also replace the block-editor palette.
   - Security: application passwords, XML-RPC, generator tag, file editors, username discovery. All on by default.
@@ -144,7 +144,7 @@ The header defaults to Stanley Brice Frost’s exact sentence from his 1967 fore
 
 The Biography and Donate buttons sit in a left-aligned responsive row below the hero introduction. The Donate button uses the selected scheme's gold accent and defaults to the owner-specified PayPal.Me destination. Both label and link are editable in Appearance → IFO Options → Front page. Clear the donation label or link to hide it. Payment links must use HTTPS or a local site path.
 
-The hero buttons use original Bebas Regular when installed on the visitor's system or supplied by the site owner as `ifo-fonts/Bebas-Regular.otf` inside the WordPress uploads base directory (normally `wp-content/uploads/`). The theme detects the file without issuing requests for missing assets. Otherwise the bundled, OFL-licensed Bebas Neue is used. The uploaded original Bebas v1.100 is not redistributed by this theme; see https://bebasfont.com/ for the designer's terms and confirm web-serving rights before hosting it. Only the hero actions use this font selection. Both buttons have distinct hover and keyboard focus colours, a subtle lift and arrow movement, pressed feedback, and reduced-motion support.
+The hero buttons use the site's own Montserrat. They have distinct hover and keyboard focus colours, a subtle lift and arrow movement, pressed feedback, and reduced-motion support.
 
 == Agentic Resource Discovery ==
 

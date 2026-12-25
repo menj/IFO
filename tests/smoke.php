@@ -93,8 +93,6 @@ update_option( 'ifo_options', array_merge( (array) $original, array( 'hero_butto
 ifo_test( 'Read al Faruqi’s Biography' === ifo_opt( 'hero_button_label' ), 'Legacy biography label is descriptive' );
 update_option( 'ifo_options', array_merge( (array) $original, array( 'hero_button_label' => 'Read More', 'hero_button_url' => '/custom/' ) ) );
 ifo_test( 'Read More' === ifo_opt( 'hero_button_label' ), 'Custom CTA destination is respected' );
-$cta_font = ifo_hero_cta_font_css();
-ifo_test( false !== strpos( $cta_font, 'local("Bebas Regular")' ) && false !== strpos( $cta_font, 'font-display:swap' ), 'CTA font supports original Bebas and non-blocking display' );
 $paypal = 'https://www.paypal.com/paypalme/menj';
 ifo_test( $paypal === ifo_option_defaults()['hero_donate_url'], 'Donate defaults to the owner-specified PayPal link' );
 ifo_test( $paypal === ifo_sanitize_donation_url( $paypal ), 'HTTPS donation link is accepted' );
@@ -114,6 +112,29 @@ ifo_test( false !== strpos( $portrait, 'loading="eager"' ), 'Portrait is not laz
 ifo_test( false !== strpos( $portrait, 'width="1600"' ), 'Portrait retains intrinsic dimensions' );
 ifo_test( false !== strpos( $portrait, 'Portrait of Isma’il Raji al Faruqi' ), 'Portrait alternative text preserved' );
 ifo_test( false !== strpos( ifo_render_responsive_logo( true ), 'loading="lazy"' ), 'Footer logo is lazy loaded' );
+$works = ifo_render_statement( array( 'statement_text' => 'One *two* <b>', 'statement_cite' => 'A & B', 'statement_url' => '' ) );
+ifo_test( '<figure class="ifo-statement"><blockquote><p>One <em>two</em> &lt;b&gt;</p></blockquote><figcaption>A &amp; B</figcaption></figure>' === $works, 'Front-page quotation highlights marked words and escapes the rest' );
+ifo_test( '' === ifo_render_statement( array( 'statement_text' => ' ', 'statement_cite' => 'A', 'statement_url' => '' ) ), 'An empty quotation is hidden' );
+$quoted = false;
+foreach ( ifo_seed_data()['posts'] as $item ) {
+	$quoted = $quoted || ( 'essence-of-islamic-civilization' === $item['slug'] && str_contains( wp_strip_all_tags( $item['content'] ), rtrim( str_replace( '*', '', ifo_option_defaults()['statement_text'] ), '.' ) ) );
+}
+ifo_test( $quoted, 'The front-page quotation is al Faruqi’s own words' );
+$shelf = array();
+foreach ( range( 1, 8 ) as $n ) {
+	$shelf[] = wp_insert_post( array( 'post_type' => 'ifo_book', 'post_status' => 'publish', 'post_title' => 'Shelf ' . $n, 'meta_input' => array( 'ifo_book_year' => 1950 + $n, 'ifo_book_kind' => 1 === $n ? 'Ph.D. thesis' : '' ) ) );
+}
+$works = do_blocks( '<!-- wp:ifo/features /-->' );
+ifo_test( 1 === substr_count( $works, 'ifo-statement"' ) && str_contains( $works, '1951 · Ph.D. thesis' ) && strpos( $works, '--theses"' ) < strpos( $works, '--books"' ) && str_contains( $works, 'ifo-features__more' ), 'Works band: quotation, theses, published works, link to all books' );
+array_map( 'wp_delete_post', $shelf, array_fill( 0, count( $shelf ), true ) );
+update_option( 'ifo_options', array_merge( (array) $original, array( 'features_heading' => 'Works & Tribute' ) ) );
+delete_option( 'ifo_features_heading_128' );
+ifo_features_heading_once();
+ifo_test( 'Books & Theses' === ifo_opt( 'features_heading' ), 'The old works heading is replaced once' );
+update_option( 'ifo_options', array_merge( (array) $original, array( 'features_heading' => 'Works & Tribute' ) ) );
+ifo_features_heading_once();
+ifo_test( 'Works & Tribute' === ifo_opt( 'features_heading' ), 'A heading chosen afterwards is kept' );
+update_option( 'ifo_options', $original );
 $footer = do_blocks( '<!-- wp:ifo/contact /-->' );
 ifo_test( str_contains( $footer, '<p class="ifo-contact__about">' ) && ! str_contains( $footer, '<ul' ), 'About paragraph aligns independently of optional contact rows' );
 foreach ( array( 'about' => 'Ismail Faruqi Online', 'biography' => 'Dr. Ismail al Faruqi', 'bibliography' => 'works', 'articles' => 'articles' ) as $slug => $label ) {
