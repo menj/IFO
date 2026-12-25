@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.28.0 — 2026-12-25
+
+- Front page redesigned so that every section shares one style: headings in Marcellus over a short gold rule, soft panels with a hairline and a gold rollover, and even spacing. All colours come from the selected colour scheme.
+  - A quotation from "Essence of Islamic Civilization" opens the works band. The text, highlighted words, source and link are in Appearance → IFO Options → Front Page; an empty text hides it.
+  - Theses and published works are separate groups: two wide cards for the theses, then the books in rows of five, drawn as bound books, with "Read" on rollover and keyboard focus. Small screens show the first six books and a link to all of them.
+  - The first heading is now "Books & Theses". The old default saved in the options is replaced once; a heading of your own is kept.
+  - The video is smaller and level with its text; the YouTube badge, the caption over the player and the chain border are gone.
+  - The search band has a faint girih ground in place of the side panels.
+- Header menu: a plain dark bar with a hairline. Footer: gold Marcellus headings and justified About text. Both apply to every page.
+- The hero buttons use Montserrat; the optional uploaded Bebas font is no longer loaded.
+- Packaging: the zip's folder is `IFO`, the name of the installed theme folder, so an upload replaces it.
+
 ## 1.27.0 — 2026-12-24
 
 - Pull quotes: every article and chapter has one line of its text set apart in a frame. It is drawn in the theme's own terms: hairlines and large quotation marks in the colour scheme's accent, the line in Alegreya italic (Amiri for Arabic, with the frame mirrored), and a plain ruled version in print.

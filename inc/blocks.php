@@ -317,6 +317,31 @@ function ifo_feature_kind( $url ) {
 	return 'page' === $post->post_type ? __( 'Page', 'ifo' ) : '';
 }
 
+/**
+ * The quotation that opens the works band. Words between *asterisks* are set
+ * in the accent colour.
+ *
+ * @param array $o Options.
+ * @return string
+ */
+function ifo_render_statement( $o ) {
+	$text = trim( (string) $o['statement_text'] );
+	if ( '' === $text ) {
+		return '';
+	}
+	$html = nl2br( preg_replace( '/\*([^*\n]+)\*/u', '<em>$1</em>', esc_html( $text ) ) );
+	$cite = trim( (string) $o['statement_cite'] );
+	$url  = trim( (string) $o['statement_url'] );
+	if ( '' !== $cite ) {
+		$cite = esc_html( $cite );
+		if ( '' !== $url && ifo_link_exists( $url ) ) {
+			$cite = '<a href="' . esc_url( ifo_link( $url ) ) . '">' . $cite . '</a>';
+		}
+		$cite = '<figcaption>' . $cite . '</figcaption>';
+	}
+	return '<figure class="ifo-statement"><blockquote><p>' . $html . '</p></blockquote>' . $cite . '</figure>';
+}
+
 /** Six numbered items (works, topics or links) on a navy band. */
 function ifo_render_features() {
 	$o = ifo_options();
@@ -355,6 +380,7 @@ function ifo_render_features() {
 	?>
 	<section <?php echo ifo_wrap( 'ifo-features ifo-band' ); // phpcs:ignore WordPress.Security.EscapeOutput ?>>
 		<div class="ifo-shell">
+			<?php echo ifo_render_statement( $o ); // phpcs:ignore WordPress.Security.EscapeOutput ?>
 			<?php if ( $o['features_heading'] ) : ?>
 				<h2 class="ifo-band__title"><?php echo esc_html( $o['features_heading'] ); ?></h2>
 			<?php endif; ?>
@@ -431,6 +457,7 @@ function ifo_render_works_auto( $o ) {
 	?>
 	<section <?php echo ifo_wrap( 'ifo-features ifo-band' ); // phpcs:ignore WordPress.Security.EscapeOutput ?>>
 		<div class="ifo-shell">
+			<?php echo ifo_render_statement( $o ); // phpcs:ignore WordPress.Security.EscapeOutput ?>
 			<?php if ( $o['features_heading'] ) : ?>
 				<h2 class="ifo-band__title"><?php echo esc_html( $o['features_heading'] ); ?></h2>
 			<?php endif; ?>
@@ -438,7 +465,7 @@ function ifo_render_works_auto( $o ) {
 			// Theses first, then the books, the Arabic ones among them.
 			$groups = array(
 				'theses' => array( __( 'Theses', 'ifo' ), array() ),
-				'books'  => array( __( 'Books', 'ifo' ), array() ),
+				'books'  => array( __( 'Published Works', 'ifo' ), array() ),
 			);
 			foreach ( $books as $b ) {
 				if ( function_exists( 'ifo_is_thesis' ) && ifo_is_thesis( $b ) ) {
@@ -462,15 +489,18 @@ function ifo_render_works_auto( $o ) {
 					?>
 					<li class="ifo-features__item">
 						<a class="ifo-features__book" href="<?php echo esc_url( get_permalink( $b ) ); ?>">
-							<span class="ifo-features__cover"><?php echo $cover ? $cover : '<span class="ifo-features__blank" aria-hidden="true">' . esc_html( get_the_title( $b ) ) . '</span>'; // phpcs:ignore WordPress.Security.EscapeOutput ?></span>
+							<span class="ifo-features__cover" data-label="<?php esc_attr_e( 'Read', 'ifo' ); ?>"><?php echo $cover ? $cover : '<span class="ifo-features__blank" aria-hidden="true">' . esc_html( get_the_title( $b ) ) . '</span>'; // phpcs:ignore WordPress.Security.EscapeOutput ?></span>
 							<span class="ifo-features__title"><?php echo esc_html( get_the_title( $b ) ); ?></span>
-							<span class="ifo-features__kind"><?php echo esc_html( trim( ( '' !== $kind ? $kind . ( $year ? ' · ' : '' ) : '' ) . ( $year ? $year : '' ) ) ); ?></span>
+							<span class="ifo-features__kind"><?php echo esc_html( implode( ' · ', array_filter( array( $year ? (string) $year : '', $kind ) ) ) ); ?></span>
 						</a>
 					</li>
 				<?php endforeach; ?>
 			</ul>
+				<?php if ( 'books' === $key && count( $group[1] ) > 6 ) : // Phones show the first six. ?>
+			<p class="ifo-features__more"><a href="<?php echo esc_url( get_post_type_archive_link( 'ifo_book' ) ); ?>"><?php echo esc_html( sprintf( /* translators: %s: number of books */ __( 'See all %s books', 'ifo' ), number_format_i18n( count( $group[1] ) ) ) ); ?></a></p>
+				<?php endif; ?>
 			<?php endforeach; ?>
-			<h3 class="ifo-features__group"><?php esc_html_e( 'Writings and tribute', 'ifo' ); ?></h3>
+			<h2 class="ifo-band__title ifo-features__second"><?php esc_html_e( 'Writings & Tribute', 'ifo' ); ?></h2>
 			<ul class="ifo-features__grid ifo-features__grid--sections">
 				<?php
 				foreach ( $sections as $slug => $desc ) :
@@ -510,7 +540,7 @@ function ifo_render_video() {
 	<section <?php echo ifo_wrap( 'ifo-video' ); // phpcs:ignore WordPress.Security.EscapeOutput ?>>
 		<div class="ifo-shell">
 			<?php if ( $o['video_heading'] ) : ?>
-				<h2 class="ifo-video__title"><span class="ifo-video__badge"><?php echo ifo_icon( 'play' ); // phpcs:ignore WordPress.Security.EscapeOutput ?></span><?php echo esc_html( $o['video_heading'] ); ?></h2>
+				<h2 class="ifo-video__title"><?php echo esc_html( $o['video_heading'] ); ?></h2>
 			<?php endif; ?>
 			<div class="ifo-video__grid<?php echo $text ? ( $id || $editor ? '' : ' is-text-only' ) : ' is-video-only'; ?>">
 				<?php if ( $id ) : ?>
@@ -520,9 +550,6 @@ function ifo_render_video() {
 							<span class="ifo-player__play"><?php echo ifo_icon( 'play' ); // phpcs:ignore WordPress.Security.EscapeOutput ?></span>
 							<span class="screen-reader-text"><?php echo esc_html( $o['video_title'] ? $o['video_title'] : __( 'Play video', 'ifo' ) ); ?></span>
 						</a>
-						<?php if ( $o['video_title'] ) : ?>
-							<p class="ifo-player__caption"><?php echo esc_html( $o['video_title'] ); ?></p>
-						<?php endif; ?>
 					</div>
 				<?php elseif ( $editor ) : ?>
 					<div class="ifo-player is-empty">
@@ -539,30 +566,24 @@ function ifo_render_video() {
 	return ob_get_clean();
 }
 
-/** Search band with girih side panels and gold borders. */
+/** Search band on a faint girih ground. */
 function ifo_render_search_band() {
 	$o = ifo_options();
 	ob_start();
 	?>
 	<section <?php echo ifo_wrap( 'ifo-search' ); // phpcs:ignore WordPress.Security.EscapeOutput ?>>
-		<?php if ( $o['search_heading'] ) : ?>
-			<div class="ifo-search__head ifo-band">
+		<div class="ifo-search__inner">
+			<?php if ( $o['search_heading'] ) : ?>
 				<h2 class="ifo-band__title"><?php echo esc_html( $o['search_heading'] ); ?></h2>
-			</div>
-		<?php endif; ?>
-		<div class="ifo-search__row">
-			<div class="ifo-search__panel" aria-hidden="true"></div>
-			<div class="ifo-search__center">
-				<?php if ( $o['search_text'] ) : ?>
-					<p class="ifo-search__text"><?php echo esc_html( $o['search_text'] ); ?></p>
-				<?php endif; ?>
-				<form class="ifo-search__form" role="search" method="get" action="<?php echo esc_url( home_url( '/' ) ); ?>">
-					<label class="screen-reader-text" for="ifo-search-field"><?php esc_html_e( 'Search for:', 'ifo' ); ?></label>
-					<input id="ifo-search-field" class="ifo-search__input" type="search" name="s" value="<?php echo esc_attr( get_search_query() ); ?>" placeholder="<?php echo esc_attr( $o['search_placeholder'] ); ?>" />
-					<button class="ifo-search__submit" type="submit"><?php echo ifo_icon( 'search' ); // phpcs:ignore WordPress.Security.EscapeOutput ?><span class="screen-reader-text"><?php esc_html_e( 'Search', 'ifo' ); ?></span></button>
-				</form>
-			</div>
-			<div class="ifo-search__panel is-right" aria-hidden="true"></div>
+			<?php endif; ?>
+			<?php if ( $o['search_text'] ) : ?>
+				<p class="ifo-search__text"><?php echo esc_html( $o['search_text'] ); ?></p>
+			<?php endif; ?>
+			<form class="ifo-search__form" role="search" method="get" action="<?php echo esc_url( home_url( '/' ) ); ?>">
+				<label class="screen-reader-text" for="ifo-search-field"><?php esc_html_e( 'Search for:', 'ifo' ); ?></label>
+				<input id="ifo-search-field" class="ifo-search__input" type="search" name="s" value="<?php echo esc_attr( get_search_query() ); ?>" placeholder="<?php echo esc_attr( $o['search_placeholder'] ); ?>" />
+				<button class="ifo-search__submit" type="submit"><?php echo ifo_icon( 'search' ); // phpcs:ignore WordPress.Security.EscapeOutput ?><span class="screen-reader-text"><?php esc_html_e( 'Search', 'ifo' ); ?></span></button>
+			</form>
 		</div>
 	</section>
 	<?php
