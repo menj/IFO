@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.28.2 — 2026-12-25
+
+- Bibliography: the 1982 "Islam as Culture and Civilization" and the 1968 "Science and Traditional Values in Islamic Society" entries link to the articles on the site.
+
 ## 1.28.1 — 2026-12-25
 
 - New articles: "Islam as Culture and Civilization" (Islam and Contemporary Society, 1982) and "Science and Traditional Values in Islamic Society" (Science and the Human Condition in India and Pakistan, 1968), in full with notes, source lines and tags.
