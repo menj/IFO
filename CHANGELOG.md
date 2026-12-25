@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.26.36 — 2026-12-25
+
+- New articles: "Islam as Culture and Civilization" (Islam and Contemporary Society, 1982) and "Science and Traditional Values in Islamic Society" (Science and the Human Condition in India and Pakistan, 1968), in full with notes, source lines and tags.
+
 ## 1.26.35 — 2026-12-19
 
 - Breadcrumbs name the theme's Montserrat explicitly, the same face as the main menu.
