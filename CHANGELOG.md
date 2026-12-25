@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.28.3 — 2026-12-25
+
+- Pull quotes for "Islam as Culture and Civilization" and "Science and Traditional Values in Islamic Society".
+
 ## 1.28.2 — 2026-12-25
 
 - Bibliography: the 1982 "Islam as Culture and Civilization" and the 1968 "Science and Traditional Values in Islamic Society" entries link to the articles on the site.
