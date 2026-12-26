@@ -59,6 +59,8 @@ function ifo_post_people( $post_id ) {
 	}
 	if ( ! $people && 'BS_author_is_guest' === get_post_meta( $post_id, 'BS_author_type', true ) ) {
 		$name = trim( (string) get_post_meta( $post_id, 'BS_guest_author_name', true ) );
+		// A byline is the site's own voice, so it spells the name without the hyphen.
+		$name = str_replace( array( 'al-Faruqi', 'Al-Faruqi' ), 'al Faruqi', $name );
 		if ( '' !== $name ) {
 			$people[] = array( 'name' => $name, 'url' => trim( (string) get_post_meta( $post_id, 'BS_guest_author_url', true ) ) );
 		}

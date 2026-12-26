@@ -303,7 +303,7 @@ function ifo_render_book_header( $attributes, $content, $block ) {
 		return '<header ' . ifo_wrap( 'ifo-book-head is-chapter' ) . '>' . $crumb
 			. ( $label ? '<p class="ifo-book-head__label">' . esc_html( $label ) . '</p>' : '' )
 			. '<h1 class="ifo-book-head__title">' . esc_html( get_the_title( $post ) ) . '</h1>'
-			. ( has_post_thumbnail( $post ) ? '<figure class="ifo-book-head__image">' . get_the_post_thumbnail( $post, 'large', array( 'loading' => 'eager', 'fetchpriority' => 'high' ) ) . '</figure>' : '' )
+			. ( has_post_thumbnail( $post ) ? '<figure class="ifo-book-head__image">' . get_the_post_thumbnail( $post, 'medium', array( 'loading' => 'eager' ) ) . '</figure>' : '' )
 			. '</header>';
 	}
 

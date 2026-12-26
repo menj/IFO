@@ -383,7 +383,7 @@ body,
 	background: linear-gradient(color-mix(in srgb, var(--ifo-midnight) 82%, transparent) 0 0);
 	border-radius: 10px;
 	box-shadow: inset 0 0 0 1px var(--ifo-hairline);
-	padding: 0.5rem clamp(0.5rem, 3vw, 3.5rem) 0.5rem clamp(0.5rem, 6vw, 5rem);
+	padding: 0.5rem clamp(0.5rem, 3vw, 3.5rem);
 	width: 100%;
 }
 
@@ -1184,7 +1184,7 @@ a.ifo-features__card:hover .ifo-features__icon img {
 
 .ifo-term-description {
 	color: color-mix(in srgb, var(--ifo-ink) 80%, var(--ifo-cream));
-	max-width: 46em;
+	max-width: min(46em, var(--wp--style--global--content-size, 46em));
 }
 
 .ifo-search-again {
@@ -1385,6 +1385,29 @@ a.ifo-features__card:hover .ifo-features__icon img {
 	display: block;
 	height: auto;
 	width: 100%;
+}
+
+/* A chapter's plate sits beside its title, so the text starts on the first screen. */
+.ifo-book-head.is-chapter:has(.ifo-book-head__image) {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) clamp(72px, 14vw, 128px);
+	column-gap: clamp(1rem, 3vw, 2rem);
+	align-content: start;
+}
+
+.ifo-book-head.is-chapter:has(.ifo-book-head__image) > * {
+	grid-column: 1;
+}
+
+.ifo-book-head.is-chapter:has(.ifo-book-head__image) > .ifo-book__crumbs {
+	grid-column: 1 / -1;
+}
+
+.ifo-book-head.is-chapter > .ifo-book-head__image {
+	grid-column: 2;
+	grid-row: 2 / span 3;
+	align-self: start;
+	margin: 0;
 }
 
 .ifo-book-head__source {
@@ -2028,6 +2051,7 @@ a.ifo-features__card:hover .ifo-features__icon img {
 .ifo-list__section { font-family: var(--wp--preset--font-family--marcellus); font-size: clamp(1.2rem, 2vw, 1.6rem); font-weight: 400; margin: clamp(2rem, 4vw, 3rem) 0 0; padding-bottom: 0.4rem; border-bottom: 2px solid var(--ifo-gold); }
 
 /* Obituary: in memoriam band with the grave. */
+.ifo-page-title + .ifo-memorial { margin-block-start: clamp(1.5rem, 3vw, 2.25rem); }
 .ifo-memorial { align-items: center; background: var(--ifo-midnight); border-radius: 16px; color: #fff; display: grid; gap: clamp(1.25rem, 3vw, 2.5rem); grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); margin-block: 0 clamp(1.5rem, 3vw, 2.5rem); overflow: hidden; padding: 0; }
 .ifo-memorial > * + * { margin-block-start: 0; }
 .ifo-memorial__photo { margin: 0; }
@@ -2529,6 +2553,13 @@ body.tag .wp-block-query-title {
 	text-align: start;
 	text-transform: uppercase;
 	width: 100%;
+}
+
+/* Tablets: the pennant hangs over this bar, so the trail starts beside it. */
+@media (min-width: 600px) and (max-width: 1100px) {
+	.ifo-crumbs {
+		padding-inline-start: calc(var(--ifo-gutter) + clamp(96px, 16.5vw, 236px) + 1rem);
+	}
 }
 
 .ifo-crumbs ol {

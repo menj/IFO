@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.29.3 — 2026-12-26
+
+- The logo pennant no longer covers the breadcrumbs on tablets.
+- The introduction on the Books and Theses pages lines up with the heading.
+- The header menu box has equal space on both sides.
+- More space between the Obituaries heading and its banner.
+- A chapter's cover is a small plate beside its title.
+- "al Faruqi" without a hyphen in bylines, excerpts and the contact page.
+
 ## 1.29.2 — 2026-12-26
 
 - Night reading removed: the site has one light design.
