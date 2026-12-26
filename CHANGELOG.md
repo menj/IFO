@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.29.1 — 2026-12-26
+
+- "On the Ethics of the Brethren of Purity", note 71: a copying error "Vol. IH]" corrected to "Vol. III", as printed.
+
 ## 1.29.0 — 2026-12-26
 
 - Scholarly design layer (`css/scholar.css`, `js/scholar.js`, `inc/scholar.php`), in the colours of the selected scheme:
