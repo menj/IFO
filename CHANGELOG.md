@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.29.4 — 2026-12-26
+
+- Home page introduction: al Faruqi "co-founded" the International Institute of Islamic Thought, matching the biography.
+
 ## 1.29.3 — 2026-12-26
 
 - The logo pennant no longer covers the breadcrumbs on tablets.
