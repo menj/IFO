@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.29.2 — 2026-12-26
+
+- Night reading removed: the site has one light design.
+
 ## 1.29.1 — 2026-12-26
 
 - "On the Ethics of the Brethren of Purity", note 71: a copying error "Vol. IH]" corrected to "Vol. III", as printed.
@@ -10,7 +14,7 @@
   - Reference numbers in small gold brackets. Notes appear in the right margin on wide screens and in a bottom panel on narrower ones, replacing the dark hover box.
   - The Notes list is a single ruled column with its numbers in the margin; lists that start above 1 are numbered correctly.
   - Gold link underlines, arrows in the bibliography, centred section headings, quieter block quotes, squarer corners and a gold double rule under the header.
-  - On articles and book pages: a reading progress line, night reading, a return button after following a note, and Marcellus instead of Bebas Neue for headings.
+  - On articles and book pages: a reading progress line, a return button after following a note, and Marcellus instead of Bebas Neue for headings.
 
 ## 1.28.3 — 2026-12-25
 

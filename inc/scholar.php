@@ -2,7 +2,7 @@
 /**
  * The scholarly layer: reference marks, notes as margin glosses or a bottom
  * panel, the notes apparatus, links and quotations, and on reading pages the
- * progress line, night reading and the way back from a note.
+ * progress line and the way back from a note.
  * Colours come from the selected colour scheme.
  *
  * @package IFO
@@ -52,8 +52,6 @@ add_action(
 					'all'   => __( 'See in the notes', 'ifo' ),
 					'close' => __( 'Close', 'ifo' ),
 					'back'  => __( 'Back to the text', 'ifo' ),
-					'night' => __( 'Night', 'ifo' ),
-					'day'   => __( 'Day', 'ifo' ),
 				)
 			) . ';',
 			'before'

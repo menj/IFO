@@ -1,19 +1,12 @@
 /**
  * Notes in the margin or in a bottom panel; on articles and chapters also the
- * progress line, night reading and the way back from a note.
+ * progress line and the way back from a note.
  */
 ( function () {
 	'use strict';
 	var text = window.ifoScholar || {};
 	var root = document.documentElement;
-	var store = {
-		get: function () { try { return localStorage.getItem( 'ifo-night' ); } catch ( e ) { return null; } },
-		set: function ( v ) { try { localStorage.setItem( 'ifo-night', v ); } catch ( e ) {} }
-	};
 	root.classList.add( 'ifo-notes-js' );
-	if ( '1' === store.get() ) {
-		root.classList.add( 'ifo-night' );
-	}
 
 	function el( tag, cls, label ) {
 		var n = document.createElement( tag );
@@ -193,15 +186,6 @@
 			};
 			window.addEventListener( 'scroll', progress, { passive: true } );
 			progress();
-
-			var night = el( 'button', 'ifo-tool', root.classList.contains( 'ifo-night' ) ? ( text.day || 'Day' ) : ( text.night || 'Night' ) );
-			night.type = 'button';
-			night.addEventListener( 'click', function () {
-				var on = root.classList.toggle( 'ifo-night' );
-				store.set( on ? '1' : '0' );
-				night.textContent = on ? ( text.day || 'Day' ) : ( text.night || 'Night' );
-			} );
-			tools.appendChild( night );
 
 			window.addEventListener( 'resize', later );
 			window.addEventListener( 'load', later );
