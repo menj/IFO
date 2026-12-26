@@ -25,7 +25,7 @@ if ( version_compare( PHP_VERSION, '8.4', '<' ) ) {
 	return;
 }
 
-define( 'IFO_VERSION', '1.28.3' );
+define( 'IFO_VERSION', '1.29.0' );
 define( 'IFO_CONTENT_SCHEMA_VERSION', '2' );
 define( 'IFO_DIR', get_stylesheet_directory() );
 define( 'IFO_URI', get_stylesheet_directory_uri() );
@@ -79,6 +79,7 @@ require_once IFO_DIR . '/inc/related.php';
 require_once IFO_DIR . '/inc/scripture-links.php';
 require_once IFO_DIR . '/inc/seo-basics.php';
 require_once IFO_DIR . '/inc/ard.php';
+require_once IFO_DIR . '/inc/scholar.php';
 if ( is_admin() ) {
 	require_once IFO_DIR . '/inc/admin.php';
 	require_once IFO_DIR . '/inc/admin-features.php';
