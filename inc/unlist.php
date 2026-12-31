@@ -11,7 +11,7 @@
 defined( 'ABSPATH' ) || exit;
 
 /**
- * IDs of the unlisted posts (cached).
+ * IDs of the unlisted posts, and the chapters of unlisted books (cached).
  *
  * @return int[]
  */
@@ -20,6 +20,10 @@ function ifo_unlisted_ids() {
 	if ( null === $ids ) {
 		global $wpdb;
 		$ids = array_map( 'intval', $wpdb->get_col( "SELECT DISTINCT post_id FROM {$wpdb->postmeta} WHERE meta_key = '_ifo_unlisted' AND meta_value <> ''" ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+		if ( $ids ) {
+			$chapters = $wpdb->get_col( "SELECT ID FROM {$wpdb->posts} WHERE post_type = 'ifo_book' AND post_parent IN (" . implode( ',', $ids ) . ')' ); // phpcs:ignore WordPress.DB -- Integers from the query above.
+			$ids      = array_values( array_unique( array_merge( $ids, array_map( 'intval', $chapters ) ) ) );
+		}
 		update_option( 'ifo_unlisted_ids', $ids, true );
 	}
 	return (array) $ids;
@@ -38,12 +42,14 @@ foreach ( array( 'added_post_meta', 'updated_post_meta', 'deleted_post_meta' ) a
 		3
 	);
 }
-add_action(
-	'deleted_post',
-	static function () {
-		delete_option( 'ifo_unlisted_ids' );
-	}
-);
+foreach ( array( 'deleted_post', 'save_post_ifo_book' ) as $ifo_hook ) {
+	add_action(
+		$ifo_hook,
+		static function () {
+			delete_option( 'ifo_unlisted_ids' );
+		}
+	);
+}
 
 if ( ifo_feature_opt( 'ul_enabled' ) && ! ifo_plugin_still_active( 'unlist' ) ) {
 	// Lists, search, archives and feeds. Singular views and wp-admin are left alone.
@@ -92,6 +98,15 @@ if ( ifo_feature_opt( 'ul_enabled' ) && ! ifo_plugin_still_active( 'unlist' ) ) 
 			$args['post__not_in'] = array_unique( array_merge( (array) ( $args['post__not_in'] ?? array() ), ifo_unlisted_ids() ) );
 			return $args;
 		}
+	);
+
+	add_filter(
+		'rank_math/sitemap/entry',
+		static function ( $url, $type, $object ) {
+			return 'post' === $type && isset( $object->ID ) && in_array( (int) $object->ID, ifo_unlisted_ids(), true ) ? false : $url;
+		},
+		10,
+		3
 	);
 
 	// Tell search engines not to index the page.

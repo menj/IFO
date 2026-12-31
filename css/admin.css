@@ -203,6 +203,124 @@ textarea.ifo-input {
 	box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--ifo-a-royal);
 }
 
+/* Books tab */
+.ifo-books__head,
+.ifo-books__row {
+	align-items: center;
+	display: grid;
+	gap: 0 20px;
+	grid-template-columns: minmax(0, 1fr) 84px 84px;
+}
+
+.ifo-books__head {
+	border-bottom: 1px solid var(--ifo-a-line);
+	margin-top: 24px;
+	padding-bottom: 8px;
+}
+
+.ifo-books__head .ifo-panel__title {
+	margin: 0;
+}
+
+.ifo-books__head > span {
+	color: var(--ifo-a-muted);
+	font-size: 12px;
+	text-align: center;
+}
+
+.ifo-books {
+	margin: 0;
+	padding: 0;
+}
+
+.ifo-books__row {
+	border-bottom: 1px solid #f1f2f5;
+	grid-template-columns: 36px minmax(0, 1fr) 84px 84px;
+	margin: 0;
+	padding: 10px 0;
+}
+
+.ifo-books__cover {
+	background: #eceef3;
+	border-radius: 3px;
+	height: 50px;
+	overflow: hidden;
+	width: 36px;
+}
+
+.ifo-books__cover img {
+	display: block;
+	height: 100%;
+	object-fit: cover;
+	object-position: top;
+	width: 100%;
+}
+
+.ifo-books__title a {
+	color: #1d2327;
+	font-weight: 600;
+	text-decoration: none;
+}
+
+.ifo-books__title a:hover {
+	color: var(--ifo-a-royal);
+	text-decoration: underline;
+}
+
+.ifo-books__title small {
+	color: var(--ifo-a-muted);
+	display: block;
+	font-size: 12px;
+}
+
+.ifo-books__row .ifo-switch {
+	justify-self: center;
+}
+
+.ifo-books__label {
+	display: none;
+}
+
+/* A book off the site is off the front page too, whatever its second switch says. */
+.ifo-books__row:has(.ifo-books__site input:not(:checked)) :is(.ifo-books__cover, .ifo-books__title, .ifo-books__front) {
+	opacity: 0.45;
+}
+
+@media (max-width: 600px) {
+	.ifo-books__head > span {
+		display: none;
+	}
+
+	.ifo-books__row {
+		gap: 8px 16px;
+		grid-template-columns: 36px 1fr 1fr;
+	}
+
+	.ifo-books__title {
+		grid-column: 2 / -1;
+	}
+
+	.ifo-books__site {
+		grid-column: 2;
+	}
+
+	.ifo-books__row .ifo-switch {
+		align-items: center;
+		gap: 8px;
+		justify-self: start;
+	}
+
+	.ifo-books__row .ifo-switch__track {
+		flex: none;
+	}
+
+	.ifo-books__label {
+		display: inline;
+		font-size: 12px;
+		white-space: nowrap;
+	}
+}
+
 /* Media */
 .ifo-media {
 	align-items: center;

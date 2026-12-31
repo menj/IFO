@@ -2278,6 +2278,10 @@ a.ifo-features__card:hover .ifo-features__icon img {
 	text-align: center;
 }
 
+.ifo-features__more.is-always {
+	display: block;
+}
+
 .ifo-features__more a {
 	border: 1px solid var(--ifo-gold);
 	border-radius: 8px;

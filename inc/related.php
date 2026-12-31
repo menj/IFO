@@ -44,7 +44,7 @@ function ifo_related_items() {
 		foreach ( $map as $book => $slugs ) {
 			if ( in_array( $post->post_name, (array) $slugs, true ) ) {
 				$b = get_page_by_path( $book, OBJECT, 'ifo_book' );
-				if ( $b && 'publish' === $b->post_status ) {
+				if ( $b && 'publish' === $b->post_status && ! ( ifo_feature_opt( 'ul_enabled' ) && in_array( $b->ID, ifo_unlisted_ids(), true ) ) ) {
 					$items[] = $b;
 				}
 			}

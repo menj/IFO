@@ -202,13 +202,23 @@ function ifo_book_root( $post ) {
  * @return WP_Post[]
  */
 function ifo_book_chapters( $book_id ) {
-	return get_posts(
+	$chapters = get_posts(
 		array(
-			'post_type'   => 'ifo_book',
-			'post_parent' => (int) $book_id,
-			'post_status' => 'publish',
-			'numberposts' => -1,
-			'orderby'     => array( 'menu_order' => 'ASC', 'date' => 'ASC' ),
+			'post_type'            => 'ifo_book',
+			'post_parent'          => (int) $book_id,
+			'post_status'          => 'publish',
+			'numberposts'          => -1,
+			'orderby'              => array( 'menu_order' => 'ASC', 'date' => 'ASC' ),
+			'ifo_include_unlisted' => true,
+		)
+	);
+	// A hidden book keeps its contents at its own address; a chapter unlisted by itself does not.
+	return ! ifo_feature_opt( 'ul_enabled' ) ? $chapters : array_values(
+		array_filter(
+			$chapters,
+			static function ( $chapter ) {
+				return ! get_post_meta( $chapter->ID, '_ifo_unlisted', true );
+			}
 		)
 	);
 }

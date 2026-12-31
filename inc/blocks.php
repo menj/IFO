@@ -467,7 +467,12 @@ function ifo_render_works_auto( $o ) {
 				'theses' => array( __( 'Theses', 'ifo' ), array() ),
 				'books'  => array( __( 'Published Works', 'ifo' ), array() ),
 			);
+			$total = 0;
 			foreach ( $books as $b ) {
+				$total += ifo_is_thesis( $b ) ? 0 : 1;
+				if ( get_post_meta( $b->ID, IFO_BOOK_FRONT_OFF, true ) ) {
+					continue;
+				}
 				if ( function_exists( 'ifo_is_thesis' ) && ifo_is_thesis( $b ) ) {
 					$groups['theses'][1][] = $b;
 				} else {
@@ -496,8 +501,8 @@ function ifo_render_works_auto( $o ) {
 					</li>
 				<?php endforeach; ?>
 			</ul>
-				<?php if ( 'books' === $key && count( $group[1] ) > 6 ) : // Phones show the first six. ?>
-			<p class="ifo-features__more"><a href="<?php echo esc_url( get_post_type_archive_link( 'ifo_book' ) ); ?>"><?php echo esc_html( sprintf( /* translators: %s: number of books */ __( 'See all %s books', 'ifo' ), number_format_i18n( count( $group[1] ) ) ) ); ?></a></p>
+				<?php if ( 'books' === $key && ( count( $group[1] ) > 6 || $total > count( $group[1] ) ) ) : // Phones show the first six. ?>
+			<p class="ifo-features__more<?php echo $total > count( $group[1] ) ? ' is-always' : ''; ?>"><a href="<?php echo esc_url( get_post_type_archive_link( 'ifo_book' ) ); ?>"><?php echo esc_html( sprintf( /* translators: %s: number of books */ __( 'See all %s books', 'ifo' ), number_format_i18n( $total ) ) ); ?></a></p>
 				<?php endif; ?>
 			<?php endforeach; ?>
 			<h2 class="ifo-band__title ifo-features__second"><?php esc_html_e( 'Writings & Tribute', 'ifo' ); ?></h2>

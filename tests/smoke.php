@@ -44,6 +44,28 @@ update_post_meta( $chapter, '_ifo_unlisted', 1 );
 ifo_test( $chapter === ifo_seed_find( 'ifo_book', 'test-chapter', $root ), 'Internal imports can find unlisted chapters' );
 wp_delete_post( $chapter, true );
 wp_delete_post( $root, true );
+// Books on display: the switches of the Books tab.
+$shown_book    = wp_insert_post( array( 'post_type' => 'ifo_book', 'post_status' => 'publish', 'post_title' => 'Shown CI Book', 'post_name' => 'shown-ci-book' ) );
+$shown_chapter = wp_insert_post( array( 'post_type' => 'ifo_book', 'post_status' => 'publish', 'post_parent' => $shown_book, 'post_title' => 'Shown CI Chapter', 'post_name' => 'shown-ci-chapter' ) );
+$book_switch   = static function ( $row ) use ( $shown_book ) {
+	ifo_sanitize_options( array( 'book_display' => array( $shown_book => $row + array( 'id' => 1 ) ) ) );
+};
+$chapter_query = array( 'post_type' => 'ifo_book', 'fields' => 'ids', 'post__in' => array( $shown_book, $shown_chapter ) );
+ifo_test( str_contains( ifo_render_features(), 'Shown CI Book' ) && str_contains( ifo_render_book_shelf(), 'Shown CI Book' ), 'A book is on display by default' );
+$book_switch( array( 'site' => 1 ) );
+ifo_test( ! str_contains( ifo_render_features(), 'Shown CI Book' ) && str_contains( ifo_render_book_shelf(), 'Shown CI Book' ), 'The front page switch affects the front page only' );
+$book_switch( array( 'front' => 1 ) );
+ifo_test( ! str_contains( ifo_render_features(), 'Shown CI Book' ) && ! str_contains( ifo_render_book_shelf(), 'Shown CI Book' ), 'A book off the site leaves the front page and the shelf' );
+ifo_test( array() === get_posts( $chapter_query ), 'A book off the site takes its chapters out of lists and search' );
+ifo_test( array( $shown_chapter ) === wp_list_pluck( ifo_book_chapters( $shown_book ), 'ID' ), 'A book off the site keeps its contents at its own address' );
+ob_start();
+ifo_render_book_display();
+ifo_test( str_contains( ob_get_clean(), 'Shown CI Book' ), 'The Books tab still lists a hidden book' );
+$book_switch( array( 'site' => 1, 'front' => 1 ) );
+ifo_test( str_contains( ifo_render_features(), 'Shown CI Book' ) && 2 === count( get_posts( $chapter_query ) ), 'Switching a book on restores it' );
+ifo_test( ! isset( ifo_sanitize_options( array() )['book_display'] ), 'Book switches are not stored in the theme options' );
+wp_delete_post( $shown_chapter, true );
+wp_delete_post( $shown_book, true );
 ifo_test( function_exists( 'ifo_book_update_start' ) && ! wp_next_scheduled( 'ifo_book_files_auto' ), 'Book update loads, with no hourly import' );
 $state = ifo_book_update_public_state();
 ifo_test( isset( $state['state'], $state['done'], $state['total'], $state['message'] ), 'Book update reports its progress' );
@@ -200,6 +222,15 @@ foreach ( array( 'Ismail_al-Faruqi', 'Lois_Lamya_al-Faruqi', 'Murder_of_the_Faru
 	$href = 'href="https://en.wikipedia.org/wiki/' . $entry . '"';
 	ifo_test( 1 === substr_count( $reading, $href ) && 1 === substr_count( $bio_page[0]['content'] . $timeline, $href ), 'One Wikipedia link on existing and new biographies for ' . $entry );
 }
+// Bibliography covers, on a page of their own that is removed again.
+$previous_bib = $GLOBALS['wp_query'];
+$covers_page = wp_insert_post( array( 'post_type' => 'page', 'post_status' => 'publish', 'post_name' => 'bibliography', 'post_title' => 'Bibliography' ) );
+$GLOBALS['wp_query'] = new WP_Query( array( 'page_id' => $covers_page ) );
+$covered = ifo_bibliography_covers( file_get_contents( IFO_DIR . '/tools/content/pages/bibliography.html' ) );
+ifo_test( 3 === substr_count( $covered, 'class="has-cover"' ) && 1 === substr_count( $covered, 'trialogue-of-the-abrahamic-faiths.webp"><img' ), 'Each bibliography cover sits beside its own entry' );
+ifo_test( ! preg_match( '~has-cover"><a[^>]*><img[^>]*></a><span>(?:&quot;|“)~u', $covered ), 'Covers stay off articles that appeared in the book' );
+$GLOBALS['wp_query'] = $previous_bib;
+wp_delete_post( $covers_page, true );
 $bio_id = wp_insert_post( array( 'post_type' => 'page', 'post_status' => 'publish', 'post_name' => 'biography', 'post_title' => 'Biography', 'post_content' => 'Local biography' ) );
 $previous_query = $GLOBALS['wp_query'];
 $previous_main  = $GLOBALS['wp_the_query'];
