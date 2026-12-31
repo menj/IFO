@@ -160,7 +160,7 @@ foreach ( ifo_book_manifests() as $slug => $info ) {
 }
 ifo_test( $count >= 70, 'Bundled book chapter files resolve as JSON' );
 $bio = ifo_biography_data();
-ifo_test( 24 === count( $bio['events'] ), 'All 24 biography milestones are present' );
+ifo_test( 25 === count( $bio['events'] ), 'All 25 biography milestones are present' );
 ifo_test( 'He became a man of two worlds, intelligently at ease in both and at peace with neither.' === $bio['quote']['text'], 'Frost quotation matches the foreword' );
 ifo_test( $bio['quote']['text'] === ifo_option_defaults()['header_quote'], 'Canonical quotation is the header default' );
 $old_quote = array( 'header_quote' => '…for truth wants to be known. It exerts pressure on the knower to share his vision of it with his peers.', 'header_quote_cite' => 'Isma’il R. al Faruqi' );
@@ -182,7 +182,14 @@ foreach ( $bio['events'] as $event ) {
 }
 $timeline = ifo_render_biography_timeline();
 ifo_test( false !== strpos( $timeline, 'Life and Intellectual Journey' ) && false !== strpos( $timeline, 'Sources and further reading' ), 'Timeline renders source references' );
-ifo_test( 24 === substr_count( $timeline, 'class="ifo-biography-timeline__event"' ), 'All milestones render' );
+ifo_test( 25 === substr_count( $timeline, 'class="ifo-biography-timeline__event"' ), 'All milestones render' );
+$bio_photos = array_merge( array_filter( array_column( $bio['events'], 'photo' ) ), $bio['photos'] );
+ifo_test( 5 === count( $bio_photos ) && 5 === substr_count( $timeline, '<figure class="ifo-bio-photo' ), 'All biography photographs render' );
+foreach ( $bio_photos as $bio_photo ) {
+	$bio_size = getimagesize( IFO_DIR . '/assets/img/biography/' . $bio_photo['file'] );
+	ifo_test( $bio_size && $bio_size[0] === $bio_photo['width'] && $bio_size[1] === $bio_photo['height'] && '' !== $bio_photo['alt'], 'Photograph size and description: ' . $bio_photo['file'] );
+}
+ifo_test( '' === ifo_biography_photo( array( 'file' => 'missing.webp', 'width' => 1, 'height' => 1 ), 'ifo-bio-photo' ), 'A missing photograph renders nothing' );
 foreach ( array( '1921-01-01', '1944-01', '1948-05', '1948-09-19', '1949-06-12', '1951-09-02', '1968-07', '1983', '1986-05-27' ) as $bio_date ) {
 	ifo_test( str_contains( $timeline, 'datetime="' . $bio_date . '"' ), 'Timeline contains ' . $bio_date );
 }

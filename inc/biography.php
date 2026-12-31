@@ -189,12 +189,25 @@ function ifo_render_biography_timeline( $existing = '' ) {
 									?>
 									<a class="ifo-bio-related" href="<?php echo esc_url( $url ); ?>"><?php echo esc_html( $related['label'] ); ?></a>
 								<?php endif; ?>
+								<?php echo ifo_biography_photo( $event['photo'] ?? array(), 'ifo-bio-photo' ); // phpcs:ignore WordPress.Security.EscapeOutput -- Escaped in the helper. ?>
 							</div>
 						</li>
 					<?php endforeach; ?>
 				</ol>
 			</section>
 		<?php endforeach; ?>
+		<?php if ( ! empty( $data['photos'] ) ) : ?>
+			<section class="ifo-bio-photos">
+				<h3 data-no-toc><?php esc_html_e( 'Photographs', 'ifo' ); ?></h3>
+				<div>
+					<?php
+					foreach ( $data['photos'] as $photo ) {
+						echo ifo_biography_photo( $photo, 'ifo-bio-photos__item' ); // phpcs:ignore WordPress.Security.EscapeOutput -- Escaped in the helper.
+					}
+					?>
+				</div>
+			</section>
+		<?php endif; ?>
 		<details class="ifo-bio-sources">
 			<summary><?php esc_html_e( 'Sources and further reading', 'ifo' ); ?></summary>
 			<ol>
@@ -213,6 +226,33 @@ function ifo_render_biography_timeline( $existing = '' ) {
 	</section>
 	<?php
 	return ob_get_clean();
+}
+
+/**
+ * A photograph with its caption; the picture links to the full size, which the
+ * lightbox opens.
+ *
+ * @param array  $photo    Photo record: file, width, height, alt, title, caption, small.
+ * @param string $modifier Class of the figure.
+ * @return string
+ */
+function ifo_biography_photo( $photo, $modifier ) {
+	$file = sanitize_file_name( $photo['file'] ?? '' );
+	if ( '' === $file || empty( $photo['width'] ) || empty( $photo['height'] ) || ! is_readable( IFO_DIR . '/assets/img/biography/' . $file ) ) {
+		return '';
+	}
+	$url     = IFO_URI . '/assets/img/biography/' . $file;
+	$caption = ( empty( $photo['title'] ) ? '' : '<strong>' . esc_html( $photo['title'] ) . '</strong> ' ) . esc_html( $photo['caption'] ?? '' );
+	return sprintf(
+		'<figure class="%1$s" style="--ratio:%2$s"><a href="%3$s"><img src="%3$s" width="%4$d" height="%5$d" alt="%6$s" loading="lazy" decoding="async" /></a><figcaption>%7$s</figcaption></figure>',
+		esc_attr( $modifier . ( empty( $photo['small'] ) ? '' : ' is-small' ) ),
+		esc_attr( number_format( $photo['width'] / $photo['height'], 3, '.', '' ) ),
+		esc_url( $url ),
+		(int) $photo['width'],
+		(int) $photo['height'],
+		esc_attr( $photo['alt'] ?? '' ),
+		trim( $caption )
+	);
 }
 
 /**

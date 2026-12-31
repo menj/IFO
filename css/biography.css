@@ -215,7 +215,79 @@
 .ifo-bio-sources li:target {
 	background: color-mix(in srgb, var(--ifo-gold) 28%, transparent);
 }
+/* Photographs: in the timeline beside their event, the rest below it. */
+.ifo-biography-timeline figure {
+	margin: 0;
+	min-width: 0;
+}
+.ifo-biography-timeline figure a {
+	display: block;
+}
+.ifo-biography-timeline figure img {
+	display: block;
+	width: 100%;
+	height: auto;
+	border-radius: 4px;
+	box-shadow: 0 0 0 1px var(--ifo-gold), 0 10px 22px -12px rgb(0 0 0 / .55);
+	filter: sepia(.14);
+}
+.ifo-biography-timeline figcaption {
+	margin: .6rem 0 0;
+	font: 400 .78rem/1.5 var(--wp--preset--font-family--montserrat, sans-serif);
+	color: var(--bio-ink);
+	text-align: start;
+	hyphens: manual;
+}
+.ifo-biography-timeline figcaption strong {
+	display: block;
+	font: 400 .98rem/1.35 var(--wp--preset--font-family--marcellus, serif);
+	color: var(--ifo-navy);
+}
+.ifo-biography-timeline .ifo-bio-photo {
+	margin-top: .9rem;
+	max-width: 30rem;
+	break-inside: avoid;
+}
+.ifo-biography-timeline .ifo-bio-photo.is-small {
+	max-width: 9rem;
+}
+.ifo-bio-photos {
+	margin: 2.6rem 1.375rem 0;
+}
+.ifo-bio-photos h3 {
+	margin: 0 0 1.6rem;
+	font: 400 1.7rem/1.2 var(--wp--preset--font-family--marcellus, serif);
+	color: var(--ifo-navy);
+	text-align: center;
+	text-transform: none;
+}
+.ifo-bio-photos h3::after {
+	content: "";
+	display: block;
+	width: 3.5rem;
+	height: 1px;
+	margin: .8rem auto 0;
+	background: var(--ifo-gold);
+}
+/* Two to a row at one height; a picture left alone keeps a sensible width. */
+.ifo-bio-photos > div {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: 1.5rem 1.1rem;
+}
+.ifo-biography-timeline .ifo-bio-photos__item {
+	flex: var(--ratio) 1 calc(var(--ratio) * 9rem);
+	max-width: 30rem;
+	break-inside: avoid;
+}
+/* The site's justified text opens wide gaps in this narrow column. */
+.ifo-biography-timeline .ifo-bio-body :is(h4, p) {
+	text-align: start !important;
+}
 @container (max-width: 620px) {
+	.ifo-bio-photos { margin-inline: .6rem; }
+	.ifo-biography-timeline .ifo-bio-photos__item { flex-basis: 100%; max-width: none; }
 	.ifo-bio-banner { padding: 1.4rem 31% 1.4rem 1.25rem; min-height: 10rem; }
 	.ifo-bio-banner strong { font-size: .6rem; letter-spacing: .15em; }
 	.ifo-bio-banner h2 { font-size: clamp(1.35rem, 6.9cqi, 1.9rem); }

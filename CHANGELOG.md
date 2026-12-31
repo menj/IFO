@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.30.0 — 2026-12-31
+
+- Biography: five archive photographs. The 1980 inauguration of the Global Congress of the World's Religions in Miami is a new entry in the timeline with its photograph, a portrait of Lois Lamya' al Faruqi stands beside the marriage in 1951, and three more are in a "Photographs" section below the timeline. Each opens larger when clicked. They are listed in `content/biography.json` and kept in `assets/img/biography/`.
+- Biography timeline: no more wide gaps between words on phones.
+
 ## 1.29.4 — 2026-12-26
 
 - Home page introduction: al Faruqi "co-founded" the International Institute of Islamic Thought, matching the biography.
