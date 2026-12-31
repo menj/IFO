@@ -144,6 +144,37 @@ function ifo_bibliography_resolve_links( $content ) {
 add_filter( 'the_content', 'ifo_bibliography_resolve_links', 12 );
 
 /**
+ * Set the covers listed in content/bibliography-covers.json beside their
+ * entries. The saved page is not changed; the lightbox opens each cover.
+ *
+ * @param string $content Rendered page content.
+ * @return string
+ */
+function ifo_bibliography_covers( $content ) {
+	if ( is_admin() || is_feed() || ! is_page( 'bibliography' ) || ! is_string( $content ) ) {
+		return $content;
+	}
+	$covers = wp_json_file_decode( IFO_DIR . '/content/bibliography-covers.json', array( 'associative' => true ) );
+	foreach ( is_array( $covers ) ? $covers : array() as $cover ) {
+		$url  = IFO_URI . '/assets/img/bibliography/' . $cover['file'];
+		$link = sprintf( '<a class="ifo-bib-cover" href="%1$s"><img src="%1$s" width="%2$d" height="%3$d" alt="%4$s" loading="lazy" decoding="async" /></a>', esc_url( $url ), (int) $cover['width'], (int) $cover['height'], esc_attr( $cover['alt'] ) );
+		// The book's own entry: its title first, or after its authors, not an article inside the book.
+		$entry   = '~<li>((?:(?!</li>|<em>|&quot;|&#8220;|“).)*<em>' . preg_quote( $cover['title'], '~' ) . '</em>(?:(?!</li>).)*)</li>~su';
+		$updated = preg_replace_callback(
+			$entry,
+			static function ( $m ) use ( $link ) {
+				return '<li class="has-cover">' . $link . '<span>' . $m[1] . '</span></li>';
+			},
+			$content,
+			1
+		);
+		$content = null === $updated ? $content : $updated;
+	}
+	return $content;
+}
+add_filter( 'the_content', 'ifo_bibliography_covers', 13 );
+
+/**
  * Compare the saved page with the known prior and new editions.
  *
  * @return string missing, unavailable, current, previous or local.

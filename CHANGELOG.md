@@ -5,6 +5,7 @@
 - New Books tab in Appearance → IFO Options, with two switches for each book and thesis. "On the site" hides a book and its chapters from the Books and Theses pages, the front page, search, related reading and sitemaps, and marks them noindex; direct links still open and nothing is deleted. "Front page" removes a book from the front page only. "On the site" is the same setting as Unlisted in the editor.
 - The front page shows "See all books" on every screen when a book is left off it.
 - Sharper covers for *Al Tawhid* and *Christian Ethics*. Sites using the earlier covers change over at the next visit to wp-admin; a cover chosen by the owner is kept.
+- Bibliography: covers beside *The Cultural Atlas of Islam*, *Islamization of Knowledge* and *Trialogue of the Abrahamic Faiths*, opening larger when clicked. They are listed in `content/bibliography-covers.json`.
 - Unlisting a book now unlists its chapters too.
 
 ## 1.30.1 — 2026-12-31

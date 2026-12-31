@@ -89,8 +89,52 @@
 	color: var(--ifo-royal);
 }
 
+/* An entry with its cover beside it. */
+.ifo-bibliography ul.wp-block-list > li.has-cover {
+	display: grid;
+	grid-template-columns: 4.6rem minmax(0, 1fr);
+	gap: 0 1.35rem;
+	align-items: center;
+	padding: 1rem 0;
+	text-indent: 0;
+	text-align: start !important;
+}
+.ifo-bibliography ul.wp-block-list > li > a.ifo-bib-cover {
+	display: block;
+	margin: 0;
+	border: 0;
+	line-height: 0;
+	text-decoration: none;
+}
+.ifo-bibliography ul.wp-block-list > li > a.ifo-bib-cover::after {
+	content: none;
+}
+.ifo-bib-cover img {
+	display: block;
+	width: 100%;
+	height: auto;
+	border-radius: 2px;
+	box-shadow: 0 0 0 1px color-mix(in srgb, var(--ifo-gold) 60%, transparent), 0 8px 16px -9px rgb(0 0 0 / .6);
+	transition: transform .25s ease;
+}
+.ifo-bib-cover:hover img {
+	transform: translateY(-3px);
+}
+.ifo-bib-cover:focus-visible {
+	outline: 2px solid var(--ifo-gold);
+	outline-offset: 3px;
+}
+@media (prefers-reduced-motion: reduce) {
+	.ifo-bib-cover img { transition: none; }
+}
+
 @media (max-width: 600px) {
-	.ifo-bibliography ul.wp-block-list > li {
+	.ifo-bibliography ul.wp-block-list > li.has-cover {
+		grid-template-columns: 3.6rem minmax(0, 1fr);
+		gap: 0 1rem;
+		font-size: 1.02rem;
+	}
+	.ifo-bibliography ul.wp-block-list > li:not(.has-cover) {
 		padding-left: 1.25em;
 		text-indent: -1.25em;
 		font-size: 1.02rem;
