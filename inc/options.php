@@ -371,6 +371,11 @@ function ifo_sanitize_options( $input ) {
 		$out['colours'][ $role ] = $hex ? $hex : $base[ $role ];
 	}
 
+	// The Books tab's switches are kept on the books themselves, not in this option.
+	if ( isset( $in['book_display'] ) ) {
+		ifo_save_book_display( $in['book_display'] );
+	}
+
 	return array_merge( $out, ifo_feature_sanitize( $in ) );
 }
 

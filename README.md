@@ -66,3 +66,7 @@ Then point an entry in `tools/seed_overrides.json` at the file (`books[].chapter
 ### JSON content validation and migration
 
 All deployable chapter records and translations use `{ "format": "markdown|text|html", "content": "..." }` in JSON. Original markup is retained inside the JSON string. For editorial tools and existing uploads, use `python3 tools/json_chapters.py --migrate /path/to/book-root` to convert legacy chapter files losslessly. The tool preserves legacy inputs by default; pass `--remove-legacy` only after backing them up. Validate a release with `python3 tools/json_chapters.py --check content/books`. Do not commit non-JSON chapter files under `content/books`.
+
+## Books on display
+
+Appearance → IFO Options → Books lists every published book and thesis with two switches: "On the site" (stored as `_ifo_unlisted`, the same flag as Unlisted in the editor, and applied to the chapters too) and "Front page" (`_ifo_front_off`). The code is in `inc/book-display.php`.

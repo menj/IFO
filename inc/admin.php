@@ -222,6 +222,7 @@ function ifo_render_options_page() {
 	$tabs = array(
 		'general'  => __( 'General', 'ifo' ),
 		'front'    => __( 'Front Page', 'ifo' ),
+		'books'    => __( 'Books', 'ifo' ),
 		'footer'   => __( 'Footer', 'ifo' ),
 		'colours'  => __( 'Colours', 'ifo' ),
 		'authors'  => __( 'Authors & Posts', 'ifo' ),
@@ -337,6 +338,11 @@ function ifo_render_options_page() {
 				ifo_textarea( 'search_text', __( 'Introduction', 'ifo' ), '', 2 );
 				ifo_text( 'search_placeholder', __( 'Search box placeholder', 'ifo' ) );
 				?>
+			</section>
+
+			<?php /* ---------------- Books ---------------- */ ?>
+			<section class="ifo-panel" role="tabpanel" id="ifo-panel-books" aria-labelledby="ifo-tab-books" hidden>
+				<?php ifo_render_book_display(); ?>
 			</section>
 
 			<?php /* ---------------- Footer ---------------- */ ?>

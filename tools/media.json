@@ -22,10 +22,11 @@
   "featured_for": []
  },
  {
-  "file": "al-tawhid-its-implications-for-thought-and-life.webp",
+  "file": "al-tawhid-cover.webp",
   "title": "Al Tawhid: Its Implications for Thought and Life (cover)",
   "alt": "Cover of Al Tawhid: Its Implications for Thought and Life",
   "aliases": [
+   "al-tawhid-its-implications-for-thought-and-life.webp",
    "al-tawhid-its-implications-for-thought-and-life.jpg",
    "al-tawhid_book_cover.jpg"
   ],
@@ -164,10 +165,10 @@
   "featured_for": []
  },
  {
-  "file": "christian-ethics-cover.webp",
+  "file": "christian-ethics-book-cover.webp",
   "title": "Christian Ethics (cover, 1967)",
   "alt": "Cover of Christian Ethics by Isma'il Ragi al Faruqi",
-  "aliases": [],
+  "aliases": ["christian-ethics-cover.webp"],
   "featured_for": []
  },
  {
