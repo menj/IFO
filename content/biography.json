@@ -56,6 +56,9 @@
       "label": "Christian Ethics (McGill University Press, 1967)",
       "type": "ifo_book",
       "slug": "christian-ethics"
+    },
+    "gcwr": {
+      "label": "Photograph of the Global Congress of the World’s Religions inauguration, Miami, 1980, with its printed caption"
     }
   },
   "events": [
@@ -147,7 +150,15 @@
       "sources": [
         "blankinship-2"
       ],
-      "link_label": "Lois Lamya al Faruqi"
+      "link_label": "Lois Lamya al Faruqi",
+      "photo": {
+        "file": "lois-lamya.webp",
+        "width": 583,
+        "height": 896,
+        "alt": "Portrait of Lois Lamya’ al Faruqi in glasses and a head covering",
+        "caption": "Lois Lamya’ al Faruqi (undated photograph)",
+        "small": true
+      }
     },
     {
       "date": "1951-09-15",
@@ -258,6 +269,21 @@
       ]
     },
     {
+      "date": "1980",
+      "title": "Miami, Florida",
+      "description": "The Global Congress of the World’s Religions was officially inaugurated.",
+      "sources": [
+        "gcwr"
+      ],
+      "photo": {
+        "file": "miami-1980.webp",
+        "width": 992,
+        "height": 650,
+        "alt": "Group standing before a banner reading “Inauguration 1980, Miami, Florida, USA, Global Congress of the World’s Religions”",
+        "caption": "“A high moment—after years of planning, the GCWR has been officially inaugurated.”"
+      }
+    },
+    {
       "date": "1981",
       "title": "International Institute of Islamic Thought",
       "description": "He co-founded IIIT in the United States.",
@@ -282,6 +308,30 @@
         "blankinship-3",
         "court"
       ]
+    }
+  ],
+  "photos": [
+    {
+      "file": "meeting.webp",
+      "width": 621,
+      "height": 286,
+      "alt": "Five people seated in a row, listening",
+      "title": "At a meeting"
+    },
+    {
+      "file": "table.webp",
+      "width": 692,
+      "height": 398,
+      "alt": "Twelve men around a table covered with papers",
+      "title": "Around the table"
+    },
+    {
+      "file": "barrytown.webp",
+      "width": 1185,
+      "height": 781,
+      "alt": "People talking in a lounge with bookcases and a low table",
+      "title": "Barrytown",
+      "caption": "“Dialogue continues in Barrytown lounge.”"
     }
   ],
   "further_reading": [
