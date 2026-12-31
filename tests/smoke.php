@@ -222,15 +222,17 @@ foreach ( array( 'Ismail_al-Faruqi', 'Lois_Lamya_al-Faruqi', 'Murder_of_the_Faru
 	$href = 'href="https://en.wikipedia.org/wiki/' . $entry . '"';
 	ifo_test( 1 === substr_count( $reading, $href ) && 1 === substr_count( $bio_page[0]['content'] . $timeline, $href ), 'One Wikipedia link on existing and new biographies for ' . $entry );
 }
-$bio_id = wp_insert_post( array( 'post_type' => 'page', 'post_status' => 'publish', 'post_name' => 'biography', 'post_title' => 'Biography', 'post_content' => 'Local biography' ) );
-$previous_query = $GLOBALS['wp_query'];
+// Bibliography covers, on a page of their own that is removed again.
 $previous_bib = $GLOBALS['wp_query'];
-$covers_page = get_page_by_path( 'bibliography' ) ? get_page_by_path( 'bibliography' )->ID : wp_insert_post( array( 'post_type' => 'page', 'post_status' => 'publish', 'post_name' => 'bibliography', 'post_title' => 'Bibliography' ) );
+$covers_page = wp_insert_post( array( 'post_type' => 'page', 'post_status' => 'publish', 'post_name' => 'bibliography', 'post_title' => 'Bibliography' ) );
 $GLOBALS['wp_query'] = new WP_Query( array( 'page_id' => $covers_page ) );
 $covered = ifo_bibliography_covers( file_get_contents( IFO_DIR . '/tools/content/pages/bibliography.html' ) );
 ifo_test( 3 === substr_count( $covered, 'class="has-cover"' ) && 1 === substr_count( $covered, 'trialogue-of-the-abrahamic-faiths.webp"><img' ), 'Each bibliography cover sits beside its own entry' );
 ifo_test( ! preg_match( '~has-cover"><a[^>]*><img[^>]*></a><span>(?:&quot;|“)~u', $covered ), 'Covers stay off articles that appeared in the book' );
 $GLOBALS['wp_query'] = $previous_bib;
+wp_delete_post( $covers_page, true );
+$bio_id = wp_insert_post( array( 'post_type' => 'page', 'post_status' => 'publish', 'post_name' => 'biography', 'post_title' => 'Biography', 'post_content' => 'Local biography' ) );
+$previous_query = $GLOBALS['wp_query'];
 $previous_main  = $GLOBALS['wp_the_query'];
 $previous_post  = $GLOBALS['post'] ?? null;
 $GLOBALS['wp_query'] = $GLOBALS['wp_the_query'] = new WP_Query( array( 'page_id' => $bio_id ) );
