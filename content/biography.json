@@ -312,6 +312,14 @@
   ],
   "photos": [
     {
+      "file": "barrytown.webp",
+      "width": 1185,
+      "height": 781,
+      "alt": "People talking in a lounge with bookcases and a low table",
+      "title": "Barrytown",
+      "caption": "“Dialogue continues in Barrytown lounge.”"
+    },
+    {
       "file": "meeting.webp",
       "width": 621,
       "height": 286,
@@ -324,14 +332,6 @@
       "height": 398,
       "alt": "Twelve men around a table covered with papers",
       "title": "Around the table"
-    },
-    {
-      "file": "barrytown.webp",
-      "width": 1185,
-      "height": 781,
-      "alt": "People talking in a lounge with bookcases and a low table",
-      "title": "Barrytown",
-      "caption": "“Dialogue continues in Barrytown lounge.”"
     }
   ],
   "further_reading": [

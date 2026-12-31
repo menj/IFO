@@ -198,7 +198,10 @@ function ifo_render_biography_timeline( $existing = '' ) {
 		<?php endforeach; ?>
 		<?php if ( ! empty( $data['photos'] ) ) : ?>
 			<section class="ifo-bio-photos">
-				<h3 data-no-toc><?php esc_html_e( 'Photographs', 'ifo' ); ?></h3>
+				<header>
+					<span><?php esc_html_e( 'From the archive', 'ifo' ); ?></span>
+					<h3 data-no-toc><?php esc_html_e( 'Gallery', 'ifo' ); ?></h3>
+				</header>
 				<div>
 					<?php
 					foreach ( $data['photos'] as $photo ) {
