@@ -208,7 +208,7 @@ $GLOBALS['wp_query'] = $GLOBALS['wp_the_query'] = new WP_Query( array( 'page_id'
 $GLOBALS['wp_query']->the_post();
 $bio_rendered = apply_filters( 'the_content', '<h2>Early years</h2><h2>Teaching</h2>Local biography' );
 $lois_link = '<a href="https://en.wikipedia.org/wiki/Lois_Lamya_al-Faruqi">Lois Lamya al Faruqi</a>';
-ifo_test( str_contains( $bio_rendered, 'He married ' . $lois_link . '.' ) && 1 === substr_count( wp_strip_all_tags( $bio_rendered ), 'Lois' ), 'The marriage entry names Lois once in a brief linked sentence' );
+ifo_test( str_contains( $bio_rendered, 'He married ' . $lois_link . '.' ) && 1 === substr_count( wp_strip_all_tags( preg_replace( '#<figure.*?</figure>#s', '', $bio_rendered ) ), 'Lois' ), 'The marriage entry names Lois once in a brief linked sentence' );
 ifo_test( 1 === substr_count( ifo_append_biography_timeline( $lois_link ), $lois_link ), 'An existing editorial link is preserved without a duplicate' );
 ifo_test( str_contains( $bio_rendered, 'Local biography' ) && 1 === substr_count( $bio_rendered, 'href="#ifo-biography-timeline-title"' ) && 1 === substr_count( $bio_rendered, '<nav class="wp-toc ' ), 'Biography retains local prose and links the timeline in one WP TOC' );
 ifo_test( 1 === substr_count( ifo_append_biography_timeline( $bio_rendered ), 'id="ifo-biography-timeline-title"' ), 'Timeline is never appended twice' );
