@@ -55,7 +55,8 @@ function ifo_quotation_id( $text ) {
  */
 function ifo_quotation_url( $path ) {
 	if ( str_starts_with( $path, 'articles/' ) ) {
-		return ifo_link_exists( '/' . $path . '/' ) ? '/' . $path . '/' : '';
+		$post = get_page_by_path( basename( $path ), OBJECT, 'post' );
+		return $post && 'publish' === $post->post_status ? (string) get_permalink( $post ) : '';
 	}
 	foreach ( array( $path, strtok( $path, '/' ) ) as $try ) {
 		$post = get_page_by_path( $try, OBJECT, 'ifo_book' );

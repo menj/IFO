@@ -255,6 +255,9 @@ for ( $i = 0; $i < 9; $i++ ) {
 ifo_test( in_array( count( array_unique( $quote_runs ) ), array( 3, 4 ), true ), 'A quotation stays for three days' );
 ifo_test( $quote_opts['statement_text'] === ifo_quotation_current( array_merge( $quote_opts, array( 'statement_days' => 0 ) ) )['statement_text'], 'Rotation off keeps the typed quotation' );
 ifo_test( '' === ifo_quotation_current( array_merge( $quote_opts, array( 'statement_text' => '' ) ) )['statement_text'], 'An empty quotation still hides the section' );
+$quote_post = wp_insert_post( array( 'post_type' => 'post', 'post_status' => 'publish', 'post_title' => 'Quoted', 'post_name' => 'quoted-article' ) );
+ifo_test( get_permalink( $quote_post ) === ifo_quotation_url( 'articles/quoted-article' ) && '' === ifo_quotation_url( 'articles/not-on-the-site' ), 'A quotation links to the article at its real address, or to nothing' );
+wp_delete_post( $quote_post, true );
 $quote_ids   = array_keys( ifo_quotations() );
 $quote_saved = ifo_sanitize_options( array( '_ifo_quotations_form' => 1, 'statement_on' => array_slice( $quote_ids, 1 ), 'statement_days' => '7' ) );
 ifo_test( array( $quote_ids[0] ) === $quote_saved['statement_off'] && 7 === $quote_saved['statement_days'] && array( $quote_ids[0] ) === ifo_sanitize_options( $quote_saved )['statement_off'], 'An unticked quotation stays out, also when options are saved elsewhere' );
