@@ -296,9 +296,12 @@ function ifo_render_options_page() {
 
 				<h2 class="ifo-panel__title"><?php esc_html_e( 'Quotation', 'ifo' ); ?></h2>
 				<?php
-				ifo_textarea( 'statement_text', __( 'Quotation', 'ifo' ), __( 'Large quotation above the books. Put words between *asterisks* to set them in the accent colour. Leave empty to hide it.', 'ifo' ), 3 );
+				ifo_render_quotation_interval();
+				ifo_textarea( 'statement_text', __( 'Quotation', 'ifo' ), __( 'Large quotation above the books. Also in the rotation, when that is on. Put words between *asterisks* to set them in the accent colour. Leave empty to hide it.', 'ifo' ), 3 );
 				ifo_text( 'statement_cite', __( 'Source', 'ifo' ) );
 				ifo_text( 'statement_url', __( 'Source link', 'ifo' ), __( 'A full URL, or a path on this site such as <code>/about/</code>. Optional.', 'ifo' ) );
+				ifo_render_quotation_list();
+				ifo_textarea( 'statement_more', __( 'Your own quotations', 'ifo' ), __( 'One per line: quotation | source | link. Source and link are optional. They join the rotation.', 'ifo' ), 4 );
 				?>
 
 				<h2 class="ifo-panel__title"><?php esc_html_e( 'Works grid', 'ifo' ); ?></h2>

@@ -3,7 +3,7 @@ Contributors: menj
 Requires at least: 6.7
 Tested up to: 7.1
 Requires PHP: 8.4
-Stable tag: 1.31.1
+Stable tag: 1.32.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -59,7 +59,7 @@ Seed format: { "source", "generated", "categories": [{ "slug", "name" }], "media
 
 * Appearance → IFO Options
   - General: emblem, pennant on/off, header quote.
-  - Front Page: hero (Arabic and Latin name, introduction, button, portrait), quotation (words between *asterisks* take the accent colour), works grid (theses, published works and sections, built from the site), video feature (YouTube link, title, text), search band.
+  - Front Page: hero (Arabic and Latin name, introduction, button, portrait), quotation (words between *asterisks* take the accent colour; changes every 3 days by default through the sentences in content/quotations.json, which can be switched off one by one, and your own), works grid (theses, published works and sections, built from the site), video feature (YouTube link, title, text), search band.
   - Footer: about text, email, phone, contact person, copyright line ({year} is replaced with the current year).
   - Colours: four ready-made schemes plus eleven individual colours. They also replace the block-editor palette.
   - Security: application passwords, XML-RPC, generator tag, file editors, username discovery. All on by default.

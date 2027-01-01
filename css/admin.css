@@ -625,3 +625,44 @@ button.is-busy,input.is-busy{opacity:.6;cursor:progress}
 	.ifo-content__filters { align-items: stretch; flex-direction: column; }
 	.ifo-content__filters label:first-child { min-width: 0; }
 }
+
+/* Front page quotations in rotation. */
+.ifo-quotes summary {
+	cursor: pointer;
+	font-weight: 600;
+}
+
+.ifo-quotes ul {
+	border: 1px solid #dcdcde;
+	list-style: none;
+	margin: 0.75rem 0 0;
+	max-height: 26rem;
+	overflow: auto;
+	padding: 0;
+}
+
+.ifo-quotes li {
+	margin: 0;
+}
+
+.ifo-quotes li + li {
+	border-top: 1px solid #f0f0f1;
+}
+
+.ifo-quotes label {
+	align-items: flex-start;
+	display: flex;
+	gap: 0.6rem;
+	line-height: 1.5;
+	padding: 0.65rem 0.85rem;
+}
+
+.ifo-quotes input {
+	flex: none;
+	margin-top: 0.2rem;
+}
+
+.ifo-quotes small {
+	color: #646970;
+	display: block;
+}

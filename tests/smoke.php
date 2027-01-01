@@ -222,6 +222,43 @@ foreach ( array( 'Ismail_al-Faruqi', 'Lois_Lamya_al-Faruqi', 'Murder_of_the_Faru
 	$href = 'href="https://en.wikipedia.org/wiki/' . $entry . '"';
 	ifo_test( 1 === substr_count( $reading, $href ) && 1 === substr_count( $bio_page[0]['content'] . $timeline, $href ), 'One Wikipedia link on existing and new biographies for ' . $entry );
 }
+// Front page quotations: verbatim, switchable, changing with the date.
+$quote_flat   = static fn( $t ) => preg_replace( '/\s+/u', ' ', str_replace( '*', '', html_entity_decode( wp_strip_all_tags( $t ), ENT_QUOTES | ENT_HTML5, 'UTF-8' ) ) );
+$quote_source = array();
+foreach ( ifo_seed_data()['posts'] as $item ) {
+	$quote_source[ 'articles/' . $item['slug'] ] = $quote_flat( $item['content'] );
+}
+$quote_bad = array();
+foreach ( ifo_quotations() as $row ) {
+	if ( ! isset( $quote_source[ $row['path'] ] ) ) {
+		list( $quote_book, $quote_chapter ) = explode( '/', $row['path'] );
+		$quote_files                        = glob( IFO_DIR . "/content/books/$quote_book/[0-9][0-9]-$quote_chapter.json" );
+		$quote_source[ $row['path'] ]       = $quote_files ? $quote_flat( json_decode( file_get_contents( $quote_files[0] ), true )['content'] ) : '';
+	}
+	if ( ! str_contains( $quote_source[ $row['path'] ], $quote_flat( $row['text'] ) ) || 0 !== substr_count( $row['text'], '*' ) % 2 ) {
+		$quote_bad[] = $row['text'];
+	}
+}
+ifo_test( count( ifo_quotations() ) >= 30 && ! $quote_bad, 'Every front page quotation is word for word in its work: ' . implode( ' / ', $quote_bad ) );
+$quote_opts = array_merge( ifo_option_defaults(), array( 'statement_days' => 3, 'statement_more' => "Mine | Me | /about/\n\nBare" ) );
+$quote_pool = ifo_quotation_pool( $quote_opts );
+$quote_seen = array();
+$quote_noon = strtotime( '2027-01-01 12:00:00 UTC' );
+for ( $i = 0; $i < count( $quote_pool ); $i++ ) {
+	$quote_seen[] = ifo_quotation_current( $quote_opts, $quote_noon + 3 * $i * DAY_IN_SECONDS )['statement_text'];
+}
+ifo_test( count( ifo_quotations() ) + 2 === count( $quote_pool ) && count( $quote_pool ) === count( array_unique( $quote_seen ) ), 'Every quotation has its turn, one every three days' );
+$quote_runs = array();
+for ( $i = 0; $i < 9; $i++ ) {
+	$quote_runs[] = ifo_quotation_current( $quote_opts, $quote_noon + $i * DAY_IN_SECONDS )['statement_text'];
+}
+ifo_test( in_array( count( array_unique( $quote_runs ) ), array( 3, 4 ), true ), 'A quotation stays for three days' );
+ifo_test( $quote_opts['statement_text'] === ifo_quotation_current( array_merge( $quote_opts, array( 'statement_days' => 0 ) ) )['statement_text'], 'Rotation off keeps the typed quotation' );
+ifo_test( '' === ifo_quotation_current( array_merge( $quote_opts, array( 'statement_text' => '' ) ) )['statement_text'], 'An empty quotation still hides the section' );
+$quote_ids   = array_keys( ifo_quotations() );
+$quote_saved = ifo_sanitize_options( array( '_ifo_quotations_form' => 1, 'statement_on' => array_slice( $quote_ids, 1 ), 'statement_days' => '7' ) );
+ifo_test( array( $quote_ids[0] ) === $quote_saved['statement_off'] && 7 === $quote_saved['statement_days'] && array( $quote_ids[0] ) === ifo_sanitize_options( $quote_saved )['statement_off'], 'An unticked quotation stays out, also when options are saved elsewhere' );
+
 // 1.31.1: missing covers, the thesis breadcrumb and the saved introduction.
 $fill_before = ifo_seed_find( 'ifo_book', 'on-arabism', 0 );
 $fill_id     = $fill_before ? $fill_before : wp_insert_post( array( 'post_type' => 'ifo_book', 'post_status' => 'publish', 'post_name' => 'on-arabism', 'post_title' => 'On Arabism' ) );
