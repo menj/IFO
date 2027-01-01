@@ -41,6 +41,16 @@ python3 tools/text_to_blocks.py tools/sources/FILE.txt tools/content/BOOK/NN-cha
 
 Then point an entry in `tools/seed_overrides.json` at the file (`books[].chapters[].file`, `posts_add[]` or `pages_replace`) and rebuild the seed.
 
+### Articles from scans and PDFs
+
+The articles added in 1.33.0 keep two files each in `tools/sources/`: `2027-SLUG-YEAR.txt`, the text as read from the PDF, unrepaired, and `2027-SLUG-YEAR.md`, the text after repair, with its headings, italics and notes. `tools/md_to_article.py` turns the `.md` into block markup. For these files `fixes.json` is the record of what was changed between the two; no tool applies it.
+
+```sh
+python3 tools/md_to_article.py tools/sources/FILE.md tools/content/articles/SLUG.html
+```
+
+Pieces by other authors are not covered by the permission for the al Faruqis' works. They are represented by a summary written for the site, with the full reference; the summaries exist only in `tools/content/articles/`.
+
 ## Book text from scanned PDFs
 
 `tools/christian_ethics/` converts the scanned *Christian Ethics* into the chapter files in `content/books/christian-ethics/`. `build.py` reads the Tesseract hOCR, finds the superscript note numbers on the page images and writes the unrepaired chapters to `tools/sources/christian-ethics/`; `post.py` applies the repairs and records each one in `tools/sources/fixes.json`. See `tools/christian_ethics/README.md` for the steps.

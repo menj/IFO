@@ -393,7 +393,8 @@ add_filter(
 		if ( ! ifo_dropcap_allowed() || ! in_the_loop() || ! is_main_query() || 'diamond' !== ifo_opt( 'ty_dc_style' ) || ! ifo_typo_resolve( ifo_opt( 'ty_dc' ), '_ajc_dropcap_override' ) ) {
 			return $content;
 		}
-		if ( ! preg_match( '~<p(?:\s[^>]*)?>~', $content, $m, PREG_OFFSET_CAPTURE ) ) {
+		// A note by the site above the text is not its first paragraph.
+		if ( ! preg_match( '~<p(?![^>]*\bifo-source-note\b)(?:\s[^>]*)?>~', $content, $m, PREG_OFFSET_CAPTURE ) ) {
 			return $content;
 		}
 		$start = $m[0][1] + strlen( $m[0][0] );

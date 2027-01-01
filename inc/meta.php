@@ -53,7 +53,7 @@ function ifo_meta_description() {
 		$own  = array(
 			'articles'     => __( 'Articles and essays by Isma’il Raji al Faruqi on Islam, tawhid, da‘wah, ethics and the study of religions, with studies of his thought, in full.', 'ifo' ),
 			'reviews'      => __( 'Book reviews by Isma’il Raji al Faruqi, and reviews of his own books, among them Islam and the Problem of Israel and Islam and Other Faiths.', 'ifo' ),
-			'in-the-press' => __( 'Reports, lectures and award ceremonies in memory of Isma’il Raji al Faruqi, including the Ismail Faruqi Award and the annual Faruqi lecture.', 'ifo' ),
+			'in-the-press' => __( 'Newspaper and magazine reports on Isma’il Raji al Faruqi, with the Ismail Faruqi Award, the annual Faruqi lecture and other events in his memory.', 'ifo' ),
 			'obituary'     => __( 'Obituaries and tributes to Isma’il Raji al Faruqi and Lois Lamya’ al Faruqi, killed at their home in May 1986, by colleagues, students and friends.', 'ifo' ),
 			'site-news'    => __( 'News of Ismail Faruqi Online: new texts, features and changes to the archive of Isma’il Raji al Faruqi’s life and works.', 'ifo' ),
 		);
