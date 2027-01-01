@@ -541,8 +541,9 @@ function ifo_schema_trail() {
 
 	if ( is_singular() && $object instanceof WP_Post ) {
 		if ( 'ifo_book' === $object->post_type ) {
-			$type    = get_post_type_object( 'ifo_book' );
-			$trail[] = array( $type->labels->name, get_post_type_archive_link( 'ifo_book' ) );
+			$trail[] = ifo_is_thesis( $object )
+				? array( __( 'Theses', 'ifo' ), home_url( '/theses/' ) )
+				: array( get_post_type_object( 'ifo_book' )->labels->name, get_post_type_archive_link( 'ifo_book' ) );
 		} elseif ( 'post' === $object->post_type ) {
 			$posts_page = (int) get_option( 'page_for_posts' );
 			$cats       = get_the_category( $object->ID );
@@ -574,7 +575,7 @@ function ifo_schema_trail() {
 			$trail[] = array( $object->name, $link );
 		}
 	} elseif ( is_post_type_archive() ) {
-		$trail[] = array( post_type_archive_title( '', false ), ifo_schema_url() );
+		$trail[] = array( ifo_is_thesis_shelf() ? __( 'Theses', 'ifo' ) : post_type_archive_title( '', false ), ifo_schema_url() );
 	} elseif ( is_home() ) {
 		$trail[] = array( get_the_title( (int) get_option( 'page_for_posts' ) ), ifo_schema_url() );
 	} elseif ( is_search() ) {

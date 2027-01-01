@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.31.1 — 2027-01-01
+
+- Books left without a cover by an earlier import get the one bundled with the theme, at the next visit to wp-admin. Covers already set are kept.
+- Breadcrumbs, and the breadcrumb data for search engines, say "Theses" on the Theses page, the theses and their chapters.
+- Front page introduction: a saved copy of the theme's earlier text now says al Faruqi "co-founded" the International Institute of Islamic Thought. An introduction of the owner's own is not touched.
+
 ## 1.31.0 — 2026-12-31
 
 - New Books tab in Appearance → IFO Options, with two switches for each book and thesis. "On the site" hides a book and its chapters from the Books and Theses pages, the front page, search, related reading and sitemaps, and marks them noindex; direct links still open and nothing is deleted. "Front page" removes a book from the front page only. "On the site" is the same setting as Unlisted in the editor.

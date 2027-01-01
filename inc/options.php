@@ -415,3 +415,23 @@ function ifo_features_heading_once() {
 	}
 }
 add_action( 'init', 'ifo_features_heading_once', 20 );
+
+/**
+ * One-time change (1.31.1): the front page introduction saved with the theme's
+ * earlier default says al Faruqi "established" the IIIT; he co-founded it. Only
+ * an otherwise unchanged introduction is updated.
+ */
+function ifo_hero_text_once() {
+	if ( get_option( 'ifo_hero_text_1311' ) ) {
+		return;
+	}
+	update_option( 'ifo_hero_text_1311', 1, true );
+	$saved = get_option( 'ifo_options' );
+	$new   = ifo_option_defaults()['hero_text'];
+	$old   = str_replace( 'and co-founded the International', 'and established the International', $new );
+	if ( is_array( $saved ) && isset( $saved['hero_text'] ) && $old !== $new && trim( (string) $saved['hero_text'] ) === $old ) {
+		$saved['hero_text'] = $new;
+		update_option( 'ifo_options', $saved );
+	}
+}
+add_action( 'init', 'ifo_hero_text_once', 20 );

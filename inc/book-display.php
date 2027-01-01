@@ -183,3 +183,33 @@ function ifo_covers_upgrade_once() {
 	update_option( 'ifo_covers_131', 1, true );
 }
 add_action( 'admin_init', 'ifo_covers_upgrade_once' );
+
+/**
+ * One-time repair (1.31.1): books imported before their cover was bundled were
+ * left without one. Fill in the missing covers; a cover already set is kept.
+ */
+function ifo_covers_fill_once() {
+	if ( wp_doing_ajax() || get_option( 'ifo_covers_1311' ) || ! current_user_can( 'edit_theme_options' ) ) {
+		return;
+	}
+	$seed = ifo_seed_data();
+	if ( is_wp_error( $seed ) ) {
+		return;
+	}
+	$media = array_column( (array) $seed['media'], null, 'file' );
+	foreach ( (array) $seed['books'] as $book ) {
+		$item = $media[ $book['featured'] ?? '' ] ?? null;
+		$id   = $item ? ifo_seed_find( 'ifo_book', $book['slug'], 0 ) : 0;
+		if ( ! $id || get_post_thumbnail_id( $id ) ) {
+			continue;
+		}
+		$report = array( 'media' => 0, 'errors' => array() );
+		$map    = ifo_seed_media( array( $item ), $report );
+		if ( empty( $map[ $item['file'] ] ) ) {
+			return; // Uploads not writable: try again on the next visit.
+		}
+		set_post_thumbnail( $id, $map[ $item['file'] ]['id'] );
+	}
+	update_option( 'ifo_covers_1311', 1, true );
+}
+add_action( 'admin_init', 'ifo_covers_fill_once', 11 );
