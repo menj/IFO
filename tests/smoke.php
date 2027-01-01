@@ -222,6 +222,37 @@ foreach ( array( 'Ismail_al-Faruqi', 'Lois_Lamya_al-Faruqi', 'Murder_of_the_Faru
 	$href = 'href="https://en.wikipedia.org/wiki/' . $entry . '"';
 	ifo_test( 1 === substr_count( $reading, $href ) && 1 === substr_count( $bio_page[0]['content'] . $timeline, $href ), 'One Wikipedia link on existing and new biographies for ' . $entry );
 }
+// 1.31.1: missing covers, the thesis breadcrumb and the saved introduction.
+$fill_before = ifo_seed_find( 'ifo_book', 'on-arabism', 0 );
+$fill_id     = $fill_before ? $fill_before : wp_insert_post( array( 'post_type' => 'ifo_book', 'post_status' => 'publish', 'post_name' => 'on-arabism', 'post_title' => 'On Arabism' ) );
+$fill_thumb  = get_post_thumbnail_id( $fill_id );
+delete_post_thumbnail( $fill_id );
+delete_option( 'ifo_covers_1311' );
+ifo_covers_fill_once();
+ifo_test( 'on-arabism-urubah-and-religion.webp' === basename( (string) get_attached_file( get_post_thumbnail_id( $fill_id ) ) ), 'A book without a cover gets the bundled one' );
+if ( $fill_before ) {
+	$fill_thumb ? set_post_thumbnail( $fill_id, $fill_thumb ) : delete_post_thumbnail( $fill_id );
+} else {
+	wp_delete_post( $fill_id, true );
+}
+$shelf_query = $GLOBALS['wp_query'];
+foreach ( array( 'Books' => array(), 'Theses' => array( 'ifo_theses' => 1 ) ) as $shelf_name => $shelf_vars ) {
+	$GLOBALS['wp_query'] = new WP_Query( array( 'post_type' => 'ifo_book' ) + $shelf_vars );
+	$shelf_trail         = ifo_schema_trail();
+	ifo_test( $shelf_name === end( $shelf_trail )[0], 'Breadcrumb of the shelf: ' . $shelf_name );
+}
+$GLOBALS['wp_query'] = $shelf_query;
+$hero_options = get_option( 'ifo_options' );
+$hero_new     = ifo_option_defaults()['hero_text'];
+$hero_old     = str_replace( 'co-founded', 'established', $hero_new );
+foreach ( array( array( $hero_old, $hero_new ), array( $hero_old . ' Mine.', $hero_old . ' Mine.' ) ) as $hero_case ) {
+	update_option( 'ifo_options', array_merge( (array) $hero_options, array( 'hero_text' => $hero_case[0] ) ) );
+	delete_option( 'ifo_hero_text_1311' );
+	ifo_hero_text_once();
+	ifo_test( $hero_case[1] === get_option( 'ifo_options' )['hero_text'], 'Only the stock introduction is corrected' );
+}
+update_option( 'ifo_options', $hero_options );
+
 // Bibliography covers, on a page of their own that is removed again.
 $previous_bib = $GLOBALS['wp_query'];
 $covers_page = wp_insert_post( array( 'post_type' => 'page', 'post_status' => 'publish', 'post_name' => 'bibliography', 'post_title' => 'Bibliography' ) );
