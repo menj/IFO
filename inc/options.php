@@ -109,6 +109,9 @@ function ifo_option_defaults() {
 		'statement_text'     => __( 'As the affirmation of the absolute unity of God, *tawhid* is the affirmation of the *unity of truth.*', 'ifo' ),
 		'statement_cite'     => __( 'Isma’il Raji al Faruqi · Essence of Islamic Civilization', 'ifo' ),
 		'statement_url'      => '/articles/essence-of-islamic-civilization/',
+		'statement_days'     => 3,
+		'statement_more'     => '',
+		'statement_off'      => array(),
 		'features_heading'   => __( 'Books & Theses', 'ifo' ),
 		'features_auto'      => 1,
 		'features_numbered'  => 1,
@@ -320,7 +323,7 @@ function ifo_sanitize_options( $input ) {
 		$out[ $k ] = isset( $in[ $k ] ) ? sanitize_text_field( $in[ $k ] ) : $d[ $k ];
 	}
 
-	$area = array( 'header_quote', 'statement_text', 'hero_text', 'search_text', 'footer_about', 'contact_success' );
+	$area = array( 'header_quote', 'statement_text', 'statement_more', 'hero_text', 'search_text', 'footer_about', 'contact_success' );
 	foreach ( $area as $k ) {
 		$out[ $k ] = isset( $in[ $k ] ) ? sanitize_textarea_field( $in[ $k ] ) : $d[ $k ];
 	}
@@ -335,6 +338,9 @@ function ifo_sanitize_options( $input ) {
 
 	$out['hero_button_url'] = isset( $in['hero_button_url'] ) ? ifo_sanitize_link( is_string( $in['hero_button_url'] ) ? $in['hero_button_url'] : '' ) : $d['hero_button_url'];
 	$out['statement_url']   = isset( $in['statement_url'] ) ? ifo_sanitize_link( is_string( $in['statement_url'] ) ? $in['statement_url'] : '' ) : $d['statement_url'];
+	$days                   = absint( $in['statement_days'] ?? $d['statement_days'] );
+	$out['statement_days']  = isset( ifo_quotation_intervals()[ $days ] ) ? $days : $d['statement_days'];
+	$out['statement_off']   = ifo_sanitize_quotations_off( $in );
 	$out['hero_donate_url'] = isset( $in['hero_donate_url'] ) ? ifo_sanitize_donation_url( $in['hero_donate_url'] ) : $d['hero_donate_url'];
 	$out['video_url']       = isset( $in['video_url'] ) ? esc_url_raw( trim( is_string( $in['video_url'] ) ? $in['video_url'] : '' ), array( 'http', 'https' ) ) : '';
 	$out['footer_email']    = isset( $in['footer_email'] ) ? sanitize_email( $in['footer_email'] ) : '';

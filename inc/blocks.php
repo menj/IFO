@@ -339,7 +339,9 @@ function ifo_render_statement( $o ) {
 		}
 		$cite = '<figcaption>' . $cite . '</figcaption>';
 	}
-	return '<figure class="ifo-statement"><blockquote><p>' . $html . '</p></blockquote>' . $cite . '</figure>';
+	// Longer quotations are set smaller, to keep the band to four lines or so.
+	$long = mb_strlen( str_replace( '*', '', $text ) ) > 110 ? ' is-long' : '';
+	return '<figure class="ifo-statement' . $long . '"><blockquote><p>' . $html . '</p></blockquote>' . $cite . '</figure>';
 }
 
 /** Six numbered items (works, topics or links) on a navy band. */
@@ -380,7 +382,7 @@ function ifo_render_features() {
 	?>
 	<section <?php echo ifo_wrap( 'ifo-features ifo-band' ); // phpcs:ignore WordPress.Security.EscapeOutput ?>>
 		<div class="ifo-shell">
-			<?php echo ifo_render_statement( $o ); // phpcs:ignore WordPress.Security.EscapeOutput ?>
+			<?php echo ifo_render_statement( ifo_quotation_current( $o ) ); // phpcs:ignore WordPress.Security.EscapeOutput ?>
 			<?php if ( $o['features_heading'] ) : ?>
 				<h2 class="ifo-band__title"><?php echo esc_html( $o['features_heading'] ); ?></h2>
 			<?php endif; ?>
@@ -457,7 +459,7 @@ function ifo_render_works_auto( $o ) {
 	?>
 	<section <?php echo ifo_wrap( 'ifo-features ifo-band' ); // phpcs:ignore WordPress.Security.EscapeOutput ?>>
 		<div class="ifo-shell">
-			<?php echo ifo_render_statement( $o ); // phpcs:ignore WordPress.Security.EscapeOutput ?>
+			<?php echo ifo_render_statement( ifo_quotation_current( $o ) ); // phpcs:ignore WordPress.Security.EscapeOutput ?>
 			<?php if ( $o['features_heading'] ) : ?>
 				<h2 class="ifo-band__title"><?php echo esc_html( $o['features_heading'] ); ?></h2>
 			<?php endif; ?>

@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.32.0 — 2027-01-01
+
+- The front page quotation changes every three days, through 40 sentences taken word for word from al Faruqi's books and articles on the site (`content/quotations.json`). Each names its work and links to the chapter or article.
+- IFO Options → Front Page: how often it changes (never, 1, 3, 7 or 30 days), a tick box for each quotation, and a field for your own.
+- Longer quotations are set smaller.
+- The pull quote of "Dialogue On The Nature of Islamic Da'wah" was a sentence spoken by another participant; it is now one of al Faruqi's.
+
 ## 1.31.1 — 2027-01-01
 
 - Books left without a cover by an earlier import get the one bundled with the theme, at the next visit to wp-admin. Covers already set are kept.
