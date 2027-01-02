@@ -7,28 +7,28 @@
 
 /* Justified text. Lists of links and the biography timeline are set ragged: short
    lines in narrow columns would open gaps between the words. */
-body.ifo-justify:not(.ifo-justify--desktop) .wp-block-post-content :is(p, li):where(:not(.ifo-sitemap *, .ifo-biography-timeline *, .ifo-toc *)) {
+body.ifo-justify:not(.ifo-justify--desktop) .wp-block-post-content :is(p, li):where(:not(.ifo-sitemap *, .ifo-biography-timeline *, .ifo-toc *, .wp-toc *)) {
 	text-align: justify;
 	text-justify: inter-word;
 }
 
 body.ifo-justify:not(.ifo-justify--desktop) .wp-block-post-content p { text-align-last: left; }
 
-body.ifo-justify:not(.ifo-justify--desktop).ifo-hyphen .wp-block-post-content :is(p, li):where(:not(.ifo-sitemap *, .ifo-biography-timeline *, .ifo-toc *)) {
+body.ifo-justify:not(.ifo-justify--desktop).ifo-hyphen .wp-block-post-content :is(p, li):where(:not(.ifo-sitemap *, .ifo-biography-timeline *, .ifo-toc *, .wp-toc *)) {
 	hyphens: auto;
 	-webkit-hyphens: auto;
 	overflow-wrap: break-word;
 }
 
 @media (min-width: 768px) {
-	body.ifo-justify--desktop .wp-block-post-content :is(p, li):where(:not(.ifo-sitemap *, .ifo-biography-timeline *, .ifo-toc *)) {
+	body.ifo-justify--desktop .wp-block-post-content :is(p, li):where(:not(.ifo-sitemap *, .ifo-biography-timeline *, .ifo-toc *, .wp-toc *)) {
 		text-align: justify;
 		text-justify: inter-word;
 	}
 
 	body.ifo-justify--desktop .wp-block-post-content p { text-align-last: left; }
 
-	body.ifo-justify--desktop.ifo-hyphen .wp-block-post-content :is(p, li):where(:not(.ifo-sitemap *, .ifo-biography-timeline *, .ifo-toc *)) {
+	body.ifo-justify--desktop.ifo-hyphen .wp-block-post-content :is(p, li):where(:not(.ifo-sitemap *, .ifo-biography-timeline *, .ifo-toc *, .wp-toc *)) {
 		hyphens: auto;
 		-webkit-hyphens: auto;
 		overflow-wrap: break-word;

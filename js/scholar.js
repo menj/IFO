@@ -111,13 +111,15 @@
 			[ 'mouseleave', 'blur' ].forEach( function ( t ) { r.a.addEventListener( t, function () { light( r, false ); } ); } );
 			r.a.addEventListener( 'click', function ( e ) {
 				if ( e.ctrlKey || e.metaKey || e.shiftKey ) { return; }
-				e.preventDefault();
 				from = r.a;
-				if ( r.gloss ) {
-					r.gloss.classList.add( 'is-open' );
-					light( r, true );
+				// The link leads to the note, with a button for the way back.
+				// Small screens show the note in a panel instead.
+				if ( r.gloss || window.matchMedia( '(min-width: 768px)' ).matches ) {
+					shut();
+					back.hidden = false;
 					return;
 				}
+				e.preventDefault();
 				sheetBody.textContent = '';
 				sheetBody.appendChild( el( 'strong', '', ( text.note || 'Note' ) + ' ' + r.label + '. ' ) );
 				sheetBody.appendChild( content( r.note ) );
