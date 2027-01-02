@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.33.10 — 2027-01-02
+
+- Biography: details from his curriculum vitae added to the text and timeline (McGill, Karachi, Syracuse, visiting professorships, offices held and universities advised), with sources for the McGill, Karachi and Chicago entries.
+- Biography: new timeline entry for his plans of 1974 in Malaysia and the Philippines; the Jerusalem entry of 1942 cites his visa application.
+- Biography: his studies at al-Azhar are dated 1954–1957, as in his curriculum vitae.
+
 ## 1.33.9 — 2027-01-02
 
 - Biography: the "Photograph" button names the card it opens and reports it as open while the pointer shows it; the small card no longer runs past a narrow column.
