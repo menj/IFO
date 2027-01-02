@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.33.11 — 2027-01-02
+
+- Biography timeline: a source number can stand straight after the words it supports. The Jerusalem, McGill, Karachi and Chicago entries now show which part their source covers.
+- Biography timeline: source numbers are gold eight-pointed stars close to the text, and pointing at one shows its source. The source list, now headed Works Cited, is in MLA style and alphabetical order, restyled to match, and opens by itself when a number is followed.
+- Site Map: each section takes the full width, with its entries in two even columns; Arabic titles run from the right in the Arabic font; the heading of the Pages section is visible again.
+- Lists of links on the site map, contents lists and the biography timeline are no longer justified, which opened gaps between words in narrow columns.
+- Footnotes in the books and articles: clicking a number leads to its note, with a button back to the text. On wide screens, where the note also stood in the margin, the click did nothing visible. Phones still show the note in a panel.
+- Contents box: redrawn to match the site map, with a heading bar, a row for each entry without underlines, the section being read marked in gold, and headings printed in capitals set smaller.
+
 ## 1.33.10 — 2027-01-02
 
 - Biography: details from his curriculum vitae added to the text and timeline (McGill, Karachi, Syracuse, visiting professorships, offices held and universities advised), with sources for the McGill, Karachi and Chicago entries.

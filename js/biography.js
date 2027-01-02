@@ -1,13 +1,28 @@
 /**
  * Biography timeline: photographs shown on demand. Pointing at an entry shows
  * its photograph (css/biography.css); the button does the same for touch and
- * keyboard. Escape puts it away.
+ * keyboard. Escape puts it away. A source number near the end of a line opens
+ * its note towards the start, and following it opens the list of sources.
  */
 ( function () {
 	var timeline = document.querySelector( '.ifo-biography-timeline' );
 	if ( ! timeline ) {
 		return;
 	}
+
+	timeline.querySelectorAll( '.ifo-bio-ref' ).forEach( function ( ref ) {
+		function place() {
+			var text = ref.closest( 'p' ).getBoundingClientRect();
+			var room = 'rtl' === getComputedStyle( ref ).direction ? ref.getBoundingClientRect().right - text.left : text.right - ref.getBoundingClientRect().left;
+			ref.classList.toggle( 'is-end', room < Math.min( 272, text.width ) );
+		}
+		ref.addEventListener( 'pointerenter', place );
+		ref.addEventListener( 'focus', place );
+		ref.addEventListener( 'click', function () {
+			timeline.querySelector( '.ifo-bio-sources' ).open = true;
+		} );
+	} );
+
 	var events = timeline.querySelectorAll( '.ifo-biography-timeline__event.has-photo' );
 
 	var canHover = window.matchMedia( '(hover: hover)' );

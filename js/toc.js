@@ -31,6 +31,10 @@
 	}
 
 	var links = Array.prototype.slice.call( toc.querySelectorAll( '.wp-toc-list a[href^="#"]' ) );
+	links.forEach( function ( a ) {
+		var text = a.textContent.replace( /^\s*([A-Z]|[IVXLC]+|\d+)[.)]\s+/, '' );
+		a.classList.toggle( 'is-caps', text.length > 3 && /[A-Z]{3}/.test( text ) && text === text.toUpperCase() );
+	} );
 	var targets = links.map( function ( a ) {
 		var id = a.getAttribute( 'href' ).slice( 1 );
 		var target = document.getElementById( id );

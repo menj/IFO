@@ -215,14 +215,20 @@ function ifo_render_breadcrumbs() {
  */
 function ifo_site_map_block( $id, $kicker, $title, $url, $posts, $numbered = false ) {
 	$items = '';
+	$arabic = 0;
 	foreach ( $posts as $p ) {
-		$items .= '<li><a href="' . esc_url( get_permalink( $p ) ) . '">' . esc_html( wp_strip_all_tags( get_the_title( $p ) ) ) . '</a></li>';
+		$text    = wp_strip_all_tags( get_the_title( $p ) );
+		$is_ar   = (bool) preg_match( '/^\P{L}*\p{Arabic}/u', $text );
+		$arabic += (int) $is_ar;
+		$items  .= '<li' . ( $is_ar ? ' lang="ar" dir="rtl"' : '' ) . '><a href="' . esc_url( get_permalink( $p ) ) . '">' . esc_html( $text ) . '</a></li>';
 	}
+	// A list of Arabic titles runs from the right, columns included.
+	$dir   = $arabic * 2 > count( $posts ) ? ' dir="rtl"' : '';
 	$name  = '' !== $url ? '<a href="' . esc_url( $url ) . '">' . esc_html( $title ) . '</a>' : esc_html( $title );
-	$class = 'ifo-sitemap__list' . ( $numbered ? ' ifo-sitemap__list--numbered' : '' ) . ( count( $posts ) > 14 ? ' ifo-sitemap__list--split' : '' );
+	$class = 'ifo-sitemap__list' . ( $numbered ? ' ifo-sitemap__list--numbered' : '' );
 	return '<section class="ifo-sitemap__block">'
 		. '<header class="ifo-sitemap__bar"><p class="ifo-sitemap__kicker">' . esc_html( $kicker ) . '</p><h2 class="ifo-sitemap__title" id="' . esc_attr( $id ) . '">' . $name . '</h2><span class="ifo-sitemap__count">' . count( $posts ) . '</span></header>'
-		. '<ul class="' . esc_attr( $class ) . '">' . $items . '</ul></section>';
+		. '<ul class="' . esc_attr( $class ) . '"' . $dir . '>' . $items . '</ul></section>';
 }
 
 /** The site map: a block for each book, thesis, subject and the pages. */
@@ -271,10 +277,10 @@ function ifo_site_map_html() {
 
 /** The Site Map block. */
 function ifo_render_site_map() {
-	$html = get_transient( 'ifo_site_map_4' );
+	$html = get_transient( 'ifo_site_map_5' );
 	if ( false === $html ) {
 		$html = ifo_site_map_html();
-		set_transient( 'ifo_site_map_4', $html, DAY_IN_SECONDS );
+		set_transient( 'ifo_site_map_5', $html, DAY_IN_SECONDS );
 	}
 	return '<div ' . ifo_wrap( 'ifo-sitemap' ) . '>' . $html . '</div>'; // phpcs:ignore WordPress.Security.EscapeOutput
 }
@@ -284,7 +290,7 @@ foreach ( array( 'save_post', 'deleted_post', 'edited_term', 'created_term', 'de
 	add_action(
 		$ifo_hook,
 		static function () {
-			delete_transient( 'ifo_site_map_4' );
+			delete_transient( 'ifo_site_map_5' );
 		}
 	);
 }

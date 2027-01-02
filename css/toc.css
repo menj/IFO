@@ -3,7 +3,6 @@
  * Colours come from the selected colour scheme's custom properties.
  */
 .wp-toc {
-	--wp-toc-indent: 1.4rem;
 	text-align: start !important;
 	hyphens: manual !important;
 	box-sizing: border-box;
@@ -11,32 +10,49 @@
 	max-width: 34rem;
 	margin: 0 0 2.25rem;
 	margin-inline: 0 auto !important; /* flush with the text column's left edge, never centred */
-	padding: 1.1rem 1.4rem 1.2rem;
-	background: color-mix(in srgb, var(--ifo-gold) 5%, transparent);
-	border: 1px solid color-mix(in srgb, var(--ifo-gold) 35%, transparent);
-	border-inline-start: 3px solid var(--ifo-gold);
-	border-radius: 0 6px 6px 0;
-	font-size: 0.95rem;
+	background: color-mix(in srgb, var(--ifo-gold-light) 14%, var(--wp--preset--color--base, #fff));
+	border: 1px solid color-mix(in srgb, var(--ifo-gold) 45%, transparent);
+	border-radius: 10px;
+	box-shadow: 0 14px 30px -24px color-mix(in srgb, var(--ifo-midnight) 70%, transparent);
+	font-family: var(--wp--preset--font-family--alegreya, Alegreya, Georgia, serif);
+	font-size: 1rem;
+	overflow: clip;
+}
+
+/* The heading bar, as on the site map. */
+.wp-toc-summary,
+.wp-toc > .wp-toc-title {
+	display: flex;
+	align-items: center;
+	gap: 0.65rem;
+	margin: 0;
+	padding: 0.7rem 1.1rem;
+	background: linear-gradient(100deg, var(--ifo-midnight), var(--ifo-royal));
+	border-bottom: 2px solid var(--ifo-gold);
 }
 
 .wp-toc-title {
-	display: block;
-	margin: 0 0 0.7rem;
+	margin: 0;
+	color: var(--ifo-gold-light);
 	font-family: var(--wp--preset--font-family--marcellus, inherit);
-	font-size: 0.8rem;
+	font-size: 1.1rem;
 	font-weight: 400;
-	letter-spacing: 0.14em;
-	text-transform: uppercase;
-	color: var(--ifo-gold);
+	line-height: 1.3;
+}
+
+.wp-toc-summary::before,
+.wp-toc > .wp-toc-title::before {
+	content: "";
+	flex: none;
+	width: 0.85rem;
+	height: 0.85rem;
+	background: var(--ifo-gold);
+	clip-path: polygon(50% 0, 64.6% 14.6%, 85.4% 14.6%, 85.4% 35.4%, 100% 50%, 85.4% 64.6%, 85.4% 85.4%, 64.6% 85.4%, 50% 100%, 35.4% 85.4%, 14.6% 85.4%, 14.6% 64.6%, 0 50%, 14.6% 35.4%, 14.6% 14.6%, 35.4% 14.6%);
 }
 
 .wp-toc-summary {
 	cursor: pointer;
 	list-style: none;
-	display: flex;
-	align-items: center;
-	justify-content: space-between;
-	gap: 1rem;
 }
 
 .wp-toc-summary::-webkit-details-marker { display: none; }
@@ -45,15 +61,20 @@
 	content: "";
 	width: 0.45rem;
 	height: 0.45rem;
-	border-right: 1.5px solid var(--ifo-gold);
-	border-bottom: 1.5px solid var(--ifo-gold);
-	transform: rotate(45deg) translateY(-2px);
+	margin-inline-start: auto;
+	border-right: 1.5px solid var(--ifo-gold-light);
+	border-bottom: 1.5px solid var(--ifo-gold-light);
+	transform: translateY(2px) rotate(225deg);
 	transition: transform 0.2s ease;
 }
 
-.wp-toc-details:not([open]) .wp-toc-summary::after { transform: rotate(-45deg); }
-.wp-toc-summary .wp-toc-title { display: inline; margin: 0; }
-.wp-toc-details[open] .wp-toc-summary { margin-bottom: 0.7rem; }
+.wp-toc-details:not([open]) .wp-toc-summary { border-bottom-color: transparent; }
+.wp-toc-details:not([open]) .wp-toc-summary::after { transform: translateY(-2px) rotate(45deg); }
+
+.wp-toc-summary:focus-visible {
+	outline: 2px solid var(--ifo-gold-light);
+	outline-offset: -4px;
+}
 
 .wp-toc-list,
 .wp-toc-list ul {
@@ -62,36 +83,55 @@
 	padding: 0;
 }
 
-.wp-toc-list > li {
-	margin: 0.45rem 0 0;
-	line-height: 1.4;
+.wp-toc-list { padding: 0.5rem; }
+
+.wp-toc-list li { margin: 0; }
+
+.wp-toc-list > li + li {
+	margin-top: 0.3rem;
+	padding-top: 0.3rem;
+	border-top: 1px solid color-mix(in srgb, var(--ifo-gold) 25%, transparent);
 }
 
-.wp-toc-list > li > ul {
-	margin: 0.2rem 0 0.1rem 0.15rem;
-	padding-inline-start: 0.9rem;
-	border-inline-start: 1px solid color-mix(in srgb, var(--ifo-gold) 40%, transparent);
+.wp-toc-list ul {
+	margin: 0.1rem 0 0.3rem 0.95rem;
+	border-inline-start: 1px solid color-mix(in srgb, var(--ifo-gold) 45%, transparent);
 }
 
 .wp-toc :is(li, a, span) { text-align: start !important; hyphens: manual !important; }
 
-.wp-toc-list ul li {
-	margin: 0.25rem 0 0;
-	font-size: 0.92em;
-}
-
-.wp-toc-list a,
-:root :where(.wp-toc-list a) {
-	color: inherit;
+/* Each entry is a row; a long one hangs under its first words. */
+.wp-toc .wp-toc-list a {
+	display: block;
+	padding: 0.32rem 0.6rem 0.32rem 1.55rem;
+	border-radius: 6px;
+	color: var(--ifo-navy);
+	font-weight: 500;
+	line-height: 1.35;
 	text-decoration: none;
-	border-bottom: 1px solid transparent;
-	transition: border-color 0.15s ease, color 0.15s ease;
+	text-indent: -0.95rem;
+	text-wrap: pretty;
+	transition: background-color 0.15s ease, color 0.15s ease;
 }
 
-.wp-toc-list a:hover,
-.wp-toc-list a:focus-visible {
-	color: var(--ifo-gold);
-	border-bottom-color: currentColor;
+.wp-toc .wp-toc-list ul a {
+	padding-block: 0.22rem;
+	border-start-start-radius: 0;
+	border-end-start-radius: 0;
+	color: color-mix(in srgb, var(--ifo-ink) 82%, transparent);
+	font-size: 0.93em;
+	font-weight: 400;
+}
+
+/* Headings printed in capitals (js/toc.js). */
+.wp-toc .wp-toc-list a.is-caps {
+	font-size: 0.82em;
+	letter-spacing: 0.035em;
+}
+
+.wp-toc .wp-toc-list a:is(:hover, :focus-visible) {
+	background: color-mix(in srgb, var(--ifo-gold) 18%, transparent);
+	color: var(--ifo-royal);
 }
 
 :where(.entry-content, .wp-block-post-content) :where(h2, h3, h4, h5, h6)[id] {
@@ -107,18 +147,11 @@
 }
 
 /* Current section (js/toc.js). */
-.wp-toc-list a.is-current {
-	color: var(--ifo-bronze, var(--ifo-gold));
+.wp-toc .wp-toc-list a.is-current {
+	background: color-mix(in srgb, var(--ifo-gold) 24%, transparent);
+	box-shadow: inset 3px 0 0 var(--ifo-gold);
+	color: var(--ifo-navy);
 	font-weight: 600;
-}
-
-.wp-toc-list a.is-current::before {
-	content: "◆";
-	display: inline-block;
-	margin-inline: -1.05em 0.35em;
-	font-size: 0.6em;
-	vertical-align: 0.2em;
-	color: var(--ifo-gold);
 }
 
 /* Wide screens: the contents sit in the left margin and follow the reader. */
@@ -128,24 +161,19 @@
 		clear: left;
 		position: sticky;
 		top: 6rem;
-		width: 15.5rem;
+		width: 15.75rem;
 		max-height: calc(100vh - 8rem);
+		margin: 0 0 1rem calc(-15.75rem - 2.25rem) !important;
 		overflow: auto;
-		margin: 0 0 1rem calc(-15.5rem - 3.5rem) !important;
-		padding: 0.9rem 1rem 1rem 1.25rem;
-		background: var(--wp--preset--color--base, #fff);
-		border: 1px solid color-mix(in srgb, var(--ifo-gold) 45%, transparent);
-		border-radius: 0;
-		font-size: 0.84rem;
-		font-family: var(--wp--preset--font-family--alegreya, Alegreya, Georgia, serif);
+		font-size: 0.92rem;
 	}
 
-	.ifo-toc--side .wp-toc-title {
-		font-size: 0.7rem;
+	.ifo-toc--side .wp-toc-summary {
+		position: sticky;
+		top: 0;
+		z-index: 1;
+		padding-block: 0.6rem;
 	}
 
-	.ifo-toc--side .wp-toc-list > li > ul {
-		border-inline-start: 0;
-		padding-inline-start: 0.75rem;
-	}
+	.ifo-toc--side .wp-toc-title { font-size: 1.02rem; }
 }

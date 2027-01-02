@@ -11,68 +11,68 @@
   "title": "Life and Intellectual Journey",
   "name": "Isma’il Raji al Faruqi",
   "sources": {
-    "anb": {
-      "label": "Dina Ripsman Eylon, American National Biography (2000)",
-      "url": "https://doi.org/10.1093/anb/9780198606697.article.0801848"
-    },
     "brief": {
-      "label": "IIIT, Brief Biography of Isma’il Raji al Faruqi (2018)",
+      "label": "“{Brief Biography of Isma‘īl Rājī al Fārūqī}.” *Isma’il Al Faruqi*, International Institute of Islamic Thought, 2018, pp. ix–x.",
       "url": "https://www.jstor.org/content/oa_chapter_monograph/j.ctvkc66zz.4"
     },
+    "anb": {
+      "label": "Eylon, Dina Ripsman. “{Faruqi, Isma‘il Raji al-}.” *American National Biography*, Oxford UP, Feb. 2000.",
+      "url": "https://doi.org/10.1093/anb/9780198606697.article.0801848"
+    },
+    "christian": {
+      "label": "al Faruqi, Isma’il Raji. *{Christian Ethics: A Historical and Systematic Analysis of Its Dominant Ideas}*. McGill UP, 1967.",
+      "type": "ifo_book",
+      "slug": "christian-ethics"
+    },
     "cv": {
-      "label": "Curriculum vitae of Isma’il Raji al Faruqi (1980s)"
-    },
-    "frost": {
-      "label": "Stanley Brice Frost, Foreword to Christian Ethics (1967), pp. v–vi",
-      "type": "post",
-      "slug": "foreword-to-christian-ethics"
-    },
-    "iiit": {
-      "label": "IIIT, al Faruqi Memorial Lecture (2022)",
-      "url": "https://iiit.org/en/iiit-al-faruqi-memorial-reception-and-lecture-2022-annual-meeting-of-the-american-academy-of-religion/"
-    },
-    "court": {
-      "label": "Commonwealth v. Young, Supreme Court of Pennsylvania (1990)",
-      "url": "https://law.justia.com/cases/pennsylvania/supreme-court/1990/524-pa-373-1.html"
+      "label": "al Faruqi, Isma’il Raji. Curriculum vitae. 1980s. Typescript."
     },
     "ma": {
-      "label": "The Ethics of Reason and the Ethics of Life (Indiana University, 1949)",
+      "label": "al Faruqi, Isma’il Raji. *{The Ethics of Reason and the Ethics of Life}*. 1949. Indiana U, MA thesis.",
       "type": "ifo_book",
       "slug": "the-ethics-of-reason-and-the-ethics-of-life"
     },
     "phd": {
-      "label": "On Justifying the Good (Indiana University, 1952)",
+      "label": "al Faruqi, Isma’il Raji. *{On Justifying the Good}*. 1952. Indiana U, PhD dissertation.",
       "type": "ifo_book",
       "slug": "on-justifying-the-good"
     },
-    "christian": {
-      "label": "Christian Ethics (McGill University Press, 1967)",
-      "type": "ifo_book",
-      "slug": "christian-ethics"
+    "interlake": {
+      "label": "“Former Palestine Resident, Lakeside Girl Wed at Home.” *Inter Lake* [Kalispell, MT], 9 Sept. 1951."
+    },
+    "frost": {
+      "label": "Frost, Stanley Brice. {Foreword}. *Christian Ethics*, by Isma’il Raji al Faruqi, McGill UP, 1967, pp. v⁠–⁠vi.",
+      "type": "post",
+      "slug": "foreword-to-christian-ethics"
     },
     "gcwr": {
-      "label": "Photograph of the Global Congress of the World’s Religions inauguration, Miami, 1980, with its printed caption"
-    },
-    "interlake": {
-      "label": "Inter Lake (Kalispell, Montana), 9 September 1951"
-    },
-    "ins": {
-      "label": "US Immigration and Naturalization Service file, 1948–1973"
-    },
-    "naturalization": {
-      "label": "Naturalization record, US District Court, Philadelphia, 21 November 1973"
-    },
-    "indiana": {
-      "label": "Indiana University, Registrar’s records, 1951"
-    },
-    "harvard": {
-      "label": "Harvard University, Registrar’s records, 1951"
-    },
-    "passport": {
-      "label": "US passport application, January 1974"
+      "label": "Global Congress of the World’s Religions inauguration, Miami. 1980. Photograph with printed caption."
     },
     "citizen": {
-      "label": "The Citizen Journal (Columbus, Ohio), 22 August 1969, and the convention programme"
+      "label": "“Group Will Host 500 Arab Students.” *The Citizen Journal* [Columbus, OH], 22 Aug. 1969. Read with the convention programme."
+    },
+    "harvard": {
+      "label": "Harvard University, Registrar. Record of Isma’il Raji al Faruqi. 1951."
+    },
+    "iiit": {
+      "label": "“{IIIT al Faruqi Memorial Reception and Lecture: 2022 Annual Meeting of the American Academy of Religion}.” *IIIT*, International Institute of Islamic Thought, 2022.",
+      "url": "https://iiit.org/en/iiit-al-faruqi-memorial-reception-and-lecture-2022-annual-meeting-of-the-american-academy-of-religion/"
+    },
+    "indiana": {
+      "label": "Indiana University, Registrar. Record of Isma’il Raji al Faruqi. 1951."
+    },
+    "court": {
+      "label": "Pennsylvania, Supreme Court. *{Commonwealth v. Young}*. 1990. 524 Pa. 373. *Justia*.",
+      "url": "https://law.justia.com/cases/pennsylvania/supreme-court/1990/524-pa-373-1.html"
+    },
+    "passport": {
+      "label": "United States, Department of State. Passport application of Isma’il Raji al Faruqi. Jan. 1974."
+    },
+    "naturalization": {
+      "label": "United States, District Court, Philadelphia. Naturalization record of Isma’il Raji al Faruqi. 21 Nov. 1973."
+    },
+    "ins": {
+      "label": "United States, Immigration and Naturalization Service. File of Isma’il Raji al Faruqi. 1948–73."
     }
   },
   "events": [
@@ -83,8 +83,8 @@
       "description": "Isma’il Raji al Faruqi was born in Jaffa to Raifah al Faruqi and Ibrahim Adham al Faruqi, who served as a judge. Both parents were born in Beirut.",
       "sources": [
         "indiana",
-        "ins",
-        "passport"
+        "passport",
+        "ins"
       ],
       "note": "His mother’s name is written Raifah in his naturalization petition and Raifeh M. on his marriage certificate of 1951."
     },
@@ -107,7 +107,7 @@
     {
       "date": "1942",
       "title": "Public service in Jerusalem",
-      "description": "He began working for the British Mandate administration in Jerusalem, where he lived until 1948.",
+      "description": "He lived in Jerusalem from 1942 to 1948.[ins] He began working there for the British Mandate administration.",
       "sources": [
         "ins"
       ],
@@ -144,8 +144,8 @@
       "title": "Indiana University",
       "description": "He earned an MA in philosophy with a thesis comparing the ethics of Kant and Nietzsche.",
       "sources": [
-        "indiana",
-        "ma"
+        "ma",
+        "indiana"
       ],
       "related": {
         "type": "ifo_book",
@@ -234,7 +234,7 @@
       "date": "1958",
       "end": "1960",
       "title": "McGill University",
-      "description": "In Montréal he met the Pakistani scholar Fazlur Rahman. As a Rockefeller Foundation Fellow he studied Christianity and Judaism, and he taught at the Institute of Islamic Studies.",
+      "description": "As a Rockefeller Foundation Fellow he studied Christianity and Judaism, and he taught at the Institute of Islamic Studies.[cv] In Montréal he met the Pakistani scholar Fazlur Rahman.",
       "sources": [
         "cv"
       ],
@@ -244,7 +244,7 @@
       "date": "1961",
       "end": "1963",
       "title": "Central Institute of Islamic Research",
-      "description": "Fazlur Rahman arranged a two-year appointment for him in Karachi. The Government of Pakistan invited him to help found the institute and launch its journal, Islamic Studies.",
+      "description": "The Government of Pakistan invited him to help found the institute and launch its journal, Islamic Studies.[cv] Fazlur Rahman arranged the two-year appointment in Karachi.",
       "sources": [
         "cv"
       ],
@@ -255,7 +255,7 @@
       "end": "1964",
       "period": "Teaching and scholarship",
       "title": "University of Chicago",
-      "description": "He taught at the Divinity School as a visiting professor.",
+      "description": "He was a visiting professor at the university,[cv] teaching in its Divinity School. His curriculum vitae gives no dates for this post.",
       "sources": [
         "cv"
       ],
@@ -283,8 +283,8 @@
       "title": "Christian Ethics",
       "description": "McGill University Press published his study of Christian ethics with a foreword by Stanley Brice Frost.",
       "sources": [
-        "frost",
-        "christian"
+        "christian",
+        "frost"
       ],
       "related": {
         "type": "ifo_book",
