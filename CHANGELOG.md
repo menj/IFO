@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.33.7 — 2027-01-02
+
+- Biography: the birth entry names his parents, Ibrahim Adham and Raifah al Faruqi.
+
 ## 1.33.6 — 2027-01-02
 
 - Biography: source list revised; entries cite university, immigration and court records and published works.
