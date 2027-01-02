@@ -187,7 +187,8 @@
 .ifo-bio-body sup a {
 	color: var(--bio-ink);
 	text-decoration: none;
-	padding: .15rem;
+	padding: .15rem 0;
+	margin-inline-start: .08rem;
 }
 .ifo-bio-body sup a:hover {
 	text-decoration: underline;

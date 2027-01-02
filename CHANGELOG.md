@@ -2,7 +2,7 @@
 
 ## 1.33.11 — 2027-01-02
 
-- Biography timeline: a source number can stand straight after the words it supports. The Jerusalem, McGill, Karachi and Chicago entries now show which part their source covers.
+- Biography timeline: a source number can stand straight after the words it supports. The Jerusalem, McGill, Karachi and Chicago entries now show which part their source covers. The numbers sit close to the text, without the gap before them.
 
 ## 1.33.10 — 2027-01-02
 

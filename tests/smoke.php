@@ -204,7 +204,7 @@ foreach ( $bio['events'] as $event ) {
 }
 $timeline = ifo_render_biography_timeline();
 ifo_test( false !== strpos( $timeline, 'Life and Intellectual Journey' ) && false !== strpos( $timeline, 'Sources and further reading' ), 'Timeline renders source references' );
-ifo_test( 1 === preg_match( '#Institute of Islamic Studies\.\s*<sup><a href="\#ifo-bio-source-cv"[^>]*>\[\d+\]</a></sup>\s*In Montréal#u', $timeline ) && ! preg_match( '/\[[a-z]+\]/', wp_strip_all_tags( $timeline ) ), 'A reference can follow the words it supports' );
+ifo_test( 1 === preg_match( '#Institute of Islamic Studies\.<sup><a href="\#ifo-bio-source-cv"[^>]*>\[\d+\]</a></sup>\s*In Montréal#u', $timeline ) && ! preg_match( '/\[[a-z]+\]/', wp_strip_all_tags( $timeline ) ), 'A reference can follow the words it supports' );
 ifo_test( 31 === substr_count( $timeline, 'class="ifo-biography-timeline__event' ), 'All milestones render' );
 $bio_photos = $bio['photos'];
 foreach ( array_filter( array_column( $bio['events'], 'photo' ) ) as $event_photo ) {
