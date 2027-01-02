@@ -161,7 +161,8 @@ function ifo_render_biography_timeline( $existing = '' ) {
 				<h3 data-no-toc><i aria-hidden="true"></i><?php echo esc_html( $label ); ?></h3>
 				<ol role="list">
 					<?php foreach ( $events as $event ) : ?>
-						<li class="ifo-biography-timeline__event">
+						<?php $photo = ifo_biography_photo( $event['photo'] ?? array(), 'ifo-bio-photo' ); ?>
+						<li class="ifo-biography-timeline__event<?php echo $photo ? ' has-photo' : ''; ?>">
 							<div class="ifo-bio-date"><?php echo ifo_biography_date( $event ); // phpcs:ignore WordPress.Security.EscapeOutput -- Escaped in the helper. ?></div>
 							<div class="ifo-bio-body">
 								<h4 data-no-toc><?php echo esc_html( $event['title'] ); ?></h4>
@@ -189,7 +190,10 @@ function ifo_render_biography_timeline( $existing = '' ) {
 									?>
 									<a class="ifo-bio-related" href="<?php echo esc_url( $url ); ?>"><?php echo esc_html( $related['label'] ); ?></a>
 								<?php endif; ?>
-								<?php echo ifo_biography_photo( $event['photo'] ?? array(), 'ifo-bio-photo' ); // phpcs:ignore WordPress.Security.EscapeOutput -- Escaped in the helper. ?>
+								<?php if ( $photo ) : ?>
+									<button type="button" class="ifo-bio-peek" aria-expanded="false" aria-label="<?php echo esc_attr( /* translators: %s: title of a timeline entry */ sprintf( __( 'Photograph: %s', 'ifo' ), $event['title'] ) ); ?>"><?php esc_html_e( 'Photograph', 'ifo' ); ?></button>
+									<?php echo $photo; // phpcs:ignore WordPress.Security.EscapeOutput -- Escaped in the helper. ?>
+								<?php endif; ?>
 							</div>
 						</li>
 					<?php endforeach; ?>
@@ -344,6 +348,7 @@ add_action(
 	static function () {
 		if ( is_page( 'biography' ) && ifo_opt( 'bio_timeline' ) ) {
 			wp_enqueue_style( 'ifo-biography', IFO_URI . '/css/biography.css', array( 'ifo' ), IFO_VERSION );
+			wp_enqueue_script( 'ifo-biography', IFO_URI . '/js/biography.js', array(), IFO_VERSION, array( 'strategy' => 'defer', 'in_footer' => true ) );
 		}
 	}
 );

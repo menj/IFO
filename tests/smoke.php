@@ -204,9 +204,10 @@ foreach ( $bio['events'] as $event ) {
 }
 $timeline = ifo_render_biography_timeline();
 ifo_test( false !== strpos( $timeline, 'Life and Intellectual Journey' ) && false !== strpos( $timeline, 'Sources and further reading' ), 'Timeline renders source references' );
-ifo_test( 25 === substr_count( $timeline, 'class="ifo-biography-timeline__event"' ), 'All milestones render' );
+ifo_test( 25 === substr_count( $timeline, 'class="ifo-biography-timeline__event' ), 'All milestones render' );
 $bio_photos = array_merge( array_filter( array_column( $bio['events'], 'photo' ) ), $bio['photos'] );
 ifo_test( 6 === count( $bio_photos ) && 6 === substr_count( $timeline, '<figure class="ifo-bio-photo' ), 'All biography photographs render' );
+ifo_test( 3 === substr_count( $timeline, '__event has-photo"' ) && 3 === substr_count( $timeline, 'class="ifo-bio-peek"' ), 'Each timeline photograph has its button' );
 foreach ( $bio_photos as $bio_photo ) {
 	$bio_size = getimagesize( IFO_DIR . '/assets/img/biography/' . $bio_photo['file'] );
 	ifo_test( $bio_size && $bio_size[0] === $bio_photo['width'] && $bio_size[1] === $bio_photo['height'] && '' !== $bio_photo['alt'], 'Photograph size and description: ' . $bio_photo['file'] );

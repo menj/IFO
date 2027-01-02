@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.33.2 — 2027-01-02
+
+- Biography: photographs in the timeline appear when the pointer rests on their entry, as a card over the page. Each entry with one has a small "Photograph" button, which opens it by tap or keyboard. The Gallery is unchanged.
+
 ## 1.33.1 — 2027-01-02
 
 - Biography: a newspaper photograph of al Faruqi with Anwar Ibrahim at a seminar in Kuala Lumpur, beside the 1983 entry, with its printed caption.
