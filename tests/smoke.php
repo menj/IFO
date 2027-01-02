@@ -182,7 +182,7 @@ foreach ( ifo_book_manifests() as $slug => $info ) {
 }
 ifo_test( $count >= 70, 'Bundled book chapter files resolve as JSON' );
 $bio = ifo_biography_data();
-ifo_test( 30 === count( $bio['events'] ), 'All 30 biography milestones are present' );
+ifo_test( 31 === count( $bio['events'] ), 'All 31 biography milestones are present' );
 ifo_test( 'He became a man of two worlds, intelligently at ease in both and at peace with neither.' === $bio['quote']['text'], 'Frost quotation matches the foreword' );
 ifo_test( $bio['quote']['text'] === ifo_option_defaults()['header_quote'], 'Canonical quotation is the header default' );
 $old_quote = array( 'header_quote' => '…for truth wants to be known. It exerts pressure on the knower to share his vision of it with his peers.', 'header_quote_cite' => 'Isma’il R. al Faruqi' );
@@ -204,7 +204,7 @@ foreach ( $bio['events'] as $event ) {
 }
 $timeline = ifo_render_biography_timeline();
 ifo_test( false !== strpos( $timeline, 'Life and Intellectual Journey' ) && false !== strpos( $timeline, 'Sources and further reading' ), 'Timeline renders source references' );
-ifo_test( 30 === substr_count( $timeline, 'class="ifo-biography-timeline__event' ), 'All milestones render' );
+ifo_test( 31 === substr_count( $timeline, 'class="ifo-biography-timeline__event' ), 'All milestones render' );
 $bio_photos = $bio['photos'];
 foreach ( array_filter( array_column( $bio['events'], 'photo' ) ) as $event_photo ) {
 	$bio_photos = array_merge( $bio_photos, isset( $event_photo['file'] ) ? array( $event_photo ) : $event_photo );

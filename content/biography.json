@@ -19,6 +19,9 @@
       "label": "IIIT, Brief Biography of Isma’il Raji al Faruqi (2018)",
       "url": "https://www.jstor.org/content/oa_chapter_monograph/j.ctvkc66zz.4"
     },
+    "cv": {
+      "label": "Curriculum vitae of Isma’il Raji al Faruqi (1980s)"
+    },
     "frost": {
       "label": "Stanley Brice Frost, Foreword to Christian Ethics (1967), pp. v–vi",
       "type": "post",
@@ -104,8 +107,11 @@
     {
       "date": "1942",
       "title": "Public service in Jerusalem",
-      "description": "He began working for the British Mandate administration in Jerusalem.",
-      "sources": []
+      "description": "He began working for the British Mandate administration in Jerusalem, where he lived until 1948.",
+      "sources": [
+        "ins"
+      ],
+      "note": "His visa application of 1948 gives Jerusalem as his home from 1942 to 1948. It does not describe his first post there."
     },
     {
       "date": "1944-01",
@@ -219,22 +225,30 @@
       "title": "Al-Azhar University",
       "description": "He moved from Syria to Cairo to study Islam at al-Azhar.",
       "sources": [
+        "cv",
         "iiit"
-      ]
+      ],
+      "note": "His curriculum vitae dates his studies at al-Azhar 1954–57."
     },
     {
       "date": "1958",
       "end": "1960",
       "title": "McGill University",
-      "description": "As a visiting fellow in divinity in Montréal, he met the Pakistani scholar Fazlur Rahman.",
-      "sources": []
+      "description": "In Montréal he met the Pakistani scholar Fazlur Rahman. As a Rockefeller Foundation Fellow he studied Christianity and Judaism, and he taught at the Institute of Islamic Studies.",
+      "sources": [
+        "cv"
+      ],
+      "note": "His curriculum vitae supports the fellowship, studies and teaching; it does not mention Fazlur Rahman."
     },
     {
       "date": "1961",
       "end": "1963",
       "title": "Central Institute of Islamic Research",
-      "description": "Fazlur Rahman arranged a two-year appointment for him in Karachi.",
-      "sources": []
+      "description": "Fazlur Rahman arranged a two-year appointment for him in Karachi. The Government of Pakistan invited him to help found the institute and launch its journal, Islamic Studies.",
+      "sources": [
+        "cv"
+      ],
+      "note": "His curriculum vitae records the invitation and the journal; it does not mention Fazlur Rahman’s part."
     },
     {
       "date": "1963",
@@ -242,7 +256,10 @@
       "period": "Teaching and scholarship",
       "title": "University of Chicago",
       "description": "He taught at the Divinity School as a visiting professor.",
-      "sources": []
+      "sources": [
+        "cv"
+      ],
+      "note": "His curriculum vitae lists the visiting professorship without a date."
     },
     {
       "date": "1963-09-02",
@@ -255,8 +272,9 @@
     {
       "date": "1964-09",
       "title": "Syracuse University",
-      "description": "He taught religion at Syracuse until July 1968, rising to associate professor.",
+      "description": "He was appointed associate professor of religion and asked to found the graduate programme in Islamic Studies. He taught there until July 1968.",
       "sources": [
+        "cv",
         "ins"
       ]
     },
@@ -321,6 +339,15 @@
         "caption": "Passport photograph, January 1974",
         "small": true
       }
+    },
+    {
+      "date": "1974",
+      "title": "Plans for Malaysia and the Philippines",
+      "description": "In 1973 he said that he had been offered a post as consultant to the Government of Malaysia for 1974–75, and that he would advise Mindanao State University in the Philippines on its curriculum for the Ford Foundation.",
+      "sources": [
+        "ins"
+      ],
+      "note": "As he described his plans in September and November 1973. The file does not say whether he made the journeys."
     },
     {
       "date": "1980",
@@ -416,6 +443,7 @@
     "664b421dc419c08df40f008f85d752c7c7972502da15068faa67a93151f84340",
     "89216365863e459b6c2580357270086ec0e4bdfb5f5e6b55bda48be6156bf084",
     "443ecefd6daa94aa29876ac280c9576873ef64574ba89007ae1d93cc2b3f51ec",
-    "146f7125b2571befb846aa52d8e4834c13afaecdcc2ecf725d2618428f26ed92"
+    "146f7125b2571befb846aa52d8e4834c13afaecdcc2ecf725d2618428f26ed92",
+    "280dab19c48b12241732516a63983d8aeec94affef94e9a6133df4e9d8719f86"
   ]
 }
