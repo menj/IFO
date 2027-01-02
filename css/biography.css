@@ -288,7 +288,7 @@
 	transition: opacity .18s, transform .18s, visibility 0s .18s;
 }
 .ifo-biography-timeline .ifo-bio-card.is-small {
-	width: 15rem;
+	width: min(15rem, calc(100% - 1.5rem));
 }
 /* Two photographs share the card at one height. */
 .ifo-bio-card:has(figure + figure) {

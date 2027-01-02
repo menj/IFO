@@ -211,6 +211,8 @@ foreach ( array_filter( array_column( $bio['events'], 'photo' ) ) as $event_phot
 }
 ifo_test( 8 === count( $bio_photos ) && 8 === substr_count( $timeline, '<figure class="ifo-bio-photo' ), 'All biography photographs render' );
 ifo_test( 4 === substr_count( $timeline, '__event has-photo"' ) && 4 === substr_count( $timeline, 'class="ifo-bio-peek"' ), 'Each timeline photograph has its button' );
+preg_match_all( '/aria-controls="(ifo-bio-card-\d+)"/', $timeline, $controls );
+ifo_test( 4 === count( array_unique( $controls[1] ) ) && 4 === count( array_filter( $controls[1], fn( $id ) => str_contains( $timeline, 'id="' . $id . '" class="ifo-bio-card' ) ) ), 'Each photograph button names its own card' );
 foreach ( $bio_photos as $bio_photo ) {
 	$bio_size = getimagesize( IFO_DIR . '/assets/img/biography/' . $bio_photo['file'] );
 	ifo_test( $bio_size && $bio_size[0] === $bio_photo['width'] && $bio_size[1] === $bio_photo['height'] && '' !== $bio_photo['alt'], 'Photograph size and description: ' . $bio_photo['file'] );

@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.33.9 — 2027-01-02
+
+- Biography: the "Photograph" button names the card it opens and reports it as open while the pointer shows it; the small card no longer runs past a narrow column.
+- `tools/md_to_article.py`: an article whose only note is the star note no longer gets an empty list.
+
 ## 1.33.8 — 2027-01-02
 
 - Biography: fuller text on his parents, schooling, languages, graduate studies, teaching and citizenship; timeline entries added for 1968 and 1969, and the birth, Beirut, Harvard and wedding entries extended.

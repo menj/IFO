@@ -10,9 +10,17 @@
 	}
 	var events = timeline.querySelectorAll( '.ifo-biography-timeline__event.has-photo' );
 
+	var canHover = window.matchMedia( '(hover: hover)' );
+
+	// The button reports what is on screen, whether opened by it or by pointing.
+	function sync( event ) {
+		var pointed = canHover.matches && event.matches( ':hover' ) && ! event.classList.contains( 'is-dismissed' );
+		event.querySelector( '.ifo-bio-peek' ).setAttribute( 'aria-expanded', pointed || event.classList.contains( 'is-open' ) ? 'true' : 'false' );
+	}
+
 	function set( event, open ) {
 		event.classList.toggle( 'is-open', open );
-		event.querySelector( '.ifo-bio-peek' ).setAttribute( 'aria-expanded', open ? 'true' : 'false' );
+		sync( event );
 	}
 
 	function closeOthers( keep ) {
@@ -30,9 +38,11 @@
 		} );
 		event.addEventListener( 'mouseenter', function () {
 			closeOthers( event );
+			sync( event );
 		} );
 		event.addEventListener( 'mouseleave', function () {
 			event.classList.remove( 'is-dismissed' );
+			sync( event );
 		} );
 	} );
 
@@ -50,10 +60,10 @@
 			if ( event.contains( document.activeElement ) && event.classList.contains( 'is-open' ) ) {
 				event.querySelector( '.ifo-bio-peek' ).focus();
 			}
-			set( event, false );
 			if ( event.matches( ':hover' ) ) {
 				event.classList.add( 'is-dismissed' );
 			}
+			set( event, false );
 		} );
 	} );
 }() );

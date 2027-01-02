@@ -161,7 +161,10 @@ function ifo_render_biography_timeline( $existing = '' ) {
 				<h3 data-no-toc><i aria-hidden="true"></i><?php echo esc_html( $label ); ?></h3>
 				<ol role="list">
 					<?php foreach ( $events as $event ) : ?>
-						<?php $photo = ifo_biography_event_photos( $event['photo'] ?? array() ); ?>
+						<?php
+						$card_id = wp_unique_id( 'ifo-bio-card-' );
+						$photo   = ifo_biography_event_photos( $event['photo'] ?? array(), $card_id );
+						?>
 						<li class="ifo-biography-timeline__event<?php echo $photo ? ' has-photo' : ''; ?>">
 							<div class="ifo-bio-date"><?php echo ifo_biography_date( $event ); // phpcs:ignore WordPress.Security.EscapeOutput -- Escaped in the helper. ?></div>
 							<div class="ifo-bio-body">
@@ -191,7 +194,7 @@ function ifo_render_biography_timeline( $existing = '' ) {
 									<a class="ifo-bio-related" href="<?php echo esc_url( $url ); ?>"><?php echo esc_html( $related['label'] ); ?></a>
 								<?php endif; ?>
 								<?php if ( $photo ) : ?>
-									<button type="button" class="ifo-bio-peek" aria-expanded="false" aria-label="<?php echo esc_attr( /* translators: %s: title of a timeline entry */ sprintf( __( 'Photograph: %s', 'ifo' ), $event['title'] ) ); ?>"><?php esc_html_e( 'Photograph', 'ifo' ); ?></button>
+									<button type="button" class="ifo-bio-peek" aria-expanded="false" aria-controls="<?php echo esc_attr( $card_id ); ?>" aria-label="<?php echo esc_attr( /* translators: %s: title of a timeline entry */ sprintf( __( 'Photograph: %s', 'ifo' ), $event['title'] ) ); ?>"><?php esc_html_e( 'Photograph', 'ifo' ); ?></button>
 									<?php echo $photo; // phpcs:ignore WordPress.Security.EscapeOutput -- Escaped in the helper. ?>
 								<?php endif; ?>
 							</div>
@@ -238,10 +241,11 @@ function ifo_render_biography_timeline( $existing = '' ) {
 /**
  * The card of photographs that belongs to a timeline entry.
  *
- * @param array $photos One photo record, or a list of them.
+ * @param array  $photos One photo record, or a list of them.
+ * @param string $id     Element ID, which the entry's button refers to.
  * @return string
  */
-function ifo_biography_event_photos( $photos ) {
+function ifo_biography_event_photos( $photos, $id ) {
 	$photos  = isset( $photos['file'] ) ? array( $photos ) : $photos;
 	$figures = array();
 	foreach ( $photos as $photo ) {
@@ -252,7 +256,7 @@ function ifo_biography_event_photos( $photos ) {
 		return '';
 	}
 	$small = 1 === count( $figures ) && str_contains( reset( $figures ), 'is-small' );
-	return '<div class="ifo-bio-card' . ( $small ? ' is-small' : '' ) . '">' . implode( '', $figures ) . '</div>';
+	return '<div id="' . esc_attr( $id ) . '" class="ifo-bio-card' . ( $small ? ' is-small' : '' ) . '">' . implode( '', $figures ) . '</div>';
 }
 
 /**

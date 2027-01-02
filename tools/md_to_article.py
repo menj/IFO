@@ -125,14 +125,15 @@ def convert(source):
                 f'<!-- wp:paragraph -->\n<p id="fn-star">* {inline(notes["*"], [])} {back.format("star")}</p>\n'
                 "<!-- /wp:paragraph -->"
             )
-        items = "\n\n".join(
-            f'<!-- wp:list-item -->\n<li id="fn-{n}">{inline(notes[n], [])} {back.format(n)}</li>\n<!-- /wp:list-item -->'
-            for n in numbers
-        )
-        body.append(
-            '<!-- wp:list {"ordered":true,"className":"ifo-footnotes"} -->\n'
-            f'<ol class="wp-block-list ifo-footnotes">\n{items}\n</ol>\n<!-- /wp:list -->'
-        )
+        if numbers:
+            items = "\n\n".join(
+                f'<!-- wp:list-item -->\n<li id="fn-{n}">{inline(notes[n], [])} {back.format(n)}</li>\n<!-- /wp:list-item -->'
+                for n in numbers
+            )
+            body.append(
+                '<!-- wp:list {"ordered":true,"className":"ifo-footnotes"} -->\n'
+                f'<ol class="wp-block-list ifo-footnotes">\n{items}\n</ol>\n<!-- /wp:list -->'
+            )
     return "\n\n".join(body + tail) + "\n"
 
 
