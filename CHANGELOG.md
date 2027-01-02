@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.33.6 — 2027-01-02
+
+- Biography: source list revised; entries cite university, immigration and court records and published works.
+
 ## 1.33.5 — 2027-01-02
 
 - Biography: the wedding entry is headed Lakeside, Montana, as the newspaper report of 1951 has it.

@@ -12,15 +12,6 @@
   "name": "Isma’il Raji al Faruqi",
   "previous_content_sha256": "c04c20480d0ffce9a102e1cb8fea7d650551dfb74eb0c70f8bf115738d557bf1",
   "sources": {
-    "blankinship-1": {
-      "label": "Khalid Y. Blankinship, research notes on Isma’il al Faruqi (2024), p. 1"
-    },
-    "blankinship-2": {
-      "label": "Khalid Y. Blankinship, research notes on Isma’il al Faruqi (2024), p. 2"
-    },
-    "blankinship-3": {
-      "label": "Khalid Y. Blankinship, research notes on Isma’il al Faruqi (2024), p. 3"
-    },
     "anb": {
       "label": "Dina Ripsman Eylon, American National Biography (2000)",
       "url": "https://doi.org/10.1093/anb/9780198606697.article.0801848"
@@ -64,10 +55,13 @@
       "label": "Inter Lake (Kalispell, Montana), 9 September 1951"
     },
     "ins": {
-      "label": "US Immigration and Naturalization Service file and naturalization petition, 1973"
+      "label": "US Immigration and Naturalization Service file, 1948–1973"
     },
     "naturalization": {
       "label": "Naturalization record, US District Court, Philadelphia, 21 November 1973"
+    },
+    "indiana": {
+      "label": "Indiana University, Registrar’s records, 1951"
     }
   },
   "events": [
@@ -77,7 +71,8 @@
       "title": "Jaffa, Palestine",
       "description": "Isma’il Raji al Faruqi was born in Jaffa, where his father served as a judge.",
       "sources": [
-        "blankinship-1"
+        "indiana",
+        "ins"
       ]
     },
     {
@@ -85,7 +80,7 @@
       "title": "From Jaffa to Beirut",
       "description": "He left the Collège des Frères in Jaffa and moved to Beirut.",
       "sources": [
-        "blankinship-1"
+        "ins"
       ]
     },
     {
@@ -100,16 +95,14 @@
       "date": "1942",
       "title": "Public service in Jerusalem",
       "description": "He began working for the British Mandate administration in Jerusalem.",
-      "sources": [
-        "blankinship-1"
-      ]
+      "sources": []
     },
     {
       "date": "1944-01",
       "title": "Governor of Galilee",
       "description": "He served as district governor until the British Mandate ended in May 1948.",
       "sources": [
-        "blankinship-1"
+        "ins"
       ]
     },
     {
@@ -117,7 +110,7 @@
       "title": "Exile in Damascus",
       "description": "He left Palestine for Syria and applied for a US student visa in Damascus.",
       "sources": [
-        "blankinship-1"
+        "ins"
       ]
     },
     {
@@ -126,16 +119,16 @@
       "title": "Arrival in the United States",
       "description": "He landed in Newark, New Jersey, to begin graduate studies at Indiana University.",
       "sources": [
-        "blankinship-1"
+        "indiana"
       ],
-      "note": "His immigration file gives 15 September 1948 at the port of New York. The date and place here follow Blankinship."
+      "note": "Date and place from Indiana University’s records. His immigration file gives 15 September 1948 at the port of New York."
     },
     {
       "date": "1949-06-12",
       "title": "Indiana University",
       "description": "He earned an MA in philosophy with a thesis comparing the ethics of Kant and Nietzsche.",
       "sources": [
-        "blankinship-1",
+        "indiana",
         "ma"
       ],
       "related": {
@@ -149,7 +142,6 @@
       "title": "Harvard University",
       "description": "Harvard awarded him a second MA in philosophy.",
       "sources": [
-        "blankinship-2",
         "brief"
       ]
     },
@@ -158,7 +150,6 @@
       "title": "Lakeside, Montana",
       "description": "He married Lois Lamya al Faruqi. The couple planned a honeymoon in Yellowstone and a home in Indianapolis, where she was to teach at Jordan College of Music.",
       "sources": [
-        "blankinship-2",
         "interlake"
       ],
       "link_label": "Lois Lamya al Faruqi",
@@ -179,14 +170,14 @@
           "small": true
         }
       ],
-      "note": "The newspaper report and his naturalization petition place the wedding at Lakeside. Blankinship gives Kalispell, the nearby town."
+      "note": "The newspaper report and his naturalization petition place the wedding at Lakeside."
     },
     {
       "date": "1951-09-15",
       "title": "Return to Indiana",
       "description": "He resumed his doctoral studies in philosophy at Indiana University.",
       "sources": [
-        "blankinship-2"
+        "indiana"
       ]
     },
     {
@@ -194,7 +185,6 @@
       "title": "Doctorate in philosophy",
       "description": "Indiana University awarded him a PhD for his dissertation, On Justifying the Good.",
       "sources": [
-        "blankinship-2",
         "phd"
       ],
       "related": {
@@ -218,7 +208,6 @@
       "title": "Al-Azhar University",
       "description": "He moved from Syria to Cairo to study Islam at al-Azhar.",
       "sources": [
-        "blankinship-2",
         "iiit"
       ]
     },
@@ -227,18 +216,14 @@
       "end": "1960",
       "title": "McGill University",
       "description": "As a visiting fellow in divinity in Montréal, he met the Pakistani scholar Fazlur Rahman.",
-      "sources": [
-        "blankinship-2"
-      ]
+      "sources": []
     },
     {
       "date": "1961",
       "end": "1963",
       "title": "Central Institute of Islamic Research",
       "description": "Fazlur Rahman arranged a two-year appointment for him in Karachi.",
-      "sources": [
-        "blankinship-2"
-      ]
+      "sources": []
     },
     {
       "date": "1963",
@@ -246,9 +231,7 @@
       "period": "Teaching and scholarship",
       "title": "University of Chicago",
       "description": "He taught at the Divinity School as a visiting professor.",
-      "sources": [
-        "blankinship-2"
-      ]
+      "sources": []
     },
     {
       "date": "1963-09-02",
@@ -263,7 +246,7 @@
       "title": "Syracuse University",
       "description": "He taught religion at Syracuse until July 1968, rising to associate professor.",
       "sources": [
-        "blankinship-2"
+        "ins"
       ]
     },
     {
@@ -285,7 +268,6 @@
       "title": "Temple University",
       "description": "He joined Temple’s Department of Religion in Philadelphia and founded its Islamic Studies programme.",
       "sources": [
-        "blankinship-2",
         "iiit"
       ]
     },
@@ -317,9 +299,7 @@
       "date": "1980",
       "title": "Islamabad, Pakistan",
       "description": "He helped establish the International Islamic University in Islamabad.",
-      "sources": [
-        "blankinship-3"
-      ]
+      "sources": []
     },
     {
       "date": "1980",
@@ -341,7 +321,6 @@
       "title": "International Institute of Islamic Thought",
       "description": "He co-founded IIIT in the United States.",
       "sources": [
-        "blankinship-3",
         "iiit"
       ]
     },
@@ -349,9 +328,7 @@
       "date": "1983",
       "title": "Petaling Jaya, Malaysia",
       "description": "He helped establish the International Islamic University Malaysia.",
-      "sources": [
-        "blankinship-3"
-      ],
+      "sources": [],
       "photo": {
         "file": "kuala-lumpur-1983.webp",
         "width": 407,
@@ -366,7 +343,6 @@
       "title": "Wyncote, Pennsylvania",
       "description": "He and his wife were murdered at home.",
       "sources": [
-        "blankinship-3",
         "court"
       ]
     }
