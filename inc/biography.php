@@ -126,6 +126,19 @@ function ifo_biography_date( $event ) {
 }
 
 /**
+ * A source in MLA style. In the JSON, *asterisks* stand for italics and {braces}
+ * for the title that links to the work.
+ *
+ * @param string $label Entry text.
+ * @param string $url   Address of the work, if it can be read online.
+ * @return string
+ */
+function ifo_biography_work( $label, $url ) {
+	$html = preg_replace( '/\*([^*]+)\*/u', '<cite>$1</cite>', esc_html( $label ) );
+	return str_replace( array( '{', '}' ), $url ? array( '<a href="' . esc_url( $url ) . '">', '</a>' ) : '', $html );
+}
+
+/**
  * Add the numbered references of a timeline entry. A marker such as [cv] in the
  * text places that reference straight after the words it supports; the others
  * follow the text.
@@ -141,8 +154,15 @@ function ifo_biography_cite( $text, $keys, $sources ) {
 		if ( ! isset( $numbers[ $key ] ) ) {
 			continue;
 		}
-		$number = '[' . ( $numbers[ $key ] + 1 ) . ']';
-		$mark   = '<sup><a href="#ifo-bio-source-' . esc_attr( $key ) . '" aria-label="' . esc_attr( $number . ' ' . $sources[ $key ]['label'] ) . '">' . esc_html( $number ) . '</a></sup>';
+		$number = $numbers[ $key ] + 1;
+		$label  = str_replace( array( '*', '{', '}' ), '', $sources[ $key ]['label'] );
+		$mark   = sprintf(
+			'<sup><a class="ifo-bio-ref" href="#ifo-bio-source-%1$s" aria-label="%2$s" data-source="%3$s"><span><b>[</b>%4$d<b>]</b></span></a></sup>',
+			esc_attr( $key ),
+			esc_attr( /* translators: 1: number of a source, 2: its title */ sprintf( __( 'Source %1$d: %2$s', 'ifo' ), $number, $label ) ),
+			esc_attr( $label ),
+			$number
+		);
 		$text   = str_contains( $text, '[' . $key . ']' ) ? str_replace( '[' . $key . ']', $mark, $text ) : $text . $mark;
 	}
 	return $text;
@@ -237,16 +257,12 @@ function ifo_render_biography_timeline( $existing = '' ) {
 			</section>
 		<?php endif; ?>
 		<details class="ifo-bio-sources">
-			<summary><?php esc_html_e( 'Sources and further reading', 'ifo' ); ?></summary>
-			<ol>
+			<summary><?php esc_html_e( 'Works Cited', 'ifo' ); ?></summary>
+			<ol role="list">
 				<?php foreach ( $data['sources'] as $key => $source ) : ?>
 					<?php $url = ifo_biography_reference_url( $source ); ?>
 					<li id="ifo-bio-source-<?php echo esc_attr( $key ); ?>">
-						<?php if ( $url ) : ?>
-							<a href="<?php echo esc_url( $url ); ?>"><?php echo esc_html( $source['label'] ); ?></a>
-						<?php else : ?>
-							<?php echo esc_html( $source['label'] ); ?>
-						<?php endif; ?>
+						<span><?php echo ifo_biography_work( $source['label'], $url ); // phpcs:ignore WordPress.Security.EscapeOutput -- Escaped in the helper. ?></span>
 					</li>
 				<?php endforeach; ?>
 			</ol>

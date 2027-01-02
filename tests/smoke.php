@@ -203,8 +203,15 @@ foreach ( $bio['events'] as $event ) {
 	}
 }
 $timeline = ifo_render_biography_timeline();
-ifo_test( false !== strpos( $timeline, 'Life and Intellectual Journey' ) && false !== strpos( $timeline, 'Sources and further reading' ), 'Timeline renders source references' );
-ifo_test( 1 === preg_match( '#Institute of Islamic Studies\.<sup><a href="\#ifo-bio-source-cv"[^>]*>\[\d+\]</a></sup>\s*In Montréal#u', $timeline ) && ! preg_match( '/\[[a-z]+\]/', wp_strip_all_tags( $timeline ) ), 'A reference can follow the words it supports' );
+ifo_test( false !== strpos( $timeline, 'Life and Intellectual Journey' ) && false !== strpos( $timeline, 'Works Cited' ), 'Timeline renders source references' );
+$map_block = ifo_site_map_block( 'x', 'Book', 'Title', '', array( new WP_Post( (object) array( 'ID' => 0, 'filter' => 'raw', 'post_title' => 'ماهى الصهيونية' ) ) ), true );
+ifo_test( str_contains( $map_block, '<ul class="ifo-sitemap__list ifo-sitemap__list--numbered" dir="rtl"><li lang="ar" dir="rtl">' ), 'Arabic titles on the site map run from the right' );
+$bio_works = array_map( static fn( $source ) => preg_replace( '/^(al |[^\p{L}]+)+/u', '', str_replace( array( '*', '{', '}', '. The ' ), array( '', '', '', '. ' ), str_replace( array( '*{', '}*' ), '', $source['label'] ) ) ), array_values( $bio['sources'] ) );
+$bio_order = $bio_works;
+sort( $bio_order, SORT_STRING | SORT_FLAG_CASE );
+ifo_test( $bio_order === $bio_works, 'Works cited are in alphabetical order' );
+ifo_test( ! preg_match( '/[*{}]/', substr( $timeline, (int) strpos( $timeline, 'class="ifo-bio-sources"' ) ) ) && str_contains( $timeline, '<cite><a href=' ), 'Works cited show italics and linked titles' );
+ifo_test( 1 === preg_match( '#Institute of Islamic Studies\.<sup><a class="ifo-bio-ref" href="\#ifo-bio-source-cv"[^>]*><span><b>\[</b>\d+<b>\]</b></span></a></sup>\s*In Montréal#u', $timeline ) && ! preg_match( '/\[[a-z]+\]/', wp_strip_all_tags( $timeline ) ), 'A reference can follow the words it supports' );
 ifo_test( 31 === substr_count( $timeline, 'class="ifo-biography-timeline__event' ), 'All milestones render' );
 $bio_photos = $bio['photos'];
 foreach ( array_filter( array_column( $bio['events'], 'photo' ) ) as $event_photo ) {

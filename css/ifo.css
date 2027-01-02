@@ -2652,43 +2652,45 @@ body.tag .wp-block-query-title {
 }
 
 .ifo-sitemap__blocks {
-	column-gap: 1.75rem;
-	columns: 21rem 3;
+	display: grid;
+	gap: clamp(2rem, 4vw, 2.75rem);
 	margin-block-start: clamp(1.5rem, 3vw, 2.25rem);
 }
 
 .ifo-sitemap__block {
-	break-inside: avoid;
-	margin-block-end: 1.75rem;
 	scroll-margin-top: 1.5rem;
 }
 
 .ifo-sitemap__bar {
-	align-items: baseline;
+	align-items: center;
 	background: linear-gradient(100deg, var(--ifo-midnight), var(--ifo-royal));
-	border-radius: 6px;
+	border-bottom: 3px solid var(--ifo-gold);
+	border-radius: 8px 8px 0 0;
 	display: grid;
-	gap: 0 0.75rem;
+	gap: 0.1rem 1.25rem;
 	grid-template-columns: minmax(0, 1fr) auto;
-	padding: 0.6rem 1rem 0.7rem;
+	padding: 0.85rem 1.25rem 0.9rem;
 }
 
 .ifo-sitemap__kicker {
 	color: var(--ifo-gold);
 	font-size: 0.66rem;
 	font-weight: 600;
-	grid-column: 1 / -1;
+	grid-column: 1;
 	letter-spacing: 0.16em;
 	margin: 0;
 	text-transform: uppercase;
 }
 
-.ifo-sitemap__title {
+.ifo-sitemap .ifo-sitemap__title {
+	color: var(--ifo-gold-light);
 	font-family: var(--wp--preset--font-family--marcellus);
-	font-size: 1.25rem;
+	font-size: 1.4rem;
 	font-weight: 400;
+	grid-column: 1;
 	line-height: 1.25;
 	margin: 0;
+	text-wrap: balance;
 }
 
 .ifo-sitemap .ifo-sitemap__title a {
@@ -2700,20 +2702,24 @@ body.tag .wp-block-query-title {
 }
 
 .ifo-sitemap__count {
-	color: var(--ifo-gold);
-	font-size: 0.8rem;
+	border: 1px solid color-mix(in srgb, var(--ifo-gold) 65%, transparent);
+	border-radius: 999px;
+	color: var(--ifo-gold-light);
+	font-size: 0.78rem;
 	font-weight: 600;
+	grid-column: 2;
+	grid-row: 1 / 3;
+	padding: 0.2rem 0.75rem;
+	white-space: nowrap;
 }
 
 .ifo-sitemap__list {
+	column-gap: 2.5rem;
+	columns: 2 17rem;
 	counter-reset: entry;
 	font-size: 0.95rem;
-	margin-block-start: 0.35rem !important;
-}
-
-.ifo-sitemap__list--split {
-	column-gap: 1.5rem;
-	columns: 2 9.5rem;
+	margin-block-start: 0.5rem !important;
+	text-align: start;
 }
 
 .ifo-sitemap__list li {
@@ -2721,9 +2727,15 @@ body.tag .wp-block-query-title {
 	break-inside: avoid;
 	counter-increment: entry;
 	display: flex;
-	gap: 0.55rem;
-	line-height: 1.35;
-	padding-block: 0.45rem;
+	gap: 0.7rem;
+	line-height: 1.4;
+	padding-block: 0.55rem;
+}
+
+.ifo-sitemap__list li:lang(ar) {
+	font-size: 1.15rem;
+	line-height: 1.7;
+	padding-block: 0.3rem;
 }
 
 .ifo-sitemap__list li::before {
@@ -2736,11 +2748,14 @@ body.tag .wp-block-query-title {
 .ifo-sitemap__list--numbered li::before {
 	color: var(--ifo-bronze);
 	content: counter(entry);
-	flex-basis: 1.4em;
-	font-size: 0.8em;
-	font-weight: 600;
-	padding-top: 0.15em;
+	flex-basis: 1.1rem;
+	font: 600 0.76rem/1.75 var(--wp--preset--font-family--montserrat, sans-serif);
+	font-variant-numeric: tabular-nums;
 	text-align: end;
+}
+
+.ifo-sitemap__list--numbered li:lang(ar)::before {
+	line-height: 2.55;
 }
 
 @media print {

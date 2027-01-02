@@ -210,7 +210,7 @@ body .ifo-footnotes a[href^="#fnref"]:hover { background: var(--ifo-wash); }
 .ifo-sc { font-variant-caps: all-small-caps; letter-spacing: 0.04em; font-size: 1.08em; }
 
 /* Links in running text. */
-body .wp-block-post-content :where(p, li, blockquote, figcaption, td) > a,
+body .wp-block-post-content :where(p, li, blockquote, figcaption, td):where(:not(.ifo-sitemap *)) > a,
 body .wp-block-post-content :where(p, li) :where(em, strong) > a {
 	text-decoration: underline;
 	text-decoration-color: var(--ifo-gold);

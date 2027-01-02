@@ -3,6 +3,7 @@
 	--bio-display: var(--wp--preset--font-family--bebas-neue, sans-serif);
 	--bio-rule: color-mix(in srgb, var(--ifo-gold) 60%, transparent);
 	--bio-ink: color-mix(in srgb, var(--ifo-bronze) 72%, var(--ifo-ink));
+	--bio-star: polygon(50% 0, 64.6% 14.6%, 85.4% 14.6%, 85.4% 35.4%, 100% 50%, 85.4% 64.6%, 85.4% 85.4%, 64.6% 85.4%, 50% 100%, 35.4% 85.4%, 14.6% 85.4%, 14.6% 64.6%, 0 50%, 14.6% 35.4%, 14.6% 14.6%, 35.4% 14.6%);
 	clear: both;
 	max-width: var(--wp--style--global--content-size, 760px);
 	margin: 2.5rem auto;
@@ -179,19 +180,87 @@
 	color: var(--ifo-royal);
 	text-underline-offset: .17em;
 }
+.ifo-bio-body p:has(.ifo-bio-ref) {
+	position: relative;
+}
 .ifo-bio-body sup {
+	font-size: inherit;
 	line-height: 0;
-	font-size: .68rem;
-	font-weight: 600;
+	vertical-align: -.02em;
 }
-.ifo-bio-body sup a {
-	color: var(--bio-ink);
+/* A source number: the eight-pointed star of the headings, filled with gold.
+   Pointing at it, or reaching it by keyboard, shows the source. */
+.ifo-biography-timeline .ifo-bio-ref {
+	display: inline-grid;
+	place-items: center;
+	margin: -.7rem 0 -.7rem .1rem;
+	color: var(--ifo-midnight);
 	text-decoration: none;
-	padding: .15rem 0;
-	margin-inline-start: .08rem;
+	border: 0;
 }
-.ifo-bio-body sup a:hover {
-	text-decoration: underline;
+.ifo-bio-ref::before,
+.ifo-bio-ref span {
+	grid-area: 1 / 1;
+}
+.ifo-bio-ref::before,
+.ifo-bio-sources li::before {
+	content: "";
+	width: 1.2rem;
+	height: 1.2rem;
+	background: linear-gradient(145deg, var(--ifo-gold-light), var(--ifo-gold) 60%);
+	clip-path: var(--bio-star);
+	transition: background-color .15s ease, rotate .3s ease;
+}
+.ifo-bio-ref span {
+	z-index: 1;
+	font: 700 .56rem/1 var(--wp--preset--font-family--montserrat, sans-serif);
+	font-variant-numeric: tabular-nums;
+}
+/* The brackets are for copied and printed text. */
+.ifo-bio-ref b {
+	font-size: 0;
+}
+.ifo-biography-timeline .ifo-bio-ref:is(:hover, :focus-visible) {
+	color: var(--ifo-gold-light);
+}
+.ifo-bio-ref:is(:hover, :focus-visible)::before {
+	background: var(--ifo-royal);
+	rotate: 45deg;
+}
+.ifo-bio-ref:focus-visible {
+	outline: 2px solid var(--ifo-royal);
+	outline-offset: 1px;
+	border-radius: 50%;
+}
+.ifo-bio-ref::after {
+	content: attr(data-source);
+	position: absolute;
+	z-index: 20;
+	box-sizing: border-box;
+	width: max-content;
+	max-width: min(17rem, 100%);
+	padding: .6rem .85rem;
+	border: 1px solid var(--ifo-gold);
+	border-radius: 8px;
+	background: linear-gradient(145deg, var(--ifo-royal), var(--ifo-midnight) 70%);
+	box-shadow: 0 10px 24px -8px rgb(0 0 0 / .5);
+	color: var(--ifo-gold-light);
+	font: 500 .78rem/1.5 var(--wp--preset--font-family--montserrat, sans-serif);
+	text-align: start;
+	hyphens: none;
+	visibility: hidden;
+	opacity: 0;
+	pointer-events: none;
+	transform: translateY(calc(-50% - 1rem));
+	transition: opacity .15s ease, visibility .15s;
+}
+/* Near the end of a line the note opens the other way (js/biography.js). */
+.ifo-bio-ref.is-end::after {
+	inset-inline-end: 0;
+}
+.ifo-bio-ref:is(:hover, :focus-visible)::after {
+	visibility: visible;
+	opacity: 1;
 }
 .ifo-bio-related {
 	display: inline-block;
@@ -200,21 +269,103 @@
 }
 .ifo-bio-sources {
 	margin: 2.25rem 1.375rem;
+	border: 1px solid var(--bio-rule);
+	border-radius: 10px;
+	background: color-mix(in srgb, var(--ifo-gold-light) 16%, transparent);
 	font-size: .85rem;
-	line-height: 1.6;
-	border-block: 1px solid var(--bio-rule);
-	padding: 1rem 0;
+	line-height: 1.55;
 }
 .ifo-bio-sources summary {
-	font-weight: 620;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 1rem;
+	padding: .95rem 1.25rem;
+	color: var(--ifo-navy);
+	font: 400 1.15rem/1.3 var(--wp--preset--font-family--marcellus, serif);
 	cursor: pointer;
+	list-style: none;
+}
+.ifo-bio-sources summary::-webkit-details-marker {
+	display: none;
+}
+.ifo-bio-sources summary::after {
+	content: "";
+	flex: none;
+	width: .5rem;
+	height: .5rem;
+	margin: -.25rem .2rem 0 0;
+	border: solid var(--ifo-bronze);
+	border-width: 0 2px 2px 0;
+	rotate: 45deg;
+	transition: rotate .2s ease;
+}
+.ifo-bio-sources[open] summary::after {
+	margin-top: .25rem;
+	rotate: 225deg;
+}
+.ifo-bio-sources summary:focus-visible {
+	outline: 2px solid var(--ifo-gold);
+	outline-offset: 2px;
+	border-radius: 10px;
+}
+.ifo-biography-timeline .ifo-bio-sources ol {
+	margin: 0;
+	padding: .35rem 1.25rem 1rem;
+	border-top: 1px solid var(--bio-rule);
+	list-style: none;
+	counter-reset: bio-source;
 }
 .ifo-bio-sources li {
-	margin-bottom: .4rem;
-	scroll-margin: 3rem;
+	position: relative;
+	display: grid;
+	grid-template-columns: 1.75rem minmax(0, 1fr);
+	gap: .8rem;
+	align-items: center;
+	margin: 0;
+	padding: .55rem .4rem;
+	text-align: start;
+	hyphens: manual;
+	counter-increment: bio-source;
+	scroll-margin: 7rem;
+}
+.ifo-bio-sources li + li {
+	border-top: 1px solid color-mix(in srgb, var(--bio-rule) 45%, transparent);
+}
+.ifo-bio-sources li::before {
+	content: counter(bio-source);
+	display: grid;
+	place-items: center;
+	width: 1.75rem;
+	height: 1.75rem;
+	color: var(--ifo-midnight);
+	font: 700 .7rem/1 var(--wp--preset--font-family--montserrat, sans-serif);
+	font-variant-numeric: tabular-nums;
+}
+.ifo-bio-sources cite {
+	font-style: italic;
 }
 .ifo-bio-sources li:target {
-	background: color-mix(in srgb, var(--ifo-gold) 28%, transparent);
+	background: color-mix(in srgb, var(--ifo-gold) 24%, transparent);
+}
+.ifo-bio-sources li:target::before {
+	background: var(--ifo-royal);
+	color: var(--ifo-gold-light);
+}
+@media (prefers-reduced-motion: reduce) {
+	.ifo-bio-ref::before,
+	.ifo-bio-ref::after,
+	.ifo-bio-sources summary::after {
+		transition: none;
+	}
+}
+@media print {
+	.ifo-bio-ref::before {
+		display: none;
+	}
+	.ifo-bio-ref b {
+		font-size: inherit;
+	}
 }
 /* Photographs: in the timeline beside their event, the rest below it. */
 .ifo-biography-timeline figure {

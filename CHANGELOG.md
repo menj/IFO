@@ -2,7 +2,10 @@
 
 ## 1.33.11 — 2027-01-02
 
-- Biography timeline: a source number can stand straight after the words it supports. The Jerusalem, McGill, Karachi and Chicago entries now show which part their source covers. The numbers sit close to the text, without the gap before them.
+- Biography timeline: a source number can stand straight after the words it supports. The Jerusalem, McGill, Karachi and Chicago entries now show which part their source covers.
+- Biography timeline: source numbers are gold eight-pointed stars close to the text, and pointing at one shows its source. The source list, now headed Works Cited, is in MLA style and alphabetical order, restyled to match, and opens by itself when a number is followed.
+- Site Map: each section takes the full width, with its entries in two even columns; Arabic titles run from the right in the Arabic font; the heading of the Pages section is visible again.
+- Lists of links on the site map, contents lists and the biography timeline are no longer justified, which opened gaps between words in narrow columns.
 
 ## 1.33.10 — 2027-01-02
 
