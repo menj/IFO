@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.33.3 — 2027-01-02
+
+- Biography: three entries added (departure for Italy, 1952; permanent residence, 1963; United States citizenship, 1973) and the 1951 marriage entry extended, from the immigration, court and newspaper records quoted in FBI reports. Differences between sources on his arrival in 1948 and the place of the wedding are noted in `content/biography.json`.
+
 ## 1.33.2 — 2027-01-02
 
 - Biography: photographs in the timeline appear when the pointer rests on their entry, as a card over the page. Each entry with one has a small "Photograph" button, which opens it by tap or keyboard. The Gallery is unchanged.

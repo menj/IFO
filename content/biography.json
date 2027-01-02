@@ -59,6 +59,15 @@
     },
     "gcwr": {
       "label": "Photograph of the Global Congress of the World’s Religions inauguration, Miami, 1980, with its printed caption"
+    },
+    "interlake": {
+      "label": "Inter Lake (Kalispell, Montana), 9 September 1951, as summarised in an FBI report of September 1951"
+    },
+    "ins": {
+      "label": "US Immigration and Naturalization Service file, as summarised in an FBI report of 27 November 1973"
+    },
+    "naturalization": {
+      "label": "Naturalization record, US District Court, Philadelphia, as summarised in an FBI report of 12 December 1974"
     }
   },
   "events": [
@@ -118,7 +127,8 @@
       "description": "He landed in Newark, New Jersey, to begin graduate studies at Indiana University.",
       "sources": [
         "blankinship-1"
-      ]
+      ],
+      "note": "The immigration file, as quoted in an FBI report of August 1951, gives 15 September 1948 at the port of New York. The date and place here follow Blankinship."
     },
     {
       "date": "1949-06-12",
@@ -146,9 +156,10 @@
     {
       "date": "1951-09-02",
       "title": "Kalispell, Montana",
-      "description": "He married Lois Lamya al Faruqi.",
+      "description": "He married Lois Lamya al Faruqi. The couple planned a honeymoon in Yellowstone and a home in Indianapolis, where she was to teach at Jordan College of Music.",
       "sources": [
-        "blankinship-2"
+        "blankinship-2",
+        "interlake"
       ],
       "link_label": "Lois Lamya al Faruqi",
       "photo": {
@@ -158,7 +169,8 @@
         "alt": "Portrait of Lois Lamya’ al Faruqi in glasses and a head covering",
         "caption": "Lois Lamya’ al Faruqi (undated photograph)",
         "small": true
-      }
+      },
+      "note": "The marriage details in the FBI file place the wedding at Lakeside, near Kalispell, on the same date."
     },
     {
       "date": "1951-09-15",
@@ -181,6 +193,14 @@
         "slug": "on-justifying-the-good",
         "label": "Read On Justifying the Good"
       }
+    },
+    {
+      "date": "1952-11-29",
+      "title": "Departure for Italy",
+      "description": "He left New York for Naples on the SS Vulcania.",
+      "sources": [
+        "ins"
+      ]
     },
     {
       "date": "1954",
@@ -222,6 +242,14 @@
       ]
     },
     {
+      "date": "1963-09-02",
+      "title": "Permanent residence",
+      "description": "He was admitted to the United States in New York as a permanent resident.",
+      "sources": [
+        "ins"
+      ]
+    },
+    {
       "date": "1964-09",
       "title": "Syracuse University",
       "description": "He taught religion at Syracuse until July 1968, rising to associate professor.",
@@ -258,6 +286,14 @@
       "description": "He established the Academy’s section for the study of Islam.",
       "sources": [
         "iiit"
+      ]
+    },
+    {
+      "date": "1973-11-21",
+      "title": "United States citizenship",
+      "description": "He became a citizen at the federal district court in Philadelphia.",
+      "sources": [
+        "naturalization"
       ]
     },
     {
