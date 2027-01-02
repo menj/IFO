@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.33.5 — 2027-01-02
+
+- Biography: the wedding entry is headed Lakeside, Montana, as the newspaper report of 1951 has it.
+
 ## 1.33.4 — 2027-01-02
 
 - Biography: the 1951 newspaper clipping of the wedding, beside the portrait of Lois Lamya' al Faruqi, and the photograph from his 1974 passport application. An entry can now hold more than one photograph.
