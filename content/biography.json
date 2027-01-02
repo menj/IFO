@@ -298,7 +298,15 @@
       "description": "He helped establish the International Islamic University Malaysia.",
       "sources": [
         "blankinship-3"
-      ]
+      ],
+      "photo": {
+        "file": "kuala-lumpur-1983.webp",
+        "width": 407,
+        "height": 505,
+        "alt": "Newspaper photograph of al Faruqi, in a light jacket, in conversation with Anwar Ibrahim, in glasses and a songkok",
+        "caption": "“Prof Ismail Al-Faruqi having a talk with Encik Anwar Ibrahim (then Culture, Youth and Sports Minister) during a seminar on Islam and culture in Kuala Lumpur in 1983.”",
+        "small": true
+      }
     },
     {
       "date": "1986-05-27",

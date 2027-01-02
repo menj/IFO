@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.33.1 — 2027-01-02
+
+- Biography: a newspaper photograph of al Faruqi with Anwar Ibrahim at a seminar in Kuala Lumpur, beside the 1983 entry, with its printed caption.
+
 ## 1.33.0 — 2027-01-01
 
 - Ten more works by al Faruqi, in full: "'Original Sin' in the Apostolic Fathers", "The Living Reality of Faith", "Islamic Ideals in North America", "Rights of Non-Muslims under Islam", "Islam and Zionism", "The Islamic Critique of the Status Quo of Muslim Society", "The Islamic Faith and the Problem of Israel and Jerusalem", "The Self in Mu‘tazilah Thought", "Islamization of Knowledge: Problems, Principles and Prospective" and the foreword to *Trialogue of the Abrahamic Faiths*. Also the 1986 *New Straits Times* interview. Repairs are listed in `tools/sources/fixes.json`.
