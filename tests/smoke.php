@@ -182,7 +182,7 @@ foreach ( ifo_book_manifests() as $slug => $info ) {
 }
 ifo_test( $count >= 70, 'Bundled book chapter files resolve as JSON' );
 $bio = ifo_biography_data();
-ifo_test( 28 === count( $bio['events'] ), 'All 28 biography milestones are present' );
+ifo_test( 30 === count( $bio['events'] ), 'All 30 biography milestones are present' );
 ifo_test( 'He became a man of two worlds, intelligently at ease in both and at peace with neither.' === $bio['quote']['text'], 'Frost quotation matches the foreword' );
 ifo_test( $bio['quote']['text'] === ifo_option_defaults()['header_quote'], 'Canonical quotation is the header default' );
 $old_quote = array( 'header_quote' => '…for truth wants to be known. It exerts pressure on the knower to share his vision of it with his peers.', 'header_quote_cite' => 'Isma’il R. al Faruqi' );
@@ -204,7 +204,7 @@ foreach ( $bio['events'] as $event ) {
 }
 $timeline = ifo_render_biography_timeline();
 ifo_test( false !== strpos( $timeline, 'Life and Intellectual Journey' ) && false !== strpos( $timeline, 'Sources and further reading' ), 'Timeline renders source references' );
-ifo_test( 28 === substr_count( $timeline, 'class="ifo-biography-timeline__event' ), 'All milestones render' );
+ifo_test( 30 === substr_count( $timeline, 'class="ifo-biography-timeline__event' ), 'All milestones render' );
 $bio_photos = $bio['photos'];
 foreach ( array_filter( array_column( $bio['events'], 'photo' ) ) as $event_photo ) {
 	$bio_photos = array_merge( $bio_photos, isset( $event_photo['file'] ) ? array( $event_photo ) : $event_photo );
@@ -312,6 +312,9 @@ $previous_main  = $GLOBALS['wp_the_query'];
 $previous_post  = $GLOBALS['post'] ?? null;
 $GLOBALS['wp_query'] = $GLOBALS['wp_the_query'] = new WP_Query( array( 'page_id' => $bio_id ) );
 $GLOBALS['wp_query']->the_post();
+ifo_test( 'Local biography' === ifo_biography_current_text( 'Local biography' ), 'An edited biography is left alone' );
+ifo_test( ifo_biography_text_hash( '<p>It\'s "here"</p>' ) === ifo_biography_text_hash( "<!-- wp:paragraph -->\n<p class=\"x\">It’s “here”</p>\n" ) && ifo_biography_text_hash( 'One word' ) !== ifo_biography_text_hash( 'One more word' ), 'Biography versions are compared by their words' );
+ifo_test( ! in_array( ifo_biography_text_hash( $bio_page[0]['content'] ), $bio['previous_text_sha256'], true ), 'The current biography is not listed as an earlier version' );
 $bio_rendered = apply_filters( 'the_content', '<h2>Early years</h2><h2>Teaching</h2>Local biography' );
 $lois_link = '<a href="https://en.wikipedia.org/wiki/Lois_Lamya_al-Faruqi">Lois Lamya al Faruqi</a>';
 ifo_test( str_contains( $bio_rendered, 'He married ' . $lois_link . '.' ) && 1 === substr_count( wp_strip_all_tags( preg_replace( '#<figure.*?</figure>#s', '', $bio_rendered ) ), 'Lois' ), 'The marriage entry names Lois once in a brief linked sentence' );

@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.33.8 — 2027-01-02
+
+- Biography: fuller text on his parents, schooling, languages, graduate studies, teaching and citizenship; timeline entries added for 1968 and 1969, and the birth, Beirut, Harvard and wedding entries extended.
+- The current Biography text now also shows where the saved page has the words of an earlier stock version but slightly different markup. Pages edited on the site are still left alone.
+
 ## 1.33.7 — 2027-01-02
 
 - Biography: the birth entry names his parents, Ibrahim Adham and Raifah al Faruqi.

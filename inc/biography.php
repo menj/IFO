@@ -283,7 +283,20 @@ function ifo_biography_photo( $photo, $modifier ) {
 }
 
 /**
- * Only render corrections for the exact earlier stock biography. Never write it.
+ * Hash of the words alone: markup, spacing and quotation marks do not count.
+ *
+ * @param string $content Block markup.
+ * @return string
+ */
+function ifo_biography_text_hash( $content ) {
+	$text = html_entity_decode( wp_strip_all_tags( $content ), ENT_QUOTES | ENT_HTML5, 'UTF-8' );
+	$text = str_replace( array( '‘', '’', '“', '”' ), array( "'", "'", '"', '"' ), $text );
+	return hash( 'sha256', (string) preg_replace( '/[\s\x{00A0}]+/u', '', $text ) );
+}
+
+/**
+ * Show the current text where the saved page still has the words of an earlier
+ * stock biography. A page edited on the site is left alone. Never write it.
  *
  * @param string $content Original block markup.
  * @return string
@@ -292,7 +305,7 @@ function ifo_biography_current_text( $content ) {
 	if ( ! is_string( $content ) || ! is_page( 'biography' ) || is_admin() || is_preview() || ! is_main_query() || get_the_ID() !== get_queried_object_id() || 'biography' !== get_post_field( 'post_name', get_the_ID(), 'raw' ) ) {
 		return $content;
 	}
-	if ( ( ifo_biography_data()['previous_content_sha256'] ?? '' ) !== hash( 'sha256', $content ) ) {
+	if ( ! in_array( ifo_biography_text_hash( $content ), (array) ( ifo_biography_data()['previous_text_sha256'] ?? array() ), true ) ) {
 		return $content;
 	}
 	$seed = ifo_seed_data();
