@@ -1,8 +1,12 @@
 # Changelog
 
+## 1.33.4 — 2027-01-02
+
+- Biography: the 1951 newspaper clipping of the wedding, beside the portrait of Lois Lamya' al Faruqi, and the photograph from his 1974 passport application. An entry can now hold more than one photograph.
+
 ## 1.33.3 — 2027-01-02
 
-- Biography: three entries added (departure for Italy, 1952; permanent residence, 1963; United States citizenship, 1973) and the 1951 marriage entry extended, from the immigration, court and newspaper records quoted in FBI reports. Differences between sources on his arrival in 1948 and the place of the wedding are noted in `content/biography.json`.
+- Biography: three entries added (departure for Italy, 1952; permanent residence, 1963; United States citizenship, 1973) and the 1951 marriage entry extended, from the immigration, court and newspaper records. Differences between sources on his arrival in 1948 and the place of the wedding are noted in `content/biography.json`.
 
 ## 1.33.2 — 2027-01-02
 

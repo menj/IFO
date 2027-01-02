@@ -61,13 +61,13 @@
       "label": "Photograph of the Global Congress of the World’s Religions inauguration, Miami, 1980, with its printed caption"
     },
     "interlake": {
-      "label": "Inter Lake (Kalispell, Montana), 9 September 1951, as summarised in an FBI report of September 1951"
+      "label": "Inter Lake (Kalispell, Montana), 9 September 1951"
     },
     "ins": {
-      "label": "US Immigration and Naturalization Service file, as summarised in an FBI report of 27 November 1973"
+      "label": "US Immigration and Naturalization Service file and naturalization petition, 1973"
     },
     "naturalization": {
-      "label": "Naturalization record, US District Court, Philadelphia, as summarised in an FBI report of 12 December 1974"
+      "label": "Naturalization record, US District Court, Philadelphia, 21 November 1973"
     }
   },
   "events": [
@@ -128,7 +128,7 @@
       "sources": [
         "blankinship-1"
       ],
-      "note": "The immigration file, as quoted in an FBI report of August 1951, gives 15 September 1948 at the port of New York. The date and place here follow Blankinship."
+      "note": "His immigration file gives 15 September 1948 at the port of New York. The date and place here follow Blankinship."
     },
     {
       "date": "1949-06-12",
@@ -162,15 +162,24 @@
         "interlake"
       ],
       "link_label": "Lois Lamya al Faruqi",
-      "photo": {
-        "file": "lois-lamya.webp",
-        "width": 583,
-        "height": 896,
-        "alt": "Portrait of Lois Lamya’ al Faruqi in glasses and a head covering",
-        "caption": "Lois Lamya’ al Faruqi (undated photograph)",
-        "small": true
-      },
-      "note": "The marriage details in the FBI file place the wedding at Lakeside, near Kalispell, on the same date."
+      "photo": [
+        {
+          "file": "wedding-1951.webp",
+          "width": 1300,
+          "height": 1290,
+          "alt": "Newspaper clipping headed “Former Palestine Resident, Lakeside Girl Wed at Home”, with a portrait of the bride",
+          "caption": "“Former Palestine Resident, Lakeside Girl Wed at Home”. Inter Lake, 9 September 1951"
+        },
+        {
+          "file": "lois-lamya.webp",
+          "width": 583,
+          "height": 896,
+          "alt": "Portrait of Lois Lamya’ al Faruqi in glasses and a head covering",
+          "caption": "Lois Lamya’ al Faruqi (undated photograph)",
+          "small": true
+        }
+      ],
+      "note": "The newspaper report and his naturalization petition place the wedding at Lakeside, near Kalispell, on the same date."
     },
     {
       "date": "1951-09-15",
@@ -294,7 +303,15 @@
       "description": "He became a citizen at the federal district court in Philadelphia.",
       "sources": [
         "naturalization"
-      ]
+      ],
+      "photo": {
+        "file": "passport-1974.webp",
+        "width": 480,
+        "height": 747,
+        "alt": "Head-and-shoulders photograph of al Faruqi in a dark suit",
+        "caption": "Passport photograph, January 1974",
+        "small": true
+      }
     },
     {
       "date": "1980",

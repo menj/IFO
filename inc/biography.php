@@ -161,7 +161,7 @@ function ifo_render_biography_timeline( $existing = '' ) {
 				<h3 data-no-toc><i aria-hidden="true"></i><?php echo esc_html( $label ); ?></h3>
 				<ol role="list">
 					<?php foreach ( $events as $event ) : ?>
-						<?php $photo = ifo_biography_photo( $event['photo'] ?? array(), 'ifo-bio-photo' ); ?>
+						<?php $photo = ifo_biography_event_photos( $event['photo'] ?? array() ); ?>
 						<li class="ifo-biography-timeline__event<?php echo $photo ? ' has-photo' : ''; ?>">
 							<div class="ifo-bio-date"><?php echo ifo_biography_date( $event ); // phpcs:ignore WordPress.Security.EscapeOutput -- Escaped in the helper. ?></div>
 							<div class="ifo-bio-body">
@@ -233,6 +233,26 @@ function ifo_render_biography_timeline( $existing = '' ) {
 	</section>
 	<?php
 	return ob_get_clean();
+}
+
+/**
+ * The card of photographs that belongs to a timeline entry.
+ *
+ * @param array $photos One photo record, or a list of them.
+ * @return string
+ */
+function ifo_biography_event_photos( $photos ) {
+	$photos  = isset( $photos['file'] ) ? array( $photos ) : $photos;
+	$figures = array();
+	foreach ( $photos as $photo ) {
+		$figures[] = ifo_biography_photo( $photo, 'ifo-bio-photo' );
+	}
+	$figures = array_filter( $figures );
+	if ( ! $figures ) {
+		return '';
+	}
+	$small = 1 === count( $figures ) && str_contains( reset( $figures ), 'is-small' );
+	return '<div class="ifo-bio-card' . ( $small ? ' is-small' : '' ) . '">' . implode( '', $figures ) . '</div>';
 }
 
 /**

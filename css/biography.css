@@ -270,7 +270,7 @@
 	outline: 2px solid var(--ifo-gold);
 	outline-offset: 3px;
 }
-.ifo-biography-timeline .ifo-bio-photo {
+.ifo-biography-timeline .ifo-bio-card {
 	position: absolute;
 	z-index: 5;
 	top: calc(100% - 1.4rem);
@@ -287,20 +287,29 @@
 	transform: translateY(-6px);
 	transition: opacity .18s, transform .18s, visibility 0s .18s;
 }
-.ifo-biography-timeline .ifo-bio-photo.is-small {
+.ifo-biography-timeline .ifo-bio-card.is-small {
 	width: 15rem;
 }
-.ifo-bio-period li:last-child .ifo-bio-photo {
+/* Two photographs share the card at one height. */
+.ifo-bio-card:has(figure + figure) {
+	display: flex;
+	gap: .7rem;
+}
+.ifo-bio-card figure + figure,
+.ifo-bio-card figure:has(+ figure) {
+	flex: var(--ratio) 1 0;
+}
+.ifo-bio-period li:last-child .ifo-bio-card {
 	top: 100%;
 }
-.has-photo.is-open .ifo-bio-photo {
+.has-photo.is-open .ifo-bio-card {
 	opacity: 1;
 	visibility: visible;
 	transform: none;
 	transition-delay: 0s;
 }
 @media (hover: hover) {
-	.has-photo:hover:not(.is-dismissed) .ifo-bio-photo {
+	.has-photo:hover:not(.is-dismissed) .ifo-bio-card {
 		opacity: 1;
 		visibility: visible;
 		transform: none;
@@ -310,12 +319,13 @@
 /* Touch screens: a tap opens the photograph in place. */
 @media (hover: none) {
 	.ifo-bio-peek { padding-block: .5rem; }
-	.ifo-biography-timeline .ifo-bio-photo { display: none; position: static; max-width: 100%; margin-top: .4rem; }
-	.ifo-biography-timeline .has-photo.is-open .ifo-bio-photo { display: block; }
+	.ifo-biography-timeline .ifo-bio-card { display: none; position: static; max-width: 100%; margin-top: .4rem; }
+	.ifo-biography-timeline .has-photo.is-open .ifo-bio-card { display: block; }
+	.ifo-bio-card figure + figure { margin-top: .9rem; }
 }
 @media (scripting: none) {
 	.ifo-bio-peek { display: none; }
-	.ifo-biography-timeline .ifo-bio-photo { display: block; position: static; margin-top: .9rem; opacity: 1; visibility: visible; transform: none; }
+	.ifo-biography-timeline .ifo-bio-card { display: block; position: static; margin-top: .9rem; opacity: 1; visibility: visible; transform: none; }
 }
 /* Gallery: a dark panel that answers the banner at the top of the timeline. */
 .ifo-bio-photos {
@@ -406,7 +416,7 @@
 }
 @media (prefers-reduced-motion: reduce) {
 	.ifo-biography-timeline .ifo-bio-photos__item img,
-	.ifo-biography-timeline .ifo-bio-photo { transition: none; }
+	.ifo-biography-timeline .ifo-bio-card { transition: none; }
 }
 /* The site's justified text opens wide gaps in this narrow column. */
 .ifo-biography-timeline .ifo-bio-body :is(h4, p) {
@@ -434,7 +444,7 @@
 @media print {
 	.ifo-biography-timeline { container-type: normal; }
 	.ifo-bio-peek { display: none; }
-	.ifo-biography-timeline .ifo-bio-photo { display: block; position: static; margin-top: .9rem; break-inside: avoid; opacity: 1; visibility: visible; transform: none; box-shadow: none; }
+	.ifo-biography-timeline .ifo-bio-card { display: block; position: static; margin-top: .9rem; break-inside: avoid; opacity: 1; visibility: visible; transform: none; box-shadow: none; }
 	.ifo-bio-banner, .ifo-bio-photos { print-color-adjust: exact; }
 	.ifo-bio-sources > ol { display: block; }
 }
