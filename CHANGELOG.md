@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.33.11 — 2027-01-02
+
+- Biography timeline: a source number can stand straight after the words it supports. The Jerusalem, McGill, Karachi and Chicago entries now show which part their source covers.
+
 ## 1.33.10 — 2027-01-02
 
 - Biography: details from his curriculum vitae added to the text and timeline (McGill, Karachi, Syracuse, visiting professorships, offices held and universities advised), with sources for the McGill, Karachi and Chicago entries.

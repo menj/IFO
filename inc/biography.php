@@ -126,6 +126,28 @@ function ifo_biography_date( $event ) {
 }
 
 /**
+ * Add the numbered references of a timeline entry. A marker such as [cv] in the
+ * text places that reference straight after the words it supports; the others
+ * follow the text.
+ *
+ * @param string $text    Escaped description.
+ * @param array  $keys    Source keys of the entry.
+ * @param array  $sources All sources, in the order they are numbered.
+ * @return string
+ */
+function ifo_biography_cite( $text, $keys, $sources ) {
+	$numbers = array_flip( array_keys( $sources ) );
+	foreach ( $keys as $key ) {
+		if ( ! isset( $numbers[ $key ] ) ) {
+			continue;
+		}
+		$mark = ' <sup><a href="#ifo-bio-source-' . esc_attr( $key ) . '" aria-label="' . esc_attr( $sources[ $key ]['label'] ) . '">' . esc_html( '[' . ( $numbers[ $key ] + 1 ) . ']' ) . '</a></sup>';
+		$text = str_contains( $text, '[' . $key . ']' ) ? str_replace( '[' . $key . ']', $mark, $text ) : $text . $mark;
+	}
+	return $text;
+}
+
+/**
  * Render the dated milestones, grouped by period, with one source register.
  *
  * @param string $existing Biography HTML with any existing editorial links.
@@ -143,7 +165,6 @@ function ifo_render_biography_timeline( $existing = '' ) {
 		$periods[ $period ][] = $event;
 	}
 	$links = array_column( $data['further_reading'] ?? array(), 'url', 'label' );
-	$numbers = array_flip( array_keys( $data['sources'] ) );
 	$years = array_column( $data['events'], 'date' );
 	ob_start();
 	?>
@@ -175,16 +196,12 @@ function ifo_render_biography_timeline( $existing = '' ) {
 									$href = $links[ $link_label ] ?? '';
 									if ( $href && ! str_contains( $existing, $href ) && ! str_contains( $existing, set_url_scheme( $href, 'http' ) ) && str_contains( $event['description'], $link_label ) ) {
 										list( $before, $after ) = explode( $link_label, $event['description'], 2 );
-										echo esc_html( $before ) . '<a href="' . esc_url( $href ) . '">' . esc_html( $link_label ) . '</a>' . esc_html( $after );
+										$text = esc_html( $before ) . '<a href="' . esc_url( $href ) . '">' . esc_html( $link_label ) . '</a>' . esc_html( $after );
 									} else {
-										echo esc_html( $event['description'] );
+										$text = esc_html( $event['description'] );
 									}
+									echo ifo_biography_cite( $text, $event['sources'], $data['sources'] ); // phpcs:ignore WordPress.Security.EscapeOutput -- Escaped above and in the helper.
 									?>
-									<?php foreach ( $event['sources'] as $key ) : ?>
-										<?php if ( isset( $numbers[ $key ] ) ) : ?>
-											<sup><a href="#ifo-bio-source-<?php echo esc_attr( $key ); ?>" aria-label="<?php echo esc_attr( $data['sources'][ $key ]['label'] ); ?>"><?php echo esc_html( '[' . ( $numbers[ $key ] + 1 ) . ']' ); ?></a></sup>
-										<?php endif; ?>
-									<?php endforeach; ?>
 								</p>
 								<?php
 								$related = $event['related'] ?? array();
