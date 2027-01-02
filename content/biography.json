@@ -10,17 +10,7 @@
   },
   "title": "Life and Intellectual Journey",
   "name": "Isma’il Raji al Faruqi",
-  "previous_content_sha256": "c04c20480d0ffce9a102e1cb8fea7d650551dfb74eb0c70f8bf115738d557bf1",
   "sources": {
-    "blankinship-1": {
-      "label": "Khalid Y. Blankinship, research notes on Isma’il al Faruqi (2024), p. 1"
-    },
-    "blankinship-2": {
-      "label": "Khalid Y. Blankinship, research notes on Isma’il al Faruqi (2024), p. 2"
-    },
-    "blankinship-3": {
-      "label": "Khalid Y. Blankinship, research notes on Isma’il al Faruqi (2024), p. 3"
-    },
     "anb": {
       "label": "Dina Ripsman Eylon, American National Biography (2000)",
       "url": "https://doi.org/10.1093/anb/9780198606697.article.0801848"
@@ -59,6 +49,27 @@
     },
     "gcwr": {
       "label": "Photograph of the Global Congress of the World’s Religions inauguration, Miami, 1980, with its printed caption"
+    },
+    "interlake": {
+      "label": "Inter Lake (Kalispell, Montana), 9 September 1951"
+    },
+    "ins": {
+      "label": "US Immigration and Naturalization Service file, 1948–1973"
+    },
+    "naturalization": {
+      "label": "Naturalization record, US District Court, Philadelphia, 21 November 1973"
+    },
+    "indiana": {
+      "label": "Indiana University, Registrar’s records, 1951"
+    },
+    "harvard": {
+      "label": "Harvard University, Registrar’s records, 1951"
+    },
+    "passport": {
+      "label": "US passport application, January 1974"
+    },
+    "citizen": {
+      "label": "The Citizen Journal (Columbus, Ohio), 22 August 1969, and the convention programme"
     }
   },
   "events": [
@@ -66,17 +77,20 @@
       "date": "1921-01-01",
       "period": "Palestine and Beirut",
       "title": "Jaffa, Palestine",
-      "description": "Isma’il Raji al Faruqi was born in Jaffa, where his father served as a judge.",
+      "description": "Isma’il Raji al Faruqi was born in Jaffa to Raifah al Faruqi and Ibrahim Adham al Faruqi, who served as a judge. Both parents were born in Beirut.",
       "sources": [
-        "blankinship-1"
-      ]
+        "indiana",
+        "ins",
+        "passport"
+      ],
+      "note": "His mother’s name is written Raifah in his naturalization petition and Raifeh M. on his marriage certificate of 1951."
     },
     {
       "date": "1936",
       "title": "From Jaffa to Beirut",
-      "description": "He left the Collège des Frères in Jaffa and moved to Beirut.",
+      "description": "He left the Collège des Frères in Jaffa, where he had studied since 1927, and moved to Beirut.",
       "sources": [
-        "blankinship-1"
+        "ins"
       ]
     },
     {
@@ -91,16 +105,14 @@
       "date": "1942",
       "title": "Public service in Jerusalem",
       "description": "He began working for the British Mandate administration in Jerusalem.",
-      "sources": [
-        "blankinship-1"
-      ]
+      "sources": []
     },
     {
       "date": "1944-01",
       "title": "Governor of Galilee",
       "description": "He served as district governor until the British Mandate ended in May 1948.",
       "sources": [
-        "blankinship-1"
+        "ins"
       ]
     },
     {
@@ -108,7 +120,7 @@
       "title": "Exile in Damascus",
       "description": "He left Palestine for Syria and applied for a US student visa in Damascus.",
       "sources": [
-        "blankinship-1"
+        "ins"
       ]
     },
     {
@@ -117,15 +129,16 @@
       "title": "Arrival in the United States",
       "description": "He landed in Newark, New Jersey, to begin graduate studies at Indiana University.",
       "sources": [
-        "blankinship-1"
-      ]
+        "indiana"
+      ],
+      "note": "Date and place from Indiana University’s records. His immigration file gives 15 September 1948 at the port of New York."
     },
     {
       "date": "1949-06-12",
       "title": "Indiana University",
       "description": "He earned an MA in philosophy with a thesis comparing the ethics of Kant and Nietzsche.",
       "sources": [
-        "blankinship-1",
+        "indiana",
         "ma"
       ],
       "related": {
@@ -137,35 +150,45 @@
     {
       "date": "1951-03",
       "title": "Harvard University",
-      "description": "Harvard awarded him a second MA in philosophy.",
+      "description": "Harvard awarded him a second MA in philosophy. He had passed a preliminary doctoral examination there in 1950.",
       "sources": [
-        "blankinship-2",
-        "brief"
+        "brief",
+        "harvard"
       ]
     },
     {
       "date": "1951-09-02",
-      "title": "Kalispell, Montana",
-      "description": "He married Lois Lamya al Faruqi.",
+      "title": "Lakeside, Montana",
+      "description": "He married Lois Lamya al Faruqi. The ceremony was at her parents’ home, with his cousin Taysir as best man. The couple planned a honeymoon in Yellowstone and a home in Indianapolis, where she was to teach at Jordan College of Music.",
       "sources": [
-        "blankinship-2"
+        "interlake"
       ],
       "link_label": "Lois Lamya al Faruqi",
-      "photo": {
-        "file": "lois-lamya.webp",
-        "width": 583,
-        "height": 896,
-        "alt": "Portrait of Lois Lamya’ al Faruqi in glasses and a head covering",
-        "caption": "Lois Lamya’ al Faruqi (undated photograph)",
-        "small": true
-      }
+      "photo": [
+        {
+          "file": "wedding-1951.webp",
+          "width": 1300,
+          "height": 1290,
+          "alt": "Newspaper clipping headed “Former Palestine Resident, Lakeside Girl Wed at Home”, with a portrait of the bride",
+          "caption": "“Former Palestine Resident, Lakeside Girl Wed at Home”. Inter Lake, 9 September 1951"
+        },
+        {
+          "file": "lois-lamya.webp",
+          "width": 583,
+          "height": 896,
+          "alt": "Portrait of Lois Lamya’ al Faruqi in glasses and a head covering",
+          "caption": "Lois Lamya’ al Faruqi (undated photograph)",
+          "small": true
+        }
+      ],
+      "note": "The newspaper report and his naturalization petition place the wedding at Lakeside."
     },
     {
       "date": "1951-09-15",
       "title": "Return to Indiana",
       "description": "He resumed his doctoral studies in philosophy at Indiana University.",
       "sources": [
-        "blankinship-2"
+        "indiana"
       ]
     },
     {
@@ -173,7 +196,6 @@
       "title": "Doctorate in philosophy",
       "description": "Indiana University awarded him a PhD for his dissertation, On Justifying the Good.",
       "sources": [
-        "blankinship-2",
         "phd"
       ],
       "related": {
@@ -183,13 +205,20 @@
       }
     },
     {
+      "date": "1952-11-29",
+      "title": "Departure for Italy",
+      "description": "He left New York for Naples on the SS Vulcania.",
+      "sources": [
+        "ins"
+      ]
+    },
+    {
       "date": "1954",
       "end": "1958",
       "period": "Cairo, Montréal and Karachi",
       "title": "Al-Azhar University",
       "description": "He moved from Syria to Cairo to study Islam at al-Azhar.",
       "sources": [
-        "blankinship-2",
         "iiit"
       ]
     },
@@ -198,18 +227,14 @@
       "end": "1960",
       "title": "McGill University",
       "description": "As a visiting fellow in divinity in Montréal, he met the Pakistani scholar Fazlur Rahman.",
-      "sources": [
-        "blankinship-2"
-      ]
+      "sources": []
     },
     {
       "date": "1961",
       "end": "1963",
       "title": "Central Institute of Islamic Research",
       "description": "Fazlur Rahman arranged a two-year appointment for him in Karachi.",
-      "sources": [
-        "blankinship-2"
-      ]
+      "sources": []
     },
     {
       "date": "1963",
@@ -217,8 +242,14 @@
       "period": "Teaching and scholarship",
       "title": "University of Chicago",
       "description": "He taught at the Divinity School as a visiting professor.",
+      "sources": []
+    },
+    {
+      "date": "1963-09-02",
+      "title": "Permanent residence",
+      "description": "He was admitted to the United States in New York as a permanent resident.",
       "sources": [
-        "blankinship-2"
+        "ins"
       ]
     },
     {
@@ -226,7 +257,7 @@
       "title": "Syracuse University",
       "description": "He taught religion at Syracuse until July 1968, rising to associate professor.",
       "sources": [
-        "blankinship-2"
+        "ins"
       ]
     },
     {
@@ -244,12 +275,27 @@
       }
     },
     {
+      "date": "1968",
+      "title": "Study in the Middle East",
+      "description": "He spent six and a half months there under a Syracuse University programme.",
+      "sources": [
+        "ins"
+      ]
+    },
+    {
       "date": "1968-07",
       "title": "Temple University",
       "description": "He joined Temple’s Department of Religion in Philadelphia and founded its Islamic Studies programme.",
       "sources": [
-        "blankinship-2",
         "iiit"
+      ]
+    },
+    {
+      "date": "1969-08-23",
+      "title": "Columbus, Ohio",
+      "description": "He was billed to speak on “Palestine and Europe: Zionism and Anti-Semitism in Europe” at a convention of Arab students.",
+      "sources": [
+        "citizen"
       ]
     },
     {
@@ -261,12 +307,26 @@
       ]
     },
     {
+      "date": "1973-11-21",
+      "title": "United States citizenship",
+      "description": "He became a citizen at the federal district court in Philadelphia.",
+      "sources": [
+        "naturalization"
+      ],
+      "photo": {
+        "file": "passport-1974.webp",
+        "width": 480,
+        "height": 747,
+        "alt": "Head-and-shoulders photograph of al Faruqi in a dark suit",
+        "caption": "Passport photograph, January 1974",
+        "small": true
+      }
+    },
+    {
       "date": "1980",
       "title": "Islamabad, Pakistan",
       "description": "He helped establish the International Islamic University in Islamabad.",
-      "sources": [
-        "blankinship-3"
-      ]
+      "sources": []
     },
     {
       "date": "1980",
@@ -288,7 +348,6 @@
       "title": "International Institute of Islamic Thought",
       "description": "He co-founded IIIT in the United States.",
       "sources": [
-        "blankinship-3",
         "iiit"
       ]
     },
@@ -296,16 +355,21 @@
       "date": "1983",
       "title": "Petaling Jaya, Malaysia",
       "description": "He helped establish the International Islamic University Malaysia.",
-      "sources": [
-        "blankinship-3"
-      ]
+      "sources": [],
+      "photo": {
+        "file": "kuala-lumpur-1983.webp",
+        "width": 407,
+        "height": 505,
+        "alt": "Newspaper photograph of al Faruqi, in a light jacket, in conversation with Anwar Ibrahim, in glasses and a songkok",
+        "caption": "“Prof Ismail Al-Faruqi having a talk with Encik Anwar Ibrahim (then Culture, Youth and Sports Minister) during a seminar on Islam and culture in Kuala Lumpur in 1983.”",
+        "small": true
+      }
     },
     {
       "date": "1986-05-27",
       "title": "Wyncote, Pennsylvania",
       "description": "He and his wife were murdered at home.",
       "sources": [
-        "blankinship-3",
         "court"
       ]
     }
@@ -347,5 +411,11 @@
       "label": "Murder of the Faruqis",
       "url": "https://en.wikipedia.org/wiki/Murder_of_the_Faruqis"
     }
+  ],
+  "previous_text_sha256": [
+    "664b421dc419c08df40f008f85d752c7c7972502da15068faa67a93151f84340",
+    "89216365863e459b6c2580357270086ec0e4bdfb5f5e6b55bda48be6156bf084",
+    "443ecefd6daa94aa29876ac280c9576873ef64574ba89007ae1d93cc2b3f51ec",
+    "146f7125b2571befb846aa52d8e4834c13afaecdcc2ecf725d2618428f26ed92"
   ]
 }

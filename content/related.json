@@ -3,8 +3,8 @@
  "books": {
   "christian-ethics": ["foreword-to-christian-ethics", "preface-to-christian-ethics", "islam-and-christianity-diatribe-or-dialogue"],
   "al-tawhid": ["synopsis-of-al-tawhid-its-implications-for-thought-and-life", "essence-of-islamic-civilization"],
-  "islam-and-the-problem-of-israel": ["review-of-islam-and-the-problem-of-israel"],
+  "islam-and-the-problem-of-israel": ["review-of-islam-and-the-problem-of-israel", "islam-and-zionism", "the-islamic-faith-and-the-problem-of-israel-and-jerusalem"],
   "particularism-in-hebrew-scripture": ["islamic-and-christian-approaches-to-hebrew-scripture"],
-  "the-hijrah": ["dawah-in-the-west-promise-and-trial", "on-the-nature-of-islamic-dawah"]
+  "the-hijrah": ["dawah-in-the-west-promise-and-trial", "islamic-ideals-in-north-america", "on-the-nature-of-islamic-dawah"]
  }
 }

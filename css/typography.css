@@ -37,9 +37,10 @@ body.ifo-justify:not(.ifo-justify--desktop).ifo-hyphen .wp-block-post-content :i
 /* Centred, right-aligned and quoted text keeps its alignment. */
 .wp-block-post-content :is(.has-text-align-center, .has-text-align-right, .has-text-align-left) { text-align: inherit; text-align-last: auto; }
 
-/* Drop caps: the first paragraph of the text, or [dropcap] by hand. */
+/* Drop caps: the first paragraph of the text (not a note by the site above it),
+   or [dropcap] by hand. */
 .ifo-dropcap-letter,
-body.ifo-dropcap:not(.ifo-dropcap--desktop) .wp-block-post-content > p:first-of-type::first-letter {
+body.ifo-dropcap:not(.ifo-dropcap--desktop) .wp-block-post-content > p:nth-child(1 of p:not(.ifo-source-note))::first-letter {
 	float: left;
 	margin: 0.04em 0.1em -0.05em 0;
 	padding: 0 0.05em 0 0;
@@ -51,15 +52,15 @@ body.ifo-dropcap:not(.ifo-dropcap--desktop) .wp-block-post-content > p:first-of-
 }
 
 body.ifo-dropcap--raised .ifo-dropcap-letter,
-body.ifo-dropcap--raised:not(.ifo-dropcap--desktop) .wp-block-post-content > p:first-of-type::first-letter {
+body.ifo-dropcap--raised:not(.ifo-dropcap--desktop) .wp-block-post-content > p:nth-child(1 of p:not(.ifo-source-note))::first-letter {
 	margin: 0 0.1em 0 0;
 	line-height: 1;
 }
 
-body.ifo-dropcap:not(.ifo-dropcap--desktop) .wp-block-post-content > p:first-of-type { overflow: hidden; }
+body.ifo-dropcap:not(.ifo-dropcap--desktop) .wp-block-post-content > p:nth-child(1 of p:not(.ifo-source-note)) { overflow: hidden; }
 
 @media (min-width: 768px) {
-	body.ifo-dropcap--desktop .wp-block-post-content > p:first-of-type::first-letter {
+	body.ifo-dropcap--desktop .wp-block-post-content > p:nth-child(1 of p:not(.ifo-source-note))::first-letter {
 		float: left;
 		margin: 0.04em 0.1em -0.05em 0;
 		padding: 0 0.05em 0 0;
@@ -70,7 +71,7 @@ body.ifo-dropcap:not(.ifo-dropcap--desktop) .wp-block-post-content > p:first-of-
 		line-height: 0.83;
 	}
 
-	body.ifo-dropcap--desktop .wp-block-post-content > p:first-of-type { overflow: hidden; }
+	body.ifo-dropcap--desktop .wp-block-post-content > p:nth-child(1 of p:not(.ifo-source-note)) { overflow: hidden; }
 }
 
 /* Small caps, old-style figures, ampersands. */

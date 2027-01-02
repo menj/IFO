@@ -1,5 +1,52 @@
 # Changelog
 
+## 1.33.9 — 2027-01-02
+
+- Biography: the "Photograph" button names the card it opens and reports it as open while the pointer shows it; the small card no longer runs past a narrow column.
+- `tools/md_to_article.py`: an article whose only note is the star note no longer gets an empty list.
+
+## 1.33.8 — 2027-01-02
+
+- Biography: fuller text on his parents, schooling, languages, graduate studies, teaching and citizenship; timeline entries added for 1968 and 1969, and the birth, Beirut, Harvard and wedding entries extended.
+- The current Biography text now also shows where the saved page has the words of an earlier stock version but slightly different markup. Pages edited on the site are still left alone.
+
+## 1.33.7 — 2027-01-02
+
+- Biography: the birth entry names his parents, Ibrahim Adham and Raifah al Faruqi.
+
+## 1.33.6 — 2027-01-02
+
+- Biography: source list revised; entries cite university, immigration and court records and published works.
+
+## 1.33.5 — 2027-01-02
+
+- Biography: the wedding entry is headed Lakeside, Montana, as the newspaper report of 1951 has it.
+
+## 1.33.4 — 2027-01-02
+
+- Biography: the 1951 newspaper clipping of the wedding, beside the portrait of Lois Lamya' al Faruqi, and the photograph from his 1974 passport application. An entry can now hold more than one photograph.
+
+## 1.33.3 — 2027-01-02
+
+- Biography: three entries added (departure for Italy, 1952; permanent residence, 1963; United States citizenship, 1973) and the 1951 marriage entry extended, from the immigration, court and newspaper records. Differences between sources on his arrival in 1948 and the place of the wedding are noted in `content/biography.json`.
+
+## 1.33.2 — 2027-01-02
+
+- Biography: photographs in the timeline appear when the pointer rests on their entry, as a card over the page. Each entry with one has a small "Photograph" button, which opens it by tap or keyboard. The Gallery is unchanged.
+
+## 1.33.1 — 2027-01-02
+
+- Biography: a newspaper photograph of al Faruqi with Anwar Ibrahim at a seminar in Kuala Lumpur, beside the 1983 entry, with its printed caption.
+
+## 1.33.0 — 2027-01-01
+
+- Ten more works by al Faruqi, in full: "'Original Sin' in the Apostolic Fathers", "The Living Reality of Faith", "Islamic Ideals in North America", "Rights of Non-Muslims under Islam", "Islam and Zionism", "The Islamic Critique of the Status Quo of Muslim Society", "The Islamic Faith and the Problem of Israel and Jerusalem", "The Self in Mu‘tazilah Thought", "Islamization of Knowledge: Problems, Principles and Prospective" and the foreword to *Trialogue of the Abrahamic Faiths*. Also the 1986 *New Straits Times* interview. Repairs are listed in `tools/sources/fixes.json`.
+- Summaries, with full references, of five studies of al Faruqi by Kenneth Cragg, John L. Esposito, Mona Abaza, Imtiyaz Yusuf and Damir Mukhetdinov. They are listed under "Articles about Al Faruqi" on the Articles page.
+- In The Press: summaries of a 1981 *Eugene Register-Guard* interview and of the 1986 *Inquiry* report on the killings.
+- Bibliography: links to the new texts, and nine entries added.
+- The decorated first letter goes to the first paragraph of the text, not to a note by the site above it.
+- New tool `tools/md_to_article.py`, described in `README.md`.
+
 ## 1.32.0 — 2027-01-01
 
 - The front page quotation changes every three days, through 40 sentences taken word for word from al Faruqi's books and articles on the site (`content/quotations.json`). Each names its work and links to the chapter or article.
