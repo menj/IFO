@@ -141,8 +141,9 @@ function ifo_biography_cite( $text, $keys, $sources ) {
 		if ( ! isset( $numbers[ $key ] ) ) {
 			continue;
 		}
-		$mark = '<sup><a href="#ifo-bio-source-' . esc_attr( $key ) . '" aria-label="' . esc_attr( $sources[ $key ]['label'] ) . '">' . esc_html( '[' . ( $numbers[ $key ] + 1 ) . ']' ) . '</a></sup>';
-		$text = str_contains( $text, '[' . $key . ']' ) ? str_replace( '[' . $key . ']', $mark, $text ) : $text . $mark;
+		$number = '[' . ( $numbers[ $key ] + 1 ) . ']';
+		$mark   = '<sup><a href="#ifo-bio-source-' . esc_attr( $key ) . '" aria-label="' . esc_attr( $number . ' ' . $sources[ $key ]['label'] ) . '">' . esc_html( $number ) . '</a></sup>';
+		$text   = str_contains( $text, '[' . $key . ']' ) ? str_replace( '[' . $key . ']', $mark, $text ) : $text . $mark;
 	}
 	return $text;
 }
